@@ -11,11 +11,14 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap">
 <!-- Tệp giao diện của trang (CSS) -->
 <link rel="stylesheet" href="css/giao-dien.css">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
 <script>/* đặt sáng/tối đã chọn trước khi vẽ trang */try{var m=localStorage.getItem("hlt-mau");if(m)document.documentElement.dataset.theme=m}catch(e){}</script>
 </head>
 <body>
 <!-- Bộ icon Lucide (giấy phép ISC, lucide.dev), chỉ lấy những icon trang dùng -->
-<svg xmlns="http://www.w3.org/2000/svg" style="display:none" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><symbol id="i-app-window" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2" /> <path d="M14 4v4" /> <path d="M18 4v4" /> <path d="M2 8h20" /></symbol><symbol id="i-arrow-down-up" viewBox="0 0 24 24"><path d="m3 16 4 4 4-4" /> <path d="M7 20V4" /> <path d="m21 8-4-4-4 4" /> <path d="M17 4v16" /></symbol><symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7" /> <path d="M19 12H5" /></symbol><symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></symbol><symbol id="i-badge-check" viewBox="0 0 24 24"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76" /> <path d="m16 9-5.5 5.5L8 12" /></symbol><symbol id="i-book-open" viewBox="0 0 24 24"><path d="M12 5v16" /> <path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" /></symbol><symbol id="i-bookmark-check" viewBox="0 0 24 24"><path d="M17 3a2 2 0 0 1 2 2v15a1 1 0 0 1-1.496.868l-4.512-2.578a2 2 0 0 0-1.984 0l-4.512 2.578A1 1 0 0 1 5 20V5a2 2 0 0 1 2-2z" /> <path d="m9 10 2 2 4-4" /></symbol><symbol id="i-bot" viewBox="0 0 24 24"><path d="M12 8V4H8" /> <rect width="16" height="12" x="4" y="8" rx="2" /> <path d="M2 14h2" /> <path d="M20 14h2" /> <path d="M15 13v2" /> <path d="M9 13v2" /></symbol><symbol id="i-box" viewBox="0 0 24 24"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z" /> <path d="m3.3 7 8.7 5 8.7-5" /> <path d="M12 22V12" /></symbol><symbol id="i-braces" viewBox="0 0 24 24"><path d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5c0 1.1.9 2 2 2h1" /> <path d="M16 21h1a2 2 0 0 0 2-2v-5c0-1.1.9-2 2-2a2 2 0 0 1-2-2V5a2 2 0 0 0-2-2h-1" /></symbol><symbol id="i-brackets" viewBox="0 0 24 24"><path d="M16 3h3a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1h-3" /> <path d="M8 21H5a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h3" /></symbol><symbol id="i-brain" viewBox="0 0 24 24"><path d="M12 18V5" /> <path d="M15 13a4.17 4.17 0 0 1-3-4 4.17 4.17 0 0 1-3 4" /> <path d="M17.707 6.294A3 3 0 1 0 12 5a3 3 0 1 0-5.707 1.294" /> <path d="M17.996 5.125a4 4 0 0 1 2.526 5.77" /> <path d="M18 18a4 4 0 0 0 2-7.465" /> <path d="M19.967 17.482a4 4 0 1 1-7.967.517 4 4 0 1 1-7.967-.517" /> <path d="M6 18a4 4 0 0 1-2-7.465" /> <path d="M6.004 5.125a4 4 0 0 0-2.526 5.77" /></symbol><symbol id="i-bug" viewBox="0 0 24 24"><path d="M12 20v-9" /> <path d="M14 7a4 4 0 0 1 4 4v3a6 6 0 0 1-12 0v-3a4 4 0 0 1 4-4z" /> <path d="M14.12 3.88 16 2" /> <path d="M21 21a4 4 0 0 0-3.81-4" /> <path d="M21 5a4 4 0 0 1-3.55 3.97" /> <path d="M22 13h-4" /> <path d="M3 21a4 4 0 0 1 3.81-4" /> <path d="M3 5a4 4 0 0 0 3.55 3.97" /> <path d="M6 13H2" /> <path d="m8 2 1.88 1.88" /> <path d="M9 7.13V6a3 3 0 1 1 6 0v1.13" /></symbol><symbol id="i-calculator" viewBox="0 0 24 24"><rect width="16" height="20" x="4" y="2" rx="2" /> <line x1="8" x2="16" y1="6" y2="6" /> <line x1="16" x2="16" y1="14" y2="18" /> <path d="M16 10h.01" /> <path d="M12 10h.01" /> <path d="M8 10h.01" /> <path d="M12 14h.01" /> <path d="M8 14h.01" /> <path d="M12 18h.01" /> <path d="M8 18h.01" /></symbol><symbol id="i-chart-column" viewBox="0 0 24 24"><path d="M3 3v16a2 2 0 0 0 2 2h16" /> <path d="M18 17V9" /> <path d="M13 17V5" /> <path d="M8 17v-3" /></symbol><symbol id="i-chart-spline" viewBox="0 0 24 24"><path d="M3 3v16a2 2 0 0 0 2 2h16" /> <path d="M7 16c.5-2 1.5-7 4-7 2 0 2 3 4 3 2.5 0 4.5-5 5-7" /></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" /></symbol><symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></symbol><symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6" /></symbol><symbol id="i-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /></symbol><symbol id="i-circle-check-big" viewBox="0 0 24 24"><path d="M21.801 10A10 10 0 1 1 17 3.335" /> <path d="m9 11 3 3L22 4" /></symbol><symbol id="i-circle-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /> <path d="M9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5" /> <path d="M12 17h.01" /></symbol><symbol id="i-clapperboard" viewBox="0 0 24 24"><path d="m12.296 3.464 3.02 3.956" /> <path d="M20.2 6 3 11l-.9-2.4c-.3-1.1.3-2.2 1.3-2.5l13.5-4c1.1-.3 2.2.3 2.5 1.3z" /> <path d="M3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /> <path d="m6.18 5.276 3.1 3.899" /></symbol><symbol id="i-clipboard-check" viewBox="0 0 24 24"><rect width="8" height="4" x="8" y="2" rx="1" ry="1" /> <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" /> <path d="m9 14 2 2 4-4" /></symbol><symbol id="i-clipboard-list" viewBox="0 0 24 24"><rect width="8" height="4" x="8" y="2" rx="1" ry="1" /> <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" /> <path d="M12 11h4" /> <path d="M12 16h4" /> <path d="M8 11h.01" /> <path d="M8 16h.01" /></symbol><symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /> <path d="M12 6v6l4 2" /></symbol><symbol id="i-code" viewBox="0 0 24 24"><path d="m16 18 6-6-6-6" /> <path d="m8 6-6 6 6 6" /></symbol><symbol id="i-code-xml" viewBox="0 0 24 24"><path d="m18 16 4-4-4-4" /> <path d="m6 8-4 4 4 4" /> <path d="m14.5 4-5 16" /></symbol><symbol id="i-copy" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2" ry="2" /> <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></symbol><symbol id="i-cpu" viewBox="0 0 24 24"><path d="M12 20v2" /> <path d="M12 2v2" /> <path d="M17 20v2" /> <path d="M17 2v2" /> <path d="M2 12h2" /> <path d="M2 17h2" /> <path d="M2 7h2" /> <path d="M20 12h2" /> <path d="M20 17h2" /> <path d="M20 7h2" /> <path d="M7 20v2" /> <path d="M7 2v2" /> <rect x="4" y="4" width="16" height="16" rx="2" /> <rect x="8" y="8" width="8" height="8" rx="1" /></symbol><symbol id="i-door-open" viewBox="0 0 24 24"><path d="M10 21H2" /> <path d="M10 3H7a2 2 0 0 0-2 2v16" /> <path d="M14 12h.01" /> <path d="M19 21V5a2 2 0 0 0-1.675-1.974l-6.163-1.013A1 1 0 0 0 10 3v18a1 1 0 0 0 1.124.992z" /> <path d="M22 21h-3" /></symbol><symbol id="i-download" viewBox="0 0 24 24"><path d="M12 15V3" /> <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /> <path d="m7 10 5 5 5-5" /></symbol><symbol id="i-dumbbell" viewBox="0 0 24 24"><path d="M17.596 12.768a2 2 0 1 0 2.829-2.829l-1.768-1.767a2 2 0 0 0 2.828-2.829l-2.828-2.828a2 2 0 0 0-2.829 2.828l-1.767-1.768a2 2 0 1 0-2.829 2.829z" /> <path d="m2.5 21.5 1.4-1.4" /> <path d="m20.1 3.9 1.4-1.4" /> <path d="M5.343 21.485a2 2 0 1 0 2.829-2.828l1.767 1.768a2 2 0 1 0 2.829-2.829l-6.364-6.364a2 2 0 1 0-2.829 2.829l1.768 1.767a2 2 0 0 0-2.828 2.829z" /> <path d="m9.6 14.4 4.8-4.8" /></symbol><symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0" /> <circle cx="12" cy="12" r="3" /></symbol><symbol id="i-file-check" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /> <path d="M14 2v5a1 1 0 0 0 1 1h5" /> <path d="m9 15 2 2 4-4" /></symbol><symbol id="i-file-code" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /> <path d="M14 2v5a1 1 0 0 0 1 1h5" /> <path d="M10 12.5 8 15l2 2.5" /> <path d="m14 12.5 2 2.5-2 2.5" /></symbol><symbol id="i-file-down" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /> <path d="M14 2v5a1 1 0 0 0 1 1h5" /> <path d="M12 18v-6" /> <path d="m9 15 3 3 3-3" /></symbol><symbol id="i-file-pen-line" viewBox="0 0 24 24"><path d="M14.364 13.634a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506l4.013-4.009a1 1 0 0 0-3.004-3.004z" /> <path d="M14.487 7.858A1 1 0 0 1 14 7V2" /> <path d="M20 19.645V20a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l2.516 2.516" /> <path d="M8 18h1" /></symbol><symbol id="i-file-question" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /> <path d="M9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5" /> <path d="M12 17h.01" /></symbol><symbol id="i-file-spreadsheet" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /> <path d="M14 2v5a1 1 0 0 0 1 1h5" /> <path d="M8 13h2" /> <path d="M14 13h2" /> <path d="M8 17h2" /> <path d="M14 17h2" /></symbol><symbol id="i-file-text" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /> <path d="M14 2v5a1 1 0 0 0 1 1h5" /> <path d="M10 9H8" /> <path d="M16 13H8" /> <path d="M16 17H8" /></symbol><symbol id="i-filter" viewBox="0 0 24 24"><path d="M10 20a1 1 0 0 0 .553.895l2 1A1 1 0 0 0 14 21v-7a2 2 0 0 1 .517-1.341L21.74 4.67A1 1 0 0 0 21 3H3a1 1 0 0 0-.742 1.67l7.225 7.989A2 2 0 0 1 10 14z" /></symbol><symbol id="i-folder" viewBox="0 0 24 24"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z" /></symbol><symbol id="i-folder-git-2" viewBox="0 0 24 24"><path d="M18 19a5 5 0 0 1-5-5v8" /> <path d="M9 20H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H20a2 2 0 0 1 2 2v5" /> <circle cx="13" cy="12" r="2" /> <circle cx="20" cy="19" r="2" /></symbol><symbol id="i-folder-open" viewBox="0 0 24 24"><path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2" /></symbol><symbol id="i-folder-search" viewBox="0 0 24 24"><path d="M10.7 20H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H20a2 2 0 0 1 2 2v4.1" /> <path d="m21 21-1.9-1.9" /> <circle cx="17" cy="17" r="3" /></symbol><symbol id="i-folder-tree" viewBox="0 0 24 24"><path d="M20 10a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1h-2.5a1 1 0 0 1-.8-.4l-.9-1.2A1 1 0 0 0 15 3h-2a1 1 0 0 0-1 1v5a1 1 0 0 0 1 1Z" /> <path d="M20 21a1 1 0 0 0 1-1v-3a1 1 0 0 0-1-1h-2.9a1 1 0 0 1-.88-.55l-.42-.85a1 1 0 0 0-.92-.6H13a1 1 0 0 0-1 1v5a1 1 0 0 0 1 1Z" /> <path d="M3 5a2 2 0 0 0 2 2h3" /> <path d="M3 3v13a2 2 0 0 0 2 2h3" /></symbol><symbol id="i-footprints" viewBox="0 0 24 24"><path d="M4 16v-2.38C4 11.5 2.97 10.5 3 8c.03-2.72 1.49-6 4.5-6C9.37 2 10 3.8 10 5.5c0 3.11-2 5.66-2 8.68V16a2 2 0 1 1-4 0" /> <path d="M20 20v-2.38c0-2.12 1.03-3.12 1-5.62-.03-2.72-1.49-6-4.5-6C14.63 6 14 7.8 14 9.5c0 3.11 2 5.66 2 8.68V20a2 2 0 1 0 4 0" /> <path d="M16 17h4" /> <path d="M4 13h4" /></symbol><symbol id="i-form-input" viewBox="0 0 24 24"><rect width="20" height="12" x="2" y="6" rx="2" /> <path d="M12 12h.01" /> <path d="M17 12h.01" /> <path d="M7 12h.01" /></symbol><symbol id="i-function-square" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2" ry="2" /> <path d="M9 17c2 0 2.8-1 2.8-2.8V10c0-2 1-3.3 3.2-3" /> <path d="M9 11.2h5.7" /></symbol><symbol id="i-gauge" viewBox="0 0 24 24"><path d="m12 14 4-4" /> <path d="M3.34 19a10 10 0 1 1 17.32 0" /></symbol><symbol id="i-git-branch" viewBox="0 0 24 24"><path d="M15 6a9 9 0 0 0-9 9V3" /> <circle cx="18" cy="6" r="3" /> <circle cx="6" cy="18" r="3" /></symbol><symbol id="i-git-compare" viewBox="0 0 24 24"><circle cx="18" cy="18" r="3" /> <circle cx="6" cy="6" r="3" /> <path d="M13 6h3a2 2 0 0 1 2 2v7" /> <path d="M11 18H8a2 2 0 0 1-2-2V9" /></symbol><symbol id="i-git-fork" viewBox="0 0 24 24"><circle cx="12" cy="18" r="3" /> <circle cx="6" cy="6" r="3" /> <circle cx="18" cy="6" r="3" /> <path d="M18 9v2c0 .6-.4 1-1 1H7c-.6 0-1-.4-1-1V9" /> <path d="M12 12v3" /></symbol><symbol id="i-git-merge" viewBox="0 0 24 24"><circle cx="18" cy="18" r="3" /> <circle cx="6" cy="6" r="3" /> <path d="M6 21V9a9 9 0 0 0 9 9" /></symbol><symbol id="i-git-pull-request" viewBox="0 0 24 24"><circle cx="18" cy="18" r="3" /> <circle cx="6" cy="6" r="3" /> <path d="M13 6h3a2 2 0 0 1 2 2v7" /> <line x1="6" x2="6" y1="9" y2="21" /></symbol><symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /> <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" /> <path d="M2 12h20" /></symbol><symbol id="i-graduation-cap" viewBox="0 0 24 24"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z" /> <path d="M22 10v6" /> <path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5" /></symbol><symbol id="i-grid-3x3" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2" /> <path d="M3 9h18" /> <path d="M3 15h18" /> <path d="M9 3v18" /> <path d="M15 3v18" /></symbol><symbol id="i-hammer" viewBox="0 0 24 24"><path d="m15 12-9.373 9.373a1 1 0 0 1-3.001-3L12 9" /> <path d="m18 15 4-4" /> <path d="m21.5 11.5-1.914-1.914A2 2 0 0 1 19 8.172v-.344a2 2 0 0 0-.586-1.414l-1.657-1.657A6 6 0 0 0 12.516 3H9l1.243 1.243A6 6 0 0 1 12 8.485V10l2 2h1.172a2 2 0 0 1 1.414.586L18.5 14.5" /></symbol><symbol id="i-hard-drive" viewBox="0 0 24 24"><path d="M10 16h.01" /> <path d="M2.212 11.577a2 2 0 0 0-.212.896V18a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-5.527a2 2 0 0 0-.212-.896L18.55 5.11A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z" /> <path d="M21.946 12.013H2.054" /> <path d="M6 16h.01" /></symbol><symbol id="i-image" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2" ry="2" /> <circle cx="9" cy="9" r="2" /> <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" /></symbol><symbol id="i-key-round" viewBox="0 0 24 24"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z" /> <circle cx="16.5" cy="7.5" r=".5" fill="currentColor" /></symbol><symbol id="i-keyboard" viewBox="0 0 24 24"><path d="M10 8h.01" /> <path d="M12 12h.01" /> <path d="M14 8h.01" /> <path d="M16 12h.01" /> <path d="M18 8h.01" /> <path d="M6 8h.01" /> <path d="M7 16h10" /> <path d="M8 12h.01" /> <rect width="20" height="16" x="2" y="4" rx="2" /></symbol><symbol id="i-languages" viewBox="0 0 24 24"><path d="m5 8 6 6" /> <path d="m4 14 6-6 2-3" /> <path d="M2 5h12" /> <path d="M7 2h1" /> <path d="m22 22-5-10-5 10" /> <path d="M14 18h6" /></symbol><symbol id="i-layers" viewBox="0 0 24 24"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z" /> <path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12" /> <path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17" /></symbol><symbol id="i-layout-list" viewBox="0 0 24 24"><rect width="7" height="7" x="3" y="3" rx="1" /> <rect width="7" height="7" x="3" y="14" rx="1" /> <path d="M14 4h7" /> <path d="M14 9h7" /> <path d="M14 15h7" /> <path d="M14 20h7" /></symbol><symbol id="i-layout-template" viewBox="0 0 24 24"><rect width="18" height="7" x="3" y="3" rx="1" /> <rect width="9" height="7" x="3" y="14" rx="1" /> <rect width="5" height="7" x="16" y="14" rx="1" /></symbol><symbol id="i-lightbulb" viewBox="0 0 24 24"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5" /> <path d="M9 18h6" /> <path d="M10 22h4" /></symbol><symbol id="i-list-checks" viewBox="0 0 24 24"><path d="M13 5h8" /> <path d="M13 12h8" /> <path d="M13 19h8" /> <path d="m3 17 2 2 4-4" /> <path d="m3 7 2 2 4-4" /></symbol><symbol id="i-list-ordered" viewBox="0 0 24 24"><path d="M11 5h10" /> <path d="M11 12h10" /> <path d="M11 19h10" /> <path d="M4 4h1v5" /> <path d="M4 9h2" /> <path d="M6.5 20H3.4c0-1 2.6-1.925 2.6-3.5a1.5 1.5 0 0 0-2.6-1.02" /></symbol><symbol id="i-loader" viewBox="0 0 24 24"><path d="M12 2v4" /> <path d="m16.2 7.8 2.9-2.9" /> <path d="M18 12h4" /> <path d="m16.2 16.2 2.9 2.9" /> <path d="M12 18v4" /> <path d="m4.9 19.1 2.9-2.9" /> <path d="M2 12h4" /> <path d="m4.9 4.9 2.9 2.9" /></symbol><symbol id="i-lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2" ry="2" /> <path d="M7 11V7a5 5 0 0 1 10 0v4" /></symbol><symbol id="i-log-in" viewBox="0 0 24 24"><path d="m10 17 5-5-5-5" /> <path d="M15 12H3" /> <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4" /></symbol><symbol id="i-log-out" viewBox="0 0 24 24"><path d="m16 17 5-5-5-5" /> <path d="M21 12H9" /> <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" /></symbol><symbol id="i-map" viewBox="0 0 24 24"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z" /> <path d="M15 5.764v15" /> <path d="M9 3.236v15" /></symbol><symbol id="i-memory-stick" viewBox="0 0 24 24"><path d="M12 12v-2" /> <path d="M12 18v-2" /> <path d="M16 12v-2" /> <path d="M16 18v-2" /> <path d="M2 11h1.5" /> <path d="M20 18v-2" /> <path d="M20.5 11H22" /> <path d="M4 18v-2" /> <path d="M8 12v-2" /> <path d="M8 18v-2" /> <rect x="2" y="6" width="20" height="10" rx="2" /></symbol><symbol id="i-message-circle-question" viewBox="0 0 24 24"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719" /> <path d="M9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5" /> <path d="M12 17h.01" /></symbol><symbol id="i-message-square-text" viewBox="0 0 24 24"><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z" /> <path d="M7 11h10" /> <path d="M7 15h6" /> <path d="M7 7h8" /></symbol><symbol id="i-messages-square" viewBox="0 0 24 24"><path d="M16 10a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 14.286V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" /> <path d="M20 9a2 2 0 0 1 2 2v10.286a.71.71 0 0 1-1.212.502l-2.202-2.202A2 2 0 0 0 17.172 19H10a2 2 0 0 1-2-2v-1" /></symbol><symbol id="i-monitor" viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="3" rx="2" /> <line x1="8" x2="16" y1="21" y2="21" /> <line x1="12" x2="12" y1="17" y2="21" /></symbol><symbol id="i-monitor-check" viewBox="0 0 24 24"><path d="m9 10 2 2 4-4" /> <rect width="20" height="14" x="2" y="3" rx="2" /> <path d="M12 17v4" /> <path d="M8 21h8" /></symbol><symbol id="i-monitor-smartphone" viewBox="0 0 24 24"><path d="M10 14v4" /> <path d="M18 5a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h7" /> <path d="M7 18h4" /> <rect x="15" y="9" width="7" height="12" rx="2" /></symbol><symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" /></symbol><symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z" /> <circle cx="13.5" cy="6.5" r=".5" fill="currentColor" /> <circle cx="17.5" cy="10.5" r=".5" fill="currentColor" /> <circle cx="6.5" cy="12.5" r=".5" fill="currentColor" /> <circle cx="8.5" cy="7.5" r=".5" fill="currentColor" /></symbol><symbol id="i-pencil" viewBox="0 0 24 24"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" /> <path d="m15 5 4 4" /></symbol><symbol id="i-pencil-ruler" viewBox="0 0 24 24"><path d="M13 7 8.7 2.7a2.41 2.41 0 0 0-3.4 0L2.7 5.3a2.41 2.41 0 0 0 0 3.4L7 13" /> <path d="m8 6 2-2" /> <path d="m18 16 2-2" /> <path d="m17 11 4.3 4.3c.94.94.94 2.46 0 3.4l-2.6 2.6c-.94.94-2.46.94-3.4 0L11 17" /> <path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" /> <path d="m15 5 4 4" /></symbol><symbol id="i-play" viewBox="0 0 24 24"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z" /></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14" /> <path d="M12 5v14" /></symbol><symbol id="i-puzzle" viewBox="0 0 24 24"><path d="M15.39 4.39a1 1 0 0 0 1.68-.474 2.5 2.5 0 1 1 3.014 3.015 1 1 0 0 0-.474 1.68l1.683 1.682a2.414 2.414 0 0 1 0 3.414L19.61 15.39a1 1 0 0 1-1.68-.474 2.5 2.5 0 1 0-3.014 3.015 1 1 0 0 1 .474 1.68l-1.683 1.682a2.414 2.414 0 0 1-3.414 0L8.61 19.61a1 1 0 0 0-1.68.474 2.5 2.5 0 1 1-3.014-3.015 1 1 0 0 0 .474-1.68l-1.683-1.682a2.414 2.414 0 0 1 0-3.414L4.39 8.61a1 1 0 0 1 1.68.474 2.5 2.5 0 1 0 3.014-3.015 1 1 0 0 1-.474-1.68l1.683-1.682a2.414 2.414 0 0 1 3.414 0z" /></symbol><symbol id="i-refresh-cw" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" /> <path d="M21 3v5h-5" /> <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16" /> <path d="M8 16H3v5" /></symbol><symbol id="i-repeat" viewBox="0 0 24 24"><path d="m17 2 4 4-4 4" /> <path d="M3 11v-1a4 4 0 0 1 4-4h14" /> <path d="m7 22-4-4 4-4" /> <path d="M21 13v1a4 4 0 0 1-4 4H3" /></symbol><symbol id="i-rocket" viewBox="0 0 24 24"><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5" /> <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09" /> <path d="M9 12a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.4 22.4 0 0 1-4 2z" /> <path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 .05 5 .05" /></symbol><symbol id="i-rotate-ccw" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" /> <path d="M3 3v5h5" /></symbol><symbol id="i-route" viewBox="0 0 24 24"><path d="M9 5h8.5a1 1 0 0 1 0 7h-11a1 1 0 0 0 0 7H15" /> <circle cx="18" cy="19" r="3" /> <circle cx="6" cy="5" r="3" /></symbol><symbol id="i-ruler" viewBox="0 0 24 24"><path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z" /> <path d="m14.5 12.5 2-2" /> <path d="m11.5 9.5 2-2" /> <path d="m8.5 6.5 2-2" /> <path d="m17.5 15.5 2-2" /></symbol><symbol id="i-save" viewBox="0 0 24 24"><path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z" /> <path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7" /> <path d="M7 3v4a1 1 0 0 0 1 1h7" /></symbol><symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 3v18" /> <path d="m19 8 3 8a5 5 0 0 1-6 0zV7" /> <path d="M3 7h1a17 17 0 0 0 8-2 17 17 0 0 0 8 2h1" /> <path d="m5 8 3 8a5 5 0 0 1-6 0zV7" /> <path d="M7 21h10" /></symbol><symbol id="i-scan" viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2" /> <path d="M17 3h2a2 2 0 0 1 2 2v2" /> <path d="M21 17v2a2 2 0 0 1-2 2h-2" /> <path d="M7 21H5a2 2 0 0 1-2-2v-2" /></symbol><symbol id="i-scan-search" viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2" /> <path d="M17 3h2a2 2 0 0 1 2 2v2" /> <path d="M21 17v2a2 2 0 0 1-2 2h-2" /> <path d="M7 21H5a2 2 0 0 1-2-2v-2" /> <circle cx="12" cy="12" r="3" /> <path d="m16 16-1.9-1.9" /></symbol><symbol id="i-scan-text" viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2" /> <path d="M17 3h2a2 2 0 0 1 2 2v2" /> <path d="M21 17v2a2 2 0 0 1-2 2h-2" /> <path d="M7 21H5a2 2 0 0 1-2-2v-2" /> <path d="M7 8h8" /> <path d="M7 12h10" /> <path d="M7 16h6" /></symbol><symbol id="i-scissors" viewBox="0 0 24 24"><circle cx="6" cy="6" r="3" /> <path d="M8.12 8.12 12 12" /> <path d="M20 4 8.12 15.88" /> <circle cx="6" cy="18" r="3" /> <path d="M14.8 14.8 20 20" /></symbol><symbol id="i-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34" /> <circle cx="11" cy="11" r="8" /></symbol><symbol id="i-send" viewBox="0 0 24 24"><path d="M10.03 15.76a3 3 0 0 0-1.8-1.8l-5.71-2.08a1 1 0 0 1 .1-1.8l17-7a1 1 0 0 1 1.3 1.3l-7 17a1 1 0 0 1-1.86-.04z" /> <path d="M20.7 3.3 9.34 14.66" /></symbol><symbol id="i-server" viewBox="0 0 24 24"><rect width="20" height="8" x="2" y="2" rx="2" ry="2" /> <rect width="20" height="8" x="2" y="14" rx="2" ry="2" /> <line x1="6" x2="6.01" y1="6" y2="6" /> <line x1="6" x2="6.01" y1="18" y2="18" /></symbol><symbol id="i-settings" viewBox="0 0 24 24"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915" /> <circle cx="12" cy="12" r="3" /></symbol><symbol id="i-shapes" viewBox="0 0 24 24"><path d="M8.3 10a.7.7 0 0 1-.626-1.079L11.4 3a.7.7 0 0 1 1.198-.043L16.3 8.9a.7.7 0 0 1-.572 1.1Z" /> <rect x="3" y="14" width="7" height="7" rx="1" /> <circle cx="17.5" cy="17.5" r="3.5" /></symbol><symbol id="i-sheet" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2" ry="2" /> <line x1="3" x2="21" y1="9" y2="9" /> <line x1="3" x2="21" y1="15" y2="15" /> <line x1="9" x2="9" y1="9" y2="21" /> <line x1="15" x2="15" y1="9" y2="21" /></symbol><symbol id="i-shield-alert" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /> <path d="M12 8v4" /> <path d="M12 16h.01" /></symbol><symbol id="i-shield-check" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /> <path d="m9 12 2 2 4-4" /></symbol><symbol id="i-sliders-horizontal" viewBox="0 0 24 24"><path d="M10 5H3" /> <path d="M12 19H3" /> <path d="M14 3v4" /> <path d="M16 17v4" /> <path d="M21 12h-9" /> <path d="M21 19h-5" /> <path d="M21 5h-7" /> <path d="M8 10v4" /> <path d="M8 12H3" /></symbol><symbol id="i-smartphone" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2" ry="2" /> <path d="M12 18h.01" /></symbol><symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z" /> <path d="M20 2v4" /> <path d="M22 4h-4" /> <circle cx="4" cy="20" r="2" /></symbol><symbol id="i-split" viewBox="0 0 24 24"><path d="M16 3h5v5" /> <path d="M8 3H3v5" /> <path d="M12 22v-8.3a4 4 0 0 0-1.172-2.872L3 3" /> <path d="m15 9 6-6" /></symbol><symbol id="i-square-sigma" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" /> <path d="M15 9a1 1 0 0 0-.999-1H9.499a.5.5 0 0 0-.416.777l1.774 2.67a1 1 0 0 1 0 1.107l-1.774 2.67a.5.5 0 0 0 .416.776h4.602a.9.9 0 0 0 .9-.9" /></symbol><symbol id="i-square-terminal" viewBox="0 0 24 24"><path d="m7 11 2-2-2-2" /> <path d="M11 13h4" /> <rect width="18" height="18" x="3" y="3" rx="2" ry="2" /></symbol><symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" /> <path d="M12 2v2" /> <path d="M12 20v2" /> <path d="m4.93 4.93 1.41 1.41" /> <path d="m17.66 17.66 1.41 1.41" /> <path d="M2 12h2" /> <path d="M20 12h2" /> <path d="m6.34 17.66-1.41 1.41" /> <path d="m19.07 4.93-1.41 1.41" /></symbol><symbol id="i-sun-moon" viewBox="0 0 24 24"><path d="M12 2v2" /> <path d="M14.837 16.385a6 6 0 1 1-7.223-7.222c.624-.147.97.66.715 1.248a4 4 0 0 0 5.26 5.259c.589-.255 1.396.09 1.248.715" /> <path d="M16 12a4 4 0 0 0-4-4" /> <path d="m19 5-1.256 1.256" /> <path d="M20 12h2" /></symbol><symbol id="i-syringe" viewBox="0 0 24 24"><path d="m18 2 4 4" /> <path d="m17 7 3-3" /> <path d="M19 9 8.7 19.3c-1 1-2.5 1-3.4 0l-.6-.6c-1-1-1-2.5 0-3.4L15 5" /> <path d="m9 11 4 4" /> <path d="m5 19-3 3" /> <path d="m14 4 6 6" /></symbol><symbol id="i-table-2" viewBox="0 0 24 24"><path d="M3 9h18" /> <path d="M9 3v18" /> <rect x="3" y="3" width="18" height="18" rx="2" /></symbol><symbol id="i-tag" viewBox="0 0 24 24"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z" /> <circle cx="7.5" cy="7.5" r=".5" fill="currentColor" /></symbol><symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /> <circle cx="12" cy="12" r="6" /> <circle cx="12" cy="12" r="2" /></symbol><symbol id="i-terminal" viewBox="0 0 24 24"><path d="M12 19h8" /> <path d="m4 17 6-6-6-6" /></symbol><symbol id="i-test-tube" viewBox="0 0 24 24"><path d="M14.5 2v17.5c0 1.4-1.1 2.5-2.5 2.5s-2.5-1.1-2.5-2.5V2" /> <path d="M8.5 2h7" /> <path d="M14.5 16h-5" /></symbol><symbol id="i-trash-2" viewBox="0 0 24 24"><path d="M10 11v6" /> <path d="M14 11v6" /> <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" /> <path d="M3 6h18" /> <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" /></symbol><symbol id="i-trophy" viewBox="0 0 24 24"><path d="M10 14.66V17a1 1 0 0 1-1 1 2 2 0 0 0-2 2v2" /> <path d="M14 14.66V17a1 1 0 0 0 1 1 2 2 0 0 1 2 2v2" /> <path d="M17.916 10H19.5A2.5 2.5 0 0 0 22 7.5V5a1 1 0 0 0-1-1h-3" /> <path d="M4 22h16" /> <path d="M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z" /> <path d="M6.084 10H4.5A2.5 2.5 0 0 1 2 7.5V5a1 1 0 0 1 1-1h3" /></symbol><symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 3v12" /> <path d="m17 8-5-5-5 5" /> <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /></symbol><symbol id="i-user" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" /> <circle cx="12" cy="7" r="4" /></symbol><symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /> <path d="M16 3.128a4 4 0 0 1 0 7.744" /> <path d="M22 21v-2a4 4 0 0 0-3-3.87" /> <circle cx="9" cy="7" r="4" /></symbol><symbol id="i-weight" viewBox="0 0 24 24"><circle cx="12" cy="5" r="3" /> <path d="M6.5 8a2 2 0 0 0-1.905 1.46L2.1 18.5A2 2 0 0 0 4 21h16a2 2 0 0 0 1.925-2.54L19.4 9.5A2 2 0 0 0 17.48 8Z" /></symbol><symbol id="i-workflow" viewBox="0 0 24 24"><rect width="8" height="8" x="3" y="3" rx="2" /> <path d="M7 11v4a2 2 0 0 0 2 2h4" /> <rect width="8" height="8" x="13" y="13" rx="2" /></symbol><symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.106-3.105c.32-.322.863-.22.983.218a6 6 0 0 1-8.259 7.057l-7.91 7.91a1 1 0 0 1-2.999-3l7.91-7.91a6 6 0 0 1 7.057-8.259c.438.12.54.662.219.984z" /></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></symbol><symbol id="i-zap" viewBox="0 0 24 24"><path d="M15.914 4a1.5 1.5 0 0 0-2.474-1.561l-9 9A1.5 1.5 0 0 0 5.5 14h4.002a.5.5 0 0 1 .471.666L8.086 20a1.5 1.5 0 0 0 2.475 1.56l9-9A1.5 1.5 0 0 0 18.5 10h-3.997a.5.5 0 0 1-.472-.667z" /></symbol></svg>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><symbol id="i-app-window" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2" /> <path d="M14 4v4" /> <path d="M18 4v4" /> <path d="M2 8h20" /></symbol><symbol id="i-arrow-down-up" viewBox="0 0 24 24"><path d="m3 16 4 4 4-4" /> <path d="M7 20V4" /> <path d="m21 8-4-4-4 4" /> <path d="M17 4v16" /></symbol><symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7" /> <path d="M19 12H5" /></symbol><symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></symbol><symbol id="i-badge-check" viewBox="0 0 24 24"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76" /> <path d="m16 9-5.5 5.5L8 12" /></symbol><symbol id="i-book-open" viewBox="0 0 24 24"><path d="M12 5v16" /> <path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" /></symbol><symbol id="i-bookmark-check" viewBox="0 0 24 24"><path d="M17 3a2 2 0 0 1 2 2v15a1 1 0 0 1-1.496.868l-4.512-2.578a2 2 0 0 0-1.984 0l-4.512 2.578A1 1 0 0 1 5 20V5a2 2 0 0 1 2-2z" /> <path d="m9 10 2 2 4-4" /></symbol><symbol id="i-bot" viewBox="0 0 24 24"><path d="M12 8V4H8" /> <rect width="16" height="12" x="4" y="8" rx="2" /> <path d="M2 14h2" /> <path d="M20 14h2" /> <path d="M15 13v2" /> <path d="M9 13v2" /></symbol><symbol id="i-box" viewBox="0 0 24 24"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z" /> <path d="m3.3 7 8.7 5 8.7-5" /> <path d="M12 22V12" /></symbol><symbol id="i-braces" viewBox="0 0 24 24"><path d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5c0 1.1.9 2 2 2h1" /> <path d="M16 21h1a2 2 0 0 0 2-2v-5c0-1.1.9-2 2-2a2 2 0 0 1-2-2V5a2 2 0 0 0-2-2h-1" /></symbol><symbol id="i-brackets" viewBox="0 0 24 24"><path d="M16 3h3a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1h-3" /> <path d="M8 21H5a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h3" /></symbol><symbol id="i-brain" viewBox="0 0 24 24"><path d="M12 18V5" /> <path d="M15 13a4.17 4.17 0 0 1-3-4 4.17 4.17 0 0 1-3 4" /> <path d="M17.707 6.294A3 3 0 1 0 12 5a3 3 0 1 0-5.707 1.294" /> <path d="M17.996 5.125a4 4 0 0 1 2.526 5.77" /> <path d="M18 18a4 4 0 0 0 2-7.465" /> <path d="M19.967 17.482a4 4 0 1 1-7.967.517 4 4 0 1 1-7.967-.517" /> <path d="M6 18a4 4 0 0 1-2-7.465" /> <path d="M6.004 5.125a4 4 0 0 0-2.526 5.77" /></symbol><symbol id="i-bug" viewBox="0 0 24 24"><path d="M12 20v-9" /> <path d="M14 7a4 4 0 0 1 4 4v3a6 6 0 0 1-12 0v-3a4 4 0 0 1 4-4z" /> <path d="M14.12 3.88 16 2" /> <path d="M21 21a4 4 0 0 0-3.81-4" /> <path d="M21 5a4 4 0 0 1-3.55 3.97" /> <path d="M22 13h-4" /> <path d="M3 21a4 4 0 0 1 3.81-4" /> <path d="M3 5a4 4 0 0 0 3.55 3.97" /> <path d="M6 13H2" /> <path d="m8 2 1.88 1.88" /> <path d="M9 7.13V6a3 3 0 1 1 6 0v1.13" /></symbol><symbol id="i-calculator" viewBox="0 0 24 24"><rect width="16" height="20" x="4" y="2" rx="2" /> <line x1="8" x2="16" y1="6" y2="6" /> <line x1="16" x2="16" y1="14" y2="18" /> <path d="M16 10h.01" /> <path d="M12 10h.01" /> <path d="M8 10h.01" /> <path d="M12 14h.01" /> <path d="M8 14h.01" /> <path d="M12 18h.01" /> <path d="M8 18h.01" /></symbol><symbol id="i-chart-bar" viewBox="0 0 24 24"><path d="M3 3v16a2 2 0 0 0 2 2h16" /> <path d="M7 16h8" /> <path d="M7 11h12" /> <path d="M7 6h3" /></symbol><symbol id="i-chart-column" viewBox="0 0 24 24"><path d="M3 3v16a2 2 0 0 0 2 2h16" /> <path d="M18 17V9" /> <path d="M13 17V5" /> <path d="M8 17v-3" /></symbol><symbol id="i-chart-spline" viewBox="0 0 24 24"><path d="M3 3v16a2 2 0 0 0 2 2h16" /> <path d="M7 16c.5-2 1.5-7 4-7 2 0 2 3 4 3 2.5 0 4.5-5 5-7" /></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" /></symbol><symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></symbol><symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6" /></symbol><symbol id="i-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /></symbol><symbol id="i-circle-check-big" viewBox="0 0 24 24"><path d="M21.801 10A10 10 0 1 1 17 3.335" /> <path d="m9 11 3 3L22 4" /></symbol><symbol id="i-circle-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /> <path d="M9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5" /> <path d="M12 17h.01" /></symbol><symbol id="i-clapperboard" viewBox="0 0 24 24"><path d="m12.296 3.464 3.02 3.956" /> <path d="M20.2 6 3 11l-.9-2.4c-.3-1.1.3-2.2 1.3-2.5l13.5-4c1.1-.3 2.2.3 2.5 1.3z" /> <path d="M3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /> <path d="m6.18 5.276 3.1 3.899" /></symbol><symbol id="i-clipboard-check" viewBox="0 0 24 24"><rect width="8" height="4" x="8" y="2" rx="1" ry="1" /> <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" /> <path d="m9 14 2 2 4-4" /></symbol><symbol id="i-clipboard-list" viewBox="0 0 24 24"><rect width="8" height="4" x="8" y="2" rx="1" ry="1" /> <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" /> <path d="M12 11h4" /> <path d="M12 16h4" /> <path d="M8 11h.01" /> <path d="M8 16h.01" /></symbol><symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /> <path d="M12 6v6l4 2" /></symbol><symbol id="i-code" viewBox="0 0 24 24"><path d="m16 18 6-6-6-6" /> <path d="m8 6-6 6 6 6" /></symbol><symbol id="i-code-xml" viewBox="0 0 24 24"><path d="m18 16 4-4-4-4" /> <path d="m6 8-4 4 4 4" /> <path d="m14.5 4-5 16" /></symbol><symbol id="i-copy" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2" ry="2" /> <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></symbol><symbol id="i-cpu" viewBox="0 0 24 24"><path d="M12 20v2" /> <path d="M12 2v2" /> <path d="M17 20v2" /> <path d="M17 2v2" /> <path d="M2 12h2" /> <path d="M2 17h2" /> <path d="M2 7h2" /> <path d="M20 12h2" /> <path d="M20 17h2" /> <path d="M20 7h2" /> <path d="M7 20v2" /> <path d="M7 2v2" /> <rect x="4" y="4" width="16" height="16" rx="2" /> <rect x="8" y="8" width="8" height="8" rx="1" /></symbol><symbol id="i-database" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3" /> <path d="M3 5v14a9 3 0 0 0 18 0V5" /> <path d="M3 12a9 3 0 0 0 18 0" /></symbol><symbol id="i-door-open" viewBox="0 0 24 24"><path d="M10 21H2" /> <path d="M10 3H7a2 2 0 0 0-2 2v16" /> <path d="M14 12h.01" /> <path d="M19 21V5a2 2 0 0 0-1.675-1.974l-6.163-1.013A1 1 0 0 0 10 3v18a1 1 0 0 0 1.124.992z" /> <path d="M22 21h-3" /></symbol><symbol id="i-download" viewBox="0 0 24 24"><path d="M12 15V3" /> <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /> <path d="m7 10 5 5 5-5" /></symbol><symbol id="i-dumbbell" viewBox="0 0 24 24"><path d="M17.596 12.768a2 2 0 1 0 2.829-2.829l-1.768-1.767a2 2 0 0 0 2.828-2.829l-2.828-2.828a2 2 0 0 0-2.829 2.828l-1.767-1.768a2 2 0 1 0-2.829 2.829z" /> <path d="m2.5 21.5 1.4-1.4" /> <path d="m20.1 3.9 1.4-1.4" /> <path d="M5.343 21.485a2 2 0 1 0 2.829-2.828l1.767 1.768a2 2 0 1 0 2.829-2.829l-6.364-6.364a2 2 0 1 0-2.829 2.829l1.768 1.767a2 2 0 0 0-2.828 2.829z" /> <path d="m9.6 14.4 4.8-4.8" /></symbol><symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0" /> <circle cx="12" cy="12" r="3" /></symbol><symbol id="i-file-check" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /> <path d="M14 2v5a1 1 0 0 0 1 1h5" /> <path d="m9 15 2 2 4-4" /></symbol><symbol id="i-file-code" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /> <path d="M14 2v5a1 1 0 0 0 1 1h5" /> <path d="M10 12.5 8 15l2 2.5" /> <path d="m14 12.5 2 2.5-2 2.5" /></symbol><symbol id="i-file-down" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /> <path d="M14 2v5a1 1 0 0 0 1 1h5" /> <path d="M12 18v-6" /> <path d="m9 15 3 3 3-3" /></symbol><symbol id="i-file-pen-line" viewBox="0 0 24 24"><path d="M14.364 13.634a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506l4.013-4.009a1 1 0 0 0-3.004-3.004z" /> <path d="M14.487 7.858A1 1 0 0 1 14 7V2" /> <path d="M20 19.645V20a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l2.516 2.516" /> <path d="M8 18h1" /></symbol><symbol id="i-file-question" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /> <path d="M9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5" /> <path d="M12 17h.01" /></symbol><symbol id="i-file-spreadsheet" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /> <path d="M14 2v5a1 1 0 0 0 1 1h5" /> <path d="M8 13h2" /> <path d="M14 13h2" /> <path d="M8 17h2" /> <path d="M14 17h2" /></symbol><symbol id="i-file-text" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /> <path d="M14 2v5a1 1 0 0 0 1 1h5" /> <path d="M10 9H8" /> <path d="M16 13H8" /> <path d="M16 17H8" /></symbol><symbol id="i-filter" viewBox="0 0 24 24"><path d="M10 20a1 1 0 0 0 .553.895l2 1A1 1 0 0 0 14 21v-7a2 2 0 0 1 .517-1.341L21.74 4.67A1 1 0 0 0 21 3H3a1 1 0 0 0-.742 1.67l7.225 7.989A2 2 0 0 1 10 14z" /></symbol><symbol id="i-folder" viewBox="0 0 24 24"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z" /></symbol><symbol id="i-folder-git-2" viewBox="0 0 24 24"><path d="M18 19a5 5 0 0 1-5-5v8" /> <path d="M9 20H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H20a2 2 0 0 1 2 2v5" /> <circle cx="13" cy="12" r="2" /> <circle cx="20" cy="19" r="2" /></symbol><symbol id="i-folder-open" viewBox="0 0 24 24"><path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2" /></symbol><symbol id="i-folder-search" viewBox="0 0 24 24"><path d="M10.7 20H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H20a2 2 0 0 1 2 2v4.1" /> <path d="m21 21-1.9-1.9" /> <circle cx="17" cy="17" r="3" /></symbol><symbol id="i-folder-tree" viewBox="0 0 24 24"><path d="M20 10a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1h-2.5a1 1 0 0 1-.8-.4l-.9-1.2A1 1 0 0 0 15 3h-2a1 1 0 0 0-1 1v5a1 1 0 0 0 1 1Z" /> <path d="M20 21a1 1 0 0 0 1-1v-3a1 1 0 0 0-1-1h-2.9a1 1 0 0 1-.88-.55l-.42-.85a1 1 0 0 0-.92-.6H13a1 1 0 0 0-1 1v5a1 1 0 0 0 1 1Z" /> <path d="M3 5a2 2 0 0 0 2 2h3" /> <path d="M3 3v13a2 2 0 0 0 2 2h3" /></symbol><symbol id="i-footprints" viewBox="0 0 24 24"><path d="M4 16v-2.38C4 11.5 2.97 10.5 3 8c.03-2.72 1.49-6 4.5-6C9.37 2 10 3.8 10 5.5c0 3.11-2 5.66-2 8.68V16a2 2 0 1 1-4 0" /> <path d="M20 20v-2.38c0-2.12 1.03-3.12 1-5.62-.03-2.72-1.49-6-4.5-6C14.63 6 14 7.8 14 9.5c0 3.11 2 5.66 2 8.68V20a2 2 0 1 0 4 0" /> <path d="M16 17h4" /> <path d="M4 13h4" /></symbol><symbol id="i-form-input" viewBox="0 0 24 24"><rect width="20" height="12" x="2" y="6" rx="2" /> <path d="M12 12h.01" /> <path d="M17 12h.01" /> <path d="M7 12h.01" /></symbol><symbol id="i-function-square" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2" ry="2" /> <path d="M9 17c2 0 2.8-1 2.8-2.8V10c0-2 1-3.3 3.2-3" /> <path d="M9 11.2h5.7" /></symbol><symbol id="i-gauge" viewBox="0 0 24 24"><path d="m12 14 4-4" /> <path d="M3.34 19a10 10 0 1 1 17.32 0" /></symbol><symbol id="i-git-branch" viewBox="0 0 24 24"><path d="M15 6a9 9 0 0 0-9 9V3" /> <circle cx="18" cy="6" r="3" /> <circle cx="6" cy="18" r="3" /></symbol><symbol id="i-git-commit-horizontal" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" /> <line x1="3" x2="9" y1="12" y2="12" /> <line x1="15" x2="21" y1="12" y2="12" /></symbol><symbol id="i-git-compare" viewBox="0 0 24 24"><circle cx="18" cy="18" r="3" /> <circle cx="6" cy="6" r="3" /> <path d="M13 6h3a2 2 0 0 1 2 2v7" /> <path d="M11 18H8a2 2 0 0 1-2-2V9" /></symbol><symbol id="i-git-fork" viewBox="0 0 24 24"><circle cx="12" cy="18" r="3" /> <circle cx="6" cy="6" r="3" /> <circle cx="18" cy="6" r="3" /> <path d="M18 9v2c0 .6-.4 1-1 1H7c-.6 0-1-.4-1-1V9" /> <path d="M12 12v3" /></symbol><symbol id="i-git-merge" viewBox="0 0 24 24"><circle cx="18" cy="18" r="3" /> <circle cx="6" cy="6" r="3" /> <path d="M6 21V9a9 9 0 0 0 9 9" /></symbol><symbol id="i-git-pull-request" viewBox="0 0 24 24"><circle cx="18" cy="18" r="3" /> <circle cx="6" cy="6" r="3" /> <path d="M13 6h3a2 2 0 0 1 2 2v7" /> <line x1="6" x2="6" y1="9" y2="21" /></symbol><symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /> <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" /> <path d="M2 12h20" /></symbol><symbol id="i-graduation-cap" viewBox="0 0 24 24"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z" /> <path d="M22 10v6" /> <path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5" /></symbol><symbol id="i-grid-3x3" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2" /> <path d="M3 9h18" /> <path d="M3 15h18" /> <path d="M9 3v18" /> <path d="M15 3v18" /></symbol><symbol id="i-hammer" viewBox="0 0 24 24"><path d="m15 12-9.373 9.373a1 1 0 0 1-3.001-3L12 9" /> <path d="m18 15 4-4" /> <path d="m21.5 11.5-1.914-1.914A2 2 0 0 1 19 8.172v-.344a2 2 0 0 0-.586-1.414l-1.657-1.657A6 6 0 0 0 12.516 3H9l1.243 1.243A6 6 0 0 1 12 8.485V10l2 2h1.172a2 2 0 0 1 1.414.586L18.5 14.5" /></symbol><symbol id="i-hard-drive" viewBox="0 0 24 24"><path d="M10 16h.01" /> <path d="M2.212 11.577a2 2 0 0 0-.212.896V18a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-5.527a2 2 0 0 0-.212-.896L18.55 5.11A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z" /> <path d="M21.946 12.013H2.054" /> <path d="M6 16h.01" /></symbol><symbol id="i-image" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2" ry="2" /> <circle cx="9" cy="9" r="2" /> <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" /></symbol><symbol id="i-key-round" viewBox="0 0 24 24"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z" /> <circle cx="16.5" cy="7.5" r=".5" fill="currentColor" /></symbol><symbol id="i-keyboard" viewBox="0 0 24 24"><path d="M10 8h.01" /> <path d="M12 12h.01" /> <path d="M14 8h.01" /> <path d="M16 12h.01" /> <path d="M18 8h.01" /> <path d="M6 8h.01" /> <path d="M7 16h10" /> <path d="M8 12h.01" /> <rect width="20" height="16" x="2" y="4" rx="2" /></symbol><symbol id="i-languages" viewBox="0 0 24 24"><path d="m5 8 6 6" /> <path d="m4 14 6-6 2-3" /> <path d="M2 5h12" /> <path d="M7 2h1" /> <path d="m22 22-5-10-5 10" /> <path d="M14 18h6" /></symbol><symbol id="i-layers" viewBox="0 0 24 24"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z" /> <path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12" /> <path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17" /></symbol><symbol id="i-layers-2" viewBox="0 0 24 24"><path d="M13 13.74a2 2 0 0 1-2 0L2.5 8.87a1 1 0 0 1 0-1.74L11 2.26a2 2 0 0 1 2 0l8.5 4.87a1 1 0 0 1 0 1.74z" /> <path d="m20 14.285 1.5.845a1 1 0 0 1 0 1.74L13 21.74a2 2 0 0 1-2 0l-8.5-4.87a1 1 0 0 1 0-1.74l1.5-.845" /></symbol><symbol id="i-layout-list" viewBox="0 0 24 24"><rect width="7" height="7" x="3" y="3" rx="1" /> <rect width="7" height="7" x="3" y="14" rx="1" /> <path d="M14 4h7" /> <path d="M14 9h7" /> <path d="M14 15h7" /> <path d="M14 20h7" /></symbol><symbol id="i-layout-template" viewBox="0 0 24 24"><rect width="18" height="7" x="3" y="3" rx="1" /> <rect width="9" height="7" x="3" y="14" rx="1" /> <rect width="5" height="7" x="16" y="14" rx="1" /></symbol><symbol id="i-lightbulb" viewBox="0 0 24 24"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5" /> <path d="M9 18h6" /> <path d="M10 22h4" /></symbol><symbol id="i-list-checks" viewBox="0 0 24 24"><path d="M13 5h8" /> <path d="M13 12h8" /> <path d="M13 19h8" /> <path d="m3 17 2 2 4-4" /> <path d="m3 7 2 2 4-4" /></symbol><symbol id="i-list-ordered" viewBox="0 0 24 24"><path d="M11 5h10" /> <path d="M11 12h10" /> <path d="M11 19h10" /> <path d="M4 4h1v5" /> <path d="M4 9h2" /> <path d="M6.5 20H3.4c0-1 2.6-1.925 2.6-3.5a1.5 1.5 0 0 0-2.6-1.02" /></symbol><symbol id="i-loader" viewBox="0 0 24 24"><path d="M12 2v4" /> <path d="m16.2 7.8 2.9-2.9" /> <path d="M18 12h4" /> <path d="m16.2 16.2 2.9 2.9" /> <path d="M12 18v4" /> <path d="m4.9 19.1 2.9-2.9" /> <path d="M2 12h4" /> <path d="m4.9 4.9 2.9 2.9" /></symbol><symbol id="i-lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2" ry="2" /> <path d="M7 11V7a5 5 0 0 1 10 0v4" /></symbol><symbol id="i-log-in" viewBox="0 0 24 24"><path d="m10 17 5-5-5-5" /> <path d="M15 12H3" /> <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4" /></symbol><symbol id="i-log-out" viewBox="0 0 24 24"><path d="m16 17 5-5-5-5" /> <path d="M21 12H9" /> <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" /></symbol><symbol id="i-map" viewBox="0 0 24 24"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z" /> <path d="M15 5.764v15" /> <path d="M9 3.236v15" /></symbol><symbol id="i-memory-stick" viewBox="0 0 24 24"><path d="M12 12v-2" /> <path d="M12 18v-2" /> <path d="M16 12v-2" /> <path d="M16 18v-2" /> <path d="M2 11h1.5" /> <path d="M20 18v-2" /> <path d="M20.5 11H22" /> <path d="M4 18v-2" /> <path d="M8 12v-2" /> <path d="M8 18v-2" /> <rect x="2" y="6" width="20" height="10" rx="2" /></symbol><symbol id="i-message-circle-question" viewBox="0 0 24 24"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719" /> <path d="M9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5" /> <path d="M12 17h.01" /></symbol><symbol id="i-message-square-text" viewBox="0 0 24 24"><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z" /> <path d="M7 11h10" /> <path d="M7 15h6" /> <path d="M7 7h8" /></symbol><symbol id="i-messages-square" viewBox="0 0 24 24"><path d="M16 10a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 14.286V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" /> <path d="M20 9a2 2 0 0 1 2 2v10.286a.71.71 0 0 1-1.212.502l-2.202-2.202A2 2 0 0 0 17.172 19H10a2 2 0 0 1-2-2v-1" /></symbol><symbol id="i-monitor" viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="3" rx="2" /> <line x1="8" x2="16" y1="21" y2="21" /> <line x1="12" x2="12" y1="17" y2="21" /></symbol><symbol id="i-monitor-check" viewBox="0 0 24 24"><path d="m9 10 2 2 4-4" /> <rect width="20" height="14" x="2" y="3" rx="2" /> <path d="M12 17v4" /> <path d="M8 21h8" /></symbol><symbol id="i-monitor-smartphone" viewBox="0 0 24 24"><path d="M10 14v4" /> <path d="M18 5a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h7" /> <path d="M7 18h4" /> <rect x="15" y="9" width="7" height="12" rx="2" /></symbol><symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" /></symbol><symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z" /> <circle cx="13.5" cy="6.5" r=".5" fill="currentColor" /> <circle cx="17.5" cy="10.5" r=".5" fill="currentColor" /> <circle cx="6.5" cy="12.5" r=".5" fill="currentColor" /> <circle cx="8.5" cy="7.5" r=".5" fill="currentColor" /></symbol><symbol id="i-party-popper" viewBox="0 0 24 24"><path d="M10 2.015a3 3 0 0 1 .836 3.216" /> <path d="M14.53 8.849c0-.798.37-1.596 1.755-1.596 1.126 0 1.855-.515 1.855-1.684C18.153 2.948 20.6 2 22 2" /> <path d="M15 2h.01" /> <path d="M21 16h.01" /> <path d="M22 11.764a3 3 0 0 0-4.246.247" /> <path d="M22 7h.01" /> <path d="M3.828 15.828 8.13 20.13" /> <path d="m5.46 11.462 7.001 7" /> <path d="M6 3h.01" /> <path d="M6.591 8.465a1 1 0 0 1 1.585-.249l7.595 7.454a1 1 0 0 1-.341 1.646l-12.134 4.68A1 1 0 0 1 2 20.713L6.54 8.579z" /></symbol><symbol id="i-pencil" viewBox="0 0 24 24"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" /> <path d="m15 5 4 4" /></symbol><symbol id="i-pencil-ruler" viewBox="0 0 24 24"><path d="M13 7 8.7 2.7a2.41 2.41 0 0 0-3.4 0L2.7 5.3a2.41 2.41 0 0 0 0 3.4L7 13" /> <path d="m8 6 2-2" /> <path d="m18 16 2-2" /> <path d="m17 11 4.3 4.3c.94.94.94 2.46 0 3.4l-2.6 2.6c-.94.94-2.46.94-3.4 0L11 17" /> <path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" /> <path d="m15 5 4 4" /></symbol><symbol id="i-play" viewBox="0 0 24 24"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z" /></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14" /> <path d="M12 5v14" /></symbol><symbol id="i-puzzle" viewBox="0 0 24 24"><path d="M15.39 4.39a1 1 0 0 0 1.68-.474 2.5 2.5 0 1 1 3.014 3.015 1 1 0 0 0-.474 1.68l1.683 1.682a2.414 2.414 0 0 1 0 3.414L19.61 15.39a1 1 0 0 1-1.68-.474 2.5 2.5 0 1 0-3.014 3.015 1 1 0 0 1 .474 1.68l-1.683 1.682a2.414 2.414 0 0 1-3.414 0L8.61 19.61a1 1 0 0 0-1.68.474 2.5 2.5 0 1 1-3.014-3.015 1 1 0 0 0 .474-1.68l-1.683-1.682a2.414 2.414 0 0 1 0-3.414L4.39 8.61a1 1 0 0 1 1.68.474 2.5 2.5 0 1 0 3.014-3.015 1 1 0 0 1-.474-1.68l1.683-1.682a2.414 2.414 0 0 1 3.414 0z" /></symbol><symbol id="i-refresh-cw" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" /> <path d="M21 3v5h-5" /> <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16" /> <path d="M8 16H3v5" /></symbol><symbol id="i-repeat" viewBox="0 0 24 24"><path d="m17 2 4 4-4 4" /> <path d="M3 11v-1a4 4 0 0 1 4-4h14" /> <path d="m7 22-4-4 4-4" /> <path d="M21 13v1a4 4 0 0 1-4 4H3" /></symbol><symbol id="i-rocket" viewBox="0 0 24 24"><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5" /> <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09" /> <path d="M9 12a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.4 22.4 0 0 1-4 2z" /> <path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 .05 5 .05" /></symbol><symbol id="i-rotate-ccw" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" /> <path d="M3 3v5h5" /></symbol><symbol id="i-route" viewBox="0 0 24 24"><path d="M9 5h8.5a1 1 0 0 1 0 7h-11a1 1 0 0 0 0 7H15" /> <circle cx="18" cy="19" r="3" /> <circle cx="6" cy="5" r="3" /></symbol><symbol id="i-ruler" viewBox="0 0 24 24"><path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z" /> <path d="m14.5 12.5 2-2" /> <path d="m11.5 9.5 2-2" /> <path d="m8.5 6.5 2-2" /> <path d="m17.5 15.5 2-2" /></symbol><symbol id="i-save" viewBox="0 0 24 24"><path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z" /> <path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7" /> <path d="M7 3v4a1 1 0 0 0 1 1h7" /></symbol><symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 3v18" /> <path d="m19 8 3 8a5 5 0 0 1-6 0zV7" /> <path d="M3 7h1a17 17 0 0 0 8-2 17 17 0 0 0 8 2h1" /> <path d="m5 8 3 8a5 5 0 0 1-6 0zV7" /> <path d="M7 21h10" /></symbol><symbol id="i-scan" viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2" /> <path d="M17 3h2a2 2 0 0 1 2 2v2" /> <path d="M21 17v2a2 2 0 0 1-2 2h-2" /> <path d="M7 21H5a2 2 0 0 1-2-2v-2" /></symbol><symbol id="i-scan-search" viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2" /> <path d="M17 3h2a2 2 0 0 1 2 2v2" /> <path d="M21 17v2a2 2 0 0 1-2 2h-2" /> <path d="M7 21H5a2 2 0 0 1-2-2v-2" /> <circle cx="12" cy="12" r="3" /> <path d="m16 16-1.9-1.9" /></symbol><symbol id="i-scan-text" viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2" /> <path d="M17 3h2a2 2 0 0 1 2 2v2" /> <path d="M21 17v2a2 2 0 0 1-2 2h-2" /> <path d="M7 21H5a2 2 0 0 1-2-2v-2" /> <path d="M7 8h8" /> <path d="M7 12h10" /> <path d="M7 16h6" /></symbol><symbol id="i-scissors" viewBox="0 0 24 24"><circle cx="6" cy="6" r="3" /> <path d="M8.12 8.12 12 12" /> <path d="M20 4 8.12 15.88" /> <circle cx="6" cy="18" r="3" /> <path d="M14.8 14.8 20 20" /></symbol><symbol id="i-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34" /> <circle cx="11" cy="11" r="8" /></symbol><symbol id="i-send" viewBox="0 0 24 24"><path d="M10.03 15.76a3 3 0 0 0-1.8-1.8l-5.71-2.08a1 1 0 0 1 .1-1.8l17-7a1 1 0 0 1 1.3 1.3l-7 17a1 1 0 0 1-1.86-.04z" /> <path d="M20.7 3.3 9.34 14.66" /></symbol><symbol id="i-server" viewBox="0 0 24 24"><rect width="20" height="8" x="2" y="2" rx="2" ry="2" /> <rect width="20" height="8" x="2" y="14" rx="2" ry="2" /> <line x1="6" x2="6.01" y1="6" y2="6" /> <line x1="6" x2="6.01" y1="18" y2="18" /></symbol><symbol id="i-settings" viewBox="0 0 24 24"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915" /> <circle cx="12" cy="12" r="3" /></symbol><symbol id="i-shapes" viewBox="0 0 24 24"><path d="M8.3 10a.7.7 0 0 1-.626-1.079L11.4 3a.7.7 0 0 1 1.198-.043L16.3 8.9a.7.7 0 0 1-.572 1.1Z" /> <rect x="3" y="14" width="7" height="7" rx="1" /> <circle cx="17.5" cy="17.5" r="3.5" /></symbol><symbol id="i-sheet" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2" ry="2" /> <line x1="3" x2="21" y1="9" y2="9" /> <line x1="3" x2="21" y1="15" y2="15" /> <line x1="9" x2="9" y1="9" y2="21" /> <line x1="15" x2="15" y1="9" y2="21" /></symbol><symbol id="i-shield-alert" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /> <path d="M12 8v4" /> <path d="M12 16h.01" /></symbol><symbol id="i-shield-check" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /> <path d="m9 12 2 2 4-4" /></symbol><symbol id="i-sliders-horizontal" viewBox="0 0 24 24"><path d="M10 5H3" /> <path d="M12 19H3" /> <path d="M14 3v4" /> <path d="M16 17v4" /> <path d="M21 12h-9" /> <path d="M21 19h-5" /> <path d="M21 5h-7" /> <path d="M8 10v4" /> <path d="M8 12H3" /></symbol><symbol id="i-smartphone" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2" ry="2" /> <path d="M12 18h.01" /></symbol><symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z" /> <path d="M20 2v4" /> <path d="M22 4h-4" /> <circle cx="4" cy="20" r="2" /></symbol><symbol id="i-split" viewBox="0 0 24 24"><path d="M16 3h5v5" /> <path d="M8 3H3v5" /> <path d="M12 22v-8.3a4 4 0 0 0-1.172-2.872L3 3" /> <path d="m15 9 6-6" /></symbol><symbol id="i-square-sigma" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" /> <path d="M15 9a1 1 0 0 0-.999-1H9.499a.5.5 0 0 0-.416.777l1.774 2.67a1 1 0 0 1 0 1.107l-1.774 2.67a.5.5 0 0 0 .416.776h4.602a.9.9 0 0 0 .9-.9" /></symbol><symbol id="i-square-terminal" viewBox="0 0 24 24"><path d="m7 11 2-2-2-2" /> <path d="M11 13h4" /> <rect width="18" height="18" x="3" y="3" rx="2" ry="2" /></symbol><symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" /> <path d="M12 2v2" /> <path d="M12 20v2" /> <path d="m4.93 4.93 1.41 1.41" /> <path d="m17.66 17.66 1.41 1.41" /> <path d="M2 12h2" /> <path d="M20 12h2" /> <path d="m6.34 17.66-1.41 1.41" /> <path d="m19.07 4.93-1.41 1.41" /></symbol><symbol id="i-sun-moon" viewBox="0 0 24 24"><path d="M12 2v2" /> <path d="M14.837 16.385a6 6 0 1 1-7.223-7.222c.624-.147.97.66.715 1.248a4 4 0 0 0 5.26 5.259c.589-.255 1.396.09 1.248.715" /> <path d="M16 12a4 4 0 0 0-4-4" /> <path d="m19 5-1.256 1.256" /> <path d="M20 12h2" /></symbol><symbol id="i-syringe" viewBox="0 0 24 24"><path d="m18 2 4 4" /> <path d="m17 7 3-3" /> <path d="M19 9 8.7 19.3c-1 1-2.5 1-3.4 0l-.6-.6c-1-1-1-2.5 0-3.4L15 5" /> <path d="m9 11 4 4" /> <path d="m5 19-3 3" /> <path d="m14 4 6 6" /></symbol><symbol id="i-table-2" viewBox="0 0 24 24"><path d="M3 9h18" /> <path d="M9 3v18" /> <rect x="3" y="3" width="18" height="18" rx="2" /></symbol><symbol id="i-tag" viewBox="0 0 24 24"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z" /> <circle cx="7.5" cy="7.5" r=".5" fill="currentColor" /></symbol><symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /> <circle cx="12" cy="12" r="6" /> <circle cx="12" cy="12" r="2" /></symbol><symbol id="i-terminal" viewBox="0 0 24 24"><path d="M12 19h8" /> <path d="m4 17 6-6-6-6" /></symbol><symbol id="i-test-tube" viewBox="0 0 24 24"><path d="M14.5 2v17.5c0 1.4-1.1 2.5-2.5 2.5s-2.5-1.1-2.5-2.5V2" /> <path d="M8.5 2h7" /> <path d="M14.5 16h-5" /></symbol><symbol id="i-trash-2" viewBox="0 0 24 24"><path d="M10 11v6" /> <path d="M14 11v6" /> <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" /> <path d="M3 6h18" /> <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" /></symbol><symbol id="i-trophy" viewBox="0 0 24 24"><path d="M10 14.66V17a1 1 0 0 1-1 1 2 2 0 0 0-2 2v2" /> <path d="M14 14.66V17a1 1 0 0 0 1 1 2 2 0 0 1 2 2v2" /> <path d="M17.916 10H19.5A2.5 2.5 0 0 0 22 7.5V5a1 1 0 0 0-1-1h-3" /> <path d="M4 22h16" /> <path d="M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z" /> <path d="M6.084 10H4.5A2.5 2.5 0 0 1 2 7.5V5a1 1 0 0 1 1-1h3" /></symbol><symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 3v12" /> <path d="m17 8-5-5-5 5" /> <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /></symbol><symbol id="i-user" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" /> <circle cx="12" cy="7" r="4" /></symbol><symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /> <path d="M16 3.128a4 4 0 0 1 0 7.744" /> <path d="M22 21v-2a4 4 0 0 0-3-3.87" /> <circle cx="9" cy="7" r="4" /></symbol><symbol id="i-weight" viewBox="0 0 24 24"><circle cx="12" cy="5" r="3" /> <path d="M6.5 8a2 2 0 0 0-1.905 1.46L2.1 18.5A2 2 0 0 0 4 21h16a2 2 0 0 0 1.925-2.54L19.4 9.5A2 2 0 0 0 17.48 8Z" /></symbol><symbol id="i-wifi-off" viewBox="0 0 24 24"><path d="M12 20h.01" /> <path d="M8.5 16.429a5 5 0 0 1 7 0" /> <path d="M5 12.859a10 10 0 0 1 5.17-2.69" /> <path d="M19 12.859a10 10 0 0 0-2.007-1.523" /> <path d="M2 8.82a15 15 0 0 1 4.177-2.643" /> <path d="M22 8.82a15 15 0 0 0-11.288-3.764" /> <path d="m2 2 20 20" /></symbol><symbol id="i-workflow" viewBox="0 0 24 24"><rect width="8" height="8" x="3" y="3" rx="2" /> <path d="M7 11v4a2 2 0 0 0 2 2h4" /> <rect width="8" height="8" x="13" y="13" rx="2" /></symbol><symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.106-3.105c.32-.322.863-.22.983.218a6 6 0 0 1-8.259 7.057l-7.91 7.91a1 1 0 0 1-2.999-3l7.91-7.91a6 6 0 0 1 7.057-8.259c.438.12.54.662.219.984z" /></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></symbol><symbol id="i-zap" viewBox="0 0 24 24"><path d="M15.914 4a1.5 1.5 0 0 0-2.474-1.561l-9 9A1.5 1.5 0 0 0 5.5 14h4.002a.5.5 0 0 1 .471.666L8.086 20a1.5 1.5 0 0 0 2.475 1.56l9-9A1.5 1.5 0 0 0 18.5 10h-3.997a.5.5 0 0 1-.472-.667z" /></symbol></svg>
 <div class="thanh-doc" id="thanh-doc" aria-hidden="true"></div>
 
 <!-- ===== THANH TRÊN CÙNG ===== -->
@@ -28,7 +31,7 @@
     <a href="#tra-nhanh" data-trang="tra-nhanh"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>Tra nhanh</a>
   </nav>
   <button class="nut-mau" id="nut-mau" type="button" aria-label="Đổi giao diện sáng tối" title="Giao diện: theo máy"><svg class="ic" aria-hidden="true"><use href="#i-sun-moon"/></svg></button>
-  <div class="vong-nho" id="vong-nho" title="Số bài đã học"><span id="tien-do">0/16</span></div>
+  <a class="vong-nho" id="vong-nho" href="#tien-do" title="Xem tiến độ học"><span id="so-da-hoc">0/17</span></a>
 </header>
 
 <main>
@@ -41,9 +44,9 @@
         <h1>Hiểu code, rồi để AI làm nhanh hơn</h1>
         <p>Học đủ để đọc, sửa code và giao việc cho AI. Ví dụ lấy từ dầm, thép, moment.</p>
         <ul class="so-lieu">
-          <li><svg class="ic" aria-hidden="true"><use href="#i-book-open"/></svg>16 bài, 6 chặng</li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-book-open"/></svg>17 bài, 7 chặng</li>
           <li><svg class="ic" aria-hidden="true"><use href="#i-code-xml"/></svg>Ô code chạy ngay</li>
-          <li><svg class="ic" aria-hidden="true"><use href="#i-bot"/></svg>3 bài học cùng AI</li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-bot"/></svg>4 bài học cùng AI</li>
           <li><svg class="ic" aria-hidden="true"><use href="#i-hammer"/></svg>6 dự án mẫu</li>
         </ul>
         <!-- Thẻ "Học tiếp" do JavaScript điền theo bài bạn đang học -->
@@ -52,6 +55,10 @@
           <span><small id="tiep-nhan">Bắt đầu từ đây</small><b id="tiep-ten">Bài 1. Máy tính, tệp và dòng lệnh</b></span>
           <svg class="ic mui" aria-hidden="true"><use href="#i-arrow-right"/></svg>
         </a>
+        <div class="hero-them">
+          <a href="#tien-do"><svg class="ic" aria-hidden="true"><use href="#i-chart-bar"/></svg>Tiến độ, câu cần ôn</a>
+          <a href="#tra-nhanh" data-mo-the><svg class="ic" aria-hidden="true"><use href="#i-layers-2"/></svg>Ôn thẻ từ</a>
+        </div>
       </div>
       <!-- Hình minh họa vẽ bằng SVG: một ô code và mặt cắt dầm -->
       <svg class="minh-hoa" viewBox="0 0 440 330" role="img" aria-label="Minh họa: hàm tính diện tích thép và mặt cắt dầm có 3 thanh thép">
@@ -85,7 +92,7 @@
     <div class="rong">
       <div class="tieu-muc">
         <div>
-          <h2>Lộ trình 16 bài</h2>
+          <h2>Lộ trình 17 bài</h2>
           <p>Bấm vào một bài để xem các bước nhỏ. Mỗi bước 5 đến 15 phút.</p>
         </div>
       </div>
@@ -797,7 +804,18 @@ console.log(tot);</textarea><div class="ket-qua" role="log" aria-live="polite"><
         </details>
       </div>
 
-      <div class="tom-tat">
+          <h2>Kiểm tra chặng 1</h2>
+    <div class="kiem-tra-chang" data-chang="1">
+      <p class="ktc-dau">5 câu, làm hết rồi xem điểm. Đúng từ 4 câu là đạt.</p>
+<div class="quiz"><p class="quiz-dau"><svg class="ic" aria-hidden="true"><use href="#i-circle-help"/></svg><b>Câu hỏi nhanh</b></p><p class="quiz-hoi">Chạy hai dòng: const L = 6; rồi L = 7; Máy báo gì?</p><div class="quiz-lc"><button type="button" data-dung="1"><span class="chu-cai">A</span><span>Báo lỗi, vì biến const không gán lại được</span></button><button type="button" data-dung="0"><span class="chu-cai">B</span><span>L thành 7</span></button><button type="button" data-dung="0"><span class="chu-cai">C</span><span>L thành 13</span></button></div><p class="quiz-giai" hidden>const là gán một lần. Muốn đổi giá trị thì khai báo bằng let.</p></div>
+<div class="quiz"><p class="quiz-dau"><svg class="ic" aria-hidden="true"><use href="#i-circle-help"/></svg><b>Câu hỏi nhanh</b></p><p class="quiz-hoi">Mảng d = [10, 12, 14, 16]. d[2] là số nào?</p><div class="quiz-lc"><button type="button" data-dung="0"><span class="chu-cai">A</span><span>12</span></button><button type="button" data-dung="1"><span class="chu-cai">B</span><span>14</span></button><button type="button" data-dung="0"><span class="chu-cai">C</span><span>16</span></button></div><p class="quiz-giai" hidden>Chỉ số đếm từ 0: d[0] là 10, d[1] là 12, d[2] là 14.</p></div>
+<div class="quiz"><p class="quiz-dau"><svg class="ic" aria-hidden="true"><use href="#i-circle-help"/></svg><b>Câu hỏi nhanh</b></p><p class="quiz-hoi">Hàm function f(d) { Math.PI * d * d / 4 } gọi f(10) ra gì?</p><div class="quiz-lc"><button type="button" data-dung="1"><span class="chu-cai">A</span><span>undefined, vì hàm thiếu return</span></button><button type="button" data-dung="0"><span class="chu-cai">B</span><span>78.54</span></button><button type="button" data-dung="0"><span class="chu-cai">C</span><span>Báo lỗi cú pháp</span></button></div><p class="quiz-giai" hidden>Hàm có tính nhưng không trả kết quả ra ngoài. Thêm return trước Math.PI.</p></div>
+<div class="quiz"><p class="quiz-dau"><svg class="ic" aria-hidden="true"><use href="#i-circle-help"/></svg><b>Câu hỏi nhanh</b></p><p class="quiz-hoi">Lệnh nào chạy tệp tinh-dam.js trong cửa sổ dòng lệnh?</p><div class="quiz-lc"><button type="button" data-dung="1"><span class="chu-cai">A</span><span>node tinh-dam.js</span></button><button type="button" data-dung="0"><span class="chu-cai">B</span><span>open tinh-dam</span></button><button type="button" data-dung="0"><span class="chu-cai">C</span><span>run tinh-dam.js</span></button></div><p class="quiz-giai" hidden>Node.js là chương trình chạy JavaScript ngoài trình duyệt, gõ node rồi tên tệp.</p></div>
+<div class="quiz"><p class="quiz-dau"><svg class="ic" aria-hidden="true"><use href="#i-circle-help"/></svg><b>Câu hỏi nhanh</b></p><p class="quiz-hoi">Vòng for (let n = 2; n <= 6; n++) chạy bao nhiêu lần?</p><div class="quiz-lc"><button type="button" data-dung="0"><span class="chu-cai">A</span><span>4</span></button><button type="button" data-dung="1"><span class="chu-cai">B</span><span>5</span></button><button type="button" data-dung="0"><span class="chu-cai">C</span><span>6</span></button></div><p class="quiz-giai" hidden>n lần lượt là 2, 3, 4, 5, 6: năm lần. Dấu &lt;= tính cả số 6.</p></div>
+      <div class="ktc-kq" aria-live="polite"></div>
+    </div>
+
+    <div class="tom-tat">
         <h2><svg class="ic" aria-hidden="true"><use href="#i-list-checks"/></svg>Tóm tắt bài 3</h2>
         <ul>
           <li><code>if / else if / else</code> rẽ nhánh theo điều kiện. So sánh bằng <code>===</code>, không dùng <code>==</code>.</li>
@@ -1258,7 +1276,18 @@ Trước khi viết, liệt kê các tệp sẽ sửa.</pre></div>
         <p>Làm <a href="#thuc-hanh">dự án 4 ở trang Thực hành</a>: trang máy tính thép của riêng bạn.</p>
       </div>
 
-      <div class="tom-tat">
+          <h2>Kiểm tra chặng 2</h2>
+    <div class="kiem-tra-chang" data-chang="2">
+      <p class="ktc-dau">5 câu, làm hết rồi xem điểm. Đúng từ 4 câu là đạt.</p>
+<div class="quiz"><p class="quiz-dau"><svg class="ic" aria-hidden="true"><use href="#i-circle-help"/></svg><b>Câu hỏi nhanh</b></p><p class="quiz-hoi">Lời nhắc tốt cho AI viết hàm tính thép cần có gì?</p><div class="quiz-lc"><button type="button" data-dung="1"><span class="chu-cai">A</span><span>Bối cảnh, việc cần làm, đầu vào kèm đơn vị, ràng buộc, cách trả lời</span></button><button type="button" data-dung="0"><span class="chu-cai">B</span><span>Một câu thật ngắn cho AI tự hiểu</span></button><button type="button" data-dung="0"><span class="chu-cai">C</span><span>Càng nhiều lời khen AI càng tốt</span></button></div><p class="quiz-giai" hidden>Năm phần này giúp AI không phải đoán. Thiếu đơn vị là lỗi hay gặp nhất.</p></div>
+<div class="quiz"><p class="quiz-dau"><svg class="ic" aria-hidden="true"><use href="#i-circle-help"/></svg><b>Câu hỏi nhanh</b></p><p class="quiz-hoi">AI trả code tính As, chạy không lỗi. Việc đầu tiên trước khi dùng?</p><div class="quiz-lc"><button type="button" data-dung="0"><span class="chu-cai">A</span><span>Dùng luôn vì code đã chạy</span></button><button type="button" data-dung="1"><span class="chu-cai">B</span><span>Thử với một ví dụ đã giải tay</span></button><button type="button" data-dung="0"><span class="chu-cai">C</span><span>Hỏi lại AI có chắc không</span></button></div><p class="quiz-giai" hidden>Code chạy được chưa chắc tính đúng. Chỉ số giải tay mới cho biết.</p></div>
+<div class="quiz"><p class="quiz-dau"><svg class="ic" aria-hidden="true"><use href="#i-circle-help"/></svg><b>Câu hỏi nhanh</b></p><p class="quiz-hoi">Tệp CLAUDE.md trong kho code dùng để làm gì?</p><div class="quiz-lc"><button type="button" data-dung="1"><span class="chu-cai">A</span><span>Ghi quy tắc dự án, Claude Code đọc mỗi lần mở phiên</span></button><button type="button" data-dung="0"><span class="chu-cai">B</span><span>Cất mật khẩu và khóa API</span></button><button type="button" data-dung="0"><span class="chu-cai">C</span><span>Thay cho tệp index.html</span></button></div><p class="quiz-giai" hidden>Viết một lần, mọi phiên sau Claude Code đều theo: đơn vị, cách đặt tên, lệnh chạy kiểm thử.</p></div>
+<div class="quiz"><p class="quiz-dau"><svg class="ic" aria-hidden="true"><use href="#i-circle-help"/></svg><b>Câu hỏi nhanh</b></p><p class="quiz-hoi">Ô nhập trong form trả về giá trị kiểu gì?</p><div class="quiz-lc"><button type="button" data-dung="0"><span class="chu-cai">A</span><span>Số</span></button><button type="button" data-dung="1"><span class="chu-cai">B</span><span>Chuỗi chữ, phải đổi sang số</span></button><button type="button" data-dung="0"><span class="chu-cai">C</span><span>Mảng</span></button></div><p class="quiz-giai" hidden>Vì vậy phải dùng Number(o.value). Quên bước này thì "8" + "2" ra "82".</p></div>
+<div class="quiz"><p class="quiz-dau"><svg class="ic" aria-hidden="true"><use href="#i-circle-help"/></svg><b>Câu hỏi nhanh</b></p><p class="quiz-hoi">Number("6m") ra gì?</p><div class="quiz-lc"><button type="button" data-dung="0"><span class="chu-cai">A</span><span>6</span></button><button type="button" data-dung="1"><span class="chu-cai">B</span><span>NaN</span></button><button type="button" data-dung="0"><span class="chu-cai">C</span><span>"6m"</span></button></div><p class="quiz-giai" hidden>NaN nghĩa là không phải số. Form tốt phải bắt trường hợp này và báo người dùng.</p></div>
+      <div class="ktc-kq" aria-live="polite"></div>
+    </div>
+
+    <div class="tom-tat">
         <h2><svg class="ic" aria-hidden="true"><use href="#i-list-checks"/></svg>Tóm tắt bài 6</h2>
         <ul>
           <li>HTML là khung, CSS là hoàn thiện, JavaScript làm cho trang chạy.</li>
@@ -1598,6 +1627,29 @@ console.log(loaiO(2.4, 6.0));
 console.log(loaiO(4.2, 5.4));</textarea><div class="ket-qua" role="log" aria-live="polite"></div></div>
     <p>Hàm này nhận cạnh theo thứ tự nào cũng được, nhờ <code>Math.min</code> và <code>Math.max</code>. Đây là thói quen tốt: hàm không tin người gọi sẽ truyền đúng thứ tự.</p>
 
+    <h2>Kéo thử ô sàn</h2>
+    <p>Kéo góc ô hoặc hai thanh trượt. Xem ô đổi từ hai phương sang bản dầm ở đâu.</p>
+    <div class="keo-san" id="keo-san">
+      <svg viewBox="0 0 320 290" role="img" aria-label="Ô sàn kéo được: kích thước, tỉ số cạnh và phương truyền lực thay đổi theo l1, l2">
+        <defs><marker id="mt8k" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path class="mui-ten" d="M0 0L10 5L0 10z"/></marker></defs>
+        <rect class="ks-o" id="ks-o" x="20" y="20" width="200" height="120" rx="3"/>
+        <path class="ks-mt" id="ks-mt1" marker-start="url(#mt8k)" marker-end="url(#mt8k)"/>
+        <path class="ks-mt" id="ks-mt2" marker-start="url(#mt8k)" marker-end="url(#mt8k)"/>
+        <text class="ks-c" id="ks-c2" text-anchor="middle"></text>
+        <text class="ks-c" id="ks-c1" text-anchor="middle"></text>
+        <circle class="ks-goc" id="ks-goc" r="14"/>
+      </svg>
+      <div class="ks-bang">
+        <label>l1 (cạnh đứng) <output id="ks-v1"></output></label>
+        <input type="range" id="ks-l1" min="1.5" max="9" step="0.1" value="4.2" aria-label="Cạnh l1, mét">
+        <label>l2 (cạnh ngang) <output id="ks-v2"></output></label>
+        <input type="range" id="ks-l2" min="1.5" max="9" step="0.1" value="5.4" aria-label="Cạnh l2, mét">
+        <div class="ks-kq"><span>Tỉ số <b id="ks-ts"></b></span><span id="ks-loai" class="ks-loai"></span><span>Tải lên ô <b id="ks-tai"></b></span></div>
+        <code class="ks-ma" id="ks-ma"></code>
+      </div>
+    </div>
+    <p>Mũi tên dày là phương nhận nhiều tải hơn. Ô càng dài, phương ngắn càng gánh gần hết.</p>
+
     <h2>Moment cho dải bản rộng 1 m</h2>
     <figure class="hinh">
       <svg viewBox="0 0 560 210" role="img" aria-label="Dải bản rộng 1 m hai đầu ngàm chịu tải phân bố q; biểu đồ moment có giá trị ở gối bằng q l bình phương chia 12, ở nhịp bằng q l bình phương chia 24">
@@ -1767,6 +1819,17 @@ return Math.max(As, AsMin);
 kiemTra("As tối thiểu", tinhAsSan(0.5, 100, 15, 11.5, 210), 85)</pre><button type="button" aria-label="Chép lệnh"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg><span>Chép</span></button></div>
         <p>Tỉ lệ 0,1% ở đây là số ví dụ. Hàm lượng tối thiểu thật lấy theo tiêu chuẩn và giáo trình của bạn.</p>
       </details>
+    </div>
+
+        <h2>Kiểm tra chặng 3</h2>
+    <div class="kiem-tra-chang" data-chang="3">
+      <p class="ktc-dau">5 câu, làm hết rồi xem điểm. Đúng từ 4 câu là đạt.</p>
+<div class="quiz"><p class="quiz-dau"><svg class="ic" aria-hidden="true"><use href="#i-circle-help"/></svg><b>Câu hỏi nhanh</b></p><p class="quiz-hoi">Có 200 phương án bố trí thép. Cách chắc chắn tìm ra phương án nhẹ nhất?</p><div class="quiz-lc"><button type="button" data-dung="1"><span class="chu-cai">A</span><span>Thử hết, luôn giữ phương án tốt nhất tới lúc đó</span></button><button type="button" data-dung="0"><span class="chu-cai">B</span><span>Lấy phương án đầu tiên đủ As</span></button><button type="button" data-dung="0"><span class="chu-cai">C</span><span>Chọn ngẫu nhiên vài phương án</span></button></div><p class="quiz-giai" hidden>Máy thử 200 phương án chỉ mất một phần nghìn giây. Thử hết là cách đơn giản và chắc.</p></div>
+<div class="quiz"><p class="quiz-dau"><svg class="ic" aria-hidden="true"><use href="#i-circle-help"/></svg><b>Câu hỏi nhanh</b></p><p class="quiz-hoi">Tìm chia đôi trong 1000 số đã sắp xếp cần khoảng bao nhiêu bước?</p><div class="quiz-lc"><button type="button" data-dung="1"><span class="chu-cai">A</span><span>10</span></button><button type="button" data-dung="0"><span class="chu-cai">B</span><span>500</span></button><button type="button" data-dung="0"><span class="chu-cai">C</span><span>1000</span></button></div><p class="quiz-giai" hidden>Mỗi bước bỏ một nửa: 1000, 500, 250... tới 1 mất khoảng 10 bước.</p></div>
+<div class="quiz"><p class="quiz-dau"><svg class="ic" aria-hidden="true"><use href="#i-circle-help"/></svg><b>Câu hỏi nhanh</b></p><p class="quiz-hoi">Ô sàn 2.4 m × 6.0 m là loại gì?</p><div class="quiz-lc"><button type="button" data-dung="1"><span class="chu-cai">A</span><span>Bản dầm, vì l2/l1 = 2.5 lớn hơn 2</span></button><button type="button" data-dung="0"><span class="chu-cai">B</span><span>Bản kê bốn cạnh</span></button><button type="button" data-dung="0"><span class="chu-cai">C</span><span>Chưa đủ dữ liệu để biết</span></button></div><p class="quiz-giai" hidden>Tỉ số cạnh dài trên cạnh ngắn lớn hơn 2 thì lực truyền chủ yếu theo cạnh ngắn.</p></div>
+<div class="quiz"><p class="quiz-dau"><svg class="ic" aria-hidden="true"><use href="#i-circle-help"/></svg><b>Câu hỏi nhanh</b></p><p class="quiz-hoi">Vì sao hàm tinhAsSan nhân M với 1e6?</p><div class="quiz-lc"><button type="button" data-dung="1"><span class="chu-cai">A</span><span>Đổi kN·m sang N·mm cho khớp với MPa</span></button><button type="button" data-dung="0"><span class="chu-cai">B</span><span>Để số to cho dễ đọc</span></button><button type="button" data-dung="0"><span class="chu-cai">C</span><span>Để làm tròn kết quả</span></button></div><p class="quiz-giai" hidden>MPa là N/mm². Mọi đại lượng phải cùng hệ N, mm thì công thức mới ra đúng.</p></div>
+<div class="quiz"><p class="quiz-dau"><svg class="ic" aria-hidden="true"><use href="#i-circle-help"/></svg><b>Câu hỏi nhanh</b></p><p class="quiz-hoi">Bộ kiểm chứng báo lệch 3 % sau khi bạn sửa code. Làm gì?</p><div class="quiz-lc"><button type="button" data-dung="0"><span class="chu-cai">A</span><span>Nới sai số cho phép lên 5 %</span></button><button type="button" data-dung="1"><span class="chu-cai">B</span><span>Tìm chỗ vừa sửa gây lệch, chưa dùng code này</span></button><button type="button" data-dung="0"><span class="chu-cai">C</span><span>Bỏ qua vì 3 % là nhỏ</span></button></div><p class="quiz-giai" hidden>Kiểm chứng có giá trị vì không nới. Lệch là có lỗi, kể cả lỗi nhỏ.</p></div>
+      <div class="ktc-kq" aria-live="polite"></div>
     </div>
 
     <div class="tom-tat">
@@ -2576,6 +2639,17 @@ git push -u origin main
       </details>
     </div>
 
+        <h2>Kiểm tra chặng 4</h2>
+    <div class="kiem-tra-chang" data-chang="4">
+      <p class="ktc-dau">5 câu, làm hết rồi xem điểm. Đúng từ 4 câu là đạt.</p>
+<div class="quiz"><p class="quiz-dau"><svg class="ic" aria-hidden="true"><use href="#i-circle-help"/></svg><b>Câu hỏi nhanh</b></p><p class="quiz-hoi">HTML, CSS, JavaScript lần lượt lo phần nào của trang?</p><div class="quiz-lc"><button type="button" data-dung="1"><span class="chu-cai">A</span><span>Khung nội dung, trang trí, hành động</span></button><button type="button" data-dung="0"><span class="chu-cai">B</span><span>Trang trí, khung nội dung, dữ liệu</span></button><button type="button" data-dung="0"><span class="chu-cai">C</span><span>Cả ba làm cùng một việc</span></button></div><p class="quiz-giai" hidden>Như công trình: kết cấu, hoàn thiện, hệ thống điện nước.</p></div>
+<div class="quiz"><p class="quiz-dau"><svg class="ic" aria-hidden="true"><use href="#i-circle-help"/></svg><b>Câu hỏi nhanh</b></p><p class="quiz-hoi">Bấm nút trên trang mà không thấy gì xảy ra. Xem lỗi ở đâu?</p><div class="quiz-lc"><button type="button" data-dung="1"><span class="chu-cai">A</span><span>Mở F12, thẻ Console</span></button><button type="button" data-dung="0"><span class="chu-cai">B</span><span>Tắt trình duyệt mở lại</span></button><button type="button" data-dung="0"><span class="chu-cai">C</span><span>Sửa tệp CSS</span></button></div><p class="quiz-giai" hidden>Console ghi lỗi JavaScript kèm tên tệp và số dòng.</p></div>
+<div class="quiz"><p class="quiz-dau"><svg class="ic" aria-hidden="true"><use href="#i-circle-help"/></svg><b>Câu hỏi nhanh</b></p><p class="quiz-hoi">Lệnh nào chốt thay đổi vào lịch sử Git trên máy bạn?</p><div class="quiz-lc"><button type="button" data-dung="1"><span class="chu-cai">A</span><span>git commit</span></button><button type="button" data-dung="0"><span class="chu-cai">B</span><span>git push</span></button><button type="button" data-dung="0"><span class="chu-cai">C</span><span>git clone</span></button></div><p class="quiz-giai" hidden>commit lưu vào lịch sử trên máy. push mới gửi lên GitHub.</p></div>
+<div class="quiz"><p class="quiz-dau"><svg class="ic" aria-hidden="true"><use href="#i-circle-help"/></svg><b>Câu hỏi nhanh</b></p><p class="quiz-hoi">Hai bạn cùng sửa một dòng rồi gộp nhánh. Git làm gì?</p><div class="quiz-lc"><button type="button" data-dung="0"><span class="chu-cai">A</span><span>Tự giữ bản mới hơn</span></button><button type="button" data-dung="1"><span class="chu-cai">B</span><span>Báo xung đột, người gộp chọn bằng tay</span></button><button type="button" data-dung="0"><span class="chu-cai">C</span><span>Xóa cả hai thay đổi</span></button></div><p class="quiz-giai" hidden>Git không đoán thay bạn. Nó đánh dấu chỗ xung đột để bạn chọn.</p></div>
+<div class="quiz"><p class="quiz-dau"><svg class="ic" aria-hidden="true"><use href="#i-circle-help"/></svg><b>Câu hỏi nhanh</b></p><p class="quiz-hoi">Đưa bản sửa lên Pages rồi mà vẫn thấy trang cũ. Thường do đâu?</p><div class="quiz-lc"><button type="button" data-dung="1"><span class="chu-cai">A</span><span>Bộ nhớ đệm, chờ vài phút hoặc tải lại mạnh</span></button><button type="button" data-dung="0"><span class="chu-cai">B</span><span>GitHub xóa mất bản mới</span></button><button type="button" data-dung="0"><span class="chu-cai">C</span><span>Phải mua tên miền riêng</span></button></div><p class="quiz-giai" hidden>Trình duyệt và GitHub giữ bản cũ một lúc cho tải nhanh. Ctrl+Shift+R để tải lại mạnh.</p></div>
+      <div class="ktc-kq" aria-live="polite"></div>
+    </div>
+
     <div class="tom-tat">
       <h2><svg class="ic" aria-hidden="true"><use href="#i-list-checks"/></svg>Tóm tắt bài 12</h2>
       <ul>
@@ -2765,6 +2839,17 @@ console.log(kiemTraMatKhau("ga con tim ve tren mai nha"));</textarea><div class=
 // ["ngắn hơn 12 ký tự", "quá phổ biến"] · ["chứa chữ matkhau"] · []</pre><button type="button" aria-label="Chép lệnh"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg><span>Chép</span></button></div>
         <p>Một câu dài dễ nhớ an toàn hơn chuỗi ngắn nhiều ký hiệu. Vì vậy quy tắc hiện đại ưu tiên độ dài và chặn mật khẩu phổ biến, thay vì bắt phải có ký tự đặc biệt.</p>
       </details>
+    </div>
+
+        <h2>Kiểm tra chặng 5</h2>
+    <div class="kiem-tra-chang" data-chang="5">
+      <p class="ktc-dau">5 câu, làm hết rồi xem điểm. Đúng từ 4 câu là đạt.</p>
+<div class="quiz"><p class="quiz-dau"><svg class="ic" aria-hidden="true"><use href="#i-circle-help"/></svg><b>Câu hỏi nhanh</b></p><p class="quiz-hoi">Máy chủ nên cất mật khẩu người dùng ở dạng nào?</p><div class="quiz-lc"><button type="button" data-dung="1"><span class="chu-cai">A</span><span>Chuỗi băm có muối, không đảo ngược được</span></button><button type="button" data-dung="0"><span class="chu-cai">B</span><span>Nguyên văn để dễ khôi phục</span></button><button type="button" data-dung="0"><span class="chu-cai">C</span><span>Viết ngược lại cho khó đọc</span></button></div><p class="quiz-giai" hidden>Lộ cơ sở dữ liệu thì kẻ gian cũng không có mật khẩu thật.</p></div>
+<div class="quiz"><p class="quiz-dau"><svg class="ic" aria-hidden="true"><use href="#i-circle-help"/></svg><b>Câu hỏi nhanh</b></p><p class="quiz-hoi">Hiện chữ người dùng gõ lên trang, dùng gì để không bị chèn mã?</p><div class="quiz-lc"><button type="button" data-dung="1"><span class="chu-cai">A</span><span>textContent</span></button><button type="button" data-dung="0"><span class="chu-cai">B</span><span>innerHTML</span></button><button type="button" data-dung="0"><span class="chu-cai">C</span><span>eval</span></button></div><p class="quiz-giai" hidden>textContent luôn coi là chữ. innerHTML sẽ chạy thẻ HTML lẫn trong đó.</p></div>
+<div class="quiz"><p class="quiz-dau"><svg class="ic" aria-hidden="true"><use href="#i-circle-help"/></svg><b>Câu hỏi nhanh</b></p><p class="quiz-hoi">Khóa API của dịch vụ AI nên để ở đâu?</p><div class="quiz-lc"><button type="button" data-dung="0"><span class="chu-cai">A</span><span>Trong tệp JavaScript của trang</span></button><button type="button" data-dung="0"><span class="chu-cai">B</span><span>Trong README cho bạn bè dùng chung</span></button><button type="button" data-dung="1"><span class="chu-cai">C</span><span>Phía máy chủ, không bao giờ đưa lên GitHub</span></button></div><p class="quiz-giai" hidden>Tệp JS của trang ai cũng xem được bằng F12. Lộ khóa là người khác tiêu tiền của bạn.</p></div>
+<div class="quiz"><p class="quiz-dau"><svg class="ic" aria-hidden="true"><use href="#i-circle-help"/></svg><b>Câu hỏi nhanh</b></p><p class="quiz-hoi">localStorage có nên cất mật khẩu không?</p><div class="quiz-lc"><button type="button" data-dung="1"><span class="chu-cai">A</span><span>Không, ai dùng máy đó cũng đọc được</span></button><button type="button" data-dung="0"><span class="chu-cai">B</span><span>Có, vì chỉ nằm trên máy</span></button><button type="button" data-dung="0"><span class="chu-cai">C</span><span>Có, nếu đặt tên khóa thật khó</span></button></div><p class="quiz-giai" hidden>localStorage hợp cho dữ liệu không bí mật: bài đã học, giao diện sáng tối.</p></div>
+<div class="quiz"><p class="quiz-dau"><svg class="ic" aria-hidden="true"><use href="#i-circle-help"/></svg><b>Câu hỏi nhanh</b></p><p class="quiz-hoi">Trang muốn lưu email người dùng. Cần làm gì trước?</p><div class="quiz-lc"><button type="button" data-dung="0"><span class="chu-cai">A</span><span>Không cần gì, email không quan trọng</span></button><button type="button" data-dung="1"><span class="chu-cai">B</span><span>Nói rõ để làm gì và xin người dùng đồng ý</span></button><button type="button" data-dung="0"><span class="chu-cai">C</span><span>Chỉ cần trang có HTTPS</span></button></div><p class="quiz-giai" hidden>Email là dữ liệu cá nhân. Luật bảo vệ dữ liệu cá nhân yêu cầu nói rõ mục đích và xin đồng ý.</p></div>
+      <div class="ktc-kq" aria-live="polite"></div>
     </div>
 
     <div class="tom-tat">
@@ -3391,6 +3476,17 @@ console.log(ra.join("\n"));   // d,kg · 8,82.6 · 10,55.5</pre><button type="bu
       </details>
     </div>
 
+        <h2>Kiểm tra chặng 6</h2>
+    <div class="kiem-tra-chang" data-chang="6">
+      <p class="ktc-dau">5 câu, làm hết rồi xem điểm. Đúng từ 4 câu là đạt.</p>
+<div class="quiz"><p class="quiz-dau"><svg class="ic" aria-hidden="true"><use href="#i-circle-help"/></svg><b>Câu hỏi nhanh</b></p><p class="quiz-hoi">Lỗi "tinhAs is not defined" thường do đâu?</p><div class="quiz-lc"><button type="button" data-dung="1"><span class="chu-cai">A</span><span>Gõ sai tên hàm, hoặc chưa khai báo hàm đó</span></button><button type="button" data-dung="0"><span class="chu-cai">B</span><span>Công thức trong hàm tính sai</span></button><button type="button" data-dung="0"><span class="chu-cai">C</span><span>Thiếu dấu chấm phẩy cuối dòng</span></button></div><p class="quiz-giai" hidden>Máy không tìm thấy tên đó. Kiểm tra chữ hoa, chữ thường và chỗ khai báo.</p></div>
+<div class="quiz"><p class="quiz-dau"><svg class="ic" aria-hidden="true"><use href="#i-circle-help"/></svg><b>Câu hỏi nhanh</b></p><p class="quiz-hoi">Code 200 dòng ra số sai mà không báo lỗi. Cách tìm nhanh?</p><div class="quiz-lc"><button type="button" data-dung="1"><span class="chu-cai">A</span><span>Chia đôi: in giá trị ở giữa, xem nửa nào sai</span></button><button type="button" data-dung="0"><span class="chu-cai">B</span><span>Đọc lại từ dòng đầu tới cuối</span></button><button type="button" data-dung="0"><span class="chu-cai">C</span><span>Xóa đi viết lại</span></button></div><p class="quiz-giai" hidden>Mỗi lần in bỏ được nửa số dòng cần xem, khoảng 8 lần là tới chỗ sai.</p></div>
+<div class="quiz"><p class="quiz-dau"><svg class="ic" aria-hidden="true"><use href="#i-circle-help"/></svg><b>Câu hỏi nhanh</b></p><p class="quiz-hoi">Trước khi giao AI làm một tính năng lớn, nên viết gì trước?</p><div class="quiz-lc"><button type="button" data-dung="0"><span class="chu-cai">A</span><span>Không cần, AI tự hiểu</span></button><button type="button" data-dung="1"><span class="chu-cai">B</span><span>Đặc tả có ví dụ nghiệm thu bằng số</span></button><button type="button" data-dung="0"><span class="chu-cai">C</span><span>Chỉ cần tên tính năng</span></button></div><p class="quiz-giai" hidden>Đặc tả là tiêu chí để biết AI làm đúng chưa. Không có số nghiệm thu thì không kiểm được.</p></div>
+<div class="quiz"><p class="quiz-dau"><svg class="ic" aria-hidden="true"><use href="#i-circle-help"/></svg><b>Câu hỏi nhanh</b></p><p class="quiz-hoi">[1, 2, 3].reduce((t, x) => t + x, 0) ra gì?</p><div class="quiz-lc"><button type="button" data-dung="1"><span class="chu-cai">A</span><span>6</span></button><button type="button" data-dung="0"><span class="chu-cai">B</span><span>[1, 2, 3]</span></button><button type="button" data-dung="0"><span class="chu-cai">C</span><span>0</span></button></div><p class="quiz-giai" hidden>reduce gộp cả mảng thành một giá trị. Bắt đầu từ 0, cộng lần lượt 1, 2, 3.</p></div>
+<div class="quiz"><p class="quiz-dau"><svg class="ic" aria-hidden="true"><use href="#i-circle-help"/></svg><b>Câu hỏi nhanh</b></p><p class="quiz-hoi">Mở tệp CSV bằng Excel tiếng Việt, mọi thứ dồn vào một cột. Vì sao?</p><div class="quiz-lc"><button type="button" data-dung="0"><span class="chu-cai">A</span><span>Tệp CSV bị hỏng</span></button><button type="button" data-dung="1"><span class="chu-cai">B</span><span>Excel đặt tiếng Việt dùng dấu ; để ngăn cột</span></button><button type="button" data-dung="0"><span class="chu-cai">C</span><span>Phải đổi sang JSON</span></button></div><p class="quiz-giai" hidden>Xuất CSV dùng dấu ; hoặc dùng chức năng Data, From Text để chọn dấu ngăn.</p></div>
+      <div class="ktc-kq" aria-live="polite"></div>
+    </div>
+
     <div class="tom-tat">
       <h2><svg class="ic" aria-hidden="true"><use href="#i-list-checks"/></svg>Tóm tắt bài 16</h2>
       <ul>
@@ -3398,6 +3494,417 @@ console.log(ra.join("\n"));   // d,kg · 8,82.6 · 10,55.5</pre><button type="bu
         <li><code>map</code> biến đổi từng phần tử, <code>filter</code> lọc, <code>reduce</code> gộp thành một giá trị.</li>
         <li>Gom nhóm bằng một đối tượng làm sổ cộng dồn: <code>so[k] = (so[k] || 0) + x</code>.</li>
         <li>JSON để lưu, gửi dữ liệu. CSV để trao đổi với Excel. Cả hai đều là chữ, đọc vào nhớ đổi số.</li>
+      </ul>
+    </div>
+    <div class="danh-dau"><button class="nut" type="button" aria-pressed="false">Đánh dấu đã học</button></div>
+    <nav class="dieu-huong" aria-label="Chuyển bài"></nav>
+  </div></div>
+</section>
+<!-- ===== BÀI 17: DỰ ÁN CUỐI KHÓA ===== -->
+<section class="bai" id="bai-17">
+  <div class="bai-dau band"><div class="hep">
+    <span class="o-icon" style="--mau:#ffe08a"><svg class="ic" aria-hidden="true"><use href="#i-trophy"/></svg></span>
+    <p class="chang-ten">Chặng 7 · Về đích · Bài 17</p>
+    <h1>Dự án cuối: máy tính sàn hoàn chỉnh</h1>
+    <p>Ghép những gì đã học thành một trang chạy thật: nhập nhiều ô sàn, bấm Tính, ra bảng chọn thép, thống kê kg và tệp CSV mở bằng Excel. Làm từng bước nhỏ, bước nào cũng có code chạy được và số để so.</p>
+    <ul class="meta"><li><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg>3 đến 4 buổi</li><li><svg class="ic" aria-hidden="true"><use href="#i-puzzle"/></svg>Dùng bài 2 đến 16</li><li><svg class="ic" aria-hidden="true"><use href="#i-app-window"/></svg>Ra một trang chạy thật</li></ul>
+  </div></div>
+  <div class="band than-bai"><div class="hep">
+    <div class="muc-tieu"><svg class="ic" aria-hidden="true"><use href="#i-target"/></svg><div>
+      <b>Làm xong dự án, bạn sẽ có:</b>
+      <ul>
+        <li>Một đặc tả ngắn và bộ số nghiệm thu cho máy tính sàn.</li>
+        <li>Sáu hàm nhỏ, mỗi hàm làm một việc, nối thành dây chuyền.</li>
+        <li>Bộ kiểm chứng tự chạy sau mỗi lần sửa.</li>
+        <li>Một trang web nhập, tính, xuất CSV, sẵn sàng đưa lên GitHub Pages.</li>
+      </ul>
+    </div></div>
+
+    <h2>Bản đồ dự án</h2>
+    <p>Mỗi ô là một hàm. Số liệu đi từ trái sang phải, rồi xuống hàng dưới.</p>
+    <figure class="hinh">
+      <svg viewBox="0 0 480 300" role="img" aria-label="Dây chuyền của máy tính sàn: dữ liệu dự án, kiểm tra đầu vào, tính tải và phân loại ô, chia tải và moment, tính As và chọn thép, rồi bảng kết quả, thống kê thép và xuất CSV">
+        <defs><marker id="mt17" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="mui-ten" d="M0 0L10 5L0 10z"/></marker></defs>
+        <rect x="8" y="20" width="140" height="92" rx="12" class="khoi"/>
+        <text x="78" y="46" text-anchor="middle" class="th">1. Dữ liệu</text>
+        <text x="78" y="70" text-anchor="middle" class="ma">duAn</text>
+        <text x="78" y="94" text-anchor="middle" class="nho">lớp, tải, ô sàn</text>
+        <rect x="170" y="20" width="140" height="92" rx="12" class="khoi-2"/>
+        <text x="240" y="46" text-anchor="middle" class="th">2. Kiểm tra</text>
+        <text x="240" y="70" text-anchor="middle" class="ma">kiemTra()</text>
+        <text x="240" y="94" text-anchor="middle" class="nho">số âm, ô trống</text>
+        <rect x="332" y="20" width="140" height="92" rx="12" class="khoi-3"/>
+        <text x="402" y="46" text-anchor="middle" class="th">3. Tải, loại ô</text>
+        <text x="402" y="70" text-anchor="middle" class="ma">taiQ()</text>
+        <text x="402" y="94" text-anchor="middle" class="ma">phanLoai()</text>
+        <path class="net" d="M148 66H166M310 66H328" marker-end="url(#mt17)"/>
+        <path class="net" d="M402 112V136H78V156" marker-end="url(#mt17)"/>
+        <rect x="8" y="160" width="140" height="92" rx="12" class="khoi-4"/>
+        <text x="78" y="186" text-anchor="middle" class="th">4. Moment</text>
+        <text x="78" y="210" text-anchor="middle" class="ma">chiaTai()</text>
+        <text x="78" y="234" text-anchor="middle" class="ma">mNgam()</text>
+        <rect x="170" y="160" width="140" height="92" rx="12" class="khoi-2"/>
+        <text x="240" y="186" text-anchor="middle" class="th">5. Thép</text>
+        <text x="240" y="210" text-anchor="middle" class="ma">tinhAsSan()</text>
+        <text x="240" y="234" text-anchor="middle" class="ma">chonThep()</text>
+        <rect x="332" y="160" width="140" height="92" rx="12" class="khoi"/>
+        <text x="402" y="186" text-anchor="middle" class="th">6. Kết quả</text>
+        <text x="402" y="210" text-anchor="middle" class="nho">bảng, thống kê</text>
+        <text x="402" y="234" text-anchor="middle" class="nho">tệp CSV</text>
+        <path class="net" d="M148 206H166M310 206H328" marker-end="url(#mt17)"/>
+        <text x="240" y="284" text-anchor="middle" class="nho">Sửa một hàm chỉ ảnh hưởng một ô, dễ tìm lỗi</text>
+      </svg>
+      <figcaption>Dây chuyền 6 bước. Hàm ở bước 3 và 5 lấy lại từ bài 8.</figcaption>
+    </figure>
+<figure class="luong"><ol><li><span class="tron"><svg class="ic" aria-hidden="true"><use href="#i-clipboard-list"/></svg></span><b>Đặc tả</b><small>biết làm gì, số nào là đúng</small></li><li><span class="tron"><svg class="ic" aria-hidden="true"><use href="#i-code"/></svg></span><b>Viết một hàm</b><small>chạy thử ngay</small></li><li><span class="tron"><svg class="ic" aria-hidden="true"><use href="#i-badge-check"/></svg></span><b>So với số giải tay</b><small>lệch quá 0,5% thì sửa</small></li><li><span class="tron"><svg class="ic" aria-hidden="true"><use href="#i-git-commit-horizontal"/></svg></span><b>Commit</b><small>rồi mới sang hàm tiếp</small></li></ol><figcaption>Cách làm từng bước</figcaption></figure>
+
+    <h2>Đặc tả và số nghiệm thu</h2>
+    <p>Viết trước khi code, như bài 15. Số nghiệm thu lấy từ bài 8 và tính tay thêm ô S2.</p>
+<div class="prompt"><div class="prompt-dau"><svg class="ic" aria-hidden="true"><use href="#i-message-square-text"/></svg><b>Đặc tả máy tính sàn</b><button type="button"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg><span>Chép lời nhắc</span></button></div><pre># Máy tính sàn
+
+## Đầu vào
+- Cấu tạo sàn: các lớp (dày m, γ kN/m³, hệ số n)
+- Hoạt tải p (kN/m²) và hệ số np
+- Vật liệu: h, a (mm), Rb, Rs (MPa)
+- Danh sách ô: tên, l1, l2 (m). Mọi ô xem như 4 cạnh ngàm.
+
+## Đầu ra
+- Bảng: ô, loại, M và thép gối, nhịp theo 2 phương
+- Thống kê kg thép theo đường kính
+- Tệp CSV mở bằng Excel
+
+## Quy tắc
+- l2/l1 &gt; 2: bản dầm, phương dài đặt thép cấu tạo Ø6a200
+- l2/l1 ≤ 2: chia tải 2 phương theo tỉ lệ l⁴ (cách gần đúng để học)
+- Chọn Ø6 đến Ø12, a từ 100 đến 200, lấy As nhỏ nhất mà đủ
+
+## Nghiệm thu (sai số 0,5 %)
+- q = 6.423 kN/m²
+- S1 2.4 × 6.0: thép gối Ø6a160
+- S2 4.2 × 5.4: M gối phương ngắn 6.912 kN·m/m, thép Ø10a190
+- Tổng thép 3 ô: 231.5 kg</pre></div>
+    <p class="ghi-chu">Cách chia tải theo l⁴ và hệ số ngàm là cách gần đúng để học lập trình. Làm đồ án thì dùng bảng tra hệ số theo giáo trình và TCVN 5574:2018.</p>
+
+    <h2>Bước 1: dữ liệu và kiểm tra đầu vào</h2>
+    <p>Gom mọi số liệu vào một đối tượng <code>duAn</code>. Hàm <code>kiemTra</code> trả danh sách lỗi, rỗng nghĩa là ổn.</p>
+<div class="o-code" data-ngon-ngu="js"><div class="dau-o"><span><svg class="ic" aria-hidden="true"><use href="#i-code-xml"/></svg>JavaScript · sửa được</span><button class="chay" type="button"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg>Chạy</button><button class="lai" type="button">Khôi phục</button><button class="chep" type="button">Chép</button></div><textarea aria-label="Ô code JavaScript">const duAn = {
+  lop: [
+    { ten: "Gạch ceramic", d: 0.010, gamma: 20, n: 1.1 },
+    { ten: "Vữa lót",      d: 0.030, gamma: 18, n: 1.3 },
+    { ten: "Bản BTCT",     d: 0.100, gamma: 25, n: 1.1 },
+    { ten: "Vữa trát",     d: 0.015, gamma: 18, n: 1.3 }
+  ],
+  p: 2.0, np: 1.2,
+  h: 100, a: 15, Rb: 11.5, Rs: 210,
+  o: [
+    { ten: "S1", l1: 2.4, l2: 6.0 },
+    { ten: "S2", l1: 4.2, l2: 5.4 },
+    { ten: "S3", l1: 3.6, l2: 4.2 }
+  ]
+};
+
+function kiemTra(da) {
+  const loi = [];
+  if (!(da.a &gt; 0 &amp;&amp; da.h &gt; da.a)) loi.push("Cần h &gt; a &gt; 0");
+  for (const o of da.o) {
+    if (!o.ten) loi.push("Có ô chưa đặt tên");
+    if (!(o.l1 &gt; 0 &amp;&amp; o.l2 &gt; 0)) loi.push(o.ten + ": cạnh phải lớn hơn 0");
+  }
+  return loi;
+}
+
+console.log(kiemTra(duAn));   // [] là ổn
+// thử đổi l2 của S3 thành -4.2 rồi chạy lại</textarea><div class="ket-qua" role="log" aria-live="polite"></div></div>
+
+    <h2>Bước 2: tải và phân loại ô</h2>
+<div class="o-code" data-ngon-ngu="js"><div class="dau-o"><span><svg class="ic" aria-hidden="true"><use href="#i-code-xml"/></svg>JavaScript · sửa được</span><button class="chay" type="button"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg>Chạy</button><button class="lai" type="button">Khôi phục</button><button class="chep" type="button">Chép</button></div><textarea aria-label="Ô code JavaScript">const lop = [
+  { d: 0.010, gamma: 20, n: 1.1 }, { d: 0.030, gamma: 18, n: 1.3 },
+  { d: 0.100, gamma: 25, n: 1.1 }, { d: 0.015, gamma: 18, n: 1.3 }
+];
+const taiQ = (lop, p, np) =&gt; lop.reduce((t, l) =&gt; t + l.d * l.gamma * l.n, 0) + p * np;
+
+function phanLoai(o) {
+  const ngan = Math.min(o.l1, o.l2), dai = Math.max(o.l1, o.l2);
+  return { ngan, dai, tiSo: dai / ngan, haiPhuong: dai / ngan &lt;= 2 };
+}
+
+console.log("q =", taiQ(lop, 2.0, 1.2).toFixed(3), "kN/m²");
+for (const o of [{ ten: "S1", l1: 2.4, l2: 6.0 }, { ten: "S2", l1: 4.2, l2: 5.4 }]) {
+  const pl = phanLoai(o);
+  console.log(o.ten, pl.tiSo.toFixed(2), pl.haiPhuong ? "hai phương" : "bản dầm");
+}</textarea><div class="ket-qua" role="log" aria-live="polite"></div></div>
+    <ul class="giai-thich">
+      <li><code>{ ngan, dai, ... }</code> là cách viết gọn của <code>{ ngan: ngan, dai: dai }</code>.</li>
+      <li>Hàm trả về một đối tượng, nên bước sau lấy được mọi thứ cần: cạnh ngắn, cạnh dài, loại ô.</li>
+    </ul>
+
+    <h2>Bước 3: chia tải và moment</h2>
+    <figure class="hinh">
+      <svg viewBox="0 0 480 270" role="img" aria-label="Ô sàn hai phương: tải q chia thành q1 theo phương cạnh ngắn và q2 theo phương cạnh dài. Phương ngắn cứng hơn nên nhận phần lớn tải. Với ô 4.2 nhân 5.4, q1 bằng 73 phần trăm q">
+        <defs><marker id="mt17b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="mui-ten" d="M0 0L10 5L0 10z"/></marker></defs>
+        <rect x="20" y="30" width="200" height="156" rx="4" class="khoi"/>
+        <rect x="20" y="96" width="200" height="24" class="khoi-3" style="opacity:.85"/>
+        <rect x="108" y="30" width="24" height="156" class="khoi-2" style="opacity:.85"/>
+        <text x="120" y="20" text-anchor="middle" class="nho">l2 = 5.4 m (dài)</text>
+        <text x="236" y="112" class="nho" transform="rotate(90 236 112)" text-anchor="middle">l1 = 4.2</text>
+        <text x="40" y="113" class="ma" style="font-size:12px">dải q2</text>
+        <text x="120" y="176" text-anchor="middle" class="ma" style="font-size:12px">q1</text>
+        <rect x="262" y="40" width="200" height="28" rx="6" class="khoi-2"/>
+        <text x="272" y="60" class="ma">q1 = q · k</text>
+        <rect x="262" y="78" width="200" height="28" rx="6" class="khoi-3"/>
+        <text x="272" y="98" class="ma">q2 = q · (1 − k)</text>
+        <text x="272" y="134" class="ma">k = l2⁴ / (l1⁴ + l2⁴)</text>
+        <text x="272" y="166" class="nho">S2: k = 0.73</text>
+        <rect x="272" y="176" width="146" height="14" rx="4" class="khoi-2"/>
+        <rect x="418" y="176" width="54" height="14" rx="4" class="khoi-3"/>
+        <text x="345" y="208" text-anchor="middle" class="nho">q1: 73 %</text>
+        <text x="445" y="208" text-anchor="middle" class="nho">q2</text>
+        <text x="240" y="246" text-anchor="middle" class="nho">Dải ngắn cứng hơn nên nhận phần lớn tải.</text>
+      </svg>
+      <figcaption>Mỗi dải rộng 1 m tính như dầm hai đầu ngàm: gối ql²/12, nhịp ql²/24.</figcaption>
+    </figure>
+<div class="o-code" data-ngon-ngu="js"><div class="dau-o"><span><svg class="ic" aria-hidden="true"><use href="#i-code-xml"/></svg>JavaScript · sửa được</span><button class="chay" type="button"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg>Chạy</button><button class="lai" type="button">Khôi phục</button><button class="chep" type="button">Chép</button></div><textarea aria-label="Ô code JavaScript">function chiaTai(q, pl) {
+  if (!pl.haiPhuong) return { q1: q, q2: 0 };          // bản dầm: cả tải theo phương ngắn
+  const k = pl.dai ** 4 / (pl.ngan ** 4 + pl.dai ** 4);
+  return { q1: q * k, q2: q * (1 - k) };
+}
+const mNgam = (q, l) =&gt; ({ goi: q * l * l / 12, nhip: q * l * l / 24 });
+
+// Ô S2: 4.2 × 5.4, q = 6.423
+const pl = { ngan: 4.2, dai: 5.4, haiPhuong: true };
+const { q1, q2 } = chiaTai(6.423, pl);
+const M1 = mNgam(q1, pl.ngan), M2 = mNgam(q2, pl.dai);
+console.log("q1 =", q1.toFixed(3), "| M gối =", M1.goi.toFixed(3), "| M nhịp =", M1.nhip.toFixed(3));
+console.log("q2 =", q2.toFixed(3), "| M gối =", M2.goi.toFixed(3), "| M nhịp =", M2.nhip.toFixed(3));</textarea><div class="ket-qua" role="log" aria-live="polite"></div></div>
+
+    <h2>Bước 4: chọn thép và thống kê</h2>
+    <p>Hàm <code>tinhAsSan</code> và <code>chonThep</code> lấy từ bài 8. Phần mới: một vòng đi qua mọi ô, mọi phương, rồi cộng kg theo đường kính như bài 16.</p>
+<div class="o-code" data-ngon-ngu="js"><div class="dau-o"><span><svg class="ic" aria-hidden="true"><use href="#i-code-xml"/></svg>JavaScript · sửa được</span><button class="chay" type="button"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg>Chạy</button><button class="lai" type="button">Khôi phục</button><button class="chep" type="button">Chép</button></div><textarea aria-label="Ô code JavaScript">function tinhAsSan(M, h, a, Rb, Rs) {
+  const b = 1000, h0 = h - a;
+  const aM = M * 1e6 / (Rb * b * h0 ** 2);
+  const xiR = 0.8 / (1 + Rs / 700);
+  if (aM &gt; xiR * (1 - 0.5 * xiR)) return NaN;
+  return (1 - Math.sqrt(1 - 2 * aM)) * Rb * b * h0 / Rs;
+}
+function chonThep(AsCan) {
+  let tot = null;
+  for (const d of [6, 8, 10, 12]) {
+    for (let s = 200; s &gt;= 100; s -= 10) {
+      const As = Math.PI * d * d / 4 * 1000 / s;
+      if (As &gt;= AsCan &amp;&amp; (!tot || As &lt; tot.As)) tot = { d, s, As, ten: "Ø" + d + "a" + s };
+    }
+  }
+  return tot;
+}
+const CAU_TAO = { d: 6, s: 200, As: Math.PI * 36 / 4 * 1000 / 200, ten: "Ø6a200" };
+
+// Kết quả bước 3 của 3 ô (q theo từng phương, nhịp l)
+const dai = [
+  { o: "S1", dt: 14.40, phuong: [{ q: 6.423, l: 2.4 }, null] },
+  { o: "S2", dt: 22.68, phuong: [{ q: 4.702, l: 4.2 }, { q: 1.721, l: 5.4 }] },
+  { o: "S3", dt: 15.12, phuong: [{ q: 4.171, l: 3.6 }, { q: 2.252, l: 4.2 }] }
+];
+
+const kg = {};
+for (const x of dai) {
+  const ten = [];
+  for (const f of x.phuong) {
+    let goi = CAU_TAO, nhip = CAU_TAO;                  // null: thép cấu tạo
+    if (f) {
+      goi = chonThep(tinhAsSan(f.q * f.l ** 2 / 12, 100, 15, 11.5, 210));
+      nhip = chonThep(tinhAsSan(f.q * f.l ** 2 / 24, 100, 15, 11.5, 210));
+    }
+    ten.push(goi.ten + "/" + nhip.ten);
+    kg[nhip.d] = (kg[nhip.d] || 0) + nhip.As * 0.00785 * x.dt;        // lớp dưới phủ cả ô
+    kg[goi.d] = (kg[goi.d] || 0) + goi.As * 0.00785 * x.dt * 0.5;     // thép gối: khoảng nửa ô
+  }
+  console.log(x.o, "ngắn", ten[0], "| dài", ten[1]);
+}
+for (const d in kg) console.log("Ø" + d, kg[d].toFixed(1), "kg");
+console.log("Tổng", Object.values(kg).reduce((t, v) =&gt; t + v, 0).toFixed(1), "kg");</textarea><div class="ket-qua" role="log" aria-live="polite"></div></div>
+    <ul class="giai-thich">
+      <li><code>null</code> trong mảng nghĩa là phương đó không tính, dùng thép cấu tạo.</li>
+      <li>Khối lượng ở đây là ước lượng để so phương án, chưa tính chiều dài neo, nối.</li>
+    </ul>
+
+    <h2>Bước 5: bộ kiểm chứng</h2>
+    <p>Gom số nghiệm thu trong đặc tả thành kiểm thử. Từ giờ, sửa gì cũng chạy ô này trước.</p>
+<div class="o-code" data-ngon-ngu="js"><div class="dau-o"><span><svg class="ic" aria-hidden="true"><use href="#i-code-xml"/></svg>JavaScript · sửa được</span><button class="chay" type="button"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg>Chạy</button><button class="lai" type="button">Khôi phục</button><button class="chep" type="button">Chép</button></div><textarea aria-label="Ô code JavaScript">function tinhAsSan(M, h, a, Rb, Rs) {
+  const b = 1000, h0 = h - a;
+  const aM = M * 1e6 / (Rb * b * h0 ** 2);
+  const xiR = 0.8 / (1 + Rs / 700);
+  if (aM &gt; xiR * (1 - 0.5 * xiR)) return NaN;
+  return (1 - Math.sqrt(1 - 2 * aM)) * Rb * b * h0 / Rs;
+}
+const q = 0.01*20*1.1 + 0.03*18*1.3 + 0.1*25*1.1 + 0.015*18*1.3 + 2.0*1.2;
+const k = 5.4 ** 4 / (4.2 ** 4 + 5.4 ** 4);
+const MgoiS2 = q * k * 4.2 ** 2 / 12;
+
+const kiemThu = [
+  ["q (kN/m²)",            q,                                  6.423],
+  ["M gối S2 (kN·m/m)",    MgoiS2,                             6.912],
+  ["As gối S1 (mm²/m)",    tinhAsSan(3.083, 100, 15, 11.5, 210), 176.0],
+  ["As gối S2 (mm²/m)",    tinhAsSan(MgoiS2, 100, 15, 11.5, 210), 404.8]
+];
+let dat = 0;
+for (const [ten, tinh, dung] of kiemThu) {
+  const lech = Math.abs(tinh - dung) / dung * 100;
+  const ok = lech &lt;= 0.5;
+  if (ok) dat++;
+  console.log(ok ? "✔" : "✘", ten.padEnd(20), tinh.toFixed(2), "| lệch", lech.toFixed(2), "%");
+}
+console.log(dat === kiemThu.length ? "Đạt hết, được sửa tiếp" : "Có ô sai, dừng lại tìm lỗi");</textarea><div class="ket-qua" role="log" aria-live="polite"></div></div>
+
+    <h2>Bước 6: ghép thành trang web</h2>
+    <p>Toàn bộ dây chuyền trong một trang. Sửa cạnh ô, thêm ô, bấm Tính. Bảng CSV ở cuối chép sang Excel được.</p>
+<div class="o-web"><div class="dau-o"><span><svg class="ic" aria-hidden="true"><use href="#i-app-window"/></svg>Máy tính sàn</span><button class="xem-web" type="button"><svg class="ic" aria-hidden="true"><use href="#i-eye"/></svg>Xem trang</button><button class="lai" type="button">Khôi phục</button></div><textarea aria-label="Mã HTML của trang thử" spellcheck="false">&lt;!doctype html&gt;
+&lt;html lang="vi"&gt;
+&lt;head&gt;
+&lt;meta charset="utf-8"&gt;
+&lt;style&gt;
+  body { font-family: sans-serif; padding: 10px; font-size: 16px; }
+  table { border-collapse: collapse; width: 100%; margin: 8px 0; }
+  th, td { border: 1px solid #ccd; padding: 4px 6px; text-align: center; }
+  th { background: #e6f5c8; }
+  input { width: 58px; font-size: 16px; padding: 4px; }
+  button { font-size: 16px; padding: 8px 14px; margin: 4px 4px 0 0; }
+  .loi { color: #b8321e; font-weight: bold; }
+  textarea { width: 100%; height: 90px; font-family: monospace; }
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;h3&gt;Máy tính sàn (4 cạnh ngàm)&lt;/h3&gt;
+&lt;p&gt;q = &lt;b id="q"&gt;&lt;/b&gt; kN/m² · h = 100, a = 15 · B20, CB240-T&lt;/p&gt;
+&lt;table&gt;
+  &lt;thead&gt;&lt;tr&gt;&lt;th&gt;Ô&lt;/th&gt;&lt;th&gt;l1 (m)&lt;/th&gt;&lt;th&gt;l2 (m)&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+  &lt;tbody id="nhap"&gt;&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;button id="them"&gt;Thêm ô&lt;/button&gt;
+&lt;button id="tinh"&gt;Tính&lt;/button&gt;
+&lt;p id="loi" class="loi"&gt;&lt;/p&gt;
+&lt;div id="ket"&gt;&lt;/div&gt;
+&lt;p&gt;&lt;b&gt;CSV&lt;/b&gt; (chọn hết, chép sang Excel):&lt;/p&gt;
+&lt;textarea id="csv" readonly&gt;&lt;/textarea&gt;
+&lt;script&gt;
+const LOP = [ { d: 0.010, g: 20, n: 1.1 }, { d: 0.030, g: 18, n: 1.3 },
+              { d: 0.100, g: 25, n: 1.1 }, { d: 0.015, g: 18, n: 1.3 } ];
+const q = LOP.reduce((t, l) =&gt; t + l.d * l.g * l.n, 0) + 2.0 * 1.2;
+document.getElementById("q").textContent = q.toFixed(3);
+
+function tinhAsSan(M) {
+  const b = 1000, h0 = 85, Rb = 11.5, Rs = 210;
+  const aM = M * 1e6 / (Rb * b * h0 * h0);
+  const xiR = 0.8 / (1 + Rs / 700);
+  if (aM &gt; xiR * (1 - 0.5 * xiR)) return NaN;
+  return (1 - Math.sqrt(1 - 2 * aM)) * Rb * b * h0 / Rs;
+}
+function chonThep(AsCan) {
+  let tot = null;
+  for (const d of [6, 8, 10, 12])
+    for (let s = 200; s &gt;= 100; s -= 10) {
+      const As = Math.PI * d * d / 4 * 1000 / s;
+      if (As &gt;= AsCan &amp;&amp; (!tot || As &lt; tot.As)) tot = { d: d, As: As, ten: "Ø" + d + "a" + s };
+    }
+  return tot;
+}
+const CAU_TAO = { d: 6, As: Math.PI * 36 / 4 * 1000 / 200, ten: "Ø6a200" };
+
+function themO(ten, l1, l2) {
+  const tr = document.createElement("tr");
+  tr.innerHTML = '&lt;td&gt;&lt;input value="' + ten + '"&gt;&lt;/td&gt;&lt;td&gt;&lt;input type="number" step="0.1" value="' + l1 + '"&gt;&lt;/td&gt;&lt;td&gt;&lt;input type="number" step="0.1" value="' + l2 + '"&gt;&lt;/td&gt;';
+  document.getElementById("nhap").append(tr);
+}
+themO("S1", 2.4, 6.0); themO("S2", 4.2, 5.4); themO("S3", 3.6, 4.2);
+document.getElementById("them").onclick = () =&gt; themO("S" + (document.querySelectorAll("#nhap tr").length + 1), 3.0, 4.0);
+
+document.getElementById("tinh").onclick = function () {
+  const loi = document.getElementById("loi");
+  loi.textContent = "";
+  const kg = {};
+  const hang = [];
+  for (const tr of document.querySelectorAll("#nhap tr")) {
+    const o = tr.querySelectorAll("input");
+    const ten = o[0].value.trim(), l1 = Number(o[1].value), l2 = Number(o[2].value);
+    if (!ten || !(l1 &gt; 0 &amp;&amp; l2 &gt; 0)) { loi.textContent = "Kiểm tra lại ô " + (ten || "chưa đặt tên"); return; }
+    const ngan = Math.min(l1, l2), dai = Math.max(l1, l2);
+    const hai = dai / ngan &lt;= 2;
+    const k = hai ? dai ** 4 / (ngan ** 4 + dai ** 4) : 1;
+    const phuong = [ { q: q * k, l: ngan }, hai ? { q: q * (1 - k), l: dai } : null ];
+    const chu = [];
+    for (const f of phuong) {
+      let goi = CAU_TAO, nhip = CAU_TAO;
+      if (f) {
+        goi = chonThep(tinhAsSan(f.q * f.l * f.l / 12));
+        nhip = chonThep(tinhAsSan(f.q * f.l * f.l / 24));
+      }
+      if (!goi || !nhip) { loi.textContent = ten + ": bản quá mỏng, tăng h"; return; }
+      chu.push(goi.ten, nhip.ten);
+      kg[nhip.d] = (kg[nhip.d] || 0) + nhip.As * 0.00785 * l1 * l2;
+      kg[goi.d] = (kg[goi.d] || 0) + goi.As * 0.00785 * l1 * l2 * 0.5;
+    }
+    hang.push([ten, hai ? "2 phương" : "bản dầm"].concat(chu));
+  }
+  let html = "&lt;table&gt;&lt;tr&gt;&lt;th&gt;Ô&lt;/th&gt;&lt;th&gt;Loại&lt;/th&gt;&lt;th&gt;Gối ngắn&lt;/th&gt;&lt;th&gt;Nhịp ngắn&lt;/th&gt;&lt;th&gt;Gối dài&lt;/th&gt;&lt;th&gt;Nhịp dài&lt;/th&gt;&lt;/tr&gt;";
+  for (const h of hang) html += "&lt;tr&gt;&lt;td&gt;" + h.join("&lt;/td&gt;&lt;td&gt;") + "&lt;/td&gt;&lt;/tr&gt;";
+  html += "&lt;/table&gt;&lt;table&gt;&lt;tr&gt;&lt;th&gt;Ø&lt;/th&gt;&lt;th&gt;kg&lt;/th&gt;&lt;/tr&gt;";
+  let tong = 0;
+  for (const d of Object.keys(kg).sort((a, b) =&gt; a - b)) { html += "&lt;tr&gt;&lt;td&gt;Ø" + d + "&lt;/td&gt;&lt;td&gt;" + kg[d].toFixed(1) + "&lt;/td&gt;&lt;/tr&gt;"; tong += kg[d]; }
+  html += "&lt;tr&gt;&lt;th&gt;Tổng&lt;/th&gt;&lt;th&gt;" + tong.toFixed(1) + "&lt;/th&gt;&lt;/tr&gt;&lt;/table&gt;";
+  document.getElementById("ket").innerHTML = html;
+  document.getElementById("csv").value = ["o,loai,goi_ngan,nhip_ngan,goi_dai,nhip_dai"].concat(hang.map(h =&gt; h.join(","))).join("\n");
+};
+document.getElementById("tinh").click();
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</textarea><div class="web-nhan"><svg class="ic" aria-hidden="true"><use href="#i-monitor-smartphone"/></svg>Kết quả</div><iframe class="khung-web" sandbox="allow-scripts" title="Kết quả: Máy tính sàn"></iframe></div>
+    <div class="loi-hay"><p><b>Chỗ hay sai:</b> tên ô người dùng gõ được đưa vào bảng bằng <code>innerHTML</code>. Ở trang thật, nhiều người dùng, phải đổi sang <code>textContent</code> như bài 13. Đây là việc đầu tiên trong bài tập nâng cao.</p></div>
+
+    <h2>Giao phần mở rộng cho AI</h2>
+    <p>Trang đã chạy và có bộ kiểm chứng. Giờ mới là lúc nhờ AI làm thêm, mỗi lần một việc:</p>
+<div class="prompt"><div class="prompt-dau"><svg class="ic" aria-hidden="true"><use href="#i-message-square-text"/></svg><b>Lời nhắc mở rộng máy tính sàn</b><button type="button"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg><span>Chép lời nhắc</span></button></div><pre>Bối cảnh: trang máy tính sàn một tệp index.html (dán kèm).
+Bộ kiểm chứng: q = 6.423, M gối S2 = 6.912, As gối S2 = 404.8, tổng thép 3 ô = 231.5 kg.
+
+Việc: thêm nút "Lưu dự án" và "Mở dự án".
+- Lưu danh sách ô vào localStorage dạng JSON, khóa "may-tinh-san".
+- Mở trang lần sau tự nạp lại.
+
+Ràng buộc:
+- Không đổi công thức tính. Chạy lại bộ kiểm chứng, phải đạt hết.
+- Chữ người dùng gõ hiện bằng textContent, không dùng innerHTML.
+- Trả lời: kế hoạch 3 dòng trước, chờ mình duyệt rồi mới viết code.</pre></div>
+    <ul class="kiem-tra">
+      <li>Bộ kiểm chứng vẫn đạt hết sau khi AI sửa.</li>
+      <li>Thêm ô, tải lại trang, ô vẫn còn.</li>
+      <li>Gõ tên ô là <code>&lt;b&gt;S9&lt;/b&gt;</code> thì hiện đúng chữ, không in đậm.</li>
+      <li>Xem diff trước khi commit, như bài 15.</li>
+    </ul>
+
+    <h2>Bài tập</h2>
+    <div class="bai-tap">
+      <h3>Bài 17.1: thêm cột kg/m² cho từng ô</h3>
+      <p>Trong trang ở bước 6, thêm cột “kg/m²” vào bảng kết quả: tổng kg thép của ô chia diện tích ô. Ô S2 phải ra khoảng 5.3 kg/m².</p>
+      <details>
+        <summary>Gợi ý</summary>
+        <p>Tạo biến <code>kgO = 0</code> trước vòng <code>for (const f of phuong)</code>, cộng cùng lúc với <code>kg[...]</code>, rồi đẩy <code>(kgO / (l1 * l2)).toFixed(2)</code> vào hàng.</p>
+      </details>
+    </div>
+    <div class="bai-tap nang-cao">
+      <h3>Nâng cao 17.2: đưa lên GitHub Pages</h3>
+      <ol class="buoc-lam">
+        <li>Chép trang ở bước 6 thành <code>index.html</code> trong một kho mới tên <code>may-tinh-san</code>.</li>
+        <li>Sửa chỗ <code>innerHTML</code> có tên ô sang <code>textContent</code>.</li>
+        <li>Bật Pages như bài 12, gửi đường dẫn cho một bạn thử trên điện thoại.</li>
+      </ol>
+      <p>Xong bước này là bạn đã tự làm, kiểm chứng và đưa lên mạng một công cụ tính kết cấu nhỏ.</p>
+    </div>
+
+    <div class="tom-tat">
+      <h2><svg class="ic" aria-hidden="true"><use href="#i-list-checks"/></svg>Tóm tắt bài 17</h2>
+      <ul>
+        <li>Viết đặc tả và số nghiệm thu trước, code sau.</li>
+        <li>Chia bài toán thành hàm nhỏ, mỗi hàm một việc, nối thành dây chuyền.</li>
+        <li>Bộ kiểm chứng chạy sau mỗi lần sửa, kể cả khi AI sửa.</li>
+        <li>Trang web chỉ là lớp vỏ: nhập, gọi hàm, hiện kết quả.</li>
       </ul>
     </div>
     <div class="danh-dau"><button class="nut" type="button" aria-pressed="false">Đánh dấu đã học</button></div>
@@ -3620,6 +4127,31 @@ Sửa xong, giải thích từng thay đổi bằng tiếng Việt cho người 
   </div></div>
 </section>
 
+<!-- ===== TIẾN ĐỘ ===== -->
+<section class="bai" id="tien-do">
+  <div class="bai-dau band"><div class="hep">
+    <span class="o-icon" style="--mau:#e6f5c8"><svg class="ic" aria-hidden="true"><use href="#i-chart-bar"/></svg></span>
+    <p class="chang-ten">Của bạn</p>
+    <h1>Tiến độ học</h1>
+    <p>Mọi số ở đây lưu trong trình duyệt trên máy bạn, không gửi đi đâu.</p>
+  </div></div>
+  <div class="band than-bai"><div class="hep">
+    <div class="td-so" id="td-so"></div>
+    <h2><svg class="ic" aria-hidden="true"><use href="#i-map"/></svg>Theo chặng</h2>
+    <div class="td-chang" id="td-chang"></div>
+    <h2><svg class="ic" aria-hidden="true"><use href="#i-rotate-ccw"/></svg>Câu cần ôn lại</h2>
+    <p class="td-goi">Câu bạn từng trả lời sai. Làm đúng lại thì câu tự rời danh sách.</p>
+    <ol class="td-sai" id="td-sai"></ol>
+    <h2><svg class="ic" aria-hidden="true"><use href="#i-wifi-off"/></svg>Học không cần mạng</h2>
+    <p id="td-mang">Đang kiểm tra...</p>
+    <details class="td-xoa">
+      <summary>Xóa tiến độ</summary>
+      <p>Xóa bài đã học, điểm câu hỏi, điểm kiểm tra và thẻ ôn trên máy này. Không hoàn tác được.</p>
+      <button type="button" class="nut nhat" id="td-xoa"><svg class="ic" aria-hidden="true"><use href="#i-trash-2"/></svg>Xóa hết tiến độ</button>
+    </details>
+  </div></div>
+</section>
+
 <!-- ===== TRA NHANH ===== -->
 <section class="bai" id="tra-nhanh">
   <div class="bai-dau band"><div class="hep">
@@ -3629,9 +4161,36 @@ Sửa xong, giải thích từng thay đổi bằng tiếng Việt cho người 
     <p>Gõ một từ để lọc. Mỗi thuật ngữ ghi bài nào giải thích kỹ hơn.</p>
   </div></div>
   <div class="band than-bai"><div class="rong">
-    <label for="o-tim" class="an">Tìm thuật ngữ</label>
-    <div class="o-tim"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg><input class="tim" id="o-tim" type="search" placeholder="Ví dụ: hàm, prompt, nhánh" autocomplete="off"></div>
-    <div class="tu-dien" id="tu-dien" aria-live="polite"></div>
+    <div class="tab-tra" role="tablist" aria-label="Cách học thuật ngữ">
+      <button type="button" role="tab" id="tab-tra" aria-selected="true" aria-controls="khung-tra"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>Tra cứu</button>
+      <button type="button" role="tab" id="tab-the" aria-selected="false" aria-controls="khung-the"><svg class="ic" aria-hidden="true"><use href="#i-layers-2"/></svg>Ôn bằng thẻ</button>
+    </div>
+    <div id="khung-tra" role="tabpanel" aria-labelledby="tab-tra">
+      <label for="o-tim" class="an">Tìm thuật ngữ</label>
+      <div class="o-tim"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg><input class="tim" id="o-tim" type="search" placeholder="Ví dụ: hàm, prompt, nhánh" autocomplete="off"></div>
+      <div class="tu-dien" id="tu-dien" aria-live="polite"></div>
+    </div>
+    <div id="khung-the" role="tabpanel" aria-labelledby="tab-the" hidden>
+      <div class="the-dau">
+        <div class="the-loc" role="group" aria-label="Chọn bộ thẻ">
+          <button type="button" data-bo="tat-ca" aria-pressed="true">Tất cả</button>
+          <button type="button" data-bo="viet-tat" aria-pressed="false">Từ viết tắt</button>
+          <button type="button" data-bo="khai-niem" aria-pressed="false">Khái niệm</button>
+        </div>
+        <span class="the-dem" id="the-dem"></span>
+      </div>
+      <div class="vach-nho" aria-hidden="true"><span id="vach-nho"></span></div>
+      <button type="button" class="the-lat" id="the-lat" aria-live="polite">
+        <span class="mat-truoc"><small id="the-nhan">Thuật ngữ</small><b id="the-tu"></b><em>Chạm để lật</em></span>
+        <span class="mat-sau"><small>Nghĩa</small><span id="the-nghia"></span></span>
+      </button>
+      <p class="the-link"><a id="the-bai" href="#" hidden></a></p>
+      <div class="the-nut">
+        <button type="button" class="nut nhat" id="the-chua"><svg class="ic" aria-hidden="true"><use href="#i-rotate-ccw"/></svg>Chưa nhớ</button>
+        <button type="button" class="nut chinh" id="the-nho"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Nhớ rồi</button>
+      </div>
+      <p class="the-meo">Thẻ “chưa nhớ” quay lại sớm. Thẻ nhớ rồi lâu sau mới hỏi lại. Tiến độ lưu trên máy bạn.</p>
+    </div>
   </div></div>
 </section>
 

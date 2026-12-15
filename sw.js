@@ -1,0 +1,37 @@
+/* sw.js — "service worker": chạy ngầm, lưu trang vào máy để mất mạng vẫn mở được.
+   Tệp của trang: lấy bản mới trên mạng trước, mất mạng thì dùng bản đã lưu.
+   Phông chữ và bộ chạy Python: dùng bản đã lưu trước cho nhanh. */
+const KHO = 'hoc-lap-trinh-v5';
+const TEP = ['./', 'index.html', 'css/giao-dien.css', 'js/chay-code.js', 'manifest.webmanifest', 'icon.svg', 'icon-192.png'];
+
+self.addEventListener('install', (e) => {
+  e.waitUntil(caches.open(KHO).then((c) => c.addAll(TEP)).then(() => self.skipWaiting()));
+});
+
+self.addEventListener('activate', (e) => {
+  e.waitUntil(caches.keys()
+    .then((ds) => Promise.all(ds.filter((k) => k.startsWith('hoc-lap-trinh-') && k !== KHO).map((k) => caches.delete(k))))
+    .then(() => self.clients.claim()));
+});
+
+self.addEventListener('fetch', (e) => {
+  const req = e.request;
+  if (req.method !== 'GET') return;
+  const url = new URL(req.url);
+  const cungTrang = url.origin === location.origin;
+  const luuLau = /fonts\.(googleapis|gstatic)\.com$/.test(url.hostname) ||
+    (url.hostname === 'cdn.jsdelivr.net' && url.pathname.startsWith('/pyodide/'));
+  if (cungTrang) {
+    // Mạng trước: luôn thấy bản mới nhất khi có mạng
+    e.respondWith(fetch(req).then((res) => {
+      if (res.ok) { const ban = res.clone(); caches.open(KHO).then((c) => c.put(req, ban)); }
+      return res;
+    }).catch(() => caches.match(req, { ignoreSearch: true }).then((r) => r || caches.match('index.html'))));
+  } else if (luuLau) {
+    // Bản lưu trước: phông chữ và Python không đổi, khỏi tải lại
+    e.respondWith(caches.match(req).then((r) => r || fetch(req).then((res) => {
+      if (res.ok || res.type === 'opaque') { const ban = res.clone(); caches.open(KHO).then((c) => c.put(req, ban)); }
+      return res;
+    })));
+  }
+});

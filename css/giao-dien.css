@@ -591,3 +591,97 @@ kbd{display:inline-block;min-width:24px;padding:1px 7px;border:1px solid var(--v
 details.goi-y-sua{margin:-6px 0 18px;padding:10px 14px;border:1px solid var(--vang-vien);background:var(--vang-nen);border-radius:12px}
 details.goi-y-sua summary{cursor:pointer;font-weight:600;min-height:32px;display:flex;align-items:center}
 details.goi-y-sua p{margin:8px 0 0}
+
+/* ===== Giai đoạn 5: tiến độ, thẻ ôn, kiểm tra chặng, ô sàn kéo thả ===== */
+/* Lối tắt trên trang chủ */
+.hero-them{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.hero-them a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 14px;border-radius:99px;
+  background:#ffffff14;border:1px solid #ffffff30;color:#fff;text-decoration:none;font-weight:600;font-size:15.5px}
+.hero-them a:hover{background:#ffffff24}
+a.vong-nho{text-decoration:none}
+
+/* Kiểm tra cuối chặng */
+.kiem-tra-chang{border:2px solid var(--vang-vien);background:var(--vang-nen);border-radius:var(--r);padding:14px;margin:16px 0}
+.kiem-tra-chang .quiz{margin:14px 0}
+.ktc-dau{margin:0;font-weight:600}
+.ktc-kq{margin-top:8px}
+.ktc-con{display:inline-block;padding:6px 12px;border-radius:99px;background:var(--mat);border:1px solid var(--vien);font-weight:600;font-size:15px}
+.ktc-diem{display:flex;gap:12px;align-items:center;padding:14px;border-radius:12px;background:var(--mat);border:1px solid var(--vien);margin-bottom:10px}
+.ktc-diem .ic{width:34px;height:34px;flex:none}
+.ktc-diem b{display:block;font-size:20px}
+.ktc-diem.dat .ic{color:#b07a00}
+.ktc-diem.dat{border-color:var(--la-vien);background:var(--la-nen)}
+.ktc-diem.chua{border-color:var(--do-vien);background:var(--do-nen)}
+
+/* Trang tiến độ */
+.td-so{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:6px}
+@media(min-width:640px){.td-so{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.td-o{background:var(--mat);border:1px solid var(--vien);border-radius:var(--r);padding:14px;display:grid;gap:2px;box-shadow:var(--bong)}
+.td-o .ic{width:30px;height:30px;padding:6px;border-radius:10px;background:var(--mau);color:#00463c;box-sizing:content-box}
+.td-o b{font:700 28px "Inter Tight",sans-serif;margin-top:6px}
+.td-o span{color:var(--chu-phu);font-size:15px;line-height:1.35}
+.td-chang{display:grid;gap:10px}
+.td-hang{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;align-items:center;background:var(--mat);border:1px solid var(--vien);border-radius:var(--r);padding:12px 14px}
+.td-hang .chang-so{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--mau);color:#00463c;font-weight:700}
+.td-hang small{color:var(--chu-phu);font-size:14px}
+.td-hang>a{grid-column:2;justify-self:start;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:4px 12px;border-radius:99px;
+  border:1px solid var(--vien);color:var(--xanh-chu);font-weight:600;font-size:15px;text-decoration:none}
+.td-hang>a.dat{background:var(--la-nen);border-color:var(--la-vien)}
+.td-hang>a.chua{background:var(--do-nen);border-color:var(--do-vien);color:var(--cam-chu)}
+.td-vach{height:10px;border-radius:99px;background:var(--mat-2);overflow:hidden;margin:6px 0 2px}
+.td-vach span{display:block;height:100%;background:var(--xanh-chu);border-radius:99px}
+.td-goi{color:var(--chu-phu)}
+.td-sai{list-style:none;padding:0;display:grid;gap:10px}
+.td-sai li{background:var(--mat);border:1px solid var(--vien);border-left:5px solid var(--cam-chu);border-radius:12px;padding:12px 14px;display:grid;gap:6px}
+.td-sai li a{font-weight:600;color:var(--xanh-chu)}
+.td-sai li.td-trong{border-left-color:var(--xanh-chu);display:flex;align-items:center;gap:10px}
+.td-xoa{margin-top:30px}
+.td-xoa summary{cursor:pointer;color:var(--chu-phu);min-height:44px;display:flex;align-items:center}
+
+/* Thẻ ôn từ */
+.tab-tra{display:flex;gap:6px;padding:5px;border-radius:14px;background:var(--mat-2);border:1px solid var(--vien);margin-bottom:14px}
+.tab-tra button{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;border:0;border-radius:10px;
+  background:transparent;color:var(--chu);font:600 16px Inter,sans-serif;cursor:pointer}
+.tab-tra button[aria-selected=true]{background:var(--mat);box-shadow:var(--bong);color:var(--xanh-chu)}
+.the-dau{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.the-loc{display:flex;flex-wrap:wrap;gap:6px}
+.the-loc button{min-height:40px;padding:4px 14px;border-radius:99px;border:1px solid var(--vien);background:var(--mat);color:var(--chu);font:600 15px Inter,sans-serif;cursor:pointer}
+.the-loc button[aria-pressed=true]{background:var(--xanh);border-color:var(--xanh);color:#fff}
+.the-dem{font-weight:700;color:var(--xanh-chu)}
+.vach-nho{height:8px;border-radius:99px;background:var(--mat-2);margin:10px 0 14px;overflow:hidden}
+.vach-nho span{display:block;height:100%;width:0;background:var(--xanh-chu);transition:width .3s}
+.the-lat{display:grid;width:100%;min-height:230px;padding:0;border:0;background:none;cursor:pointer;perspective:900px;color:var(--chu);font:inherit;text-align:center}
+.the-lat>span{grid-area:1/1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:22px;border-radius:20px;
+  border:1px solid var(--vien);box-shadow:var(--bong-2);backface-visibility:hidden;transition:transform .45s}
+.the-lat .mat-truoc{background:var(--mat)}
+.the-lat .mat-sau{background:var(--la-nen);border-color:var(--la-vien);transform:rotateY(180deg)}
+.the-lat.lat .mat-truoc{transform:rotateY(-180deg)}
+.the-lat.lat .mat-sau{transform:rotateY(0)}
+.the-lat small{color:var(--chu-phu);font-size:14px;font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+.the-lat b{font:700 clamp(28px,7vw,40px) "Inter Tight",sans-serif;line-height:1.15;word-break:break-word}
+.the-lat em{font-style:normal;color:var(--chu-phu);font-size:15px}
+.the-lat .mat-sau>span{font-size:19px;line-height:1.5;max-width:34ch}
+.the-link{text-align:center;margin:10px 0 0;min-height:24px}
+.the-link a{font-weight:600;color:var(--xanh-chu)}
+.the-nut{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.the-meo{color:var(--chu-phu);font-size:15px}
+@media(prefers-reduced-motion:reduce){.the-lat>span{transition:none}}
+
+/* Ô sàn kéo thả */
+.keo-san{margin:20px 0;padding:14px;border-radius:var(--r);background:var(--mat);border:1px solid var(--vien);box-shadow:var(--bong);display:grid;gap:12px}
+@media(min-width:700px){.keo-san{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center}}
+.keo-san svg{width:100%;max-width:380px;justify-self:center;touch-action:none}
+.ks-o{fill:var(--la-nen);stroke:var(--xanh-chu);stroke-width:2.5;transition:fill .2s}
+.ks-o.mot{fill:var(--vang-nen);stroke:#b07a00}
+.ks-mt{stroke:var(--chu);fill:none;stroke-linecap:round}
+.ks-c{fill:var(--chu);font:600 14px Inter,sans-serif}
+.ks-goc{fill:var(--xanh-chu);stroke:var(--mat);stroke-width:4;cursor:grab}
+.keo-san label{font-weight:600;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.keo-san label output{font:700 22px "Inter Tight",sans-serif;color:var(--xanh-chu)}
+.keo-san input[type=range]{width:100%;height:44px;accent-color:var(--xanh-chu)}
+.ks-kq{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin:4px 0 8px}
+.ks-kq b{font-size:18px}
+.ks-loai{padding:4px 12px;border-radius:99px;font-weight:700}
+.ks-loai.hai{background:var(--la-nen);border:1px solid var(--la-vien);color:var(--xanh-chu)}
+.ks-loai.mot{background:var(--vang-nen);border:1px solid var(--vang-vien);color:light-dark(#7a5300,#ffd38a)}
+.ks-ma{display:block;font-size:14px;padding:8px 10px;border-radius:8px;background:var(--code-nen);color:var(--code-chu);overflow-x:auto;white-space:nowrap}
