@@ -1,0 +1,953 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Học lập trình từ nền tảng</title>
+<meta name="claude:search" content="Trang tự học lập trình bằng tiếng Việt cho người học kỹ thuật xây dựng, đi từ máy tính và dòng lệnh tới hàm, vòng lặp, thuật toán, web, Git, bảo mật và AI. Mỗi bài có ô chạy code JavaScript hoặc Python ngay trên trình duyệt, ví dụ tính thép và moment dầm, bài tập và tóm tắt. Trang chủ là bản đồ lộ trình dạng tuyến tàu, có sổ tra nhanh thuật ngữ.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700&family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<!-- Tệp giao diện của trang (CSS) -->
+<link rel="stylesheet" href="css/giao-dien.css">
+</head>
+<body>
+
+<!-- ===== THANH TRÊN CÙNG ===== -->
+<header class="thanh">
+  <a class="ten" href="#lo-trinh">Học lập trình từ nền tảng</a>
+  <a href="#lo-trinh">Lộ trình</a>
+  <a href="#tra-nhanh">Tra nhanh</a>
+  <span class="tien-do" id="tien-do">Đã học 0/11 bài</span>
+</header>
+
+<main>
+
+<!-- ===== TRANG CHỦ: LỘ TRÌNH ===== -->
+<section class="bai" id="lo-trinh">
+  <div class="dau band">
+    <div class="rong luoi">
+      <div>
+        <h1>Học lập trình từ nền tảng</h1>
+        <p>Một lộ trình cho người học kỹ thuật xây dựng muốn hiểu code, không chỉ ra lệnh cho AI viết code. Mỗi bài đọc trong khoảng 30 phút, có ô chạy code ngay trên trang, ví dụ lấy từ dầm, thép và moment.</p>
+        <div class="so">
+          <div><b>11</b><span>bài học</span></div>
+          <div><b>4</b><span>chặng</span></div>
+          <div><b>3</b><span>bài đã viết xong</span></div>
+          <div><b id="so-da-hoc">0</b><span>bài bạn đã học</span></div>
+        </div>
+        <p>
+          <a class="nut chinh" href="#bai-1">Bắt đầu bài 1</a>
+          <a class="nut vien" href="#tra-nhanh">Tra nhanh thuật ngữ</a>
+        </p>
+      </div>
+      <!-- Bản đồ tuyến được vẽ bằng JavaScript từ danh sách BAI trong js/chay-code.js -->
+      <ol class="tuyen" id="tuyen" aria-label="Lộ trình 11 bài"></ol>
+    </div>
+  </div>
+
+  <div class="band">
+    <div class="rong">
+      <h2 style="margin-top:0">Cách học trên trang này</h2>
+      <ol class="buoc">
+        <li><b>Đọc phần giải thích.</b> Mỗi khái niệm có một ví dụ gần với ngành xây dựng.</li>
+        <li><b>Bấm Chạy ở ô code, rồi sửa thử một con số.</b> Sửa và chạy lại là cách nhớ nhanh nhất. Làm hỏng cũng không sao: bấm Khôi phục là về như cũ.</li>
+        <li><b>Làm bài tập ở cuối bài</b> trước khi mở lời giải, rồi bấm “Đánh dấu đã học”. Trang ghi nhớ trên trình duyệt của máy bạn.</li>
+      </ol>
+      <div class="ba-cot" style="margin-top:28px">
+        <div class="the">
+          <h3>Mỗi bài có gì</h3>
+          <p>Mục tiêu, giải thích từng bước, ô code chạy thử, phần lỗi hay gặp, bài tập có lời giải và phần tóm tắt để ôn lại.</p>
+        </div>
+        <div class="the">
+          <h3>Nhịp học gợi ý</h3>
+          <p>Mỗi bài 1 đến 2 buổi, mỗi buổi khoảng 45 phút. Học 3 buổi một tuần thì khoảng 6 đến 8 tuần xong cả lộ trình.</p>
+        </div>
+        <div class="the">
+          <h3>Trang này cũng là bài tập</h3>
+          <p>Trang được viết bằng HTML, CSS và JavaScript đơn giản. Tới bài 6, 8 và 9 bạn sẽ mở chính mã nguồn của nó ra đọc, sửa và đưa lên mạng.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TRA NHANH ===== -->
+<section class="bai" id="tra-nhanh">
+  <div class="bai-dau band">
+    <div class="hep">
+      <p class="chang-ten">Sổ tay</p>
+      <h1>Tra nhanh thuật ngữ</h1>
+      <p>Gõ một từ để lọc. Mỗi thuật ngữ ghi bài nào giải thích kỹ hơn.</p>
+    </div>
+  </div>
+  <div class="band">
+    <div class="rong">
+      <label for="o-tim" style="font-weight:600">Tìm thuật ngữ</label>
+      <input class="tim" id="o-tim" type="search" placeholder="Ví dụ: hàm, HTTPS, nhánh" autocomplete="off">
+      <div class="tu-dien" id="tu-dien" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== BÀI 1 ===== -->
+<section class="bai" id="bai-1">
+  <div class="bai-dau band">
+    <div class="hep">
+      <p class="chang-ten">Chặng 1 · Làm quen · Bài 1</p>
+      <h1>Máy tính, tệp và dòng lệnh</h1>
+      <p>Trước khi viết code, cần biết code nằm ở đâu và máy chạy nó thế nào. Cuối bài, bạn sẽ tự chạy được một dòng code trên trang này, trong trình duyệt và trên máy tính của mình.</p>
+    </div>
+  </div>
+  <div class="band" style="padding-top:12px">
+    <div class="hep">
+      <nav class="muc scroll" aria-label="Các mục trong bài 1">
+        <a href="#bai-1" data-den="b1-may">Máy tính làm gì</a>
+        <a href="#bai-1" data-den="b1-tep">Tệp và đường dẫn</a>
+        <a href="#bai-1" data-den="b1-lenh">Dòng lệnh</a>
+        <a href="#bai-1" data-den="b1-chay">Chạy dòng code đầu tiên</a>
+        <a href="#bai-1" data-den="b1-may-ban">Chạy trên máy bạn</a>
+        <a href="#bai-1" data-den="b1-tap">Bài tập</a>
+      </nav>
+
+      <div class="muc-tieu">
+        <b>Học xong bài này, bạn sẽ:</b>
+        <ul>
+          <li>Hiểu máy tính nhận lệnh, xử lý và trả kết quả ra sao.</li>
+          <li>Biết tệp, thư mục, đuôi tệp và đường dẫn.</li>
+          <li>Mở được cửa sổ dòng lệnh và gõ vài lệnh cơ bản.</li>
+          <li>Copy một dòng code có sẵn và chạy nó theo 3 cách.</li>
+        </ul>
+      </div>
+
+      <h2 id="b1-may">Máy tính làm gì</h2>
+      <p>Mọi chương trình đều làm ba việc: <b>nhận đầu vào</b>, <b>xử lý</b>, <b>trả kết quả</b>. Phần mềm tính dầm nhận tải trọng và kích thước, tính nội lực, rồi in ra diện tích thép. Code chính là bản hướng dẫn từng bước cho phần “xử lý”.</p>
+      <p>Có thể hình dung máy tính như một công trường:</p>
+      <ul>
+        <li><b>Ổ cứng</b> là kho vật tư: cất tệp lâu dài, tắt máy vẫn còn.</li>
+        <li><b>RAM</b> là mặt bằng thi công: chương trình đang chạy được bày ra đây, tắt máy là mất.</li>
+        <li><b>CPU</b> là người thợ: làm từng thao tác rất nhanh, nhưng chỉ làm đúng những gì được hướng dẫn.</li>
+      </ul>
+      <p>Máy không “hiểu ý” bạn. Nó chỉ làm đúng từng chữ trong code. Vì vậy một dấu ngoặc thiếu cũng làm chương trình dừng, giống bản vẽ thiếu một kích thước thì thợ không thi công được.</p>
+
+      <h2 id="b1-tep">Tệp, thư mục và đường dẫn</h2>
+      <p><b>Tệp</b> (file) là một gói dữ liệu có tên. <b>Thư mục</b> (folder) là cái hộp chứa tệp và chứa cả thư mục khác. Phần sau dấu chấm cuối tên gọi là <b>đuôi tệp</b>, cho máy biết đây là loại gì:</p>
+      <div class="scroll">
+        <table class="stack">
+          <thead><tr><th>Đuôi tệp</th><th>Là gì</th><th>Mở bằng</th></tr></thead>
+          <tbody>
+            <tr><td><code>.dwg</code></td><td>Bản vẽ AutoCAD</td><td>AutoCAD</td></tr>
+            <tr><td><code>.html</code></td><td>Trang web</td><td>Trình duyệt, hoặc trình soạn code để sửa</td></tr>
+            <tr><td><code>.js</code></td><td>Code JavaScript</td><td>Trình soạn code, chạy bằng Node.js</td></tr>
+            <tr><td><code>.py</code></td><td>Code Python</td><td>Trình soạn code, chạy bằng Python</td></tr>
+            <tr><td><code>.txt</code></td><td>Văn bản thuần</td><td>Notepad hay bất kỳ trình soạn nào</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Tệp code chỉ là <b>văn bản thuần</b>, không có định dạng như Word. Vì thế phải viết code bằng trình soạn code (nên dùng <b>Visual Studio Code</b>, miễn phí), không viết bằng Word: Word tự đổi dấu nháy " thành “ ” và code sẽ lỗi.</p>
+      <p><b>Đường dẫn</b> là địa chỉ của tệp, đi từ ngoài vào trong qua từng thư mục:</p>
+      <ul>
+        <li>Windows: <code>C:\Users\Bao\hoc-lap-trinh\chao.js</code> (dùng dấu <code>\</code>)</li>
+        <li>Mac, Linux và địa chỉ web: <code>/Users/bao/hoc-lap-trinh/chao.js</code> (dùng dấu <code>/</code>)</li>
+      </ul>
+      <p>Đường dẫn đầy đủ như trên gọi là <b>tuyệt đối</b>. Đường dẫn <b>tương đối</b> tính từ chỗ bạn đang đứng, ví dụ <code>css/giao-dien.css</code> nghĩa là “vào thư mục css cạnh đây, lấy tệp giao-dien.css”. Trang web này nạp giao diện đúng bằng đường dẫn tương đối đó.</p>
+      <div class="ghi-chu">
+        <p><b>Mẹo đặt tên tệp:</b> chữ thường, không dấu, không dấu cách, nối bằng dấu gạch ngang. Ví dụ <code>tinh-dam.js</code> thay vì <code>Tính Dầm (mới).js</code>. Tên có dấu cách và dấu tiếng Việt hay gây lỗi khi gõ lệnh và khi đưa lên web.</p>
+      </div>
+
+      <h2 id="b1-lenh">Dòng lệnh: điều khiển máy bằng chữ</h2>
+      <p>Thay vì bấm chuột, bạn gõ lệnh vào một cửa sổ chữ, gọi là <b>dòng lệnh</b> hay <b>terminal</b>. Lập trình viên dùng nó vì nhanh và vì nhiều công cụ (Node.js, Python, Git) chỉ có giao diện này.</p>
+      <h3>Mở cửa sổ dòng lệnh</h3>
+      <ul>
+        <li><b>Windows:</b> bấm phím Windows, gõ <code>PowerShell</code>, Enter. Mẹo hay: mở thư mục trong File Explorer, bấm vào thanh địa chỉ, gõ <code>powershell</code> rồi Enter, cửa sổ mở sẵn ngay tại thư mục đó.</li>
+        <li><b>Mac:</b> bấm Cmd + Space, gõ <code>Terminal</code>, Enter.</li>
+      </ul>
+      <h3>Vài lệnh cơ bản</h3>
+      <div class="scroll">
+        <table class="stack">
+          <thead><tr><th>Việc</th><th>Lệnh</th><th>Giải thích</th></tr></thead>
+          <tbody>
+            <tr><td>Đang đứng ở đâu</td><td><code>pwd</code></td><td>In đường dẫn thư mục hiện tại</td></tr>
+            <tr><td>Xem có gì</td><td><code>ls</code></td><td>Liệt kê tệp và thư mục (cmd cũ trên Windows dùng <code>dir</code>)</td></tr>
+            <tr><td>Tạo thư mục</td><td><code>mkdir hoc-lap-trinh</code></td><td>Tạo thư mục tên hoc-lap-trinh</td></tr>
+            <tr><td>Đi vào thư mục</td><td><code>cd hoc-lap-trinh</code></td><td>cd là change directory, đổi thư mục</td></tr>
+            <tr><td>Lùi ra một cấp</td><td><code>cd ..</code></td><td>Hai dấu chấm là “thư mục cha”</td></tr>
+            <tr><td>Xem nội dung tệp</td><td><code>cat chao.js</code></td><td>In nội dung tệp ra màn hình</td></tr>
+            <tr><td>Xóa màn hình</td><td><code>clear</code></td><td>Cho gọn, không xóa tệp nào</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Các lệnh trên chạy được trong PowerShell của Windows và Terminal của Mac. Thử gõ lần lượt:</p>
+<div class="lenh"><pre>mkdir hoc-lap-trinh
+cd hoc-lap-trinh
+pwd</pre><button type="button">Chép</button></div>
+      <div class="loi-hay">
+        <p><strong>Cẩn thận với lệnh xóa.</strong> Lệnh <code>rm</code> (hay <code>del</code>) xóa thẳng, không vào Thùng rác. Đừng chạy lệnh xóa bạn chép từ đâu đó khi chưa hiểu nó xóa gì.</p>
+      </div>
+
+      <h2 id="b1-chay">Chạy dòng code đầu tiên ngay trên trang này</h2>
+      <p>Ô dưới đây là code <b>JavaScript</b>. Bấm <b>Chạy</b>, kết quả hiện ở phần dưới ô. Bạn sửa chữ trong ô được: đổi tên, đổi con số rồi bấm Chạy lại. Trên máy tính có thể bấm Ctrl + Enter thay cho nút Chạy.</p>
+<div class="o-code" data-ngon-ngu="js"><div class="dau-o"><span>JavaScript · sửa được</span><button class="chay" type="button">Chạy</button><button class="lai" type="button">Khôi phục</button><button class="chep" type="button">Chép</button></div><textarea aria-label="Ô code JavaScript">// Dòng bắt đầu bằng // là ghi chú, máy bỏ qua.
+console.log("Xin chào, mình đang học lập trình");
+console.log(2 + 3);
+console.log("Diện tích sàn 6 m x 8 m =", 6 * 8, "m²");</textarea><div class="ket-qua" role="log" aria-live="polite"></div></div>
+      <ul class="giai-thich">
+        <li><code>console.log(...)</code> nghĩa là “in ra màn hình thứ trong ngoặc”. Đây là lệnh bạn sẽ dùng nhiều nhất để xem code đang làm gì.</li>
+        <li>Chữ đặt trong dấu nháy <code>"..."</code> được in nguyên văn. Phép tính không có nháy thì máy tính ra kết quả rồi mới in.</li>
+        <li>Dấu phẩy ngăn cách nhiều thứ cần in trên cùng một dòng.</li>
+      </ul>
+      <p>Giờ thử làm hỏng có chủ đích: xóa dấu ngoặc đóng <code>)</code> ở cuối dòng 2 rồi bấm Chạy. Bạn sẽ thấy thông báo lỗi kèm số dòng và lời gợi ý. Đọc lỗi là kỹ năng quan trọng không kém viết code.</p>
+
+      <h3>Cách thứ hai: trong trình duyệt trên máy tính</h3>
+      <p>Mọi trình duyệt đều có sẵn chỗ chạy JavaScript gọi là <b>Console</b>:</p>
+      <ol>
+        <li>Trên Chrome hoặc Edge, bấm <b>F12</b> (Mac: Cmd + Option + J), chọn thẻ <b>Console</b>.</li>
+        <li>Gõ <code>2 + 3</code> rồi Enter. Máy trả <code>5</code>.</li>
+        <li>Lần đầu dán code vào, Chrome sẽ cảnh báo và yêu cầu gõ <code>allow pasting</code>. Cảnh báo đó có lý do: kẻ xấu hay lừa người dùng dán code lạ để lấy tài khoản. Chỉ dán code bạn hiểu.</li>
+      </ol>
+
+      <h2 id="b1-may-ban">Cách thứ ba: chạy tệp code trên máy bạn</h2>
+      <p>Đây là cách làm thật: viết code vào một tệp, rồi dùng dòng lệnh để chạy tệp đó.</p>
+      <ol>
+        <li>Cài <b>Node.js</b> bản LTS từ trang nodejs.org (bấm Next đến hết). Node.js là chương trình giúp chạy JavaScript ngoài trình duyệt.</li>
+        <li>Mở lại PowerShell (phải mở lại thì máy mới nhận Node vừa cài), gõ lệnh kiểm tra. Nếu in ra số phiên bản như <code>v22.x.x</code> là đã cài xong.</li>
+      </ol>
+<div class="lenh"><pre>node -v</pre><button type="button">Chép</button></div>
+      <ol start="3">
+        <li>Mở VS Code, chọn File, Open Folder, chọn thư mục <code>hoc-lap-trinh</code>. Tạo tệp mới tên <code>chao.js</code>, dán dòng code bên dưới vào và lưu (Ctrl + S).</li>
+      </ol>
+<div class="lenh"><pre>console.log("Xin chào từ máy của mình");</pre><button type="button">Chép</button></div>
+      <ol start="4">
+        <li>Trong PowerShell, đứng ở thư mục hoc-lap-trinh, chạy tệp:</li>
+      </ol>
+<div class="lenh"><pre>node chao.js</pre><button type="button">Chép</button></div>
+      <p>Màn hình in ra <code>Xin chào từ máy của mình</code>. Bạn vừa đi đủ vòng: viết code vào tệp, lưu, dùng dòng lệnh để máy chạy tệp đó.</p>
+      <div class="loi-hay">
+        <p><strong>Lỗi hay gặp:</strong></p>
+        <ul>
+          <li><code>node is not recognized</code> hay <code>command not found</code>: chưa cài Node, hoặc cài rồi nhưng chưa mở lại cửa sổ dòng lệnh.</li>
+          <li><code>Cannot find module ... chao.js</code>: bạn đang đứng sai thư mục. Gõ <code>pwd</code> và <code>ls</code> để xem mình đang ở đâu, có tệp chao.js không.</li>
+          <li>Tệp tên <code>chao.js.txt</code>: Windows ẩn đuôi tệp. Trong File Explorer, bật View, Show, File name extensions để thấy đuôi thật.</li>
+        </ul>
+      </div>
+      <div class="ghi-chu">
+        <p><b>Còn Python?</b> Cách làm y hệt: cài Python từ python.org (trên Windows nhớ tích ô <b>Add python.exe to PATH</b>), kiểm tra bằng <code>python --version</code> (Mac: <code>python3 --version</code>), chạy tệp bằng <code>python chao.py</code>. Bài 2 có ô chạy Python ngay trên trang để so sánh.</p>
+      </div>
+
+      <h2 id="b1-tap">Bài tập</h2>
+      <div class="bai-tap">
+        <h3>Bài 1.1: In thông tin một dầm</h3>
+        <p>Sửa ô dưới để in ra tên của bạn, rồi tính thể tích bê tông của dầm 220 x 500 mm, dài 6 m (đổi ra mét trước khi nhân). Kết quả đúng là 0.66 m³.</p>
+<div class="o-code" data-ngon-ngu="js"><div class="dau-o"><span>JavaScript · sửa được</span><button class="chay" type="button">Chạy</button><button class="lai" type="button">Khôi phục</button><button class="chep" type="button">Chép</button></div><textarea aria-label="Ô code JavaScript">console.log("Tên mình là ...");
+console.log("Thể tích bê tông dầm =", 0, "m³");</textarea><div class="ket-qua" role="log" aria-live="polite"></div></div>
+        <details>
+          <summary>Xem lời giải</summary>
+<div class="lenh"><pre>console.log("Tên mình là Bảo");
+console.log("Thể tích bê tông dầm =", 0.22 * 0.5 * 6, "m³");</pre><button type="button">Chép</button></div>
+          <p>Máy có thể in <code>0.66</code> hoặc một số rất sát như <code>0.6600000000000001</code>. Bài 2 giải thích vì sao.</p>
+        </details>
+      </div>
+      <div class="bai-tap">
+        <h3>Bài 1.2: Làm trên máy tính</h3>
+        <p>Trong thư mục <code>hoc-lap-trinh</code>, tạo tệp <code>dam.js</code> chứa đúng code của bài 1.1, rồi chạy bằng <code>node dam.js</code>. Chụp lại màn hình kết quả để tự kiểm tra.</p>
+      </div>
+
+      <div class="tom-tat">
+        <h2>Tóm tắt bài 1</h2>
+        <ul>
+          <li>Chương trình = nhận đầu vào, xử lý, trả kết quả. Máy làm đúng từng chữ, không đoán ý.</li>
+          <li>Code là văn bản thuần trong tệp có đuôi .js, .py. Viết bằng VS Code, không viết bằng Word.</li>
+          <li>Đường dẫn là địa chỉ tệp; tương đối thì tính từ chỗ đang đứng.</li>
+          <li>Dòng lệnh: <code>pwd</code>, <code>ls</code>, <code>cd</code>, <code>mkdir</code>. Chạy tệp JavaScript bằng <code>node ten-tep.js</code>.</li>
+          <li><code>console.log(...)</code> để in ra màn hình. Đọc kỹ thông báo lỗi: nó cho biết dòng nào sai.</li>
+        </ul>
+      </div>
+      <div class="danh-dau"><button class="nut" type="button" aria-pressed="false">Đánh dấu đã học</button></div>
+      <nav class="dieu-huong" aria-label="Chuyển bài"></nav>
+    </div>
+  </div>
+</section>
+
+<!-- ===== BÀI 2 ===== -->
+<section class="bai" id="bai-2">
+  <div class="bai-dau band">
+    <div class="hep">
+      <p class="chang-ten">Chặng 1 · Làm quen · Bài 2</p>
+      <h1>Biến, phép tính và hàm</h1>
+      <p>Đây là bài quan trọng nhất của chặng 1. Hàm chính là “công thức có tên” mà bạn vẫn dùng trong thuyết minh, chỉ khác là viết cho máy đọc. Hiểu hàm là đọc được phần lớn code tính toán.</p>
+    </div>
+  </div>
+  <div class="band" style="padding-top:12px">
+    <div class="hep">
+      <nav class="muc scroll" aria-label="Các mục trong bài 2">
+        <a href="#bai-2" data-den="b2-bien">Biến</a>
+        <a href="#bai-2" data-den="b2-kieu">Kiểu dữ liệu</a>
+        <a href="#bai-2" data-den="b2-tinh">Phép tính</a>
+        <a href="#bai-2" data-den="b2-ham">Hàm</a>
+        <a href="#bai-2" data-den="b2-o-dau">Hàm nằm ở đâu</a>
+        <a href="#bai-2" data-den="b2-vi-sao">Vì sao viết như vậy</a>
+        <a href="#bai-2" data-den="b2-py">So với Python</a>
+        <a href="#bai-2" data-den="b2-tap">Bài tập</a>
+      </nav>
+
+      <div class="muc-tieu">
+        <b>Học xong bài này, bạn sẽ:</b>
+        <ul>
+          <li>Tạo biến bằng <code>const</code>, <code>let</code> và biết khi nào dùng cái nào.</li>
+          <li>Viết phép tính đúng thứ tự, hiểu vì sao <code>0.1 + 0.2</code> không ra đúng 0.3.</li>
+          <li>Tự viết hàm tính diện tích thép, đọc được từng dòng của một hàm.</li>
+          <li>Biết hàm nằm ở đâu trong một dự án và vì sao người ta tách code thành hàm.</li>
+        </ul>
+      </div>
+
+      <h2 id="b2-bien">Biến: cái hộp có dán nhãn</h2>
+      <p>Biến là chỗ cất một giá trị, có đặt tên để gọi lại. Giống như trong thuyết minh bạn viết “b = 220 mm” rồi về sau chỉ cần ghi b.</p>
+<div class="o-code" data-ngon-ngu="js"><div class="dau-o"><span>JavaScript · sửa được</span><button class="chay" type="button">Chạy</button><button class="lai" type="button">Khôi phục</button><button class="chep" type="button">Chép</button></div><textarea aria-label="Ô code JavaScript">const b = 220;      // bề rộng dầm, mm
+const h = 500;      // chiều cao dầm, mm
+let ten = "Dầm D1";
+
+console.log(ten, "tiết diện", b, "x", h, "mm");
+console.log("Diện tích tiết diện:", b * h, "mm²");
+
+ten = "Dầm D2";     // let cho phép đổi giá trị
+console.log("Đã đổi tên thành", ten);</textarea><div class="ket-qua" role="log" aria-live="polite"></div></div>
+      <ul class="giai-thich">
+        <li><code>const</code> (constant, hằng): gán một lần, không đổi được nữa. Dùng cho hầu hết số liệu đầu vào.</li>
+        <li><code>let</code>: giá trị đổi được về sau, ví dụ biến đếm trong vòng lặp.</li>
+        <li>Dấu <code>=</code> trong code nghĩa là <b>gán</b> (cất giá trị bên phải vào hộp bên trái), không phải “bằng nhau” như trong toán.</li>
+        <li>Dấu <code>;</code> kết thúc một câu lệnh, giống dấu chấm cuối câu.</li>
+      </ul>
+      <p>Thử thêm dòng <code>b = 300;</code> vào cuối ô rồi bấm Chạy. Máy báo lỗi vì b khai báo bằng <code>const</code>. Lỗi này có ích: nó chặn việc vô tình sửa số liệu đầu vào giữa chừng.</p>
+
+      <h2 id="b2-kieu">Kiểu dữ liệu</h2>
+      <p>Mỗi giá trị có một kiểu. Máy xử lý mỗi kiểu một cách khác nhau:</p>
+      <div class="scroll">
+        <table class="stack">
+          <thead><tr><th>Kiểu</th><th>Ví dụ</th><th>Dùng cho</th></tr></thead>
+          <tbody>
+            <tr><td>Số (number)</td><td><code>220</code>, <code>1.5</code>, <code>-3</code></td><td>Kích thước, tải trọng, kết quả tính</td></tr>
+            <tr><td>Chuỗi (string)</td><td><code>"Dầm D1"</code></td><td>Tên, ghi chú, chữ in ra</td></tr>
+            <tr><td>Đúng/sai (boolean)</td><td><code>true</code>, <code>false</code></td><td>Kết quả kiểm tra: đạt hay không đạt</td></tr>
+            <tr><td>Mảng (array)</td><td><code>[12, 14, 16]</code></td><td>Danh sách, học ở bài 3</td></tr>
+            <tr><td>Chưa có giá trị</td><td><code>undefined</code></td><td>Biến chưa được gán gì</td></tr>
+          </tbody>
+        </table>
+      </div>
+<div class="o-code" data-ngon-ngu="js"><div class="dau-o"><span>JavaScript · sửa được</span><button class="chay" type="button">Chạy</button><button class="lai" type="button">Khôi phục</button><button class="chep" type="button">Chép</button></div><textarea aria-label="Ô code JavaScript">console.log(typeof 220);
+console.log(typeof "Dầm D1");
+console.log(typeof (500 &gt; 220));
+
+// Bẫy hay gặp: số đặt trong dấu nháy là chuỗi, không phải số
+console.log("220" + 30);   // nối chữ: 22030
+console.log(220 + 30);     // cộng số: 250
+console.log(Number("220") + 30);  // đổi chuỗi ra số rồi cộng: 250</textarea><div class="ket-qua" role="log" aria-live="polite"></div></div>
+      <p>Bẫy <code>"220" + 30</code> rất hay gặp khi lấy số từ ô nhập trên trang web: mọi thứ người dùng gõ vào đều là chuỗi. Phải đổi bằng <code>Number(...)</code> trước khi tính.</p>
+
+      <h2 id="b2-tinh">Phép tính</h2>
+<div class="o-code" data-ngon-ngu="js"><div class="dau-o"><span>JavaScript · sửa được</span><button class="chay" type="button">Chạy</button><button class="lai" type="button">Khôi phục</button><button class="chep" type="button">Chép</button></div><textarea aria-label="Ô code JavaScript">console.log(7 / 2);        // chia: 3.5
+console.log(7 % 2);        // chia lấy dư: 1
+console.log(2 ** 3);       // lũy thừa: 8
+console.log(2 + 3 * 4);    // nhân chia trước, cộng trừ sau: 14
+console.log((2 + 3) * 4);  // ngoặc trước: 20
+
+console.log(Math.PI);          // số pi có sẵn
+console.log(Math.sqrt(16));    // căn bậc hai
+console.log(Math.round(2.6));  // làm tròn: 3
+console.log(Math.ceil(2.1));   // làm tròn lên: 3 (hay dùng khi chọn số thanh)
+console.log(Math.max(18, 25)); // số lớn nhất
+
+console.log(0.1 + 0.2);        // không ra đúng 0.3!
+console.log((0.1 + 0.2).toFixed(2));  // hiển thị 2 chữ số thập phân</textarea><div class="ket-qua" role="log" aria-live="polite"></div></div>
+      <p><b>Vì sao 0.1 + 0.2 ra 0.30000000000000004?</b> Máy lưu số ở hệ nhị phân (chỉ có 0 và 1). Số 0.1 trong hệ nhị phân là số lặp vô hạn, giống 1/3 = 0.333... trong hệ thập phân, nên máy phải làm tròn và sai một chút xíu ở chữ số thứ 17. Python, Excel, C đều như vậy. Hệ quả cho tính kết cấu:</p>
+      <ul>
+        <li>Chỉ làm tròn <b>khi hiển thị</b> (<code>toFixed</code>), không làm tròn giữa chừng khi còn tính tiếp.</li>
+        <li>Khi so sánh hai số thực, đừng hỏi “có bằng đúng nhau không” mà hỏi “có sát nhau không”, ví dụ <code>Math.abs(a - b) &lt; 1e-9</code>.</li>
+      </ul>
+
+      <h2 id="b2-ham">Hàm: công thức có tên</h2>
+      <p>Diện tích một thanh thép tròn là <b>A = π·d²/4</b>. Viết thành hàm:</p>
+<div class="o-code" data-ngon-ngu="js"><div class="dau-o"><span>JavaScript · sửa được</span><button class="chay" type="button">Chạy</button><button class="lai" type="button">Khôi phục</button><button class="chep" type="button">Chép</button></div><textarea aria-label="Ô code JavaScript">function dienTichThanh(d) {
+  const A = Math.PI * d ** 2 / 4;
+  return A;
+}
+
+const A16 = dienTichThanh(16);
+console.log("1 thanh Ø16:", A16.toFixed(2), "mm²");
+console.log("4 thanh Ø16:", (4 * A16).toFixed(2), "mm²");</textarea><div class="ket-qua" role="log" aria-live="polite"></div></div>
+      <p>Đọc từng dòng:</p>
+      <ul class="giai-thich">
+        <li><b>Dòng 1</b> <code>function dienTichThanh(d) {</code>: khai báo một hàm tên <code>dienTichThanh</code>, nhận một đầu vào tên <code>d</code> (gọi là <b>tham số</b>). Dấu <code>{</code> mở phần thân hàm.</li>
+        <li><b>Dòng 2</b>: tính theo công thức, cất vào biến <code>A</code>. Biến này chỉ sống bên trong hàm; ra ngoài hàm là không còn.</li>
+        <li><b>Dòng 3</b> <code>return A;</code>: trả kết quả ra ngoài cho chỗ đã gọi hàm. Hàm dừng ngay tại return.</li>
+        <li><b>Dòng 4</b> <code>}</code>: đóng thân hàm. Tới đây máy mới chỉ <b>ghi nhớ</b> công thức, chưa tính gì cả.</li>
+        <li><b>Dòng 6</b> <code>dienTichThanh(16)</code>: <b>gọi</b> hàm với d = 16. Máy chạy dòng 2, 3 với d = 16, trả về 201.06..., cất vào <code>A16</code>.</li>
+        <li><b>Dòng 7, 8</b>: in kết quả, <code>toFixed(2)</code> chỉ làm đẹp lúc in.</li>
+      </ul>
+      <div class="ghi-chu">
+        <p><b>Ghi nhớ:</b> định nghĩa hàm giống như soạn sẵn một mục công thức trong thuyết minh. Gọi hàm giống như thay số vào công thức đó. Soạn một lần, thay số bao nhiêu lần cũng được.</p>
+      </div>
+      <h3>Hàm gọi hàm</h3>
+      <p>Một hàm có thể dùng kết quả của hàm khác. Đây là cách phần mềm lớn được xây: từ những viên gạch nhỏ, mỗi viên làm một việc.</p>
+<div class="o-code" data-ngon-ngu="js"><div class="dau-o"><span>JavaScript · sửa được</span><button class="chay" type="button">Chạy</button><button class="lai" type="button">Khôi phục</button><button class="chep" type="button">Chép</button></div><textarea aria-label="Ô code JavaScript">// Diện tích 1 thanh, mm²
+function dienTichThanh(d) {
+  return Math.PI * d ** 2 / 4;
+}
+
+// Tổng diện tích n thanh cùng đường kính, mm²
+function tongAs(n, d) {
+  return n * dienTichThanh(d);
+}
+
+// Khối lượng thép trên 1 m dài, kg/m (thép nặng 7850 kg/m³)
+// mm² nhân 1e-6 ra m², nhân 7850 kg/m³ và 1 m ra kg
+function kgMoiMet(d) {
+  return dienTichThanh(d) * 1e-6 * 7850;
+}
+
+console.log("3Ø18 =", tongAs(3, 18).toFixed(1), "mm²");
+console.log("Ø16 nặng", kgMoiMet(16).toFixed(3), "kg/m");</textarea><div class="ket-qua" role="log" aria-live="polite"></div></div>
+      <p>Kết quả 1.578 kg/m khớp với bảng tra thép Ø16 bạn hay dùng. Kiểm tra kết quả bằng một con số đã biết là thói quen tốt nhất khi viết code tính toán.</p>
+
+      <h2 id="b2-o-dau">Hàm nằm ở đâu?</h2>
+      <p>Khi mở code của một phần mềm, bạn sẽ gặp hàm ở ba nơi:</p>
+      <ol>
+        <li><b>Hàm có sẵn của ngôn ngữ.</b> <code>console.log</code>, <code>Math.sqrt</code>, <code>Math.ceil</code> nằm sẵn trong trình duyệt và Node.js, gọi là dùng ngay, không cần viết.</li>
+        <li><b>Hàm bạn tự viết trong cùng tệp</b>, như <code>dienTichThanh</code> ở trên. Nên đặt hàm ở phía trên, chỗ dùng ở phía dưới cho dễ đọc.</li>
+        <li><b>Hàm ở tệp khác hoặc thư viện người khác viết.</b> Muốn dùng phải “nạp” vào trước. Trang web này là ví dụ: các hàm chạy code, vẽ lộ trình nằm trong tệp <code>js/chay-code.js</code>, còn tệp trang <code>index.html</code> nạp nó bằng dòng <code>&lt;script src="js/chay-code.js"&gt;</code>. Trong Python thì viết <code>import math</code> để dùng các hàm toán.</li>
+      </ol>
+      <p>Trong một dự án thật, người ta xếp các hàm cùng nhóm vào cùng tệp, như ngăn kéo: tệp tính nội lực, tệp chọn thép, tệp vẽ bản vẽ. Muốn tìm một hàm, dùng tìm kiếm của VS Code (Ctrl + Shift + F) và gõ tên hàm.</p>
+
+      <h2 id="b2-vi-sao">Vì sao code được viết như vậy?</h2>
+      <ul>
+        <li><b>Tên hàm nói lên việc nó làm.</b> <code>dienTichThanh(d)</code> đọc là hiểu; <code>f(x)</code> thì phải đoán. JavaScript quen viết kiểu <code>camelCase</code> (chữ đầu mỗi từ sau viết hoa), Python quen <code>snake_case</code> (nối bằng gạch dưới).</li>
+        <li><b>Mỗi hàm làm một việc.</b> Hàm diện tích chỉ tính diện tích, không in, không vẽ. Nhờ vậy hàm khác dùng lại được.</li>
+        <li><b>Trả kết quả bằng return thay vì in ra.</b> In ra thì chỉ người xem được; return thì cả hàm khác cũng dùng tiếp được.</li>
+        <li><b>Ghi đơn vị trong ghi chú.</b> Code không biết mm hay m. Sai đơn vị là lỗi phổ biến nhất trong code tính kết cấu, và máy không báo lỗi cho bạn.</li>
+      </ul>
+
+      <h2 id="b2-py">Cùng hàm đó viết bằng Python</h2>
+      <p>Ý tưởng giống hệt, chỉ khác “ngữ pháp”. Python dùng thụt đầu dòng thay cho dấu ngoặc nhọn, và phải nạp thư viện <code>math</code> trước khi dùng số pi. Lần đầu bấm Chạy, trang cần tải Python về trình duyệt nên chờ một lúc.</p>
+<div class="o-code" data-ngon-ngu="python"><div class="dau-o"><span>Python · sửa được</span><button class="chay" type="button">Chạy</button><button class="lai" type="button">Khôi phục</button><button class="chep" type="button">Chép</button></div><textarea aria-label="Ô code Python">import math
+
+def dien_tich_thanh(d):
+    return math.pi * d ** 2 / 4
+
+def tong_as(n, d):
+    return n * dien_tich_thanh(d)
+
+print("3Ø18 =", round(tong_as(3, 18), 1), "mm²")</textarea><div class="ket-qua" role="log" aria-live="polite"></div></div>
+      <div class="loi-hay">
+        <p><strong>Lỗi hay gặp:</strong></p>
+        <ul>
+          <li>Gọi hàm mà quên dấu ngoặc: <code>dienTichThanh</code> là bản thân công thức, <code>dienTichThanh(16)</code> mới là kết quả.</li>
+          <li>Quên <code>return</code>: hàm vẫn chạy nhưng trả về <code>undefined</code>.</li>
+          <li>Gõ sai chữ hoa, chữ thường: <code>dientichthanh</code> và <code>dienTichThanh</code> là hai tên khác nhau.</li>
+          <li>Trộn đơn vị: d tính bằng cm nhưng ghi chú là mm.</li>
+        </ul>
+      </div>
+
+      <h2 id="b2-tap">Bài tập</h2>
+      <div class="bai-tap">
+        <h3>Bài 2.1: Moment dầm đơn giản</h3>
+        <p>Viết hàm <code>momentDamDon(q, L)</code> tính moment lớn nhất của dầm đơn giản chịu tải phân bố đều, M = q·L²/8 (q tính bằng kN/m, L bằng m, M ra kN·m). Với q = 25, L = 6 phải ra 112.5.</p>
+<div class="o-code" data-ngon-ngu="js"><div class="dau-o"><span>JavaScript · sửa được</span><button class="chay" type="button">Chạy</button><button class="lai" type="button">Khôi phục</button><button class="chep" type="button">Chép</button></div><textarea aria-label="Ô code JavaScript">function momentDamDon(q, L) {
+  // viết công thức ở đây
+}
+
+console.log("M =", momentDamDon(25, 6), "kN·m");</textarea><div class="ket-qua" role="log" aria-live="polite"></div></div>
+        <details>
+          <summary>Xem lời giải</summary>
+<div class="lenh"><pre>function momentDamDon(q, L) {
+  return q * L ** 2 / 8;
+}</pre><button type="button">Chép</button></div>
+        </details>
+      </div>
+      <div class="bai-tap">
+        <h3>Bài 2.2: Dầm công-xôn và trọng lượng thép</h3>
+        <p>Thêm vào ô trên hai hàm: <code>momentCongXon(q, L)</code> tính moment tại ngàm M = q·L²/2, và <code>trongLuongThep(n, d, L)</code> tính tổng khối lượng (kg) của n thanh đường kính d (mm), dài L (m). Kiểm tra: 4 thanh Ø16 dài 6 m nặng khoảng 37.9 kg.</p>
+        <details>
+          <summary>Xem lời giải</summary>
+<div class="lenh"><pre>function momentCongXon(q, L) {
+  return q * L ** 2 / 2;
+}
+
+function trongLuongThep(n, d, L) {
+  const A = Math.PI * d ** 2 / 4;      // mm²
+  return n * A * 1e-6 * L * 7850;      // kg
+}
+
+console.log(trongLuongThep(4, 16, 6).toFixed(1), "kg");</pre><button type="button">Chép</button></div>
+        </details>
+      </div>
+
+      <div class="tom-tat">
+        <h2>Tóm tắt bài 2</h2>
+        <ul>
+          <li>Biến là hộp có nhãn: <code>const</code> cho giá trị cố định, <code>let</code> cho giá trị thay đổi. Dấu <code>=</code> là gán.</li>
+          <li>Kiểu dữ liệu chính: số, chuỗi, đúng/sai. Số trong dấu nháy là chuỗi, phải đổi bằng <code>Number()</code>.</li>
+          <li>Số thực có sai số rất nhỏ; chỉ làm tròn khi hiển thị.</li>
+          <li>Hàm = công thức có tên: tham số là đầu vào, <code>return</code> là kết quả. Định nghĩa một lần, gọi nhiều lần.</li>
+          <li>Hàm nằm sẵn trong ngôn ngữ, trong cùng tệp, hoặc trong tệp khác phải nạp vào.</li>
+          <li>Đặt tên rõ nghĩa, mỗi hàm một việc, ghi đơn vị.</li>
+        </ul>
+      </div>
+      <div class="danh-dau"><button class="nut" type="button" aria-pressed="false">Đánh dấu đã học</button></div>
+      <nav class="dieu-huong" aria-label="Chuyển bài"></nav>
+    </div>
+  </div>
+</section>
+
+<!-- ===== BÀI 3 ===== -->
+<section class="bai" id="bai-3">
+  <div class="bai-dau band">
+    <div class="hep">
+      <p class="chang-ten">Chặng 1 · Làm quen · Bài 3</p>
+      <h1>Điều kiện, vòng lặp và mảng</h1>
+      <p>Ba công cụ này giúp máy tự quyết định và tự làm lặp lại. Cuối bài, bạn sẽ viết một chương trình nhỏ tự liệt kê các phương án chọn thép cho dầm, việc mà bạn vẫn làm tay bằng bảng tra.</p>
+    </div>
+  </div>
+  <div class="band" style="padding-top:12px">
+    <div class="hep">
+      <nav class="muc scroll" aria-label="Các mục trong bài 3">
+        <a href="#bai-3" data-den="b3-if">Điều kiện</a>
+        <a href="#bai-3" data-den="b3-va-hoac">Và, hoặc</a>
+        <a href="#bai-3" data-den="b3-mang">Mảng</a>
+        <a href="#bai-3" data-den="b3-for">Vòng lặp for</a>
+        <a href="#bai-3" data-den="b3-while">Vòng lặp while</a>
+        <a href="#bai-3" data-den="b3-ghep">Ghép lại: chọn thép</a>
+        <a href="#bai-3" data-den="b3-tap">Bài tập</a>
+      </nav>
+
+      <div class="muc-tieu">
+        <b>Học xong bài này, bạn sẽ:</b>
+        <ul>
+          <li>Viết câu lệnh <code>if ... else</code> để kiểm tra đạt hay không đạt.</li>
+          <li>Ghép nhiều điều kiện bằng “và” <code>&amp;&amp;</code>, “hoặc” <code>||</code>.</li>
+          <li>Tạo mảng, lấy phần tử theo chỉ số, biết vì sao chỉ số bắt đầu từ 0.</li>
+          <li>Dùng vòng lặp <code>for</code>, <code>for...of</code>, <code>while</code> và tránh vòng lặp vô hạn.</li>
+        </ul>
+      </div>
+
+      <h2 id="b3-if">Điều kiện: nếu ... thì ... không thì ...</h2>
+      <p>Trong thuyết minh bạn hay viết “As chọn ≥ As cần, vậy đạt”. Code viết đúng như thế:</p>
+<div class="o-code" data-ngon-ngu="js"><div class="dau-o"><span>JavaScript · sửa được</span><button class="chay" type="button">Chạy</button><button class="lai" type="button">Khôi phục</button><button class="chep" type="button">Chép</button></div><textarea aria-label="Ô code JavaScript">const AsCan = 750;                          // diện tích thép cần, mm²
+const AsChon = 3 * Math.PI * 18 ** 2 / 4;   // chọn 3Ø18
+
+if (AsChon &gt;= AsCan) {
+  const du = (AsChon - AsCan) / AsCan * 100;
+  console.log("Đạt. As chọn =", AsChon.toFixed(1), "mm², dư", du.toFixed(1), "%");
+} else {
+  console.log("Không đạt, thiếu", (AsCan - AsChon).toFixed(1), "mm²");
+}</textarea><div class="ket-qua" role="log" aria-live="polite"></div></div>
+      <ul class="giai-thich">
+        <li><code>if (điều kiện) { ... }</code>: nếu điều kiện đúng thì chạy phần trong ngoặc nhọn.</li>
+        <li><code>else { ... }</code>: nếu sai thì chạy phần này. Chỉ một trong hai phần được chạy.</li>
+        <li>Thử đổi <code>18</code> thành <code>16</code> rồi chạy lại để thấy nhánh “Không đạt”.</li>
+      </ul>
+      <p>Các phép so sánh: <code>&gt;</code> lớn hơn, <code>&lt;</code> nhỏ hơn, <code>&gt;=</code> lớn hơn hoặc bằng, <code>&lt;=</code> nhỏ hơn hoặc bằng, <code>===</code> bằng nhau, <code>!==</code> khác nhau. Kết quả của phép so sánh là <code>true</code> hoặc <code>false</code>.</p>
+      <div class="loi-hay">
+        <p><strong>Đừng nhầm <code>=</code> với <code>===</code>.</strong> Một dấu bằng là gán giá trị, ba dấu bằng là hỏi “có bằng nhau không”. JavaScript còn có <code>==</code> (hai dấu) nhưng nó tự đổi kiểu rất khó lường, ví dụ <code>"5" == 5</code> là đúng. Luôn dùng ba dấu.</p>
+      </div>
+      <p>Khi có nhiều trường hợp, nối bằng <code>else if</code>:</p>
+<div class="o-code" data-ngon-ngu="js"><div class="dau-o"><span>JavaScript · sửa được</span><button class="chay" type="button">Chạy</button><button class="lai" type="button">Khôi phục</button><button class="chep" type="button">Chép</button></div><textarea aria-label="Ô code JavaScript">const du = 25;   // phần trăm thép dư
+
+if (du &lt; 0) {
+  console.log("Thiếu thép");
+} else if (du &lt;= 10) {
+  console.log("Hợp lý");
+} else {
+  console.log("Dư nhiều, thử phương án khác cho tiết kiệm");
+}</textarea><div class="ket-qua" role="log" aria-live="polite"></div></div>
+
+      <h2 id="b3-va-hoac">Ghép điều kiện: và, hoặc</h2>
+      <p>Ví dụ kiểm tra bố trí thép một lớp trong dầm. Khoảng hở giữa các thanh phải đủ để bê tông lọt qua; điều kiện thường gặp là không nhỏ hơn đường kính thanh và không nhỏ hơn 25 mm.</p>
+<div class="o-code" data-ngon-ngu="js"><div class="dau-o"><span>JavaScript · sửa được</span><button class="chay" type="button">Chạy</button><button class="lai" type="button">Khôi phục</button><button class="chep" type="button">Chép</button></div><textarea aria-label="Ô code JavaScript">const b = 220;        // bề rộng dầm, mm
+const lopBaoVe = 25;  // mm
+const dDai = 8;       // đường kính cốt đai, mm
+const n = 3;          // số thanh
+const d = 18;         // đường kính thanh, mm
+
+const khoangHo = (b - 2 * (lopBaoVe + dDai) - n * d) / (n - 1);
+const yeuCau = Math.max(d, 25);
+
+console.log("Khoảng hở giữa các thanh:", khoangHo, "mm");
+if (n &gt;= 2 &amp;&amp; khoangHo &gt;= yeuCau) {
+  console.log("Bố trí 1 lớp được, cần tối thiểu", yeuCau, "mm");
+} else {
+  console.log("Không đủ chỗ: thử 2 lớp hoặc đổi đường kính");
+}</textarea><div class="ket-qua" role="log" aria-live="polite"></div></div>
+      <ul class="giai-thich">
+        <li><code>A &amp;&amp; B</code> (và): đúng khi cả A và B cùng đúng.</li>
+        <li><code>A || B</code> (hoặc): đúng khi ít nhất một trong hai đúng.</li>
+        <li><code>!A</code> (không): đảo đúng thành sai và ngược lại.</li>
+        <li>Thử đổi <code>n</code> thành 5 để thấy nhánh “Không đủ chỗ”.</li>
+      </ul>
+      <p class="ghi-chu">Số liệu và điều kiện cấu tạo ở đây là ví dụ học lập trình. Khi làm đồ án, lấy theo TCVN 5574:2018 và giáo trình của bạn.</p>
+
+      <h2 id="b3-mang">Mảng: một danh sách có thứ tự</h2>
+      <p>Mảng chứa nhiều giá trị trong một biến, như một cột trong bảng tra.</p>
+<div class="o-code" data-ngon-ngu="js"><div class="dau-o"><span>JavaScript · sửa được</span><button class="chay" type="button">Chạy</button><button class="lai" type="button">Khôi phục</button><button class="chep" type="button">Chép</button></div><textarea aria-label="Ô code JavaScript">const duongKinh = [10, 12, 14, 16, 18, 20, 22, 25];
+
+console.log("Phần tử đầu tiên:", duongKinh[0]);
+console.log("Phần tử thứ ba:", duongKinh[2]);
+console.log("Có", duongKinh.length, "loại đường kính");
+console.log("Phần tử cuối:", duongKinh[duongKinh.length - 1]);
+
+duongKinh.push(28);   // thêm vào cuối mảng
+console.log(duongKinh);</textarea><div class="ket-qua" role="log" aria-live="polite"></div></div>
+      <ul class="giai-thich">
+        <li>Chỉ số (vị trí) bắt đầu từ <b>0</b>: phần tử đầu là <code>[0]</code>, phần tử thứ ba là <code>[2]</code>. Hãy nghĩ chỉ số là “cách đầu mảng bao nhiêu ô”.</li>
+        <li><code>.length</code> là số phần tử, nên phần tử cuối có chỉ số <code>length - 1</code>.</li>
+        <li><code>const</code> giữ cố định cái mảng, nhưng vẫn thêm bớt phần tử bên trong được.</li>
+        <li>Thử in <code>duongKinh[20]</code>: không có phần tử đó nên máy trả <code>undefined</code>, không báo lỗi. Đây là nguồn gốc của nhiều lỗi khó tìm.</li>
+      </ul>
+
+      <h2 id="b3-for">Vòng lặp for: làm lại nhiều lần</h2>
+      <p>Tự lập bảng tra diện tích thép Ø16 từ 1 đến 6 thanh:</p>
+<div class="o-code" data-ngon-ngu="js"><div class="dau-o"><span>JavaScript · sửa được</span><button class="chay" type="button">Chạy</button><button class="lai" type="button">Khôi phục</button><button class="chep" type="button">Chép</button></div><textarea aria-label="Ô code JavaScript">const d = 16;
+const A1 = Math.PI * d ** 2 / 4;
+
+for (let n = 1; n &lt;= 6; n++) {
+  console.log(n + "Ø" + d, "=", (n * A1).toFixed(1), "mm²");
+}</textarea><div class="ket-qua" role="log" aria-live="polite"></div></div>
+      <p>Dòng <code>for (let n = 1; n &lt;= 6; n++)</code> có ba phần, ngăn bởi dấu chấm phẩy:</p>
+      <ol>
+        <li><code>let n = 1</code>: bắt đầu với n = 1.</li>
+        <li><code>n &lt;= 6</code>: còn đúng điều kiện này thì còn lặp.</li>
+        <li><code>n++</code>: sau mỗi lần lặp, tăng n thêm 1.</li>
+      </ol>
+      <p>Khi đi qua từng phần tử của mảng, dùng <code>for...of</code> cho gọn: “với mỗi d trong danh sách”.</p>
+<div class="o-code" data-ngon-ngu="js"><div class="dau-o"><span>JavaScript · sửa được</span><button class="chay" type="button">Chạy</button><button class="lai" type="button">Khôi phục</button><button class="chep" type="button">Chép</button></div><textarea aria-label="Ô code JavaScript">const duongKinh = [12, 14, 16, 18, 20];
+
+for (const d of duongKinh) {
+  const A = Math.PI * d ** 2 / 4;
+  console.log("Ø" + d, "=", A.toFixed(1), "mm²");
+}</textarea><div class="ket-qua" role="log" aria-live="polite"></div></div>
+
+      <h2 id="b3-while">Vòng lặp while: lặp tới khi đạt</h2>
+      <p>Khi chưa biết trước lặp bao nhiêu lần, dùng <code>while</code>: “còn chưa đủ thì thêm một thanh”.</p>
+<div class="o-code" data-ngon-ngu="js"><div class="dau-o"><span>JavaScript · sửa được</span><button class="chay" type="button">Chạy</button><button class="lai" type="button">Khôi phục</button><button class="chep" type="button">Chép</button></div><textarea aria-label="Ô code JavaScript">const AsCan = 750;
+const A1 = Math.PI * 18 ** 2 / 4;
+let n = 1;
+
+while (n * A1 &lt; AsCan) {
+  n++;   // thử xóa dòng này rồi bấm Chạy
+}
+
+console.log("Cần", n, "thanh Ø18");
+console.log("Cách ngắn hơn:", Math.ceil(AsCan / A1), "thanh");</textarea><div class="ket-qua" role="log" aria-live="polite"></div></div>
+      <div class="loi-hay">
+        <p><strong>Vòng lặp vô hạn.</strong> Nếu xóa dòng <code>n++</code>, n không bao giờ tăng, điều kiện luôn đúng, máy lặp mãi. Ô chạy trên trang này tự dừng sau 3 giây để bạn thấy hiện tượng đó. Ngoài đời, chương trình sẽ treo. Mỗi vòng <code>while</code> phải có một dòng làm điều kiện tiến dần tới chỗ sai.</p>
+      </div>
+      <p>Dòng cuối cho thấy cùng một bài toán có thể giải bằng hai cách: lặp từng bước, hoặc dùng công thức <code>Math.ceil</code>. Chọn cách nào cho tốt chính là chuyện của <b>thuật toán</b>, nội dung bài 4.</p>
+
+      <h2 id="b3-ghep">Ghép lại: tự liệt kê phương án chọn thép</h2>
+      <p>Với As cần = 750 mm², thử mọi đường kính, tính số thanh cần, bỏ phương án quá ít hoặc quá nhiều thanh, in ra phần trăm dư:</p>
+<div class="o-code" data-ngon-ngu="js"><div class="dau-o"><span>JavaScript · sửa được</span><button class="chay" type="button">Chạy</button><button class="lai" type="button">Khôi phục</button><button class="chep" type="button">Chép</button></div><textarea aria-label="Ô code JavaScript">const AsCan = 750;   // mm²
+const duongKinh = [10, 12, 14, 16, 18, 20, 22, 25];
+
+for (const d of duongKinh) {
+  const A1 = Math.PI * d ** 2 / 4;
+  const n = Math.ceil(AsCan / A1);
+  if (n &lt; 2 || n &gt; 5) continue;   // continue: bỏ qua, sang đường kính kế tiếp
+  const As = n * A1;
+  const du = (As - AsCan) / AsCan * 100;
+  console.log(n + "Ø" + d, "=", As.toFixed(1), "mm², dư", du.toFixed(1), "%");
+}</textarea><div class="ket-qua" role="log" aria-live="polite"></div></div>
+      <p>Chỉ 11 dòng mà dùng đủ mọi thứ đã học: biến, phép tính, mảng, vòng lặp, điều kiện. Phần chọn thép trong các phần mềm kết cấu cũng bắt đầu từ ý tưởng này, rồi thêm kiểm tra khoảng hở, số lớp, nhiều đường kính trộn nhau.</p>
+
+      <h2 id="b3-tap">Bài tập</h2>
+      <div class="bai-tap">
+        <h3>Bài 3.1: Lọc phương án tiết kiệm</h3>
+        <p>Sửa ô “Ghép lại” ở trên để chỉ in các phương án dư dưới 10%. Gợi ý: thêm một câu <code>if</code> trước dòng <code>console.log</code>.</p>
+        <details>
+          <summary>Xem lời giải</summary>
+<div class="lenh"><pre>if (du &lt; 10) {
+  console.log(n + "Ø" + d, "=", As.toFixed(1), "mm², dư", du.toFixed(1), "%");
+}</pre><button type="button">Chép</button></div>
+        </details>
+      </div>
+      <div class="bai-tap">
+        <h3>Bài 3.2: Tìm phương án dư ít nhất</h3>
+        <p>Viết chương trình chỉ in <b>một</b> phương án có phần trăm dư nhỏ nhất. Gợi ý: tạo biến <code>let tot = null;</code> ở trước vòng lặp; trong vòng lặp, nếu phương án đang xét tốt hơn thì cất nó vào <code>tot</code>; in ra sau vòng lặp.</p>
+<div class="o-code" data-ngon-ngu="js"><div class="dau-o"><span>JavaScript · sửa được</span><button class="chay" type="button">Chạy</button><button class="lai" type="button">Khôi phục</button><button class="chep" type="button">Chép</button></div><textarea aria-label="Ô code JavaScript">const AsCan = 750;
+const duongKinh = [10, 12, 14, 16, 18, 20, 22, 25];
+let tot = null;
+
+// viết vòng lặp ở đây
+
+console.log(tot);</textarea><div class="ket-qua" role="log" aria-live="polite"></div></div>
+        <details>
+          <summary>Xem lời giải</summary>
+<div class="lenh"><pre>for (const d of duongKinh) {
+  const A1 = Math.PI * d ** 2 / 4;
+  const n = Math.ceil(AsCan / A1);
+  if (n &lt; 2 || n &gt; 5) continue;
+  const du = (n * A1 - AsCan) / AsCan * 100;
+  if (tot === null || du &lt; tot.du) {
+    tot = { n: n, d: d, du: du };
+  }
+}
+// Kết quả: 2Ø22, dư khoảng 1.4%</pre><button type="button">Chép</button></div>
+          <p><code>{ n: n, d: d, du: du }</code> là một <b>đối tượng</b>: gom nhiều giá trị có tên vào một chỗ. Bài 4 sẽ dùng nhiều.</p>
+        </details>
+      </div>
+
+      <div class="tom-tat">
+        <h2>Tóm tắt bài 3</h2>
+        <ul>
+          <li><code>if / else if / else</code> rẽ nhánh theo điều kiện. So sánh bằng <code>===</code>, không dùng <code>==</code>.</li>
+          <li><code>&amp;&amp;</code> là và, <code>||</code> là hoặc, <code>!</code> là không.</li>
+          <li>Mảng là danh sách có thứ tự; chỉ số bắt đầu từ 0; <code>.length</code> là số phần tử.</li>
+          <li><code>for</code> khi biết số lần lặp, <code>for...of</code> để đi qua mảng, <code>while</code> khi lặp tới lúc đạt.</li>
+          <li>Vòng <code>while</code> luôn cần một dòng đưa điều kiện tới chỗ sai, nếu không sẽ lặp vô hạn.</li>
+        </ul>
+      </div>
+      <div class="danh-dau"><button class="nut" type="button" aria-pressed="false">Đánh dấu đã học</button></div>
+      <nav class="dieu-huong" aria-label="Chuyển bài"></nav>
+    </div>
+  </div>
+</section>
+
+<!-- ===== BÀI 4 (đang soạn) ===== -->
+<section class="bai" id="bai-4">
+  <div class="bai-dau band"><div class="hep">
+    <p class="chang-ten">Chặng 2 · Tư duy thuật toán và bài toán ngành · Bài 4</p>
+    <h1>Thuật toán cơ bản</h1>
+    <p>Thuật toán là các bước rõ ràng, có thứ tự để giải một bài toán, giống quy trình tính toán trong thuyết minh. Bài này dạy cách nghĩ ra các bước trước khi viết code.</p>
+  </div></div>
+  <div class="band"><div class="hep">
+    <p class="sap-viet">Bài đang soạn. Phần dưới là dàn ý và một ví dụ để xem trước.</p>
+    <h2 style="margin-top:0">Bài này sẽ có</h2>
+    <ul>
+      <li>Viết các bước bằng lời trước, rồi mới viết code (mã giả).</li>
+      <li>Tìm kiếm tuần tự: duyệt từng phần tử, như tìm thanh thép đầu tiên đạt yêu cầu.</li>
+      <li>Sắp xếp: xếp các phương án theo khối lượng thép, dùng <code>sort</code> và hiểu nó làm gì bên trong.</li>
+      <li>Lặp tính gần đúng: chia đôi khoảng để giải phương trình, như tìm chiều cao vùng nén.</li>
+      <li>Thế nào là thuật toán nhanh, chậm: đếm số bước.</li>
+    </ul>
+    <h2>Xem trước: tính gần đúng bằng chia đôi</h2>
+    <p>Tìm x sao cho x·x = 2 mà không dùng hàm căn. Mỗi lần chia đôi khoảng nghi ngờ, sai số giảm một nửa.</p>
+<div class="o-code" data-ngon-ngu="js"><div class="dau-o"><span>JavaScript · sửa được</span><button class="chay" type="button">Chạy</button><button class="lai" type="button">Khôi phục</button><button class="chep" type="button">Chép</button></div><textarea aria-label="Ô code JavaScript">let thap = 0, cao = 2;
+
+for (let lan = 1; lan &lt;= 30; lan++) {
+  const giua = (thap + cao) / 2;
+  if (giua * giua &lt; 2) thap = giua;
+  else cao = giua;
+}
+
+console.log("Chia đôi 30 lần: x ≈", thap.toFixed(6));
+console.log("Hàm có sẵn:     √2 =", Math.sqrt(2).toFixed(6));</textarea><div class="ket-qua" role="log" aria-live="polite"></div></div>
+    <nav class="dieu-huong" aria-label="Chuyển bài"></nav>
+  </div></div>
+</section>
+
+<!-- ===== BÀI 5 (đang soạn) ===== -->
+<section class="bai" id="bai-5">
+  <div class="bai-dau band"><div class="hep">
+    <p class="chang-ten">Chặng 2 · Tư duy thuật toán và bài toán ngành · Bài 5</p>
+    <h1>Bài toán kết cấu bằng code</h1>
+    <p>Gom mọi thứ đã học để viết một chương trình nhỏ: từ tải trọng ra moment, từ moment ra diện tích thép, rồi chọn thanh thép.</p>
+  </div></div>
+  <div class="band"><div class="hep">
+    <p class="sap-viet">Bài đang soạn. Phần dưới là dàn ý và một ví dụ để xem trước.</p>
+    <h2 style="margin-top:0">Bài này sẽ có</h2>
+    <ul>
+      <li>Biến công thức trong giáo trình thành hàm: từng ký hiệu thành một biến có ghi đơn vị.</li>
+      <li>Moment dầm đơn giản, dầm công-xôn, dầm liên tục theo hệ số.</li>
+      <li>Tính As cho tiết diện chữ nhật cốt đơn, kiểm tra αm ≤ αR.</li>
+      <li>Chọn thép: ghép lại chương trình của bài 3, thêm kiểm tra khoảng hở và số lớp.</li>
+      <li>Kiểm tra chương trình bằng một ví dụ đã giải tay. Đây là cách các phần mềm kết cấu được kiểm chứng.</li>
+    </ul>
+    <h2>Xem trước: từ tải trọng ra As</h2>
+<div class="o-code" data-ngon-ngu="js"><div class="dau-o"><span>JavaScript · sửa được</span><button class="chay" type="button">Chạy</button><button class="lai" type="button">Khôi phục</button><button class="chep" type="button">Chép</button></div><textarea aria-label="Ô code JavaScript">// Dầm đơn giản chịu tải phân bố đều. Số liệu ví dụ.
+const q = 25, L = 6;              // kN/m, m
+const M = q * L ** 2 / 8;         // kN·m
+const b = 220, h = 500, a = 40;   // mm
+const h0 = h - a;                 // chiều cao làm việc, mm
+const Rb = 11.5, Rs = 350;        // MPa: bê tông B20, thép CB400-V
+
+const alphaM = M * 1e6 / (Rb * b * h0 ** 2);
+const xiR = 0.8 / (1 + Rs / 700);
+const alphaR = xiR * (1 - 0.5 * xiR);
+
+if (alphaM &gt; alphaR) {
+  console.log("αm &gt; αR: tăng tiết diện hoặc tính cốt kép");
+} else {
+  const xi = 1 - Math.sqrt(1 - 2 * alphaM);
+  const As = xi * Rb * b * h0 / Rs;
+  console.log("M =", M, "kN·m");
+  console.log("αm =", alphaM.toFixed(3), "≤ αR =", alphaR.toFixed(3));
+  console.log("As cần =", As.toFixed(0), "mm²");
+}</textarea><div class="ket-qua" role="log" aria-live="polite"></div></div>
+    <p class="ghi-chu">Công thức cho tiết diện chữ nhật đặt cốt đơn theo TCVN 5574:2018. Bài 5 sẽ giải thích từng ký hiệu. Trước khi dùng cho đồ án, đối chiếu với giáo trình và tiêu chuẩn.</p>
+    <nav class="dieu-huong" aria-label="Chuyển bài"></nav>
+  </div></div>
+</section>
+
+<!-- ===== BÀI 6 (đang soạn) ===== -->
+<section class="bai" id="bai-6">
+  <div class="bai-dau band"><div class="hep">
+    <p class="chang-ten">Chặng 3 · Web và công cụ · Bài 6</p>
+    <h1>Một trang web gồm những gì</h1>
+    <p>Trang web giống một công trình: HTML là kết cấu và không gian, CSS là phần hoàn thiện, JavaScript là hệ thống điện nước làm mọi thứ hoạt động.</p>
+  </div></div>
+  <div class="band"><div class="hep">
+    <p class="sap-viet">Bài đang soạn. Phần dưới là dàn ý.</p>
+    <h2 style="margin-top:0">Bài này sẽ có</h2>
+    <ul>
+      <li>HTML: các thẻ tiêu đề, đoạn văn, ô nhập, nút bấm.</li>
+      <li>CSS: màu, chữ, khoảng cách, bố cục co giãn theo màn hình điện thoại.</li>
+      <li>JavaScript trên trang: đọc ô nhập, tính, in kết quả. Làm một máy tính diện tích thép có ô nhập.</li>
+      <li>Trình duyệt và máy chủ nói chuyện với nhau thế nào: gửi yêu cầu, nhận trang về.</li>
+      <li>Trang tĩnh và trang động: khi nào cần máy chủ và cơ sở dữ liệu.</li>
+      <li>Mở mã nguồn của chính trang này: <code>index.html</code>, <code>css/giao-dien.css</code>, <code>js/chay-code.js</code>.</li>
+    </ul>
+    <p>Thử ngay trên máy tính: bấm chuột phải vào trang này, chọn “Xem nguồn trang” (View page source). Bạn sẽ thấy đúng phần HTML đang hiển thị bài học.</p>
+    <nav class="dieu-huong" aria-label="Chuyển bài"></nav>
+  </div></div>
+</section>
+
+<!-- ===== BÀI 7 (đang soạn) ===== -->
+<section class="bai" id="bai-7">
+  <div class="bai-dau band"><div class="hep">
+    <p class="chang-ten">Chặng 3 · Web và công cụ · Bài 7</p>
+    <h1>Python, JavaScript, C, Java</h1>
+    <p>Mọi ngôn ngữ đều có biến, hàm, điều kiện, vòng lặp như bạn đã học. Chúng khác nhau ở chỗ chạy ở đâu, nhanh hay chậm, dễ viết hay chặt chẽ.</p>
+  </div></div>
+  <div class="band"><div class="hep">
+    <p class="sap-viet">Bài đang soạn. Phần dưới là dàn ý và bảng so sánh sơ bộ.</p>
+    <div class="scroll">
+      <table class="stack">
+        <thead><tr><th>Ngôn ngữ</th><th>Dùng nhiều cho</th><th>Đặc điểm</th></tr></thead>
+        <tbody>
+          <tr><td>Python</td><td>Tính toán, xử lý dữ liệu, AI, tự động hóa Excel</td><td>Dễ đọc nhất, chạy chậm hơn C nhưng có thư viện cho gần như mọi việc</td></tr>
+          <tr><td>JavaScript</td><td>Trang web, ứng dụng chạy trong trình duyệt</td><td>Ngôn ngữ duy nhất trình duyệt chạy trực tiếp; chạy trên máy nhờ Node.js</td></tr>
+          <tr><td>C, C++</td><td>Phần mềm cần rất nhanh: lõi phần mềm phân tích kết cấu, game, thiết bị</td><td>Biên dịch ra mã máy, nhanh, nhưng tự quản lý bộ nhớ nên dễ lỗi</td></tr>
+          <tr><td>Java, C#</td><td>Phần mềm doanh nghiệp, ứng dụng Android; C# để viết thêm tính năng cho AutoCAD, Revit</td><td>Chặt chẽ về kiểu dữ liệu, chạy trên máy ảo</td></tr>
+          <tr><td>AutoLISP</td><td>Tự động hóa thao tác trong AutoCAD</td><td>Ngôn ngữ cũ, cú pháp nhiều dấu ngoặc, nhưng rất tiện cho người dùng AutoCAD</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h2>Bài này sẽ có</h2>
+    <ul>
+      <li>Biên dịch và thông dịch khác nhau thế nào.</li>
+      <li>Cùng một hàm diện tích thép viết bằng 4 ngôn ngữ, đặt cạnh nhau.</li>
+      <li>Kiểu tĩnh và kiểu động: vì sao Java bắt khai báo kiểu, Python thì không.</li>
+      <li>Nên học ngôn ngữ nào tiếp theo cho người làm kỹ thuật xây dựng.</li>
+    </ul>
+<div class="o-code" data-ngon-ngu="python"><div class="dau-o"><span>Python · sửa được</span><button class="chay" type="button">Chạy</button><button class="lai" type="button">Khôi phục</button><button class="chep" type="button">Chép</button></div><textarea aria-label="Ô code Python"># Python: không cần dấu ; và ngoặc nhọn, thụt đầu dòng là bắt buộc
+duong_kinh = [12, 14, 16]
+for d in duong_kinh:
+    print("Ø", d, "=", round(3.14159 * d ** 2 / 4, 1), "mm²")</textarea><div class="ket-qua" role="log" aria-live="polite"></div></div>
+    <nav class="dieu-huong" aria-label="Chuyển bài"></nav>
+  </div></div>
+</section>
+
+<!-- ===== BÀI 8 (đang soạn) ===== -->
+<section class="bai" id="bai-8">
+  <div class="bai-dau band"><div class="hep">
+    <p class="chang-ten">Chặng 3 · Web và công cụ · Bài 8</p>
+    <h1>Git và GitHub</h1>
+    <p>Git ghi lại lịch sử thay đổi của code, giống sổ nhật ký công trình: ai sửa gì, lúc nào, vì sao, và quay về bản cũ được. GitHub là nơi cất kho code đó trên mạng để làm việc nhóm.</p>
+  </div></div>
+  <div class="band"><div class="hep">
+    <p class="sap-viet">Bài đang soạn. Phần dưới là dàn ý.</p>
+    <h2 style="margin-top:0">Bài này sẽ có</h2>
+    <ul>
+      <li>Kho (repository), commit, lịch sử: lưu từng bước có ghi chú.</li>
+      <li>Nhánh (branch): làm thử trên bản riêng mà không ảnh hưởng bản chính.</li>
+      <li>Pull request: đề nghị gộp, để người khác xem trước khi gộp. Đây đúng là cách nhóm nghiên cứu làm việc chung trên một phần mềm.</li>
+      <li>Xung đột khi hai người sửa cùng một dòng, và cách gỡ.</li>
+      <li>Thực hành: đưa thư mục <code>hoc-lap-trinh</code> của bạn lên GitHub.</li>
+      <li>Những thứ không bao giờ được đưa lên: mật khẩu, khóa API, dữ liệu khách hàng.</li>
+    </ul>
+    <nav class="dieu-huong" aria-label="Chuyển bài"></nav>
+  </div></div>
+</section>
+
+<!-- ===== BÀI 9 (đang soạn) ===== -->
+<section class="bai" id="bai-9">
+  <div class="bai-dau band"><div class="hep">
+    <p class="chang-ten">Chặng 3 · Web và công cụ · Bài 9</p>
+    <h1>Đưa web lên mạng</h1>
+    <p>Trang chạy trên máy bạn mới chỉ mình bạn xem được. Muốn người khác mở bằng điện thoại, cần đặt nó lên một máy chủ luôn bật và có địa chỉ.</p>
+  </div></div>
+  <div class="band"><div class="hep">
+    <p class="sap-viet">Bài đang soạn. Phần dưới là dàn ý và danh sách kiểm tra.</p>
+    <h2 style="margin-top:0">Bài này sẽ có</h2>
+    <ul>
+      <li>Hosting là gì; trang tĩnh thì dùng loại miễn phí như GitHub Pages.</li>
+      <li>Tên miền và DNS: biến địa chỉ dễ nhớ thành địa chỉ máy chủ.</li>
+      <li>HTTPS: ổ khóa trên thanh địa chỉ nghĩa là đường truyền đã được mã hóa.</li>
+      <li>Từng bước bật GitHub Pages cho một kho.</li>
+      <li>Trang có máy chủ riêng thì cần gì thêm: cơ sở dữ liệu, sao lưu, theo dõi lỗi.</li>
+    </ul>
+    <h2>Trước khi đưa một trang lên mạng, kiểm tra</h2>
+    <ul>
+      <li>Mở tốt trên điện thoại, chữ đủ lớn, không tràn ngang.</li>
+      <li>Có HTTPS.</li>
+      <li>Trong mã nguồn không có mật khẩu, khóa API, dữ liệu cá nhân.</li>
+      <li>Biết rõ ai được xem: GitHub Pages miễn phí yêu cầu kho công khai, nghĩa là ai cũng đọc được mã nguồn. Phần mềm cần giữ bí mật mã nguồn thì không đặt kiểu này.</li>
+      <li>Nếu thu thập thông tin người dùng: có trang nói rõ thu thập gì, để làm gì.</li>
+    </ul>
+    <nav class="dieu-huong" aria-label="Chuyển bài"></nav>
+  </div></div>
+</section>
+
+<!-- ===== BÀI 10 (đang soạn) ===== -->
+<section class="bai" id="bai-10">
+  <div class="bai-dau band"><div class="hep">
+    <p class="chang-ten">Chặng 4 · An toàn và AI · Bài 10</p>
+    <h1>Bảo mật và dữ liệu người dùng</h1>
+    <p>Khi phần mềm có người dùng thật, bạn giữ thông tin của họ. Bài này là những nguyên tắc tối thiểu để không làm lộ dữ liệu, của khách hàng lẫn của chính mình.</p>
+  </div></div>
+  <div class="band"><div class="hep">
+    <p class="sap-viet">Bài đang soạn. Phần dưới là dàn ý.</p>
+    <h2 style="margin-top:0">Bài này sẽ có</h2>
+    <ul>
+      <li><b>Mật khẩu:</b> không bao giờ lưu mật khẩu gốc; chỉ lưu chuỗi băm (dùng thuật toán chuyên cho mật khẩu như bcrypt, Argon2).</li>
+      <li><b>Mã hóa:</b> HTTPS mã hóa đường truyền; dữ liệu nhạy cảm còn cần mã hóa khi cất.</li>
+      <li><b>Xác thực và phân quyền:</b> biết người dùng là ai, rồi chỉ cho làm đúng phần việc của họ.</li>
+      <li><b>Khóa API và mật khẩu trong code:</b> không viết thẳng vào code, không đưa lên GitHub, không đặt trong code chạy ở trình duyệt vì ai cũng xem được.</li>
+      <li><b>Lỗi bảo mật phổ biến</b> theo danh sách OWASP Top 10: kiểm soát quyền truy cập lỏng, chèn mã độc vào ô nhập, cấu hình sai.</li>
+      <li><b>Quyền riêng tư:</b> chỉ thu thập dữ liệu thật cần; nói rõ cho người dùng; cho họ xóa dữ liệu của mình.</li>
+      <li><b>Pháp luật Việt Nam:</b> Luật Bảo vệ dữ liệu cá nhân số 91/2025/QH15, có hiệu lực từ 01/01/2026. Bài sẽ tóm tắt những điểm người làm phần mềm nhỏ cần biết.</li>
+    </ul>
+    <nav class="dieu-huong" aria-label="Chuyển bài"></nav>
+  </div></div>
+</section>
+
+<!-- ===== BÀI 11 (đang soạn) ===== -->
+<section class="bai" id="bai-11">
+  <div class="bai-dau band"><div class="hep">
+    <p class="chang-ten">Chặng 4 · An toàn và AI · Bài 11</p>
+    <h1>AI cơ bản và viết code cùng AI</h1>
+    <p>AI viết code rất nhanh, nhưng người chịu trách nhiệm về kết quả vẫn là bạn. Bài này giúp bạn dùng AI như một trợ lý giỏi, mà vẫn hiểu và kiểm soát được code.</p>
+  </div></div>
+  <div class="band"><div class="hep">
+    <p class="sap-viet">Bài đang soạn. Phần dưới là dàn ý.</p>
+    <h2 style="margin-top:0">Bài này sẽ có</h2>
+    <ul>
+      <li>Mô hình ngôn ngữ hoạt động ra sao, ở mức dễ hiểu: học từ rất nhiều văn bản, đoán chữ tiếp theo.</li>
+      <li>Vì sao AI có thể trả lời sai mà rất tự tin, và cách phát hiện.</li>
+      <li>Viết yêu cầu tốt: nêu đầu vào, đầu ra, đơn vị, tiêu chuẩn, ví dụ kiểm tra.</li>
+      <li>Quy trình “nhờ AI viết, mình hiểu”: yêu cầu AI giải thích từng dòng, tự chạy với ví dụ đã giải tay, tự sửa một chỗ nhỏ để chắc mình hiểu.</li>
+      <li>Những gì không đưa cho AI: mật khẩu, khóa API, dữ liệu cá nhân của người khác, tài liệu mật.</li>
+    </ul>
+    <nav class="dieu-huong" aria-label="Chuyển bài"></nav>
+  </div></div>
+</section>
+
+</main>
+
+<footer class="band">
+  <div class="rong">
+    <p>Các ví dụ kỹ thuật trên trang dùng để học lập trình. Khi làm đồ án hay công trình thật, đối chiếu với tiêu chuẩn TCVN và giáo trình.</p>
+  </div>
+</footer>
+
+<!-- Tệp JavaScript đặt cuối trang, để nội dung hiện ra trước -->
+<script src="js/chay-code.js"></script>
+</body>
+</html>
