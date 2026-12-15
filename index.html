@@ -2,90 +2,122 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#00463c">
 <title>Học lập trình từ nền tảng</title>
-<meta name="claude:search" content="Trang tự học lập trình bằng tiếng Việt cho người học kỹ thuật xây dựng, đi từ máy tính và dòng lệnh tới hàm, vòng lặp, thuật toán, web, Git, bảo mật và AI. Mỗi bài có ô chạy code JavaScript hoặc Python ngay trên trình duyệt, ví dụ tính thép và moment dầm, bài tập và tóm tắt. Trang chủ là bản đồ lộ trình dạng tuyến tàu, có sổ tra nhanh thuật ngữ.">
+<meta name="description" content="Tự học lập trình bằng tiếng Việt cho người học kỹ thuật xây dựng: code chạy ngay trên trang, ví dụ tính thép và moment, học cách ra lệnh cho AI và dùng Claude Code.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700&family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap">
 <!-- Tệp giao diện của trang (CSS) -->
 <link rel="stylesheet" href="css/giao-dien.css">
+<script>/* đặt sáng/tối đã chọn trước khi vẽ trang */try{var m=localStorage.getItem("hlt-mau");if(m)document.documentElement.dataset.theme=m}catch(e){}</script>
 </head>
 <body>
+<!-- Bộ icon Lucide (giấy phép ISC, lucide.dev), chỉ lấy những icon trang dùng -->
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><symbol id="i-arrow-down-up" viewBox="0 0 24 24"><path d="m3 16 4 4 4-4" /> <path d="M7 20V4" /> <path d="m21 8-4-4-4 4" /> <path d="M17 4v16" /></symbol><symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7" /> <path d="M19 12H5" /></symbol><symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></symbol><symbol id="i-book-open" viewBox="0 0 24 24"><path d="M12 5v16" /> <path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" /></symbol><symbol id="i-bot" viewBox="0 0 24 24"><path d="M12 8V4H8" /> <rect width="16" height="12" x="4" y="8" rx="2" /> <path d="M2 14h2" /> <path d="M20 14h2" /> <path d="M15 13v2" /> <path d="M9 13v2" /></symbol><symbol id="i-bug" viewBox="0 0 24 24"><path d="M12 20v-9" /> <path d="M14 7a4 4 0 0 1 4 4v3a6 6 0 0 1-12 0v-3a4 4 0 0 1 4-4z" /> <path d="M14.12 3.88 16 2" /> <path d="M21 21a4 4 0 0 0-3.81-4" /> <path d="M21 5a4 4 0 0 1-3.55 3.97" /> <path d="M22 13h-4" /> <path d="M3 21a4 4 0 0 1 3.81-4" /> <path d="M3 5a4 4 0 0 0 3.55 3.97" /> <path d="M6 13H2" /> <path d="m8 2 1.88 1.88" /> <path d="M9 7.13V6a3 3 0 1 1 6 0v1.13" /></symbol><symbol id="i-calculator" viewBox="0 0 24 24"><rect width="16" height="20" x="4" y="2" rx="2" /> <line x1="8" x2="16" y1="6" y2="6" /> <line x1="16" x2="16" y1="14" y2="18" /> <path d="M16 10h.01" /> <path d="M12 10h.01" /> <path d="M8 10h.01" /> <path d="M12 14h.01" /> <path d="M8 14h.01" /> <path d="M12 18h.01" /> <path d="M8 18h.01" /></symbol><symbol id="i-chart-column" viewBox="0 0 24 24"><path d="M3 3v16a2 2 0 0 0 2 2h16" /> <path d="M18 17V9" /> <path d="M13 17V5" /> <path d="M8 17v-3" /></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" /></symbol><symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></symbol><symbol id="i-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /></symbol><symbol id="i-circle-check-big" viewBox="0 0 24 24"><path d="M21.801 10A10 10 0 1 1 17 3.335" /> <path d="m9 11 3 3L22 4" /></symbol><symbol id="i-circle-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /> <path d="M9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5" /> <path d="M12 17h.01" /></symbol><symbol id="i-clapperboard" viewBox="0 0 24 24"><path d="m12.296 3.464 3.02 3.956" /> <path d="M20.2 6 3 11l-.9-2.4c-.3-1.1.3-2.2 1.3-2.5l13.5-4c1.1-.3 2.2.3 2.5 1.3z" /> <path d="M3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /> <path d="m6.18 5.276 3.1 3.899" /></symbol><symbol id="i-clipboard-check" viewBox="0 0 24 24"><rect width="8" height="4" x="8" y="2" rx="1" ry="1" /> <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" /> <path d="m9 14 2 2 4-4" /></symbol><symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /> <path d="M12 6v6l4 2" /></symbol><symbol id="i-code-xml" viewBox="0 0 24 24"><path d="m18 16 4-4-4-4" /> <path d="m6 8-4 4 4 4" /> <path d="m14.5 4-5 16" /></symbol><symbol id="i-copy" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2" ry="2" /> <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></symbol><symbol id="i-cpu" viewBox="0 0 24 24"><path d="M12 20v2" /> <path d="M12 2v2" /> <path d="M17 20v2" /> <path d="M17 2v2" /> <path d="M2 12h2" /> <path d="M2 17h2" /> <path d="M2 7h2" /> <path d="M20 12h2" /> <path d="M20 17h2" /> <path d="M20 7h2" /> <path d="M7 20v2" /> <path d="M7 2v2" /> <rect x="4" y="4" width="16" height="16" rx="2" /> <rect x="8" y="8" width="8" height="8" rx="1" /></symbol><symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0" /> <circle cx="12" cy="12" r="3" /></symbol><symbol id="i-file-code" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /> <path d="M14 2v5a1 1 0 0 0 1 1h5" /> <path d="M10 12.5 8 15l2 2.5" /> <path d="m14 12.5 2 2.5-2 2.5" /></symbol><symbol id="i-file-pen-line" viewBox="0 0 24 24"><path d="M14.364 13.634a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506l4.013-4.009a1 1 0 0 0-3.004-3.004z" /> <path d="M14.487 7.858A1 1 0 0 1 14 7V2" /> <path d="M20 19.645V20a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l2.516 2.516" /> <path d="M8 18h1" /></symbol><symbol id="i-file-spreadsheet" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /> <path d="M14 2v5a1 1 0 0 0 1 1h5" /> <path d="M8 13h2" /> <path d="M14 13h2" /> <path d="M8 17h2" /> <path d="M14 17h2" /></symbol><symbol id="i-file-text" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /> <path d="M14 2v5a1 1 0 0 0 1 1h5" /> <path d="M10 9H8" /> <path d="M16 13H8" /> <path d="M16 17H8" /></symbol><symbol id="i-folder" viewBox="0 0 24 24"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z" /></symbol><symbol id="i-folder-git-2" viewBox="0 0 24 24"><path d="M18 19a5 5 0 0 1-5-5v8" /> <path d="M9 20H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H20a2 2 0 0 1 2 2v5" /> <circle cx="13" cy="12" r="2" /> <circle cx="20" cy="19" r="2" /></symbol><symbol id="i-folder-open" viewBox="0 0 24 24"><path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2" /></symbol><symbol id="i-folder-search" viewBox="0 0 24 24"><path d="M10.7 20H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H20a2 2 0 0 1 2 2v4.1" /> <path d="m21 21-1.9-1.9" /> <circle cx="17" cy="17" r="3" /></symbol><symbol id="i-footprints" viewBox="0 0 24 24"><path d="M4 16v-2.38C4 11.5 2.97 10.5 3 8c.03-2.72 1.49-6 4.5-6C9.37 2 10 3.8 10 5.5c0 3.11-2 5.66-2 8.68V16a2 2 0 1 1-4 0" /> <path d="M20 20v-2.38c0-2.12 1.03-3.12 1-5.62-.03-2.72-1.49-6-4.5-6C14.63 6 14 7.8 14 9.5c0 3.11 2 5.66 2 8.68V20a2 2 0 1 0 4 0" /> <path d="M16 17h4" /> <path d="M4 13h4" /></symbol><symbol id="i-form-input" viewBox="0 0 24 24"><rect width="20" height="12" x="2" y="6" rx="2" /> <path d="M12 12h.01" /> <path d="M17 12h.01" /> <path d="M7 12h.01" /></symbol><symbol id="i-function-square" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2" ry="2" /> <path d="M9 17c2 0 2.8-1 2.8-2.8V10c0-2 1-3.3 3.2-3" /> <path d="M9 11.2h5.7" /></symbol><symbol id="i-git-branch" viewBox="0 0 24 24"><path d="M15 6a9 9 0 0 0-9 9V3" /> <circle cx="18" cy="6" r="3" /> <circle cx="6" cy="18" r="3" /></symbol><symbol id="i-git-pull-request" viewBox="0 0 24 24"><circle cx="18" cy="18" r="3" /> <circle cx="6" cy="6" r="3" /> <path d="M13 6h3a2 2 0 0 1 2 2v7" /> <line x1="6" x2="6" y1="9" y2="21" /></symbol><symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /> <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" /> <path d="M2 12h20" /></symbol><symbol id="i-graduation-cap" viewBox="0 0 24 24"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z" /> <path d="M22 10v6" /> <path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5" /></symbol><symbol id="i-hammer" viewBox="0 0 24 24"><path d="m15 12-9.373 9.373a1 1 0 0 1-3.001-3L12 9" /> <path d="m18 15 4-4" /> <path d="m21.5 11.5-1.914-1.914A2 2 0 0 1 19 8.172v-.344a2 2 0 0 0-.586-1.414l-1.657-1.657A6 6 0 0 0 12.516 3H9l1.243 1.243A6 6 0 0 1 12 8.485V10l2 2h1.172a2 2 0 0 1 1.414.586L18.5 14.5" /></symbol><symbol id="i-hard-drive" viewBox="0 0 24 24"><path d="M10 16h.01" /> <path d="M2.212 11.577a2 2 0 0 0-.212.896V18a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-5.527a2 2 0 0 0-.212-.896L18.55 5.11A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z" /> <path d="M21.946 12.013H2.054" /> <path d="M6 16h.01" /></symbol><symbol id="i-keyboard" viewBox="0 0 24 24"><path d="M10 8h.01" /> <path d="M12 12h.01" /> <path d="M14 8h.01" /> <path d="M16 12h.01" /> <path d="M18 8h.01" /> <path d="M6 8h.01" /> <path d="M7 16h10" /> <path d="M8 12h.01" /> <rect width="20" height="16" x="2" y="4" rx="2" /></symbol><symbol id="i-languages" viewBox="0 0 24 24"><path d="m5 8 6 6" /> <path d="m4 14 6-6 2-3" /> <path d="M2 5h12" /> <path d="M7 2h1" /> <path d="m22 22-5-10-5 10" /> <path d="M14 18h6" /></symbol><symbol id="i-layout-template" viewBox="0 0 24 24"><rect width="18" height="7" x="3" y="3" rx="1" /> <rect width="9" height="7" x="3" y="14" rx="1" /> <rect width="5" height="7" x="16" y="14" rx="1" /></symbol><symbol id="i-lightbulb" viewBox="0 0 24 24"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5" /> <path d="M9 18h6" /> <path d="M10 22h4" /></symbol><symbol id="i-list-checks" viewBox="0 0 24 24"><path d="M13 5h8" /> <path d="M13 12h8" /> <path d="M13 19h8" /> <path d="m3 17 2 2 4-4" /> <path d="m3 7 2 2 4-4" /></symbol><symbol id="i-list-ordered" viewBox="0 0 24 24"><path d="M11 5h10" /> <path d="M11 12h10" /> <path d="M11 19h10" /> <path d="M4 4h1v5" /> <path d="M4 9h2" /> <path d="M6.5 20H3.4c0-1 2.6-1.925 2.6-3.5a1.5 1.5 0 0 0-2.6-1.02" /></symbol><symbol id="i-loader" viewBox="0 0 24 24"><path d="M12 2v4" /> <path d="m16.2 7.8 2.9-2.9" /> <path d="M18 12h4" /> <path d="m16.2 16.2 2.9 2.9" /> <path d="M12 18v4" /> <path d="m4.9 19.1 2.9-2.9" /> <path d="M2 12h4" /> <path d="m4.9 4.9 2.9 2.9" /></symbol><symbol id="i-log-in" viewBox="0 0 24 24"><path d="m10 17 5-5-5-5" /> <path d="M15 12H3" /> <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4" /></symbol><symbol id="i-log-out" viewBox="0 0 24 24"><path d="m16 17 5-5-5-5" /> <path d="M21 12H9" /> <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" /></symbol><symbol id="i-map" viewBox="0 0 24 24"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z" /> <path d="M15 5.764v15" /> <path d="M9 3.236v15" /></symbol><symbol id="i-memory-stick" viewBox="0 0 24 24"><path d="M12 12v-2" /> <path d="M12 18v-2" /> <path d="M16 12v-2" /> <path d="M16 18v-2" /> <path d="M2 11h1.5" /> <path d="M20 18v-2" /> <path d="M20.5 11H22" /> <path d="M4 18v-2" /> <path d="M8 12v-2" /> <path d="M8 18v-2" /> <rect x="2" y="6" width="20" height="10" rx="2" /></symbol><symbol id="i-message-circle-question" viewBox="0 0 24 24"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719" /> <path d="M9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5" /> <path d="M12 17h.01" /></symbol><symbol id="i-message-square-text" viewBox="0 0 24 24"><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z" /> <path d="M7 11h10" /> <path d="M7 15h6" /> <path d="M7 7h8" /></symbol><symbol id="i-monitor" viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="3" rx="2" /> <line x1="8" x2="16" y1="21" y2="21" /> <line x1="12" x2="12" y1="17" y2="21" /></symbol><symbol id="i-monitor-check" viewBox="0 0 24 24"><path d="m9 10 2 2 4-4" /> <rect width="20" height="14" x="2" y="3" rx="2" /> <path d="M12 17v4" /> <path d="M8 21h8" /></symbol><symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" /></symbol><symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z" /> <circle cx="13.5" cy="6.5" r=".5" fill="currentColor" /> <circle cx="17.5" cy="10.5" r=".5" fill="currentColor" /> <circle cx="6.5" cy="12.5" r=".5" fill="currentColor" /> <circle cx="8.5" cy="7.5" r=".5" fill="currentColor" /></symbol><symbol id="i-pencil" viewBox="0 0 24 24"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" /> <path d="m15 5 4 4" /></symbol><symbol id="i-pencil-ruler" viewBox="0 0 24 24"><path d="M13 7 8.7 2.7a2.41 2.41 0 0 0-3.4 0L2.7 5.3a2.41 2.41 0 0 0 0 3.4L7 13" /> <path d="m8 6 2-2" /> <path d="m18 16 2-2" /> <path d="m17 11 4.3 4.3c.94.94.94 2.46 0 3.4l-2.6 2.6c-.94.94-2.46.94-3.4 0L11 17" /> <path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" /> <path d="m15 5 4 4" /></symbol><symbol id="i-play" viewBox="0 0 24 24"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z" /></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14" /> <path d="M12 5v14" /></symbol><symbol id="i-refresh-cw" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" /> <path d="M21 3v5h-5" /> <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16" /> <path d="M8 16H3v5" /></symbol><symbol id="i-repeat" viewBox="0 0 24 24"><path d="m17 2 4 4-4 4" /> <path d="M3 11v-1a4 4 0 0 1 4-4h14" /> <path d="m7 22-4-4 4-4" /> <path d="M21 13v1a4 4 0 0 1-4 4H3" /></symbol><symbol id="i-rocket" viewBox="0 0 24 24"><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5" /> <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09" /> <path d="M9 12a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.4 22.4 0 0 1-4 2z" /> <path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 .05 5 .05" /></symbol><symbol id="i-rotate-ccw" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" /> <path d="M3 3v5h5" /></symbol><symbol id="i-route" viewBox="0 0 24 24"><path d="M9 5h8.5a1 1 0 0 1 0 7h-11a1 1 0 0 0 0 7H15" /> <circle cx="18" cy="19" r="3" /> <circle cx="6" cy="5" r="3" /></symbol><symbol id="i-ruler" viewBox="0 0 24 24"><path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z" /> <path d="m14.5 12.5 2-2" /> <path d="m11.5 9.5 2-2" /> <path d="m8.5 6.5 2-2" /> <path d="m17.5 15.5 2-2" /></symbol><symbol id="i-save" viewBox="0 0 24 24"><path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z" /> <path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7" /> <path d="M7 3v4a1 1 0 0 0 1 1h7" /></symbol><symbol id="i-scan-text" viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2" /> <path d="M17 3h2a2 2 0 0 1 2 2v2" /> <path d="M21 17v2a2 2 0 0 1-2 2h-2" /> <path d="M7 21H5a2 2 0 0 1-2-2v-2" /> <path d="M7 8h8" /> <path d="M7 12h10" /> <path d="M7 16h6" /></symbol><symbol id="i-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34" /> <circle cx="11" cy="11" r="8" /></symbol><symbol id="i-send" viewBox="0 0 24 24"><path d="M10.03 15.76a3 3 0 0 0-1.8-1.8l-5.71-2.08a1 1 0 0 1 .1-1.8l17-7a1 1 0 0 1 1.3 1.3l-7 17a1 1 0 0 1-1.86-.04z" /> <path d="M20.7 3.3 9.34 14.66" /></symbol><symbol id="i-server" viewBox="0 0 24 24"><rect width="20" height="8" x="2" y="2" rx="2" ry="2" /> <rect width="20" height="8" x="2" y="14" rx="2" ry="2" /> <line x1="6" x2="6.01" y1="6" y2="6" /> <line x1="6" x2="6.01" y1="18" y2="18" /></symbol><symbol id="i-settings" viewBox="0 0 24 24"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915" /> <circle cx="12" cy="12" r="3" /></symbol><symbol id="i-shield-check" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /> <path d="m9 12 2 2 4-4" /></symbol><symbol id="i-sliders-horizontal" viewBox="0 0 24 24"><path d="M10 5H3" /> <path d="M12 19H3" /> <path d="M14 3v4" /> <path d="M16 17v4" /> <path d="M21 12h-9" /> <path d="M21 19h-5" /> <path d="M21 5h-7" /> <path d="M8 10v4" /> <path d="M8 12H3" /></symbol><symbol id="i-smartphone" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2" ry="2" /> <path d="M12 18h.01" /></symbol><symbol id="i-square-terminal" viewBox="0 0 24 24"><path d="m7 11 2-2-2-2" /> <path d="M11 13h4" /> <rect width="18" height="18" x="3" y="3" rx="2" ry="2" /></symbol><symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" /> <path d="M12 2v2" /> <path d="M12 20v2" /> <path d="m4.93 4.93 1.41 1.41" /> <path d="m17.66 17.66 1.41 1.41" /> <path d="M2 12h2" /> <path d="M20 12h2" /> <path d="m6.34 17.66-1.41 1.41" /> <path d="m19.07 4.93-1.41 1.41" /></symbol><symbol id="i-sun-moon" viewBox="0 0 24 24"><path d="M12 2v2" /> <path d="M14.837 16.385a6 6 0 1 1-7.223-7.222c.624-.147.97.66.715 1.248a4 4 0 0 0 5.26 5.259c.589-.255 1.396.09 1.248.715" /> <path d="M16 12a4 4 0 0 0-4-4" /> <path d="m19 5-1.256 1.256" /> <path d="M20 12h2" /></symbol><symbol id="i-table-2" viewBox="0 0 24 24"><path d="M3 9h18" /> <path d="M9 3v18" /> <rect x="3" y="3" width="18" height="18" rx="2" /></symbol><symbol id="i-tag" viewBox="0 0 24 24"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z" /> <circle cx="7.5" cy="7.5" r=".5" fill="currentColor" /></symbol><symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /> <circle cx="12" cy="12" r="6" /> <circle cx="12" cy="12" r="2" /></symbol><symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 3v12" /> <path d="m17 8-5-5-5 5" /> <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /></symbol><symbol id="i-user" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" /> <circle cx="12" cy="7" r="4" /></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></symbol><symbol id="i-zap" viewBox="0 0 24 24"><path d="M15.914 4a1.5 1.5 0 0 0-2.474-1.561l-9 9A1.5 1.5 0 0 0 5.5 14h4.002a.5.5 0 0 1 .471.666L8.086 20a1.5 1.5 0 0 0 2.475 1.56l9-9A1.5 1.5 0 0 0 18.5 10h-3.997a.5.5 0 0 1-.472-.667z" /></symbol></svg>
+<div class="thanh-doc" id="thanh-doc" aria-hidden="true"></div>
 
 <!-- ===== THANH TRÊN CÙNG ===== -->
 <header class="thanh">
-  <a class="ten" href="#lo-trinh">Học lập trình từ nền tảng</a>
-  <a href="#lo-trinh">Lộ trình</a>
-  <a href="#tra-nhanh">Tra nhanh</a>
-  <span class="tien-do" id="tien-do">Đã học 0/11 bài</span>
+  <a class="ten" href="#lo-trinh"><span class="logo"><svg class="ic" aria-hidden="true"><use href="#i-graduation-cap"/></svg></span>Học lập trình từ nền tảng</a>
+  <nav aria-label="Các trang chính">
+    <a href="#lo-trinh" data-trang="lo-trinh"><svg class="ic" aria-hidden="true"><use href="#i-map"/></svg>Lộ trình</a>
+    <a href="#thuc-hanh" data-trang="thuc-hanh"><svg class="ic" aria-hidden="true"><use href="#i-hammer"/></svg>Thực hành</a>
+    <a href="#video" data-trang="video"><svg class="ic" aria-hidden="true"><use href="#i-clapperboard"/></svg>Video</a>
+    <a href="#tra-nhanh" data-trang="tra-nhanh"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>Tra nhanh</a>
+  </nav>
+  <button class="nut-mau" id="nut-mau" type="button" aria-label="Đổi giao diện sáng tối" title="Giao diện: theo máy"><svg class="ic" aria-hidden="true"><use href="#i-sun-moon"/></svg></button>
+  <div class="vong-nho" id="vong-nho" title="Số bài đã học"><span id="tien-do">0/13</span></div>
 </header>
 
 <main>
 
 <!-- ===== TRANG CHỦ: LỘ TRÌNH ===== -->
 <section class="bai" id="lo-trinh">
-  <div class="dau band">
+  <div class="hero band">
     <div class="rong luoi">
       <div>
-        <h1>Học lập trình từ nền tảng</h1>
-        <p>Một lộ trình cho người học kỹ thuật xây dựng muốn hiểu code, không chỉ ra lệnh cho AI viết code. Mỗi bài đọc trong khoảng 30 phút, có ô chạy code ngay trên trang, ví dụ lấy từ dầm, thép và moment.</p>
-        <div class="so">
-          <div><b>11</b><span>bài học</span></div>
-          <div><b>4</b><span>chặng</span></div>
-          <div><b>3</b><span>bài đã viết xong</span></div>
-          <div><b id="so-da-hoc">0</b><span>bài bạn đã học</span></div>
-        </div>
-        <p>
-          <a class="nut chinh" href="#bai-1">Bắt đầu bài 1</a>
-          <a class="nut vien" href="#tra-nhanh">Tra nhanh thuật ngữ</a>
-        </p>
+        <h1>Hiểu code, rồi để AI làm nhanh hơn</h1>
+        <p>Lộ trình cho người học kỹ thuật xây dựng: học đủ để đọc, sửa và giao việc cho AI trên phần mềm tính kết cấu của mình. Code chạy ngay trên trang, ví dụ lấy từ dầm, thép và moment.</p>
+        <ul class="so-lieu">
+          <li><svg class="ic" aria-hidden="true"><use href="#i-book-open"/></svg>13 bài, 5 chặng</li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-code-xml"/></svg>Ô code chạy ngay</li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-bot"/></svg>3 bài học cùng AI</li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-hammer"/></svg>6 dự án mẫu</li>
+        </ul>
+        <!-- Thẻ "Học tiếp" do JavaScript điền theo bài bạn đang học -->
+        <a class="the-tiep" id="the-tiep" href="#bai-1">
+          <span class="vong-lon" id="vong-lon"><span id="phan-tram">0%</span></span>
+          <span><small id="tiep-nhan">Bắt đầu từ đây</small><b id="tiep-ten">Bài 1. Máy tính, tệp và dòng lệnh</b></span>
+          <svg class="ic mui" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+        </a>
       </div>
-      <!-- Bản đồ tuyến được vẽ bằng JavaScript từ danh sách BAI trong js/chay-code.js -->
-      <ol class="tuyen" id="tuyen" aria-label="Lộ trình 11 bài"></ol>
+      <!-- Hình minh họa vẽ bằng SVG: một ô code và mặt cắt dầm -->
+      <svg class="minh-hoa" viewBox="0 0 440 330" role="img" aria-label="Minh họa: hàm tính diện tích thép và mặt cắt dầm có 3 thanh thép">
+        <rect x="10" y="20" width="300" height="200" rx="18" fill="#0f1d19" stroke="#2c5a4e" stroke-width="2"/>
+        <circle cx="34" cy="42" r="6" fill="#ff6f59"/><circle cx="54" cy="42" r="6" fill="#ffd38a"/><circle cx="74" cy="42" r="6" fill="#8fe0c4"/>
+        <g font-family="JetBrains Mono,monospace" font-size="14" fill="#e6f5c8">
+          <text x="30" y="82"><tspan fill="#ff9c8c">function</tspan> dienTich(d) {</text>
+          <text x="50" y="108"><tspan fill="#ff9c8c">return</tspan> Math.PI*d*d/<tspan fill="#ffd38a">4</tspan>;</text>
+          <text x="30" y="134">}</text>
+          <text x="30" y="168" fill="#8fb8aa">// 3Ø18</text>
+          <text x="30" y="194"><tspan fill="#ffd38a">3</tspan> * dienTich(<tspan fill="#ffd38a">18</tspan>)</text>
+        </g>
+        <rect x="200" y="176" width="220" height="62" rx="14" fill="#e6f5c8"/>
+        <text x="218" y="200" font-family="Inter,sans-serif" font-size="13" fill="#3d524c">Kết quả</text>
+        <text x="218" y="226" font-family="Inter Tight,Inter,sans-serif" font-weight="700" font-size="22" fill="#00463c">763.4 mm²</text>
+        <rect x="300" y="40" width="110" height="120" rx="6" fill="#d9e8e1" stroke="#8fe0c4" stroke-width="3"/>
+        <rect x="312" y="52" width="86" height="96" rx="4" fill="none" stroke="#00634f" stroke-width="2" stroke-dasharray="5 4"/>
+        <circle cx="325" cy="135" r="8" fill="#00463c"/><circle cx="355" cy="135" r="8" fill="#00463c"/><circle cx="385" cy="135" r="8" fill="#00463c"/>
+        <circle cx="325" cy="65" r="5" fill="#00463c"/><circle cx="385" cy="65" r="5" fill="#00463c"/>
+        <text x="355" y="30" text-anchor="middle" font-family="Inter,sans-serif" font-size="13" font-weight="600" fill="#e6f5c8">220 × 500</text>
+        <rect x="40" y="252" width="230" height="62" rx="16" fill="#f1eefe"/>
+        <circle cx="72" cy="283" r="16" fill="#5b3fd6"/>
+        <path d="M66 283h12M72 277v12" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
+        <text x="98" y="278" font-family="Inter,sans-serif" font-size="13" fill="#5b3fd6" font-weight="700">Nhờ AI</text>
+        <text x="98" y="298" font-family="Inter,sans-serif" font-size="13" fill="#3d3570">"Giải thích từng dòng"</text>
+      </svg>
+    </div>
+  </div>
+
+  <div class="band">
+    <div class="rong">
+      <div class="tieu-muc">
+        <div>
+          <h2>Lộ trình 13 bài</h2>
+          <p>Học theo thứ tự. Bài có nhãn “Đã viết” là học được ngay; bài “Đang soạn” có dàn ý và ví dụ xem trước.</p>
+        </div>
+      </div>
+      <!-- Các thẻ bài được vẽ bằng JavaScript từ danh sách BAI trong js/chay-code.js -->
+      <div id="lo-trinh-the"></div>
+    </div>
+  </div>
+
+  <div class="band dai-ai">
+    <div class="rong">
+      <div class="tieu-muc"><div>
+        <h2>Học xong để làm gì</h2>
+        <p>Một phần mềm tính kết cấu chạy trên trình duyệt gồm những phần dưới đây. Mỗi phần ứng với một nhóm bài.</p>
+      </div></div>
+<figure class="luong"><ol><li><span class="tron"><svg class="ic" aria-hidden="true"><use href="#i-layout-template"/></svg></span><b>Giao diện, ô nhập</b><small>HTML, CSS · bài 6, 9</small></li><li><span class="tron"><svg class="ic" aria-hidden="true"><use href="#i-form-input"/></svg></span><b>Đọc và kiểm tra số liệu</b><small>form, điều kiện · bài 3, 6</small></li><li><span class="tron"><svg class="ic" aria-hidden="true"><use href="#i-function-square"/></svg></span><b>Hàm tính toán</b><small>moment, As, chọn thép · bài 2, 5, 8</small></li><li><span class="tron"><svg class="ic" aria-hidden="true"><use href="#i-table-2"/></svg></span><b>Bảng kết quả</b><small>mảng, vòng lặp · bài 3</small></li><li><span class="tron"><svg class="ic" aria-hidden="true"><use href="#i-file-spreadsheet"/></svg></span><b>Xuất Word, Excel, bản vẽ</b><small>tệp, thư viện · dự án 5</small></li></ol><figcaption>Đường đi của số liệu trong một phần mềm tính kết cấu trên trình duyệt</figcaption></figure>
+      <div class="ba-cot">
+        <a class="the-bai" href="#bai-4" style="--mau:#d9d0ff"><span class="o-icon"><svg class="ic" aria-hidden="true"><use href="#i-message-square-text"/></svg></span><span><span class="so-bai">Bài 4</span><b>Ra lệnh cho AI viết code</b><small>Khuôn 5 phần cho một lời nhắc tốt, và cách bắt lỗi AI.</small></span></a>
+        <a class="the-bai" href="#bai-5" style="--mau:#d9d0ff"><span class="o-icon"><svg class="ic" aria-hidden="true"><use href="#i-square-terminal"/></svg></span><span><span class="so-bai">Bài 5</span><b>Claude Code</b><small>Giao việc cho AI ngay trong kho code, duyệt từng thay đổi.</small></span></a>
+        <a class="the-bai" href="#bai-6" style="--mau:#d9d0ff"><span class="o-icon"><svg class="ic" aria-hidden="true"><use href="#i-layout-template"/></svg></span><span><span class="so-bai">Bài 6</span><b>Nhờ AI làm giao diện, form</b><small>Mô tả giao diện cho AI và kiểm tra trên điện thoại.</small></span></a>
+      </div>
     </div>
   </div>
 
   <div class="band">
     <div class="rong">
       <h2 style="margin-top:0">Cách học trên trang này</h2>
-      <ol class="buoc">
-        <li><b>Đọc phần giải thích.</b> Mỗi khái niệm có một ví dụ gần với ngành xây dựng.</li>
-        <li><b>Bấm Chạy ở ô code, rồi sửa thử một con số.</b> Sửa và chạy lại là cách nhớ nhanh nhất. Làm hỏng cũng không sao: bấm Khôi phục là về như cũ.</li>
-        <li><b>Làm bài tập ở cuối bài</b> trước khi mở lời giải, rồi bấm “Đánh dấu đã học”. Trang ghi nhớ trên trình duyệt của máy bạn.</li>
-      </ol>
-      <div class="ba-cot" style="margin-top:28px">
-        <div class="the">
-          <h3>Mỗi bài có gì</h3>
-          <p>Mục tiêu, giải thích từng bước, ô code chạy thử, phần lỗi hay gặp, bài tập có lời giải và phần tóm tắt để ôn lại.</p>
-        </div>
-        <div class="the">
-          <h3>Nhịp học gợi ý</h3>
-          <p>Mỗi bài 1 đến 2 buổi, mỗi buổi khoảng 45 phút. Học 3 buổi một tuần thì khoảng 6 đến 8 tuần xong cả lộ trình.</p>
-        </div>
-        <div class="the">
-          <h3>Trang này cũng là bài tập</h3>
-          <p>Trang được viết bằng HTML, CSS và JavaScript đơn giản. Tới bài 6, 8 và 9 bạn sẽ mở chính mã nguồn của nó ra đọc, sửa và đưa lên mạng.</p>
-        </div>
+      <div class="ba-cot">
+        <div class="the"><span class="o-icon" style="--mau:#e6f5c8"><svg class="ic" aria-hidden="true"><use href="#i-book-open"/></svg></span><h3>1. Đọc và xem hình</h3><p>Mỗi khái niệm có sơ đồ và một ví dụ gần với ngành xây dựng.</p></div>
+        <div class="the"><span class="o-icon" style="--mau:#8fe0c4"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg></span><h3>2. Bấm Chạy, rồi sửa số</h3><p>Sửa một con số rồi chạy lại là cách nhớ nhanh nhất. Hỏng thì bấm Khôi phục.</p></div>
+        <div class="the"><span class="o-icon" style="--mau:#ffd38a"><svg class="ic" aria-hidden="true"><use href="#i-hammer"/></svg></span><h3>3. Làm bài tập và dự án</h3><p>Tự làm trước, rồi mới mở lời giải hoặc hỏi AI. Xong thì bấm “Đánh dấu đã học”.</p></div>
       </div>
-    </div>
-  </div>
-</section>
-
-<!-- ===== TRA NHANH ===== -->
-<section class="bai" id="tra-nhanh">
-  <div class="bai-dau band">
-    <div class="hep">
-      <p class="chang-ten">Sổ tay</p>
-      <h1>Tra nhanh thuật ngữ</h1>
-      <p>Gõ một từ để lọc. Mỗi thuật ngữ ghi bài nào giải thích kỹ hơn.</p>
-    </div>
-  </div>
-  <div class="band">
-    <div class="rong">
-      <label for="o-tim" style="font-weight:600">Tìm thuật ngữ</label>
-      <input class="tim" id="o-tim" type="search" placeholder="Ví dụ: hàm, HTTPS, nhánh" autocomplete="off">
-      <div class="tu-dien" id="tu-dien" aria-live="polite"></div>
+      <p style="color:var(--chu-phu);margin-top:20px">Nhịp gợi ý: mỗi bài 1 đến 2 buổi, mỗi buổi khoảng 45 phút, 3 buổi một tuần. Trang ghi nhớ bài đã học ngay trên trình duyệt của máy bạn.</p>
     </div>
   </div>
 </section>
@@ -94,12 +126,14 @@
 <section class="bai" id="bai-1">
   <div class="bai-dau band">
     <div class="hep">
+      <span class="o-icon" style="--mau:#e6f5c8"><svg class="ic" aria-hidden="true"><use href="#i-monitor"/></svg></span>
       <p class="chang-ten">Chặng 1 · Làm quen · Bài 1</p>
       <h1>Máy tính, tệp và dòng lệnh</h1>
       <p>Trước khi viết code, cần biết code nằm ở đâu và máy chạy nó thế nào. Cuối bài, bạn sẽ tự chạy được một dòng code trên trang này, trong trình duyệt và trên máy tính của mình.</p>
+      <ul class="meta"><li><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg>45 đến 60 phút</li><li><svg class="ic" aria-hidden="true"><use href="#i-circle-help"/></svg>2 câu hỏi nhanh</li><li><svg class="ic" aria-hidden="true"><use href="#i-code-xml"/></svg>2 ô code</li></ul>
     </div>
   </div>
-  <div class="band" style="padding-top:12px">
+  <div class="band than-bai" style="padding-top:12px">
     <div class="hep">
       <nav class="muc scroll" aria-label="Các mục trong bài 1">
         <a href="#bai-1" data-den="b1-may">Máy tính làm gì</a>
@@ -110,7 +144,7 @@
         <a href="#bai-1" data-den="b1-tap">Bài tập</a>
       </nav>
 
-      <div class="muc-tieu">
+      <div class="muc-tieu"><svg class="ic" aria-hidden="true"><use href="#i-target"/></svg><div>
         <b>Học xong bài này, bạn sẽ:</b>
         <ul>
           <li>Hiểu máy tính nhận lệnh, xử lý và trả kết quả ra sao.</li>
@@ -118,16 +152,17 @@
           <li>Mở được cửa sổ dòng lệnh và gõ vài lệnh cơ bản.</li>
           <li>Copy một dòng code có sẵn và chạy nó theo 3 cách.</li>
         </ul>
-      </div>
+      </div></div>
 
       <h2 id="b1-may">Máy tính làm gì</h2>
       <p>Mọi chương trình đều làm ba việc: <b>nhận đầu vào</b>, <b>xử lý</b>, <b>trả kết quả</b>. Phần mềm tính dầm nhận tải trọng và kích thước, tính nội lực, rồi in ra diện tích thép. Code chính là bản hướng dẫn từng bước cho phần “xử lý”.</p>
+<figure class="luong"><ol><li><span class="tron"><svg class="ic" aria-hidden="true"><use href="#i-keyboard"/></svg></span><b>Đầu vào</b><small>b = 220, h = 500, M = 112.5 kN·m</small></li><li><span class="tron"><svg class="ic" aria-hidden="true"><use href="#i-cpu"/></svg></span><b>Xử lý</b><small>code tính αm, ξ, As</small></li><li><span class="tron"><svg class="ic" aria-hidden="true"><use href="#i-monitor-check"/></svg></span><b>Kết quả</b><small>As = 793 mm², chọn 3Ø18</small></li></ol><figcaption>Mọi chương trình đều đi theo ba bước này</figcaption></figure>
       <p>Có thể hình dung máy tính như một công trường:</p>
-      <ul>
-        <li><b>Ổ cứng</b> là kho vật tư: cất tệp lâu dài, tắt máy vẫn còn.</li>
-        <li><b>RAM</b> là mặt bằng thi công: chương trình đang chạy được bày ra đây, tắt máy là mất.</li>
-        <li><b>CPU</b> là người thợ: làm từng thao tác rất nhanh, nhưng chỉ làm đúng những gì được hướng dẫn.</li>
-      </ul>
+      <div class="ba-o">
+        <div><span class="o-icon" style="--mau:#ffd38a"><svg class="ic" aria-hidden="true"><use href="#i-hard-drive"/></svg></span><span><b>Ổ cứng = kho vật tư</b><p>Cất tệp lâu dài, tắt máy vẫn còn.</p></span></div>
+        <div><span class="o-icon" style="--mau:#8fe0c4"><svg class="ic" aria-hidden="true"><use href="#i-memory-stick"/></svg></span><span><b>RAM = mặt bằng thi công</b><p>Chương trình đang chạy được bày ra đây, tắt máy là mất.</p></span></div>
+        <div><span class="o-icon" style="--mau:#d9d0ff"><svg class="ic" aria-hidden="true"><use href="#i-cpu"/></svg></span><span><b>CPU = người thợ</b><p>Làm từng thao tác rất nhanh, nhưng chỉ làm đúng những gì được hướng dẫn.</p></span></div>
+      </div>
       <p>Máy không “hiểu ý” bạn. Nó chỉ làm đúng từng chữ trong code. Vì vậy một dấu ngoặc thiếu cũng làm chương trình dừng, giống bản vẽ thiếu một kích thước thì thợ không thi công được.</p>
 
       <h2 id="b1-tep">Tệp, thư mục và đường dẫn</h2>
@@ -150,10 +185,18 @@
         <li>Windows: <code>C:\Users\Bao\hoc-lap-trinh\chao.js</code> (dùng dấu <code>\</code>)</li>
         <li>Mac, Linux và địa chỉ web: <code>/Users/bao/hoc-lap-trinh/chao.js</code> (dùng dấu <code>/</code>)</li>
       </ul>
+      <p>Nhìn dưới dạng cây thư mục, trang web bạn đang đọc trông như sau:</p>
+<div class="cay" role="img" aria-label="Cây thư mục: hoc-lap-trinh chứa index.html, thư mục css chứa giao-dien.css, thư mục js chứa chay-code.js"><svg class="ic" aria-hidden="true"><use href="#i-folder-open"/></svg> hoc-lap-trinh/
+├── <svg class="ic" aria-hidden="true"><use href="#i-file-code"/></svg> index.html        ← trang chính
+├── <svg class="ic" aria-hidden="true"><use href="#i-folder"/></svg> css/
+│   └── <svg class="ic" aria-hidden="true"><use href="#i-file-code"/></svg> giao-dien.css  ← màu, chữ, bố cục
+└── <svg class="ic" aria-hidden="true"><use href="#i-folder"/></svg> js/
+    └── <svg class="ic" aria-hidden="true"><use href="#i-file-code"/></svg> chay-code.js   ← làm cho nút bấm "chạy"</div>
       <p>Đường dẫn đầy đủ như trên gọi là <b>tuyệt đối</b>. Đường dẫn <b>tương đối</b> tính từ chỗ bạn đang đứng, ví dụ <code>css/giao-dien.css</code> nghĩa là “vào thư mục css cạnh đây, lấy tệp giao-dien.css”. Trang web này nạp giao diện đúng bằng đường dẫn tương đối đó.</p>
       <div class="ghi-chu">
         <p><b>Mẹo đặt tên tệp:</b> chữ thường, không dấu, không dấu cách, nối bằng dấu gạch ngang. Ví dụ <code>tinh-dam.js</code> thay vì <code>Tính Dầm (mới).js</code>. Tên có dấu cách và dấu tiếng Việt hay gây lỗi khi gõ lệnh và khi đưa lên web.</p>
       </div>
+<div class="quiz"><p class="quiz-dau"><svg class="ic" aria-hidden="true"><use href="#i-circle-help"/></svg><b>Câu hỏi nhanh</b></p><p class="quiz-hoi">Trong tệp index.html có dòng nạp <code>css/giao-dien.css</code>. Máy sẽ tìm tệp ở đâu?</p><div class="quiz-lc"><button type="button" data-dung="0"><span class="chu-cai">A</span><span>Trong ổ C, thư mục css</span></button><button type="button" data-dung="1"><span class="chu-cai">B</span><span>Trong thư mục css nằm cạnh tệp index.html</span></button><button type="button" data-dung="0"><span class="chu-cai">C</span><span>Trên mạng, ở trang css.com</span></button></div><p class="quiz-giai" hidden>Đây là đường dẫn tương đối: tính từ chỗ tệp index.html đang đứng, vào thư mục css bên cạnh, lấy tệp giao-dien.css.</p></div>
 
       <h2 id="b1-lenh">Dòng lệnh: điều khiển máy bằng chữ</h2>
       <p>Thay vì bấm chuột, bạn gõ lệnh vào một cửa sổ chữ, gọi là <b>dòng lệnh</b> hay <b>terminal</b>. Lập trình viên dùng nó vì nhanh và vì nhiều công cụ (Node.js, Python, Git) chỉ có giao diện này.</p>
@@ -180,23 +223,20 @@
       <p>Các lệnh trên chạy được trong PowerShell của Windows và Terminal của Mac. Thử gõ lần lượt:</p>
 <div class="lenh"><pre>mkdir hoc-lap-trinh
 cd hoc-lap-trinh
-pwd</pre><button type="button">Chép</button></div>
+pwd</pre><button type="button" aria-label="Chép lệnh"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg><span>Chép</span></button></div>
       <div class="loi-hay">
         <p><strong>Cẩn thận với lệnh xóa.</strong> Lệnh <code>rm</code> (hay <code>del</code>) xóa thẳng, không vào Thùng rác. Đừng chạy lệnh xóa bạn chép từ đâu đó khi chưa hiểu nó xóa gì.</p>
       </div>
 
       <h2 id="b1-chay">Chạy dòng code đầu tiên ngay trên trang này</h2>
       <p>Ô dưới đây là code <b>JavaScript</b>. Bấm <b>Chạy</b>, kết quả hiện ở phần dưới ô. Bạn sửa chữ trong ô được: đổi tên, đổi con số rồi bấm Chạy lại. Trên máy tính có thể bấm Ctrl + Enter thay cho nút Chạy.</p>
-<div class="o-code" data-ngon-ngu="js"><div class="dau-o"><span>JavaScript · sửa được</span><button class="chay" type="button">Chạy</button><button class="lai" type="button">Khôi phục</button><button class="chep" type="button">Chép</button></div><textarea aria-label="Ô code JavaScript">// Dòng bắt đầu bằng // là ghi chú, máy bỏ qua.
+<div class="o-code" data-ngon-ngu="js"><div class="dau-o"><span><svg class="ic" aria-hidden="true"><use href="#i-code-xml"/></svg>JavaScript · sửa được</span><button class="chay" type="button"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg>Chạy</button><button class="lai" type="button">Khôi phục</button><button class="chep" type="button">Chép</button></div><textarea aria-label="Ô code JavaScript">// Dòng bắt đầu bằng // là ghi chú, máy bỏ qua.
 console.log("Xin chào, mình đang học lập trình");
 console.log(2 + 3);
 console.log("Diện tích sàn 6 m x 8 m =", 6 * 8, "m²");</textarea><div class="ket-qua" role="log" aria-live="polite"></div></div>
-      <ul class="giai-thich">
-        <li><code>console.log(...)</code> nghĩa là “in ra màn hình thứ trong ngoặc”. Đây là lệnh bạn sẽ dùng nhiều nhất để xem code đang làm gì.</li>
-        <li>Chữ đặt trong dấu nháy <code>"..."</code> được in nguyên văn. Phép tính không có nháy thì máy tính ra kết quả rồi mới in.</li>
-        <li>Dấu phẩy ngăn cách nhiều thứ cần in trên cùng một dòng.</li>
-      </ul>
+<figure class="dong-giai"><div class="dong-dau"><svg class="ic" aria-hidden="true"><use href="#i-scan-text"/></svg><b>Đọc từng dòng của ô code trên</b><button type="button" class="mo-het">Mở hết</button></div><ol><li><button type="button" aria-expanded="false"><code>// Dòng bắt đầu bằng // là ghi chú, máy bỏ qua.</code><svg class="ic mo" aria-hidden="true"><use href="#i-chevron-down"/></svg></button><p>Ghi chú (comment) để người đọc hiểu, máy bỏ qua hoàn toàn. Viết ghi chú bằng tiếng Việt thoải mái.</p></li><li><button type="button" aria-expanded="false"><code>console.log("Xin chào, mình đang học lập trình");</code><svg class="ic mo" aria-hidden="true"><use href="#i-chevron-down"/></svg></button><p><code>console.log(...)</code> là “in ra màn hình thứ trong ngoặc”. Chữ trong dấu nháy được in nguyên văn. Dấu <code>;</code> đánh dấu hết một câu lệnh.</p></li><li><button type="button" aria-expanded="false"><code>console.log(2 + 3);</code><svg class="ic mo" aria-hidden="true"><use href="#i-chevron-down"/></svg></button><p>Không có dấu nháy, nên máy tính <code>2 + 3</code> trước rồi mới in ra <code>5</code>.</p></li><li><button type="button" aria-expanded="false"><code>console.log("Diện tích sàn 6 m x 8 m =", 6 * 8, "m²");</code><svg class="ic mo" aria-hidden="true"><use href="#i-chevron-down"/></svg></button><p>Dấu phẩy ngăn cách nhiều thứ cần in trên cùng một dòng. Dấu nhân trong code là <code>*</code>, không phải chữ x.</p></li></ol><figcaption>Bấm vào một dòng để xem nó làm gì.</figcaption></figure>
       <p>Giờ thử làm hỏng có chủ đích: xóa dấu ngoặc đóng <code>)</code> ở cuối dòng 2 rồi bấm Chạy. Bạn sẽ thấy thông báo lỗi kèm số dòng và lời gợi ý. Đọc lỗi là kỹ năng quan trọng không kém viết code.</p>
+<div class="quiz"><p class="quiz-dau"><svg class="ic" aria-hidden="true"><use href="#i-circle-help"/></svg><b>Câu hỏi nhanh</b></p><p class="quiz-hoi">Bạn muốn máy in ra kết quả phép nhân 0.22 × 0.5. Viết thế nào?</p><div class="quiz-lc"><button type="button" data-dung="0"><span class="chu-cai">A</span><span><code>console.log("0.22 * 0.5")</code></span></button><button type="button" data-dung="0"><span class="chu-cai">B</span><span><code>console.log(0.22 x 0.5)</code></span></button><button type="button" data-dung="1"><span class="chu-cai">C</span><span><code>console.log(0.22 * 0.5)</code></span></button></div><p class="quiz-giai" hidden>Có dấu nháy thì máy in nguyên văn chữ “0.22 * 0.5”. Chữ x không phải phép nhân trong code, máy sẽ báo lỗi. Dấu nhân là <code>*</code>.</p></div>
 
       <h3>Cách thứ hai: trong trình duyệt trên máy tính</h3>
       <p>Mọi trình duyệt đều có sẵn chỗ chạy JavaScript gọi là <b>Console</b>:</p>
@@ -212,15 +252,16 @@ console.log("Diện tích sàn 6 m x 8 m =", 6 * 8, "m²");</textarea><div class
         <li>Cài <b>Node.js</b> bản LTS từ trang nodejs.org (bấm Next đến hết). Node.js là chương trình giúp chạy JavaScript ngoài trình duyệt.</li>
         <li>Mở lại PowerShell (phải mở lại thì máy mới nhận Node vừa cài), gõ lệnh kiểm tra. Nếu in ra số phiên bản như <code>v22.x.x</code> là đã cài xong.</li>
       </ol>
-<div class="lenh"><pre>node -v</pre><button type="button">Chép</button></div>
+<div class="lenh"><pre>node -v</pre><button type="button" aria-label="Chép lệnh"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg><span>Chép</span></button></div>
       <ol start="3">
         <li>Mở VS Code, chọn File, Open Folder, chọn thư mục <code>hoc-lap-trinh</code>. Tạo tệp mới tên <code>chao.js</code>, dán dòng code bên dưới vào và lưu (Ctrl + S).</li>
       </ol>
-<div class="lenh"><pre>console.log("Xin chào từ máy của mình");</pre><button type="button">Chép</button></div>
+<div class="lenh"><pre>console.log("Xin chào từ máy của mình");</pre><button type="button" aria-label="Chép lệnh"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg><span>Chép</span></button></div>
       <ol start="4">
         <li>Trong PowerShell, đứng ở thư mục hoc-lap-trinh, chạy tệp:</li>
       </ol>
-<div class="lenh"><pre>node chao.js</pre><button type="button">Chép</button></div>
+<div class="lenh"><pre>node chao.js</pre><button type="button" aria-label="Chép lệnh"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg><span>Chép</span></button></div>
+<figure class="luong"><ol><li><span class="tron"><svg class="ic" aria-hidden="true"><use href="#i-file-code"/></svg></span><b>Viết code</b><small>trong VS Code</small></li><li><span class="tron"><svg class="ic" aria-hidden="true"><use href="#i-save"/></svg></span><b>Lưu tệp</b><small>Ctrl + S, tên chao.js</small></li><li><span class="tron"><svg class="ic" aria-hidden="true"><use href="#i-square-terminal"/></svg></span><b>Chạy bằng lệnh</b><small>node chao.js</small></li><li><span class="tron"><svg class="ic" aria-hidden="true"><use href="#i-monitor-check"/></svg></span><b>Xem kết quả</b><small>hoặc đọc lỗi rồi sửa</small></li></ol><figcaption>Vòng làm việc với một tệp code trên máy</figcaption></figure>
       <p>Màn hình in ra <code>Xin chào từ máy của mình</code>. Bạn vừa đi đủ vòng: viết code vào tệp, lưu, dùng dòng lệnh để máy chạy tệp đó.</p>
       <div class="loi-hay">
         <p><strong>Lỗi hay gặp:</strong></p>
@@ -234,16 +275,25 @@ console.log("Diện tích sàn 6 m x 8 m =", 6 * 8, "m²");</textarea><div class
         <p><b>Còn Python?</b> Cách làm y hệt: cài Python từ python.org (trên Windows nhớ tích ô <b>Add python.exe to PATH</b>), kiểm tra bằng <code>python --version</code> (Mac: <code>python3 --version</code>), chạy tệp bằng <code>python chao.py</code>. Bài 2 có ô chạy Python ngay trên trang để so sánh.</p>
       </div>
 
+      <div class="phan-mem">
+        <p><b>Trong phần mềm của bạn:</b> một phần mềm tính kết cấu chạy trên trình duyệt cũng chỉ là vài tệp <code>.html</code>, <code>.css</code>, <code>.js</code> trong một thư mục. Mở <code>index.html</code> bằng trình duyệt là chạy. Khi giao việc cho AI, bạn sẽ nói kiểu “sửa hàm trong tệp js/tinh-dam.js”, nên cần biết rõ tệp nào nằm ở đâu.</p>
+      </div>
+<div class="xep" data-n="3"><p class="quiz-dau"><svg class="ic" aria-hidden="true"><use href="#i-arrow-down-up"/></svg><b>Xếp lại cho đúng</b></p><p class="quiz-hoi">Bạn mở PowerShell ở ổ D, muốn tạo thư mục mới, đi vào đó, rồi chạy tệp chao.js (đã lưu sẵn vào thư mục ấy). Xếp các lệnh theo đúng thứ tự.</p><ol class="xep-dap" aria-label="Thứ tự bạn đã chọn"></ol><p class="xep-goi">Bấm các dòng bên dưới theo đúng thứ tự. Bấm dòng đã chọn để bỏ.</p><div class="xep-kho"><button type="button" data-so="0"><code>mkdir hoc-lap-trinh</code></button><button type="button" data-so="1"><code>cd hoc-lap-trinh</code></button><button type="button" data-so="2"><code>node chao.js</code></button></div><div class="xep-nut"><button type="button" class="nut vien kiem-tra">Kiểm tra</button><button type="button" class="nut nhat lam-lai">Làm lại</button></div><p class="xep-kq" role="status"></p></div>
+      <h3><svg class="ic" aria-hidden="true"><use href="#i-clapperboard"/></svg> Video xem thêm</h3>
+      <div class="luoi-video">
+<div class="video" data-id="0SJE9dYdpps"><button type="button" class="video-xem" aria-label="Phát video JavaScript có thể làm được gì?"><img loading="lazy" src="https://i.ytimg.com/vi/0SJE9dYdpps/hqdefault.jpg" alt=""><svg class="ic nut-phat" aria-hidden="true"><use href="#i-play"/></svg><span class="dai">7:53</span></button><div class="video-chu"><b>JavaScript có thể làm được gì?</b><small>F8 Official · tiếng Việt</small><p>Bài mở đầu của khóa JavaScript cơ bản, giới thiệu những gì JS làm được.</p><a href="https://www.youtube.com/watch?v=0SJE9dYdpps" target="_blank" rel="noopener">Mở trên YouTube</a></div></div>
+      </div>
+
       <h2 id="b1-tap">Bài tập</h2>
       <div class="bai-tap">
         <h3>Bài 1.1: In thông tin một dầm</h3>
         <p>Sửa ô dưới để in ra tên của bạn, rồi tính thể tích bê tông của dầm 220 x 500 mm, dài 6 m (đổi ra mét trước khi nhân). Kết quả đúng là 0.66 m³.</p>
-<div class="o-code" data-ngon-ngu="js"><div class="dau-o"><span>JavaScript · sửa được</span><button class="chay" type="button">Chạy</button><button class="lai" type="button">Khôi phục</button><button class="chep" type="button">Chép</button></div><textarea aria-label="Ô code JavaScript">console.log("Tên mình là ...");
+<div class="o-code" data-ngon-ngu="js"><div class="dau-o"><span><svg class="ic" aria-hidden="true"><use href="#i-code-xml"/></svg>JavaScript · sửa được</span><button class="chay" type="button"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg>Chạy</button><button class="lai" type="button">Khôi phục</button><button class="chep" type="button">Chép</button></div><textarea aria-label="Ô code JavaScript">console.log("Tên mình là ...");
 console.log("Thể tích bê tông dầm =", 0, "m³");</textarea><div class="ket-qua" role="log" aria-live="polite"></div></div>
         <details>
           <summary>Xem lời giải</summary>
 <div class="lenh"><pre>console.log("Tên mình là Bảo");
-console.log("Thể tích bê tông dầm =", 0.22 * 0.5 * 6, "m³");</pre><button type="button">Chép</button></div>
+console.log("Thể tích bê tông dầm =", 0.22 * 0.5 * 6, "m³");</pre><button type="button" aria-label="Chép lệnh"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg><span>Chép</span></button></div>
           <p>Máy có thể in <code>0.66</code> hoặc một số rất sát như <code>0.6600000000000001</code>. Bài 2 giải thích vì sao.</p>
         </details>
       </div>
@@ -253,7 +303,7 @@ console.log("Thể tích bê tông dầm =", 0.22 * 0.5 * 6, "m³");</pre><butto
       </div>
 
       <div class="tom-tat">
-        <h2>Tóm tắt bài 1</h2>
+        <h2><svg class="ic" aria-hidden="true"><use href="#i-list-checks"/></svg>Tóm tắt bài 1</h2>
         <ul>
           <li>Chương trình = nhận đầu vào, xử lý, trả kết quả. Máy làm đúng từng chữ, không đoán ý.</li>
           <li>Code là văn bản thuần trong tệp có đuôi .js, .py. Viết bằng VS Code, không viết bằng Word.</li>
@@ -272,12 +322,14 @@ console.log("Thể tích bê tông dầm =", 0.22 * 0.5 * 6, "m³");</pre><butto
 <section class="bai" id="bai-2">
   <div class="bai-dau band">
     <div class="hep">
+      <span class="o-icon" style="--mau:#e6f5c8"><svg class="ic" aria-hidden="true"><use href="#i-function-square"/></svg></span>
       <p class="chang-ten">Chặng 1 · Làm quen · Bài 2</p>
       <h1>Biến, phép tính và hàm</h1>
       <p>Đây là bài quan trọng nhất của chặng 1. Hàm chính là “công thức có tên” mà bạn vẫn dùng trong thuyết minh, chỉ khác là viết cho máy đọc. Hiểu hàm là đọc được phần lớn code tính toán.</p>
+      <ul class="meta"><li><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg>1 đến 2 buổi</li><li><svg class="ic" aria-hidden="true"><use href="#i-circle-help"/></svg>3 câu hỏi nhanh</li><li><svg class="ic" aria-hidden="true"><use href="#i-footprints"/></svg>Chạy từng bước</li><li><svg class="ic" aria-hidden="true"><use href="#i-sliders-horizontal"/></svg>Hình kéo thả</li></ul>
     </div>
   </div>
-  <div class="band" style="padding-top:12px">
+  <div class="band than-bai" style="padding-top:12px">
     <div class="hep">
       <nav class="muc scroll" aria-label="Các mục trong bài 2">
         <a href="#bai-2" data-den="b2-bien">Biến</a>
@@ -290,7 +342,7 @@ console.log("Thể tích bê tông dầm =", 0.22 * 0.5 * 6, "m³");</pre><butto
         <a href="#bai-2" data-den="b2-tap">Bài tập</a>
       </nav>
 
-      <div class="muc-tieu">
+      <div class="muc-tieu"><svg class="ic" aria-hidden="true"><use href="#i-target"/></svg><div>
         <b>Học xong bài này, bạn sẽ:</b>
         <ul>
           <li>Tạo biến bằng <code>const</code>, <code>let</code> và biết khi nào dùng cái nào.</li>
@@ -298,11 +350,11 @@ console.log("Thể tích bê tông dầm =", 0.22 * 0.5 * 6, "m³");</pre><butto
           <li>Tự viết hàm tính diện tích thép, đọc được từng dòng của một hàm.</li>
           <li>Biết hàm nằm ở đâu trong một dự án và vì sao người ta tách code thành hàm.</li>
         </ul>
-      </div>
+      </div></div>
 
       <h2 id="b2-bien">Biến: cái hộp có dán nhãn</h2>
       <p>Biến là chỗ cất một giá trị, có đặt tên để gọi lại. Giống như trong thuyết minh bạn viết “b = 220 mm” rồi về sau chỉ cần ghi b.</p>
-<div class="o-code" data-ngon-ngu="js"><div class="dau-o"><span>JavaScript · sửa được</span><button class="chay" type="button">Chạy</button><button class="lai" type="button">Khôi phục</button><button class="chep" type="button">Chép</button></div><textarea aria-label="Ô code JavaScript">const b = 220;      // bề rộng dầm, mm
+<div class="o-code" data-ngon-ngu="js"><div class="dau-o"><span><svg class="ic" aria-hidden="true"><use href="#i-code-xml"/></svg>JavaScript · sửa được</span><button class="chay" type="button"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg>Chạy</button><button class="lai" type="button">Khôi phục</button><button class="chep" type="button">Chép</button></div><textarea aria-label="Ô code JavaScript">const b = 220;      // bề rộng dầm, mm
 const h = 500;      // chiều cao dầm, mm
 let ten = "Dầm D1";
 
@@ -311,6 +363,12 @@ console.log("Diện tích tiết diện:", b * h, "mm²");
 
 ten = "Dầm D2";     // let cho phép đổi giá trị
 console.log("Đã đổi tên thành", ten);</textarea><div class="ket-qua" role="log" aria-live="polite"></div></div>
+      <p>Hình dung ba biến trên như ba cái hộp, mỗi hộp dán một nhãn tên:</p>
+      <div class="hop-bien" role="img" aria-label="Ba hộp biến: b chứa 220, h chứa 500, ten chứa Dầm D2">
+        <div><span>b</span><b>220</b><small>const · số</small></div>
+        <div><span>h</span><b>500</b><small>const · số</small></div>
+        <div><span>ten</span><b>"Dầm D2"</b><small>let · chuỗi, đã đổi</small></div>
+      </div>
       <ul class="giai-thich">
         <li><code>const</code> (constant, hằng): gán một lần, không đổi được nữa. Dùng cho hầu hết số liệu đầu vào.</li>
         <li><code>let</code>: giá trị đổi được về sau, ví dụ biến đếm trong vòng lặp.</li>
@@ -318,6 +376,7 @@ console.log("Đã đổi tên thành", ten);</textarea><div class="ket-qua" role
         <li>Dấu <code>;</code> kết thúc một câu lệnh, giống dấu chấm cuối câu.</li>
       </ul>
       <p>Thử thêm dòng <code>b = 300;</code> vào cuối ô rồi bấm Chạy. Máy báo lỗi vì b khai báo bằng <code>const</code>. Lỗi này có ích: nó chặn việc vô tình sửa số liệu đầu vào giữa chừng.</p>
+<div class="quiz"><p class="quiz-dau"><svg class="ic" aria-hidden="true"><use href="#i-circle-help"/></svg><b>Câu hỏi nhanh</b></p><p class="quiz-hoi">Biến <code>soThanh</code> sẽ tăng dần trong vòng lặp khi chọn thép. Nên khai báo bằng gì?</p><div class="quiz-lc"><button type="button" data-dung="0"><span class="chu-cai">A</span><span><code>const soThanh = 2;</code></span></button><button type="button" data-dung="1"><span class="chu-cai">B</span><span><code>let soThanh = 2;</code></span></button><button type="button" data-dung="0"><span class="chu-cai">C</span><span>Không cần khai báo</span></button></div><p class="quiz-giai" hidden>Giá trị còn thay đổi thì dùng <code>let</code>. Số liệu đầu vào cố định như b, h thì dùng <code>const</code>.</p></div>
 
       <h2 id="b2-kieu">Kiểu dữ liệu</h2>
       <p>Mỗi giá trị có một kiểu. Máy xử lý mỗi kiểu một cách khác nhau:</p>
@@ -333,7 +392,7 @@ console.log("Đã đổi tên thành", ten);</textarea><div class="ket-qua" role
           </tbody>
         </table>
       </div>
-<div class="o-code" data-ngon-ngu="js"><div class="dau-o"><span>JavaScript · sửa được</span><button class="chay" type="button">Chạy</button><button class="lai" type="button">Khôi phục</button><button class="chep" type="button">Chép</button></div><textarea aria-label="Ô code JavaScript">console.log(typeof 220);
+<div class="o-code" data-ngon-ngu="js"><div class="dau-o"><span><svg class="ic" aria-hidden="true"><use href="#i-code-xml"/></svg>JavaScript · sửa được</span><button class="chay" type="button"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg>Chạy</button><button class="lai" type="button">Khôi phục</button><button class="chep" type="button">Chép</button></div><textarea aria-label="Ô code JavaScript">console.log(typeof 220);
 console.log(typeof "Dầm D1");
 console.log(typeof (500 &gt; 220));
 
@@ -342,9 +401,10 @@ console.log("220" + 30);   // nối chữ: 22030
 console.log(220 + 30);     // cộng số: 250
 console.log(Number("220") + 30);  // đổi chuỗi ra số rồi cộng: 250</textarea><div class="ket-qua" role="log" aria-live="polite"></div></div>
       <p>Bẫy <code>"220" + 30</code> rất hay gặp khi lấy số từ ô nhập trên trang web: mọi thứ người dùng gõ vào đều là chuỗi. Phải đổi bằng <code>Number(...)</code> trước khi tính.</p>
+<div class="quiz"><p class="quiz-dau"><svg class="ic" aria-hidden="true"><use href="#i-circle-help"/></svg><b>Câu hỏi nhanh</b></p><p class="quiz-hoi">Người dùng gõ 500 vào ô chiều cao, code chạy <code>console.log(chieuCao + 20)</code>. Máy in ra gì?</p><div class="quiz-lc"><button type="button" data-dung="0"><span class="chu-cai">A</span><span><code>520</code></span></button><button type="button" data-dung="1"><span class="chu-cai">B</span><span><code>50020</code></span></button><button type="button" data-dung="0"><span class="chu-cai">C</span><span>Báo lỗi</span></button></div><p class="quiz-giai" hidden>Mọi thứ gõ vào ô nhập là chuỗi <code>"500"</code>. Chuỗi cộng số thành nối chữ. Viết <code>Number(chieuCao) + 20</code> mới ra 520.</p></div>
 
       <h2 id="b2-tinh">Phép tính</h2>
-<div class="o-code" data-ngon-ngu="js"><div class="dau-o"><span>JavaScript · sửa được</span><button class="chay" type="button">Chạy</button><button class="lai" type="button">Khôi phục</button><button class="chep" type="button">Chép</button></div><textarea aria-label="Ô code JavaScript">console.log(7 / 2);        // chia: 3.5
+<div class="o-code" data-ngon-ngu="js"><div class="dau-o"><span><svg class="ic" aria-hidden="true"><use href="#i-code-xml"/></svg>JavaScript · sửa được</span><button class="chay" type="button"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg>Chạy</button><button class="lai" type="button">Khôi phục</button><button class="chep" type="button">Chép</button></div><textarea aria-label="Ô code JavaScript">console.log(7 / 2);        // chia: 3.5
 console.log(7 % 2);        // chia lấy dư: 1
 console.log(2 ** 3);       // lũy thừa: 8
 console.log(2 + 3 * 4);    // nhân chia trước, cộng trừ sau: 14
@@ -365,8 +425,10 @@ console.log((0.1 + 0.2).toFixed(2));  // hiển thị 2 chữ số thập phân<
       </ul>
 
       <h2 id="b2-ham">Hàm: công thức có tên</h2>
-      <p>Diện tích một thanh thép tròn là <b>A = π·d²/4</b>. Viết thành hàm:</p>
-<div class="o-code" data-ngon-ngu="js"><div class="dau-o"><span>JavaScript · sửa được</span><button class="chay" type="button">Chạy</button><button class="lai" type="button">Khôi phục</button><button class="chep" type="button">Chép</button></div><textarea aria-label="Ô code JavaScript">function dienTichThanh(d) {
+      <p>Diện tích một thanh thép tròn là <b>A = π·d²/4</b>. Một hàm giống cái máy: bỏ số vào, máy làm theo công thức, nhả kết quả ra.</p>
+<figure class="luong"><ol><li><span class="tron"><svg class="ic" aria-hidden="true"><use href="#i-log-in"/></svg></span><b>Đầu vào (tham số)</b><small>d = 16</small></li><li><span class="tron"><svg class="ic" aria-hidden="true"><use href="#i-function-square"/></svg></span><b>Hàm dienTichThanh</b><small>A = π·d²/4</small></li><li><span class="tron"><svg class="ic" aria-hidden="true"><use href="#i-log-out"/></svg></span><b>Kết quả (return)</b><small>201.06 mm²</small></li></ol><figcaption>Hàm như một cái máy: đầu vào, công thức, kết quả</figcaption></figure>
+      <p>Viết thành hàm:</p>
+<div class="o-code" data-ngon-ngu="js"><div class="dau-o"><span><svg class="ic" aria-hidden="true"><use href="#i-code-xml"/></svg>JavaScript · sửa được</span><button class="chay" type="button"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg>Chạy</button><button class="lai" type="button">Khôi phục</button><button class="chep" type="button">Chép</button></div><textarea aria-label="Ô code JavaScript">function dienTichThanh(d) {
   const A = Math.PI * d ** 2 / 4;
   return A;
 }
@@ -374,21 +436,15 @@ console.log((0.1 + 0.2).toFixed(2));  // hiển thị 2 chữ số thập phân<
 const A16 = dienTichThanh(16);
 console.log("1 thanh Ø16:", A16.toFixed(2), "mm²");
 console.log("4 thanh Ø16:", (4 * A16).toFixed(2), "mm²");</textarea><div class="ket-qua" role="log" aria-live="polite"></div></div>
-      <p>Đọc từng dòng:</p>
-      <ul class="giai-thich">
-        <li><b>Dòng 1</b> <code>function dienTichThanh(d) {</code>: khai báo một hàm tên <code>dienTichThanh</code>, nhận một đầu vào tên <code>d</code> (gọi là <b>tham số</b>). Dấu <code>{</code> mở phần thân hàm.</li>
-        <li><b>Dòng 2</b>: tính theo công thức, cất vào biến <code>A</code>. Biến này chỉ sống bên trong hàm; ra ngoài hàm là không còn.</li>
-        <li><b>Dòng 3</b> <code>return A;</code>: trả kết quả ra ngoài cho chỗ đã gọi hàm. Hàm dừng ngay tại return.</li>
-        <li><b>Dòng 4</b> <code>}</code>: đóng thân hàm. Tới đây máy mới chỉ <b>ghi nhớ</b> công thức, chưa tính gì cả.</li>
-        <li><b>Dòng 6</b> <code>dienTichThanh(16)</code>: <b>gọi</b> hàm với d = 16. Máy chạy dòng 2, 3 với d = 16, trả về 201.06..., cất vào <code>A16</code>.</li>
-        <li><b>Dòng 7, 8</b>: in kết quả, <code>toFixed(2)</code> chỉ làm đẹp lúc in.</li>
-      </ul>
+<figure class="dong-giai"><div class="dong-dau"><svg class="ic" aria-hidden="true"><use href="#i-scan-text"/></svg><b>Đọc từng dòng của hàm</b><button type="button" class="mo-het">Mở hết</button></div><ol><li><button type="button" aria-expanded="false"><code>function dienTichThanh(d) {</code><svg class="ic mo" aria-hidden="true"><use href="#i-chevron-down"/></svg></button><p>Khai báo hàm tên <code>dienTichThanh</code>, nhận một đầu vào tên <code>d</code> (gọi là <b>tham số</b>). Dấu <code>{</code> mở thân hàm.</p></li><li><button type="button" aria-expanded="false"><code>  const A = Math.PI * d ** 2 / 4;</code><svg class="ic mo" aria-hidden="true"><use href="#i-chevron-down"/></svg></button><p>Tính theo công thức, cất vào biến <code>A</code>. <code>**</code> là lũy thừa. Biến A chỉ sống bên trong hàm.</p></li><li><button type="button" aria-expanded="false"><code>  return A;</code><svg class="ic mo" aria-hidden="true"><use href="#i-chevron-down"/></svg></button><p>Trả kết quả ra ngoài cho chỗ đã gọi hàm. Hàm dừng ngay tại return.</p></li><li><button type="button" aria-expanded="false"><code>}</code><svg class="ic mo" aria-hidden="true"><use href="#i-chevron-down"/></svg></button><p>Đóng thân hàm. Tới đây máy mới chỉ <b>ghi nhớ</b> công thức, chưa tính gì cả.</p></li><li><button type="button" aria-expanded="false"><code>const A16 = dienTichThanh(16);</code><svg class="ic mo" aria-hidden="true"><use href="#i-chevron-down"/></svg></button><p><b>Gọi</b> hàm với d = 16. Máy chạy thân hàm, nhận về 201.06..., cất vào <code>A16</code>.</p></li><li><button type="button" aria-expanded="false"><code>console.log("1 thanh Ø16:", A16.toFixed(2), "mm²");</code><svg class="ic mo" aria-hidden="true"><use href="#i-chevron-down"/></svg></button><p>In kết quả. <code>toFixed(2)</code> chỉ làm tròn 2 chữ số khi in, không đổi giá trị thật.</p></li></ol><figcaption>Bấm vào một dòng để xem nó làm gì.</figcaption></figure>
+      <p>Xem máy chạy đoạn code đó theo đúng thứ tự, từng bước một. Để ý lúc nào biến <code>d</code> và <code>A</code> xuất hiện, lúc nào biến mất:</p>
+<figure class="buoc-chay" data-buoc="[ [1, [], &quot;Máy đọc định nghĩa hàm và ghi nhớ nó. Chưa tính gì cả.&quot;], [6, [], &quot;Gặp lời gọi dienTichThanh(16). Máy nhảy lên thân hàm.&quot;], [1, [ [&quot;d&quot;, &quot;16&quot;]], &quot;Tham số d nhận giá trị 16.&quot;], [2, [ [&quot;d&quot;, &quot;16&quot;], [&quot;A&quot;, &quot;201.06&quot;]], &quot;Tính π × 16² / 4 = 201.06, cất vào A.&quot;], [3, [ [&quot;d&quot;, &quot;16&quot;], [&quot;A&quot;, &quot;201.06&quot;]], &quot;return đưa 201.06 về chỗ gọi. Hàm kết thúc, d và A biến mất.&quot;], [6, [ [&quot;A16&quot;, &quot;201.06&quot;]], &quot;Kết quả được cất vào biến A16.&quot;], [7, [ [&quot;A16&quot;, &quot;201.06&quot;]], &quot;In ra màn hình: 1 thanh Ø16: 201.06 mm²&quot;]]"><div class="dong-dau"><svg class="ic" aria-hidden="true"><use href="#i-footprints"/></svg><b>Máy chạy hàm từng bước</b></div><ol class="bc-ma"><li><code>function dienTichThanh(d) {</code></li><li><code>  const A = Math.PI * d ** 2 / 4;</code></li><li><code>  return A;</code></li><li><code>}</code></li><li><code> </code></li><li><code>const A16 = dienTichThanh(16);</code></li><li><code>console.log("1 thanh Ø16:", A16.toFixed(2), "mm²");</code></li></ol><div class="bc-bien" aria-live="polite"></div><p class="bc-ghi"></p><div class="bc-nut"><button type="button" class="nut nhat bc-lui" aria-label="Bước trước"><svg class="ic" aria-hidden="true"><use href="#i-arrow-left"/></svg></button><span class="bc-so"></span><button type="button" class="nut chinh bc-toi">Bước tiếp<svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg></button></div></figure>
       <div class="ghi-chu">
         <p><b>Ghi nhớ:</b> định nghĩa hàm giống như soạn sẵn một mục công thức trong thuyết minh. Gọi hàm giống như thay số vào công thức đó. Soạn một lần, thay số bao nhiêu lần cũng được.</p>
       </div>
       <h3>Hàm gọi hàm</h3>
       <p>Một hàm có thể dùng kết quả của hàm khác. Đây là cách phần mềm lớn được xây: từ những viên gạch nhỏ, mỗi viên làm một việc.</p>
-<div class="o-code" data-ngon-ngu="js"><div class="dau-o"><span>JavaScript · sửa được</span><button class="chay" type="button">Chạy</button><button class="lai" type="button">Khôi phục</button><button class="chep" type="button">Chép</button></div><textarea aria-label="Ô code JavaScript">// Diện tích 1 thanh, mm²
+<div class="o-code" data-ngon-ngu="js"><div class="dau-o"><span><svg class="ic" aria-hidden="true"><use href="#i-code-xml"/></svg>JavaScript · sửa được</span><button class="chay" type="button"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg>Chạy</button><button class="lai" type="button">Khôi phục</button><button class="chep" type="button">Chép</button></div><textarea aria-label="Ô code JavaScript">// Diện tích 1 thanh, mm²
 function dienTichThanh(d) {
   return Math.PI * d ** 2 / 4;
 }
@@ -407,6 +463,24 @@ function kgMoiMet(d) {
 console.log("3Ø18 =", tongAs(3, 18).toFixed(1), "mm²");
 console.log("Ø16 nặng", kgMoiMet(16).toFixed(3), "kg/m");</textarea><div class="ket-qua" role="log" aria-live="polite"></div></div>
       <p>Kết quả 1.578 kg/m khớp với bảng tra thép Ø16 bạn hay dùng. Kiểm tra kết quả bằng một con số đã biết là thói quen tốt nhất khi viết code tính toán.</p>
+      <p>Kéo thanh trượt bên dưới: mỗi lần bạn kéo, trang gọi lại đúng hai hàm <code>dienTichThanh(d)</code> và <code>kgMoiMet(d)</code> ở trên với số d mới.</p>
+      <figure class="keo-thep" id="keo-thep">
+        <svg viewBox="0 0 200 200" role="img" aria-label="Mặt cắt thanh thép tròn, to nhỏ theo đường kính đang chọn">
+          <rect class="khung-thep" x="4" y="4" width="192" height="192" rx="16"/>
+          <circle class="tron-thep" id="keo-tron" cx="100" cy="100" r="46"/>
+          <text x="100" y="190" text-anchor="middle" style="fill:var(--chu-phu);font:500 12px Inter,sans-serif">khung = Ø32</text>
+        </svg>
+        <div>
+          <label for="keo-d">Đường kính d <output id="keo-so">Ø16</output></label>
+          <input type="range" id="keo-d" min="0" max="11" step="1" value="5" aria-valuetext="16 mm">
+          <div class="so-ra">
+            <div><small>Diện tích 1 thanh</small><b id="keo-a">201.1 mm²</b></div>
+            <div><small>Khối lượng</small><b id="keo-kg">1.578 kg/m</b></div>
+          </div>
+          <p class="ma-nho" id="keo-ma">dienTichThanh(16) → 201.06</p>
+        </div>
+        <figcaption>Đường kính tăng gấp đôi thì diện tích tăng gấp bốn, vì d nằm trong bình phương.</figcaption>
+      </figure>
 
       <h2 id="b2-o-dau">Hàm nằm ở đâu?</h2>
       <p>Khi mở code của một phần mềm, bạn sẽ gặp hàm ở ba nơi:</p>
@@ -425,9 +499,13 @@ console.log("Ø16 nặng", kgMoiMet(16).toFixed(3), "kg/m");</textarea><div clas
         <li><b>Ghi đơn vị trong ghi chú.</b> Code không biết mm hay m. Sai đơn vị là lỗi phổ biến nhất trong code tính kết cấu, và máy không báo lỗi cho bạn.</li>
       </ul>
 
+      <div class="phan-mem">
+        <p><b>Trong phần mềm của bạn:</b> mọi con số trên giao diện đều đi qua hàm, như <code>tinhAs(M, b, h)</code> hay <code>chonThep(As)</code>. Khi nhờ AI sửa, hãy gọi đúng tên hàm, nói rõ đầu vào, đầu ra và đơn vị: “sửa hàm tinhAs, M nhận kN·m, trả As mm²”. AI làm đúng hơn nhiều so với “sửa chỗ tính thép”.</p>
+      </div>
+
       <h2 id="b2-py">Cùng hàm đó viết bằng Python</h2>
       <p>Ý tưởng giống hệt, chỉ khác “ngữ pháp”. Python dùng thụt đầu dòng thay cho dấu ngoặc nhọn, và phải nạp thư viện <code>math</code> trước khi dùng số pi. Lần đầu bấm Chạy, trang cần tải Python về trình duyệt nên chờ một lúc.</p>
-<div class="o-code" data-ngon-ngu="python"><div class="dau-o"><span>Python · sửa được</span><button class="chay" type="button">Chạy</button><button class="lai" type="button">Khôi phục</button><button class="chep" type="button">Chép</button></div><textarea aria-label="Ô code Python">import math
+<div class="o-code" data-ngon-ngu="python"><div class="dau-o"><span><svg class="ic" aria-hidden="true"><use href="#i-code-xml"/></svg>Python · sửa được</span><button class="chay" type="button"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg>Chạy</button><button class="lai" type="button">Khôi phục</button><button class="chep" type="button">Chép</button></div><textarea aria-label="Ô code Python">import math
 
 def dien_tich_thanh(d):
     return math.pi * d ** 2 / 4
@@ -446,11 +524,13 @@ print("3Ø18 =", round(tong_as(3, 18), 1), "mm²")</textarea><div class="ket-qua
         </ul>
       </div>
 
+<div class="xep" data-n="5"><p class="quiz-dau"><svg class="ic" aria-hidden="true"><use href="#i-arrow-down-up"/></svg><b>Xếp lại cho đúng</b></p><p class="quiz-hoi">Xếp các dòng thành hàm tính tổng diện tích n thanh, rồi in kết quả 3Ø18.</p><ol class="xep-dap" aria-label="Thứ tự bạn đã chọn"></ol><p class="xep-goi">Bấm các dòng bên dưới theo đúng thứ tự. Bấm dòng đã chọn để bỏ.</p><div class="xep-kho"><button type="button" data-so="0"><code>function tongAs(n, d) {</code></button><button type="button" data-so="1"><code>  const A = Math.PI * d ** 2 / 4;</code></button><button type="button" data-so="2"><code>  return n * A;</code></button><button type="button" data-so="3"><code>}</code></button><button type="button" data-so="4"><code>console.log(tongAs(3, 18));</code></button></div><div class="xep-nut"><button type="button" class="nut vien kiem-tra">Kiểm tra</button><button type="button" class="nut nhat lam-lai">Làm lại</button></div><p class="xep-kq" role="status"></p></div>
+
       <h2 id="b2-tap">Bài tập</h2>
       <div class="bai-tap">
         <h3>Bài 2.1: Moment dầm đơn giản</h3>
         <p>Viết hàm <code>momentDamDon(q, L)</code> tính moment lớn nhất của dầm đơn giản chịu tải phân bố đều, M = q·L²/8 (q tính bằng kN/m, L bằng m, M ra kN·m). Với q = 25, L = 6 phải ra 112.5.</p>
-<div class="o-code" data-ngon-ngu="js"><div class="dau-o"><span>JavaScript · sửa được</span><button class="chay" type="button">Chạy</button><button class="lai" type="button">Khôi phục</button><button class="chep" type="button">Chép</button></div><textarea aria-label="Ô code JavaScript">function momentDamDon(q, L) {
+<div class="o-code" data-ngon-ngu="js"><div class="dau-o"><span><svg class="ic" aria-hidden="true"><use href="#i-code-xml"/></svg>JavaScript · sửa được</span><button class="chay" type="button"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg>Chạy</button><button class="lai" type="button">Khôi phục</button><button class="chep" type="button">Chép</button></div><textarea aria-label="Ô code JavaScript">function momentDamDon(q, L) {
   // viết công thức ở đây
 }
 
@@ -459,7 +539,7 @@ console.log("M =", momentDamDon(25, 6), "kN·m");</textarea><div class="ket-qua"
           <summary>Xem lời giải</summary>
 <div class="lenh"><pre>function momentDamDon(q, L) {
   return q * L ** 2 / 8;
-}</pre><button type="button">Chép</button></div>
+}</pre><button type="button" aria-label="Chép lệnh"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg><span>Chép</span></button></div>
         </details>
       </div>
       <div class="bai-tap">
@@ -476,12 +556,12 @@ function trongLuongThep(n, d, L) {
   return n * A * 1e-6 * L * 7850;      // kg
 }
 
-console.log(trongLuongThep(4, 16, 6).toFixed(1), "kg");</pre><button type="button">Chép</button></div>
+console.log(trongLuongThep(4, 16, 6).toFixed(1), "kg");</pre><button type="button" aria-label="Chép lệnh"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg><span>Chép</span></button></div>
         </details>
       </div>
 
       <div class="tom-tat">
-        <h2>Tóm tắt bài 2</h2>
+        <h2><svg class="ic" aria-hidden="true"><use href="#i-list-checks"/></svg>Tóm tắt bài 2</h2>
         <ul>
           <li>Biến là hộp có nhãn: <code>const</code> cho giá trị cố định, <code>let</code> cho giá trị thay đổi. Dấu <code>=</code> là gán.</li>
           <li>Kiểu dữ liệu chính: số, chuỗi, đúng/sai. Số trong dấu nháy là chuỗi, phải đổi bằng <code>Number()</code>.</li>
@@ -501,12 +581,14 @@ console.log(trongLuongThep(4, 16, 6).toFixed(1), "kg");</pre><button type="butto
 <section class="bai" id="bai-3">
   <div class="bai-dau band">
     <div class="hep">
+      <span class="o-icon" style="--mau:#e6f5c8"><svg class="ic" aria-hidden="true"><use href="#i-repeat"/></svg></span>
       <p class="chang-ten">Chặng 1 · Làm quen · Bài 3</p>
       <h1>Điều kiện, vòng lặp và mảng</h1>
       <p>Ba công cụ này giúp máy tự quyết định và tự làm lặp lại. Cuối bài, bạn sẽ viết một chương trình nhỏ tự liệt kê các phương án chọn thép cho dầm, việc mà bạn vẫn làm tay bằng bảng tra.</p>
+      <ul class="meta"><li><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg>1 đến 2 buổi</li><li><svg class="ic" aria-hidden="true"><use href="#i-circle-help"/></svg>3 câu hỏi nhanh</li><li><svg class="ic" aria-hidden="true"><use href="#i-footprints"/></svg>Chạy từng bước</li><li><svg class="ic" aria-hidden="true"><use href="#i-arrow-down-up"/></svg>Bài xếp code</li></ul>
     </div>
   </div>
-  <div class="band" style="padding-top:12px">
+  <div class="band than-bai" style="padding-top:12px">
     <div class="hep">
       <nav class="muc scroll" aria-label="Các mục trong bài 3">
         <a href="#bai-3" data-den="b3-if">Điều kiện</a>
@@ -518,7 +600,7 @@ console.log(trongLuongThep(4, 16, 6).toFixed(1), "kg");</pre><button type="butto
         <a href="#bai-3" data-den="b3-tap">Bài tập</a>
       </nav>
 
-      <div class="muc-tieu">
+      <div class="muc-tieu"><svg class="ic" aria-hidden="true"><use href="#i-target"/></svg><div>
         <b>Học xong bài này, bạn sẽ:</b>
         <ul>
           <li>Viết câu lệnh <code>if ... else</code> để kiểm tra đạt hay không đạt.</li>
@@ -526,11 +608,26 @@ console.log(trongLuongThep(4, 16, 6).toFixed(1), "kg");</pre><button type="butto
           <li>Tạo mảng, lấy phần tử theo chỉ số, biết vì sao chỉ số bắt đầu từ 0.</li>
           <li>Dùng vòng lặp <code>for</code>, <code>for...of</code>, <code>while</code> và tránh vòng lặp vô hạn.</li>
         </ul>
-      </div>
+      </div></div>
 
       <h2 id="b3-if">Điều kiện: nếu ... thì ... không thì ...</h2>
-      <p>Trong thuyết minh bạn hay viết “As chọn ≥ As cần, vậy đạt”. Code viết đúng như thế:</p>
-<div class="o-code" data-ngon-ngu="js"><div class="dau-o"><span>JavaScript · sửa được</span><button class="chay" type="button">Chạy</button><button class="lai" type="button">Khôi phục</button><button class="chep" type="button">Chép</button></div><textarea aria-label="Ô code JavaScript">const AsCan = 750;                          // diện tích thép cần, mm²
+      <p>Trong thuyết minh bạn hay viết “As chọn ≥ As cần, vậy đạt”. Code viết đúng như thế. Vẽ thành sơ đồ khối:</p>
+      <figure class="hinh">
+        <svg viewBox="0 0 560 250" role="img" aria-label="Sơ đồ khối: nếu As chọn lớn hơn hoặc bằng As cần thì in Đạt, ngược lại in Không đạt">
+          <defs><marker id="mt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="mui-ten" d="M0 0L10 5L0 10z"/></marker></defs>
+          <rect class="khoi" x="190" y="8" width="180" height="44" rx="22"/><text x="280" y="36" text-anchor="middle">Tính AsChon</text>
+          <path class="net" d="M280 52V76" marker-end="url(#mt)"/>
+          <path class="khoi-3" d="M280 80L390 128L280 176L170 128Z"/>
+          <text x="280" y="124" text-anchor="middle" class="ma">AsChon &gt;= AsCan</text><text x="280" y="146" text-anchor="middle" class="nho">đúng hay sai?</text>
+          <path class="net" d="M170 128H86V186" marker-end="url(#mt)"/><text x="122" y="118" text-anchor="middle" class="nho">sai (else)</text>
+          <path class="net" d="M390 128H474V186" marker-end="url(#mt)"/><text x="436" y="118" text-anchor="middle" class="nho">đúng (if)</text>
+          <rect class="khoi-4" x="10" y="190" width="152" height="50" rx="12"/><text x="86" y="220" text-anchor="middle">In “Không đạt”</text>
+          <rect class="khoi" x="398" y="190" width="152" height="50" rx="12"/><text x="474" y="220" text-anchor="middle">In “Đạt, dư …%”</text>
+        </svg>
+        <figcaption>Chỉ một trong hai nhánh được chạy, không bao giờ cả hai.</figcaption>
+      </figure>
+      <p>Viết thành code:</p>
+<div class="o-code" data-ngon-ngu="js"><div class="dau-o"><span><svg class="ic" aria-hidden="true"><use href="#i-code-xml"/></svg>JavaScript · sửa được</span><button class="chay" type="button"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg>Chạy</button><button class="lai" type="button">Khôi phục</button><button class="chep" type="button">Chép</button></div><textarea aria-label="Ô code JavaScript">const AsCan = 750;                          // diện tích thép cần, mm²
 const AsChon = 3 * Math.PI * 18 ** 2 / 4;   // chọn 3Ø18
 
 if (AsChon &gt;= AsCan) {
@@ -549,7 +646,7 @@ if (AsChon &gt;= AsCan) {
         <p><strong>Đừng nhầm <code>=</code> với <code>===</code>.</strong> Một dấu bằng là gán giá trị, ba dấu bằng là hỏi “có bằng nhau không”. JavaScript còn có <code>==</code> (hai dấu) nhưng nó tự đổi kiểu rất khó lường, ví dụ <code>"5" == 5</code> là đúng. Luôn dùng ba dấu.</p>
       </div>
       <p>Khi có nhiều trường hợp, nối bằng <code>else if</code>:</p>
-<div class="o-code" data-ngon-ngu="js"><div class="dau-o"><span>JavaScript · sửa được</span><button class="chay" type="button">Chạy</button><button class="lai" type="button">Khôi phục</button><button class="chep" type="button">Chép</button></div><textarea aria-label="Ô code JavaScript">const du = 25;   // phần trăm thép dư
+<div class="o-code" data-ngon-ngu="js"><div class="dau-o"><span><svg class="ic" aria-hidden="true"><use href="#i-code-xml"/></svg>JavaScript · sửa được</span><button class="chay" type="button"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg>Chạy</button><button class="lai" type="button">Khôi phục</button><button class="chep" type="button">Chép</button></div><textarea aria-label="Ô code JavaScript">const du = 25;   // phần trăm thép dư
 
 if (du &lt; 0) {
   console.log("Thiếu thép");
@@ -561,7 +658,7 @@ if (du &lt; 0) {
 
       <h2 id="b3-va-hoac">Ghép điều kiện: và, hoặc</h2>
       <p>Ví dụ kiểm tra bố trí thép một lớp trong dầm. Khoảng hở giữa các thanh phải đủ để bê tông lọt qua; điều kiện thường gặp là không nhỏ hơn đường kính thanh và không nhỏ hơn 25 mm.</p>
-<div class="o-code" data-ngon-ngu="js"><div class="dau-o"><span>JavaScript · sửa được</span><button class="chay" type="button">Chạy</button><button class="lai" type="button">Khôi phục</button><button class="chep" type="button">Chép</button></div><textarea aria-label="Ô code JavaScript">const b = 220;        // bề rộng dầm, mm
+<div class="o-code" data-ngon-ngu="js"><div class="dau-o"><span><svg class="ic" aria-hidden="true"><use href="#i-code-xml"/></svg>JavaScript · sửa được</span><button class="chay" type="button"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg>Chạy</button><button class="lai" type="button">Khôi phục</button><button class="chep" type="button">Chép</button></div><textarea aria-label="Ô code JavaScript">const b = 220;        // bề rộng dầm, mm
 const lopBaoVe = 25;  // mm
 const dDai = 8;       // đường kính cốt đai, mm
 const n = 3;          // số thanh
@@ -582,11 +679,16 @@ if (n &gt;= 2 &amp;&amp; khoangHo &gt;= yeuCau) {
         <li><code>!A</code> (không): đảo đúng thành sai và ngược lại.</li>
         <li>Thử đổi <code>n</code> thành 5 để thấy nhánh “Không đủ chỗ”.</li>
       </ul>
+<div class="quiz"><p class="quiz-dau"><svg class="ic" aria-hidden="true"><use href="#i-circle-help"/></svg><b>Câu hỏi nhanh</b></p><p class="quiz-hoi">Dầm cần thỏa cả hai: As chọn ≥ As cần, và hàm lượng thép μ ≤ μmax. Viết điều kiện thế nào?</p><div class="quiz-lc"><button type="button" data-dung="0"><span class="chu-cai">A</span><span><code>AsChon &gt;= AsCan || mu &lt;= muMax</code></span></button><button type="button" data-dung="1"><span class="chu-cai">B</span><span><code>AsChon &gt;= AsCan &amp;&amp; mu &lt;= muMax</code></span></button><button type="button" data-dung="0"><span class="chu-cai">C</span><span><code>AsChon &gt;= AsCan, mu &lt;= muMax</code></span></button></div><p class="quiz-giai" hidden>“Cả hai cùng đạt” là <b>và</b>: <code>&amp;&amp;</code>. Dùng <code>||</code> thì chỉ cần một điều kiện đạt là đã báo đạt, sai yêu cầu.</p></div>
       <p class="ghi-chu">Số liệu và điều kiện cấu tạo ở đây là ví dụ học lập trình. Khi làm đồ án, lấy theo TCVN 5574:2018 và giáo trình của bạn.</p>
 
       <h2 id="b3-mang">Mảng: một danh sách có thứ tự</h2>
-      <p>Mảng chứa nhiều giá trị trong một biến, như một cột trong bảng tra.</p>
-<div class="o-code" data-ngon-ngu="js"><div class="dau-o"><span>JavaScript · sửa được</span><button class="chay" type="button">Chạy</button><button class="lai" type="button">Khôi phục</button><button class="chep" type="button">Chép</button></div><textarea aria-label="Ô code JavaScript">const duongKinh = [10, 12, 14, 16, 18, 20, 22, 25];
+      <p>Mảng chứa nhiều giá trị trong một biến, như một cột trong bảng tra. Mỗi ô có một số thứ tự gọi là <b>chỉ số</b>, đếm từ 0:</p>
+      <div class="mang" role="img" aria-label="Mảng duongKinh gồm 8 ô: chỉ số 0 là 10, 1 là 12, 2 là 14, 3 là 16, 4 là 18, 5 là 20, 6 là 22, 7 là 25">
+        <div><b>10</b><small>[0]</small></div><div><b>12</b><small>[1]</small></div><div><b>14</b><small>[2]</small></div><div><b>16</b><small>[3]</small></div>
+        <div><b>18</b><small>[4]</small></div><div><b>20</b><small>[5]</small></div><div><b>22</b><small>[6]</small></div><div><b>25</b><small>[7]</small></div>
+      </div>
+<div class="o-code" data-ngon-ngu="js"><div class="dau-o"><span><svg class="ic" aria-hidden="true"><use href="#i-code-xml"/></svg>JavaScript · sửa được</span><button class="chay" type="button"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg>Chạy</button><button class="lai" type="button">Khôi phục</button><button class="chep" type="button">Chép</button></div><textarea aria-label="Ô code JavaScript">const duongKinh = [10, 12, 14, 16, 18, 20, 22, 25];
 
 console.log("Phần tử đầu tiên:", duongKinh[0]);
 console.log("Phần tử thứ ba:", duongKinh[2]);
@@ -601,10 +703,11 @@ console.log(duongKinh);</textarea><div class="ket-qua" role="log" aria-live="pol
         <li><code>const</code> giữ cố định cái mảng, nhưng vẫn thêm bớt phần tử bên trong được.</li>
         <li>Thử in <code>duongKinh[20]</code>: không có phần tử đó nên máy trả <code>undefined</code>, không báo lỗi. Đây là nguồn gốc của nhiều lỗi khó tìm.</li>
       </ul>
+<div class="quiz"><p class="quiz-dau"><svg class="ic" aria-hidden="true"><use href="#i-circle-help"/></svg><b>Câu hỏi nhanh</b></p><p class="quiz-hoi">Với mảng ở hình trên, <code>duongKinh[3]</code> bằng bao nhiêu?</p><div class="quiz-lc"><button type="button" data-dung="0"><span class="chu-cai">A</span><span>14</span></button><button type="button" data-dung="1"><span class="chu-cai">B</span><span>16</span></button><button type="button" data-dung="0"><span class="chu-cai">C</span><span>18</span></button></div><p class="quiz-giai" hidden>Chỉ số đếm từ 0: [0] là 10, [1] là 12, [2] là 14, [3] là 16.</p></div>
 
       <h2 id="b3-for">Vòng lặp for: làm lại nhiều lần</h2>
       <p>Tự lập bảng tra diện tích thép Ø16 từ 1 đến 6 thanh:</p>
-<div class="o-code" data-ngon-ngu="js"><div class="dau-o"><span>JavaScript · sửa được</span><button class="chay" type="button">Chạy</button><button class="lai" type="button">Khôi phục</button><button class="chep" type="button">Chép</button></div><textarea aria-label="Ô code JavaScript">const d = 16;
+<div class="o-code" data-ngon-ngu="js"><div class="dau-o"><span><svg class="ic" aria-hidden="true"><use href="#i-code-xml"/></svg>JavaScript · sửa được</span><button class="chay" type="button"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg>Chạy</button><button class="lai" type="button">Khôi phục</button><button class="chep" type="button">Chép</button></div><textarea aria-label="Ô code JavaScript">const d = 16;
 const A1 = Math.PI * d ** 2 / 4;
 
 for (let n = 1; n &lt;= 6; n++) {
@@ -616,8 +719,9 @@ for (let n = 1; n &lt;= 6; n++) {
         <li><code>n &lt;= 6</code>: còn đúng điều kiện này thì còn lặp.</li>
         <li><code>n++</code>: sau mỗi lần lặp, tăng n thêm 1.</li>
       </ol>
+<figure class="luong vong"><ol><li><span class="tron"><svg class="ic" aria-hidden="true"><use href="#i-circle-help"/></svg></span><b>Kiểm tra n ≤ 6</b><small>sai thì thoát vòng lặp</small></li><li><span class="tron"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg></span><b>Chạy thân vòng lặp</b><small>in một dòng của bảng</small></li><li><span class="tron"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></span><b>Tăng n thêm 1</b><small>n++</small></li></ol><p class="quay-lai"><svg class="ic" aria-hidden="true"><use href="#i-refresh-cw"/></svg> Chưa đạt thì quay lại bước 1</p><figcaption>Vòng for, bắt đầu với n = 1</figcaption></figure>
       <p>Khi đi qua từng phần tử của mảng, dùng <code>for...of</code> cho gọn: “với mỗi d trong danh sách”.</p>
-<div class="o-code" data-ngon-ngu="js"><div class="dau-o"><span>JavaScript · sửa được</span><button class="chay" type="button">Chạy</button><button class="lai" type="button">Khôi phục</button><button class="chep" type="button">Chép</button></div><textarea aria-label="Ô code JavaScript">const duongKinh = [12, 14, 16, 18, 20];
+<div class="o-code" data-ngon-ngu="js"><div class="dau-o"><span><svg class="ic" aria-hidden="true"><use href="#i-code-xml"/></svg>JavaScript · sửa được</span><button class="chay" type="button"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg>Chạy</button><button class="lai" type="button">Khôi phục</button><button class="chep" type="button">Chép</button></div><textarea aria-label="Ô code JavaScript">const duongKinh = [12, 14, 16, 18, 20];
 
 for (const d of duongKinh) {
   const A = Math.PI * d ** 2 / 4;
@@ -626,7 +730,7 @@ for (const d of duongKinh) {
 
       <h2 id="b3-while">Vòng lặp while: lặp tới khi đạt</h2>
       <p>Khi chưa biết trước lặp bao nhiêu lần, dùng <code>while</code>: “còn chưa đủ thì thêm một thanh”.</p>
-<div class="o-code" data-ngon-ngu="js"><div class="dau-o"><span>JavaScript · sửa được</span><button class="chay" type="button">Chạy</button><button class="lai" type="button">Khôi phục</button><button class="chep" type="button">Chép</button></div><textarea aria-label="Ô code JavaScript">const AsCan = 750;
+<div class="o-code" data-ngon-ngu="js"><div class="dau-o"><span><svg class="ic" aria-hidden="true"><use href="#i-code-xml"/></svg>JavaScript · sửa được</span><button class="chay" type="button"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg>Chạy</button><button class="lai" type="button">Khôi phục</button><button class="chep" type="button">Chép</button></div><textarea aria-label="Ô code JavaScript">const AsCan = 750;
 const A1 = Math.PI * 18 ** 2 / 4;
 let n = 1;
 
@@ -636,6 +740,7 @@ while (n * A1 &lt; AsCan) {
 
 console.log("Cần", n, "thanh Ø18");
 console.log("Cách ngắn hơn:", Math.ceil(AsCan / A1), "thanh");</textarea><div class="ket-qua" role="log" aria-live="polite"></div></div>
+<figure class="buoc-chay" data-buoc="[ [1, [ [&quot;AsCan&quot;, &quot;750&quot;]], &quot;Cất As cần vào biến AsCan.&quot;], [2, [ [&quot;AsCan&quot;, &quot;750&quot;], [&quot;A1&quot;, &quot;254.47&quot;]], &quot;Diện tích 1 thanh Ø18 = 254.47 mm².&quot;], [3, [ [&quot;AsCan&quot;, &quot;750&quot;], [&quot;A1&quot;, &quot;254.47&quot;], [&quot;n&quot;, &quot;1&quot;]], &quot;Bắt đầu thử với 1 thanh.&quot;], [4, [ [&quot;AsCan&quot;, &quot;750&quot;], [&quot;A1&quot;, &quot;254.47&quot;], [&quot;n&quot;, &quot;1&quot;]], &quot;Kiểm tra: 1 × 254.47 = 254.47 &lt; 750, đúng, nên vào vòng lặp.&quot;], [5, [ [&quot;AsCan&quot;, &quot;750&quot;], [&quot;A1&quot;, &quot;254.47&quot;], [&quot;n&quot;, &quot;2&quot;]], &quot;Thêm một thanh: n = 2.&quot;], [4, [ [&quot;AsCan&quot;, &quot;750&quot;], [&quot;A1&quot;, &quot;254.47&quot;], [&quot;n&quot;, &quot;2&quot;]], &quot;Kiểm tra: 2 × 254.47 = 508.94 &lt; 750, vẫn đúng, lặp tiếp.&quot;], [5, [ [&quot;AsCan&quot;, &quot;750&quot;], [&quot;A1&quot;, &quot;254.47&quot;], [&quot;n&quot;, &quot;3&quot;]], &quot;Thêm một thanh: n = 3.&quot;], [4, [ [&quot;AsCan&quot;, &quot;750&quot;], [&quot;A1&quot;, &quot;254.47&quot;], [&quot;n&quot;, &quot;3&quot;]], &quot;Kiểm tra: 3 × 254.47 = 763.41 &lt; 750 là sai. Thoát vòng lặp.&quot;], [7, [ [&quot;AsCan&quot;, &quot;750&quot;], [&quot;A1&quot;, &quot;254.47&quot;], [&quot;n&quot;, &quot;3&quot;]], &quot;In ra: Cần 3 thanh Ø18&quot;]]"><div class="dong-dau"><svg class="ic" aria-hidden="true"><use href="#i-footprints"/></svg><b>Xem vòng while chạy từng bước</b></div><ol class="bc-ma"><li><code>const AsCan = 750;</code></li><li><code>const A1 = Math.PI * 18 ** 2 / 4;</code></li><li><code>let n = 1;</code></li><li><code>while (n * A1 &lt; AsCan) {</code></li><li><code>  n++;</code></li><li><code>}</code></li><li><code>console.log("Cần", n, "thanh Ø18");</code></li></ol><div class="bc-bien" aria-live="polite"></div><p class="bc-ghi"></p><div class="bc-nut"><button type="button" class="nut nhat bc-lui" aria-label="Bước trước"><svg class="ic" aria-hidden="true"><use href="#i-arrow-left"/></svg></button><span class="bc-so"></span><button type="button" class="nut chinh bc-toi">Bước tiếp<svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg></button></div></figure>
       <div class="loi-hay">
         <p><strong>Vòng lặp vô hạn.</strong> Nếu xóa dòng <code>n++</code>, n không bao giờ tăng, điều kiện luôn đúng, máy lặp mãi. Ô chạy trên trang này tự dừng sau 3 giây để bạn thấy hiện tượng đó. Ngoài đời, chương trình sẽ treo. Mỗi vòng <code>while</code> phải có một dòng làm điều kiện tiến dần tới chỗ sai.</p>
       </div>
@@ -643,7 +748,7 @@ console.log("Cách ngắn hơn:", Math.ceil(AsCan / A1), "thanh");</textarea><di
 
       <h2 id="b3-ghep">Ghép lại: tự liệt kê phương án chọn thép</h2>
       <p>Với As cần = 750 mm², thử mọi đường kính, tính số thanh cần, bỏ phương án quá ít hoặc quá nhiều thanh, in ra phần trăm dư:</p>
-<div class="o-code" data-ngon-ngu="js"><div class="dau-o"><span>JavaScript · sửa được</span><button class="chay" type="button">Chạy</button><button class="lai" type="button">Khôi phục</button><button class="chep" type="button">Chép</button></div><textarea aria-label="Ô code JavaScript">const AsCan = 750;   // mm²
+<div class="o-code" data-ngon-ngu="js"><div class="dau-o"><span><svg class="ic" aria-hidden="true"><use href="#i-code-xml"/></svg>JavaScript · sửa được</span><button class="chay" type="button"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg>Chạy</button><button class="lai" type="button">Khôi phục</button><button class="chep" type="button">Chép</button></div><textarea aria-label="Ô code JavaScript">const AsCan = 750;   // mm²
 const duongKinh = [10, 12, 14, 16, 18, 20, 22, 25];
 
 for (const d of duongKinh) {
@@ -656,6 +761,11 @@ for (const d of duongKinh) {
 }</textarea><div class="ket-qua" role="log" aria-live="polite"></div></div>
       <p>Chỉ 11 dòng mà dùng đủ mọi thứ đã học: biến, phép tính, mảng, vòng lặp, điều kiện. Phần chọn thép trong các phần mềm kết cấu cũng bắt đầu từ ý tưởng này, rồi thêm kiểm tra khoảng hở, số lớp, nhiều đường kính trộn nhau.</p>
 
+      <div class="phan-mem">
+        <p><b>Trong phần mềm của bạn:</b> phần chọn thép, kiểm tra hàm lượng, kiểm tra khoảng hở đều là điều kiện và vòng lặp như trên, chỉ nhiều điều kiện hơn. Khi kết quả phần mềm lạ, hỏi AI: “vòng lặp chọn thép đang bỏ qua phương án nào và vì sao”, rồi tự đọc lại đoạn <code>if</code> đó.</p>
+      </div>
+<div class="xep" data-n="5"><p class="quiz-dau"><svg class="ic" aria-hidden="true"><use href="#i-arrow-down-up"/></svg><b>Xếp lại cho đúng</b></p><p class="quiz-hoi">Xếp lại đoạn code tìm số thanh Ø18 tối thiểu cho As cần 750 mm².</p><ol class="xep-dap" aria-label="Thứ tự bạn đã chọn"></ol><p class="xep-goi">Bấm các dòng bên dưới theo đúng thứ tự. Bấm dòng đã chọn để bỏ.</p><div class="xep-kho"><button type="button" data-so="0"><code>let n = 1;</code></button><button type="button" data-so="1"><code>while (n * A1 &lt; 750) {</code></button><button type="button" data-so="2"><code>  n++;</code></button><button type="button" data-so="3"><code>}</code></button><button type="button" data-so="4"><code>console.log("Cần", n, "thanh");</code></button></div><div class="xep-nut"><button type="button" class="nut vien kiem-tra">Kiểm tra</button><button type="button" class="nut nhat lam-lai">Làm lại</button></div><p class="xep-kq" role="status"></p></div>
+
       <h2 id="b3-tap">Bài tập</h2>
       <div class="bai-tap">
         <h3>Bài 3.1: Lọc phương án tiết kiệm</h3>
@@ -664,13 +774,13 @@ for (const d of duongKinh) {
           <summary>Xem lời giải</summary>
 <div class="lenh"><pre>if (du &lt; 10) {
   console.log(n + "Ø" + d, "=", As.toFixed(1), "mm², dư", du.toFixed(1), "%");
-}</pre><button type="button">Chép</button></div>
+}</pre><button type="button" aria-label="Chép lệnh"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg><span>Chép</span></button></div>
         </details>
       </div>
       <div class="bai-tap">
         <h3>Bài 3.2: Tìm phương án dư ít nhất</h3>
         <p>Viết chương trình chỉ in <b>một</b> phương án có phần trăm dư nhỏ nhất. Gợi ý: tạo biến <code>let tot = null;</code> ở trước vòng lặp; trong vòng lặp, nếu phương án đang xét tốt hơn thì cất nó vào <code>tot</code>; in ra sau vòng lặp.</p>
-<div class="o-code" data-ngon-ngu="js"><div class="dau-o"><span>JavaScript · sửa được</span><button class="chay" type="button">Chạy</button><button class="lai" type="button">Khôi phục</button><button class="chep" type="button">Chép</button></div><textarea aria-label="Ô code JavaScript">const AsCan = 750;
+<div class="o-code" data-ngon-ngu="js"><div class="dau-o"><span><svg class="ic" aria-hidden="true"><use href="#i-code-xml"/></svg>JavaScript · sửa được</span><button class="chay" type="button"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg>Chạy</button><button class="lai" type="button">Khôi phục</button><button class="chep" type="button">Chép</button></div><textarea aria-label="Ô code JavaScript">const AsCan = 750;
 const duongKinh = [10, 12, 14, 16, 18, 20, 22, 25];
 let tot = null;
 
@@ -688,13 +798,13 @@ console.log(tot);</textarea><div class="ket-qua" role="log" aria-live="polite"><
     tot = { n: n, d: d, du: du };
   }
 }
-// Kết quả: 2Ø22, dư khoảng 1.4%</pre><button type="button">Chép</button></div>
-          <p><code>{ n: n, d: d, du: du }</code> là một <b>đối tượng</b>: gom nhiều giá trị có tên vào một chỗ. Bài 4 sẽ dùng nhiều.</p>
+// Kết quả: 2Ø22, dư khoảng 1.4%</pre><button type="button" aria-label="Chép lệnh"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg><span>Chép</span></button></div>
+          <p><code>{ n: n, d: d, du: du }</code> là một <b>đối tượng</b>: gom nhiều giá trị có tên vào một chỗ. Dự án 3 ở trang Thực hành dùng nhiều.</p>
         </details>
       </div>
 
       <div class="tom-tat">
-        <h2>Tóm tắt bài 3</h2>
+        <h2><svg class="ic" aria-hidden="true"><use href="#i-list-checks"/></svg>Tóm tắt bài 3</h2>
         <ul>
           <li><code>if / else if / else</code> rẽ nhánh theo điều kiện. So sánh bằng <code>===</code>, không dùng <code>==</code>.</li>
           <li><code>&amp;&amp;</code> là và, <code>||</code> là hoặc, <code>!</code> là không.</li>
@@ -709,15 +819,476 @@ console.log(tot);</textarea><div class="ket-qua" role="log" aria-live="polite"><
   </div>
 </section>
 
-<!-- ===== BÀI 4 (đang soạn) ===== -->
+<!-- ===== BÀI 4: RA LỆNH CHO AI ===== -->
 <section class="bai" id="bai-4">
+  <div class="bai-dau band">
+    <div class="hep">
+      <span class="o-icon" style="--mau:#d9d0ff"><svg class="ic" aria-hidden="true"><use href="#i-message-square-text"/></svg></span>
+      <p class="chang-ten">Chặng 2 · Học cùng AI · Bài 4</p>
+      <h1>AI là gì, và cách ra lệnh cho AI viết code</h1>
+      <p>AI viết code rất nhanh, nhưng chỉ tốt khi bạn nói rõ cần gì và biết kiểm tra lại. Bài này cho bạn một khuôn viết lời nhắc 5 phần, cách dùng AI để học, và cách bắt lỗi AI bằng một con số đã biết.</p>
+      <ul class="meta"><li><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg>1 buổi</li><li><svg class="ic" aria-hidden="true"><use href="#i-circle-help"/></svg>3 câu hỏi nhanh</li><li><svg class="ic" aria-hidden="true"><use href="#i-message-square-text"/></svg>4 lời nhắc mẫu</li><li><svg class="ic" aria-hidden="true"><use href="#i-bug"/></svg>Ô bắt lỗi AI</li></ul>
+    </div>
+  </div>
+  <div class="band than-bai" style="padding-top:12px">
+    <div class="hep">
+      <nav class="muc scroll" aria-label="Các mục trong bài 4">
+        <a href="#bai-4" data-den="b4-ai">AI làm việc thế nào</a>
+        <a href="#bai-4" data-den="b4-khuon">Khuôn lời nhắc 5 phần</a>
+        <a href="#bai-4" data-den="b4-vong">Vòng làm việc</a>
+        <a href="#bai-4" data-den="b4-hoc">Dùng AI để học</a>
+        <a href="#bai-4" data-den="b4-bat">Bắt lỗi AI</a>
+        <a href="#bai-4" data-den="b4-an-toan">Điều không đưa cho AI</a>
+        <a href="#bai-4" data-den="b4-tap">Bài tập</a>
+      </nav>
+      <div class="muc-tieu"><svg class="ic" aria-hidden="true"><use href="#i-target"/></svg><div>
+        <b>Học xong bài này, bạn sẽ:</b>
+        <ul>
+          <li>Hiểu AI tạo câu trả lời bằng cách đoán chữ tiếp theo, nên có thể sai mà vẫn rất tự tin.</li>
+          <li>Viết lời nhắc đủ 5 phần để AI viết code đúng ý ngay từ lần đầu.</li>
+          <li>Dùng AI như gia sư: giải thích từng dòng, đố bạn, gợi ý thay vì làm hộ.</li>
+          <li>Kiểm tra code AI viết bằng ví dụ đã biết đáp số.</li>
+        </ul>
+      </div></div>
+
+      <h2 id="b4-ai">AI làm việc thế nào</h2>
+      <p>Các trợ lý như Claude, ChatGPT, Gemini là <b>mô hình ngôn ngữ lớn</b> (LLM). Chúng đã đọc rất nhiều văn bản và code, rồi học cách đoán: với đoạn chữ đang có, chữ tiếp theo hợp lý nhất là gì. Cứ đoán từng chữ một như vậy, ta được cả câu trả lời.</p>
+      <figure class="doan-chu">
+        <p class="cau">“Diện tích một thanh thép Ø16 là <i>…</i>”</p>
+        <div class="dong"><code>201 mm²</code><span class="cot"><span style="width:62%"></span></span><small>62%</small></div>
+        <div class="dong"><code>201,1 mm²</code><span class="cot"><span style="width:20%"></span></span><small>20%</small></div>
+        <div class="dong"><code>2,01 cm²</code><span class="cot"><span style="width:11%"></span></span><small>11%</small></div>
+        <div class="dong"><code>200 mm²</code><span class="cot"><span style="width:5%"></span></span><small>5%</small></div>
+        <figcaption>Minh họa: AI chấm điểm từng cách viết tiếp rồi chọn. Các con số phần trăm ở đây là ví dụ, không phải số đo thật.</figcaption>
+      </figure>
+      <p>Hệ quả quan trọng: AI <b>không bấm máy tính</b> khi trả lời. Con số nó viết ra là con số “nghe hợp lý”, thường đúng với bài phổ biến, nhưng có thể sai với số liệu lạ của bạn. Code thì khác: code chạy ra số bằng phép tính thật. Vì vậy cách dùng đúng là <b>nhờ AI viết code, rồi chạy code để ra số</b>, không hỏi AI con số cuối cùng.</p>
+      <div class="scroll">
+        <table class="stack">
+          <thead><tr><th>AI làm tốt</th><th>AI hay sai</th></tr></thead>
+          <tbody>
+            <tr><td>Viết khung code, giao diện, form theo mô tả rõ</td><td>Con số tính nhẩm, nhất là nhiều bước</td></tr>
+            <tr><td>Giải thích từng dòng code, đổi code sang ngôn ngữ khác</td><td>Điều khoản tiêu chuẩn cụ thể (số điều, hệ số), có thể bịa</td></tr>
+            <tr><td>Đọc thông báo lỗi và đoán nguyên nhân</td><td>Những gì nó không nhìn thấy: tệp bạn chưa đưa, máy của bạn</td></tr>
+            <tr><td>Gợi ý nhiều cách làm, so sánh ưu nhược</td><td>Đơn vị: dễ lẫn mm với m, kN với N nếu bạn không nói</td></tr>
+          </tbody>
+        </table>
+      </div>
+<div class="quiz"><p class="quiz-dau"><svg class="ic" aria-hidden="true"><use href="#i-circle-help"/></svg><b>Câu hỏi nhanh</b></p><p class="quiz-hoi">Bạn hỏi AI “dầm 220×500, M = 112.5 kN·m, B20, CB400 thì As bao nhiêu?” và AI trả lời 812 mm². Nên làm gì?</p><div class="quiz-lc"><button type="button" data-dung="0"><span class="chu-cai">A</span><span>Dùng luôn, vì AI đã học giáo trình</span></button><button type="button" data-dung="0"><span class="chu-cai">B</span><span>Hỏi lại AI lần nữa xem có ra cùng số không</span></button><button type="button" data-dung="1"><span class="chu-cai">C</span><span>Nhờ AI viết hàm tính As, chạy hàm, rồi đối chiếu với một ví dụ giải tay</span></button></div><p class="quiz-giai" hidden>AI đoán chữ, không bấm máy. Hỏi lại có thể ra số khác hoặc cùng số sai. Code chạy thật và kiểm được bằng ví dụ đã biết đáp số (ở dự án 2, đáp số đúng là 793 mm²).</p></div>
+
+      <h2 id="b4-khuon">Khuôn lời nhắc 5 phần</h2>
+      <p>Lời nhắc (prompt) là tin nhắn bạn gửi cho AI. AI không biết bạn là ai, đang làm gì, dùng đơn vị nào. Bạn càng nói rõ, nó càng ít phải đoán. Một lời nhắc tốt có đủ 5 phần:</p>
+<figure class="luong"><ol><li><span class="tron"><svg class="ic" aria-hidden="true"><use href="#i-user"/></svg></span><b>Bối cảnh</b><small>bạn là ai, đang làm gì</small></li><li><span class="tron"><svg class="ic" aria-hidden="true"><use href="#i-target"/></svg></span><b>Việc cần làm</b><small>một việc, nói rõ</small></li><li><span class="tron"><svg class="ic" aria-hidden="true"><use href="#i-ruler"/></svg></span><b>Đầu vào, đơn vị</b><small>số liệu mẫu, mm hay m</small></li><li><span class="tron"><svg class="ic" aria-hidden="true"><use href="#i-shield-check"/></svg></span><b>Ràng buộc</b><small>ngôn ngữ, không dùng gì</small></li><li><span class="tron"><svg class="ic" aria-hidden="true"><use href="#i-list-checks"/></svg></span><b>Cách trả lời</b><small>giải thích, ví dụ kiểm tra</small></li></ol><figcaption>Năm phần của một lời nhắc tốt</figcaption></figure>
+      <div class="so-sanh">
+        <div class="xau"><h3><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg>Chưa tốt</h3><p>“Viết code tính thép dầm.”</p></div>
+        <div class="tot"><h3><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Tốt</h3><p>“Mình là sinh viên xây dựng mới học JavaScript. Viết hàm <code>tinhAs(M, b, h0, Rb, Rs)</code> cho dầm chữ nhật cốt đơn theo TCVN 5574:2018. M theo kN·m, kích thước theo mm, cường độ theo MPa, trả As theo mm². Không dùng thư viện. Ghi chú tiếng Việt từng dòng, và cho mình một ví dụ có đáp số để tự kiểm tra.”</p></div>
+      </div>
+      <p>Lời nhắc dài hơn, nhưng AI không phải đoán đơn vị, ngôn ngữ, tiêu chuẩn hay cách trình bày. Lưu sẵn khuôn dưới đây, mỗi lần chỉ việc điền:</p>
+<div class="prompt"><div class="prompt-dau"><svg class="ic" aria-hidden="true"><use href="#i-message-square-text"/></svg><b>Khuôn lời nhắc viết code</b><button type="button"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg><span>Chép lời nhắc</span></button></div><pre>Bối cảnh: Mình là [sinh viên xây dựng, mới học JavaScript], đang làm [phần mềm tính dầm chạy trên trình duyệt].
+Việc cần làm: Viết [một hàm / một trang / sửa một lỗi] để [mô tả kết quả mong muốn].
+Đầu vào và đơn vị: [tên biến, đơn vị, khoảng giá trị hợp lệ, một bộ số mẫu].
+Ràng buộc: [ngôn ngữ], không dùng thư viện ngoài, giữ nguyên tên các hàm đang có.
+Cách trả lời: Ghi chú tiếng Việt cho từng khối code. Giải thích ngắn cách làm. Cho mình 2 bộ số kèm đáp số để tự kiểm tra. Chỗ nào chưa rõ thì hỏi mình trước khi viết.</pre></div>
+<div class="quiz"><p class="quiz-dau"><svg class="ic" aria-hidden="true"><use href="#i-circle-help"/></svg><b>Câu hỏi nhanh</b></p><p class="quiz-hoi">Lời nhắc “Viết hàm tính moment dầm” đang thiếu phần nào quan trọng nhất cho code tính kết cấu?</p><div class="quiz-lc"><button type="button" data-dung="0"><span class="chu-cai">A</span><span>Lời chào và cảm ơn</span></button><button type="button" data-dung="1"><span class="chu-cai">B</span><span>Đầu vào và đơn vị (q theo kN/m, L theo m, M ra kN·m), loại dầm</span></button><button type="button" data-dung="0"><span class="chu-cai">C</span><span>Yêu cầu viết thật ngắn</span></button></div><p class="quiz-giai" hidden>Thiếu đơn vị và sơ đồ dầm thì AI phải đoán: dầm đơn giản hay công-xôn, q theo kN/m hay N/mm. Đoán sai là ra số sai mà code vẫn chạy bình thường.</p></div>
+
+      <h2 id="b4-vong">Vòng làm việc với AI</h2>
+      <p>Hiếm khi lần đầu đã đúng hết. Người dùng AI giỏi đi theo một vòng ngắn, lặp lại tới khi đạt:</p>
+<figure class="luong vong"><ol><li><span class="tron"><svg class="ic" aria-hidden="true"><use href="#i-pencil"/></svg></span><b>Viết yêu cầu</b><small>theo khuôn 5 phần</small></li><li><span class="tron"><svg class="ic" aria-hidden="true"><use href="#i-bot"/></svg></span><b>AI trả code</b><small>đọc lướt trước khi chạy</small></li><li><span class="tron"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg></span><b>Chạy với số đã biết</b><small>ví dụ có đáp số</small></li><li><span class="tron"><svg class="ic" aria-hidden="true"><use href="#i-message-circle-question"/></svg></span><b>Hỏi lại chỗ chưa hiểu</b><small>hoặc báo lỗi kèm thông báo</small></li></ol><p class="quay-lai"><svg class="ic" aria-hidden="true"><use href="#i-refresh-cw"/></svg> Chưa đạt thì quay lại bước 1</p><figcaption>Vòng làm việc với AI khi viết code</figcaption></figure>
+      <p>Khi báo lỗi cho AI, dán <b>nguyên văn</b> thông báo lỗi, kèm dòng code bị lỗi và bạn đã làm gì trước đó. “Nó không chạy” là câu khó giúp nhất.</p>
+<div class="prompt"><div class="prompt-dau"><svg class="ic" aria-hidden="true"><use href="#i-message-square-text"/></svg><b>Lời nhắc báo lỗi</b><button type="button"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg><span>Chép lời nhắc</span></button></div><pre>Mình chạy đoạn code bạn đưa thì bị lỗi. Thông báo lỗi nguyên văn:
+[dán thông báo lỗi]
+Dòng bị lỗi: [dán dòng đó]
+Mình đã: [bấm Chạy / sửa số d thành 20 / thêm dòng ...]
+Giải thích nguyên nhân bằng lời dễ hiểu trước, rồi mới đưa code đã sửa. Chỉ sửa chỗ cần sửa.</pre></div>
+
+      <h2 id="b4-hoc">Dùng AI để học, không chỉ để làm hộ</h2>
+      <p>Nếu AI làm hộ mọi thứ, bạn sẽ không đọc được code của chính phần mềm mình. Hãy bảo AI đóng vai gia sư:</p>
+      <div class="ba-o">
+        <div><span class="o-icon" style="--mau:#d9d0ff"><svg class="ic" aria-hidden="true"><use href="#i-scan-text"/></svg></span><span><b>Giải thích từng dòng</b><p>Dán code, nhờ giải thích như cho người mới học, dùng ví dụ xây dựng.</p></span></div>
+        <div><span class="o-icon" style="--mau:#ffd38a"><svg class="ic" aria-hidden="true"><use href="#i-circle-help"/></svg></span><span><b>Đố mình</b><p>Nhờ AI ra 3 câu hỏi về đoạn code vừa học, chấm điểm câu trả lời của bạn.</p></span></div>
+        <div><span class="o-icon" style="--mau:#8fe0c4"><svg class="ic" aria-hidden="true"><use href="#i-lightbulb"/></svg></span><span><b>Gợi ý, đừng giải</b><p>Bảo AI chỉ gợi ý từng bước nhỏ, bạn tự viết code.</p></span></div>
+      </div>
+<div class="prompt"><div class="prompt-dau"><svg class="ic" aria-hidden="true"><use href="#i-message-square-text"/></svg><b>Lời nhắc học một đoạn code</b><button type="button"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg><span>Chép lời nhắc</span></button></div><pre>Mình đang tự học lập trình, đã biết biến, hàm, if, vòng lặp. Đây là một đoạn code trong phần mềm tính kết cấu của mình:
+[dán code]
+1. Giải thích từng dòng bằng tiếng Việt, như giảng cho người mới, dùng ví dụ về dầm, thép.
+2. Chỉ ra 1 chỗ có thể viết rõ ràng hơn và vì sao (chưa cần sửa).
+3. Ra cho mình 3 câu hỏi ngắn để tự kiểm tra là đã hiểu. Đợi mình trả lời rồi mới chấm.</pre></div>
+      <div class="meo">
+        <p><b>Mẹo:</b> mỗi lần AI viết cho bạn một đoạn code mới, hãy tự giải thích lại cho nó nghe bằng lời của bạn, rồi nhờ nó sửa chỗ bạn hiểu sai. Mất thêm 5 phút nhưng nhớ lâu hơn nhiều.</p>
+      </div>
+
+      <h2 id="b4-bat">Bắt lỗi AI bằng một con số đã biết</h2>
+      <p>Hàm dưới đây do AI viết, trông rất hợp lý, chạy không báo lỗi. Bấm Chạy: dòng kiểm tra cuối so với đáp số đã biết của Ø16 là 201.06 mm². Tìm lỗi và sửa cho tới khi in ra ĐẠT.</p>
+<div class="o-code" data-ngon-ngu="js"><div class="dau-o"><span><svg class="ic" aria-hidden="true"><use href="#i-code-xml"/></svg>JavaScript · sửa được</span><button class="chay" type="button"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg>Chạy</button><button class="lai" type="button">Khôi phục</button><button class="chep" type="button">Chép</button></div><textarea aria-label="Ô code JavaScript">// Hàm do AI viết: diện tích 1 thanh thép tròn, mm²
+function dienTichThanh(d) {
+  return Math.PI * d * 2 / 4;
+}
+
+// Kiểm tra bằng đáp số đã biết
+const ketQua = dienTichThanh(16);
+const dapSo = 201.06;
+console.log("Code ra:", ketQua.toFixed(2), "| Đáp số:", dapSo);
+console.log(Math.abs(ketQua - dapSo) &lt; 0.01 ? "ĐẠT" : "SAI, đọc lại công thức");</textarea><div class="ket-qua" role="log" aria-live="polite"></div></div>
+      <details><summary><svg class="ic" aria-hidden="true"><use href="#i-eye"/></svg>Xem lời giải</summary>
+        <p><code>d * 2</code> là d nhân 2, không phải d bình phương. Sửa thành <code>d ** 2</code> hoặc <code>d * d</code>. Lỗi kiểu này AI hay mắc và rất khó thấy bằng mắt, nhưng một dòng kiểm tra bắt được ngay.</p>
+      </details>
+      <div class="phan-mem">
+        <p><b>Trong phần mềm của bạn:</b> mỗi hàm tính toán nên có ít nhất một ví dụ giải tay đi kèm, chạy lại sau mỗi lần sửa. Đây chính là bộ kiểm chứng. Khi giao việc cho AI, thêm câu: “sửa xong thì chạy lại bộ kiểm chứng, báo cho mình ví dụ nào lệch quá 0.5%”.</p>
+      </div>
+
+      <h2 id="b4-an-toan">Điều không đưa cho AI</h2>
+      <div class="loi-hay">
+        <ul>
+          <li><strong>Mật khẩu, khóa API, mã xác thực:</strong> không dán vào khung chat, kể cả để nhờ sửa lỗi. Thay bằng chữ <code>XXXX</code>.</li>
+          <li><strong>Dữ liệu cá nhân của người khác:</strong> họ tên, số điện thoại, hồ sơ khách hàng.</li>
+          <li><strong>Mã nguồn hoặc tài liệu bạn đã hứa giữ kín</strong> (của nhóm, của công ty): hỏi người phụ trách trước, và đọc phần cài đặt quyền riêng tư của công cụ AI bạn dùng.</li>
+        </ul>
+      </div>
+      <p>Một nguyên tắc dễ nhớ: thứ gì bạn không dám dán lên nhóm chat lớp thì cũng đừng dán vào khung chat AI khi chưa đọc kỹ chính sách của nó.</p>
+
+      <h3><svg class="ic" aria-hidden="true"><use href="#i-clapperboard"/></svg> Video xem thêm</h3>
+      <div class="luoi-video">
+<div class="video" data-id="LPZh9BOjkQs"><button type="button" class="video-xem" aria-label="Phát video Large Language Models explained briefly"><img loading="lazy" src="https://i.ytimg.com/vi/LPZh9BOjkQs/hqdefault.jpg" alt=""><svg class="ic nut-phat" aria-hidden="true"><use href="#i-play"/></svg><span class="dai">8 phút</span></button><div class="video-chu"><b>Large Language Models explained briefly</b><small>3Blue1Brown · tiếng Anh</small><p>Hình động giải thích AI đoán chữ tiếp theo thế nào.</p><a href="https://www.youtube.com/watch?v=LPZh9BOjkQs" target="_blank" rel="noopener">Mở trên YouTube</a></div></div>
+<div class="video" data-id="ysPbXH0LpIE"><button type="button" class="video-xem" aria-label="Phát video Prompting 101"><img loading="lazy" src="https://i.ytimg.com/vi/ysPbXH0LpIE/hqdefault.jpg" alt=""><svg class="ic nut-phat" aria-hidden="true"><use href="#i-play"/></svg><span class="dai">25 phút</span></button><div class="video-chu"><b>Prompting 101</b><small>Anthropic · tiếng Anh</small><p>Cách viết lời nhắc, có ví dụ sửa dần một lời nhắc.</p><a href="https://www.youtube.com/watch?v=ysPbXH0LpIE" target="_blank" rel="noopener">Mở trên YouTube</a></div></div>
+      </div>
+
+      <h2 id="b4-tap">Bài tập</h2>
+      <div class="bai-tap">
+        <h3>Bài 4.1: Viết lời nhắc theo khuôn</h3>
+        <p>Dùng khuôn 5 phần để nhờ AI viết hàm <code>momentCongXon(q, L)</code> và hàm <code>doVongCongXon(q, L, E, I)</code>. Chạy hàm AI đưa trong một ô code ở bài 2, kiểm tra bằng số của bạn: q = 10 kN/m, L = 2 m thì M = 20 kN·m.</p>
+      </div>
+      <div class="bai-tap">
+        <h3>Bài 4.2: Nhờ AI làm gia sư</h3>
+        <p>Dán ô “Ghép lại” của bài 3 vào AI cùng lời nhắc học một đoạn code. Trả lời 3 câu hỏi nó ra mà không xem lại bài, rồi để nó chấm.</p>
+      </div>
+
+      <div class="tom-tat">
+        <h2><svg class="ic" aria-hidden="true"><use href="#i-list-checks"/></svg>Tóm tắt bài 4</h2>
+        <ul>
+          <li>AI đoán chữ tiếp theo; nó viết code tốt nhưng có thể đưa số sai rất tự tin.</li>
+          <li>Nhờ AI viết code, rồi chạy code để ra số. Không lấy số AI nhẩm.</li>
+          <li>Lời nhắc 5 phần: bối cảnh, việc, đầu vào và đơn vị, ràng buộc, cách trả lời.</li>
+          <li>Báo lỗi: dán nguyên văn lỗi, dòng lỗi, việc bạn vừa làm.</li>
+          <li>Mỗi hàm tính có một ví dụ đã biết đáp số để kiểm tra.</li>
+          <li>Không dán mật khẩu, khóa API, dữ liệu người khác vào AI.</li>
+        </ul>
+      </div>
+      <div class="danh-dau"><button class="nut" type="button" aria-pressed="false">Đánh dấu đã học</button></div>
+      <nav class="dieu-huong" aria-label="Chuyển bài"></nav>
+    </div>
+  </div>
+</section>
+
+<!-- ===== BÀI 5: CLAUDE CODE ===== -->
+<section class="bai" id="bai-5">
+  <div class="bai-dau band">
+    <div class="hep">
+      <span class="o-icon" style="--mau:#d9d0ff"><svg class="ic" aria-hidden="true"><use href="#i-square-terminal"/></svg></span>
+      <p class="chang-ten">Chặng 2 · Học cùng AI · Bài 5</p>
+      <h1>Claude Code: giao việc cho AI ngay trong kho code</h1>
+      <p>Thay vì chép qua chép lại giữa khung chat và VS Code, Claude Code làm việc trực tiếp trong thư mục dự án: đọc tệp, sửa tệp, chạy lệnh. Bạn đóng vai người giao việc và người duyệt.</p>
+      <ul class="meta"><li><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg>1 đến 2 buổi</li><li><svg class="ic" aria-hidden="true"><use href="#i-square-terminal"/></svg>Cài đặt từng bước</li><li><svg class="ic" aria-hidden="true"><use href="#i-git-branch"/></svg>Làm việc nhóm</li><li><svg class="ic" aria-hidden="true"><use href="#i-clapperboard"/></svg>4 video</li></ul>
+    </div>
+  </div>
+  <div class="band than-bai" style="padding-top:12px">
+    <div class="hep">
+      <nav class="muc scroll" aria-label="Các mục trong bài 5">
+        <a href="#bai-5" data-den="b5-la-gi">Claude Code là gì</a>
+        <a href="#bai-5" data-den="b5-cai">Cài đặt</a>
+        <a href="#bai-5" data-den="b5-dau">Phiên làm việc đầu tiên</a>
+        <a href="#bai-5" data-den="b5-claude-md">Tệp CLAUDE.md</a>
+        <a href="#bai-5" data-den="b5-quy-trinh">Quy trình an toàn</a>
+        <a href="#bai-5" data-den="b5-nhom">Làm việc nhóm</a>
+        <a href="#bai-5" data-den="b5-lenh">Bảng lệnh</a>
+        <a href="#bai-5" data-den="b5-tap">Bài tập</a>
+      </nav>
+      <div class="muc-tieu"><svg class="ic" aria-hidden="true"><use href="#i-target"/></svg><div>
+        <b>Học xong bài này, bạn sẽ:</b>
+        <ul>
+          <li>Biết Claude Code khác khung chat thế nào và khi nào nên dùng.</li>
+          <li>Cài được, mở được phiên làm việc đầu tiên trong thư mục dự án.</li>
+          <li>Viết tệp CLAUDE.md để Claude nhớ quy tắc của dự án.</li>
+          <li>Giao việc theo quy trình an toàn: nhánh riêng, đọc kế hoạch, duyệt thay đổi, chạy kiểm chứng.</li>
+        </ul>
+      </div></div>
+
+      <h2 id="b5-la-gi">Claude Code là gì</h2>
+      <p><b>Claude Code</b> là công cụ của Anthropic chạy trong cửa sổ dòng lệnh (và trong VS Code). Bạn gõ yêu cầu bằng tiếng Việt; Claude đọc các tệp trong thư mục, đề xuất cách làm, sửa tệp, chạy lệnh kiểm tra. Mỗi khi sửa tệp hay chạy lệnh, nó hỏi bạn trước, tùy chế độ bạn chọn.</p>
+<figure class="luong"><ol><li><span class="tron"><svg class="ic" aria-hidden="true"><use href="#i-message-square-text"/></svg></span><b>Bạn giao việc</b><small>một việc rõ ràng</small></li><li><span class="tron"><svg class="ic" aria-hidden="true"><use href="#i-folder-search"/></svg></span><b>Claude đọc kho</b><small>tìm tệp, hàm liên quan</small></li><li><span class="tron"><svg class="ic" aria-hidden="true"><use href="#i-list-ordered"/></svg></span><b>Đưa kế hoạch</b><small>bạn đọc, sửa nếu cần</small></li><li><span class="tron"><svg class="ic" aria-hidden="true"><use href="#i-file-pen-line"/></svg></span><b>Sửa tệp</b><small>bạn duyệt từng thay đổi</small></li><li><span class="tron"><svg class="ic" aria-hidden="true"><use href="#i-circle-check-big"/></svg></span><b>Chạy kiểm tra</b><small>bộ kiểm chứng, mở trang thử</small></li></ol><figcaption>Một lượt giao việc cho Claude Code</figcaption></figure>
+      <div class="scroll">
+        <table class="stack">
+          <thead><tr><th></th><th>Khung chat AI</th><th>Claude Code</th></tr></thead>
+          <tbody>
+            <tr><td>Thấy code của bạn</td><td>Chỉ đoạn bạn dán vào</td><td>Cả thư mục dự án</td></tr>
+            <tr><td>Sửa tệp</td><td>Bạn tự chép, tự dán</td><td>Tự sửa, hỏi bạn trước</td></tr>
+            <tr><td>Chạy thử</td><td>Bạn tự chạy rồi báo lại</td><td>Tự chạy lệnh, đọc kết quả</td></tr>
+            <tr><td>Hợp với</td><td>Học khái niệm, hỏi nhanh, đoạn code nhỏ</td><td>Sửa phần mềm nhiều tệp, việc có nhiều bước</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="ghi-chu">Claude Code cần một gói trả phí của Claude (Pro trở lên) hoặc tài khoản Claude Console. Học các bài 1 đến 4 trước để đọc được những gì nó viết.</p>
+
+      <h2 id="b5-cai">Cài đặt</h2>
+      <p>Mở PowerShell (Windows) hoặc Terminal (Mac), dán một trong các lệnh sau. Lệnh lấy từ trang hướng dẫn chính thức của Claude Code, kiểm tra ngày 15/12/2026.</p>
+      <h3>Windows (PowerShell)</h3>
+<div class="lenh"><pre>irm https://claude.ai/install.ps1 | iex</pre><button type="button" aria-label="Chép lệnh"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg><span>Chép</span></button></div>
+      <h3>Mac, Linux</h3>
+<div class="lenh"><pre>curl -fsSL https://claude.ai/install.sh | bash</pre><button type="button" aria-label="Chép lệnh"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg><span>Chép</span></button></div>
+      <p>Cài xong, <b>đóng và mở lại</b> cửa sổ dòng lệnh, rồi kiểm tra. Hiện số phiên bản là được:</p>
+<div class="lenh"><pre>claude --version</pre><button type="button" aria-label="Chép lệnh"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg><span>Chép</span></button></div>
+      <div class="loi-hay">
+        <p><strong>Lưu ý:</strong> trên Windows nên cài thêm <b>Git for Windows</b> để Claude Code dùng được Git. Nếu gõ <code>claude</code> mà máy báo không tìm thấy lệnh, hãy mở lại cửa sổ dòng lệnh; vẫn lỗi thì xem lại trang hướng dẫn cài đặt chính thức.</p>
+      </div>
+
+      <h2 id="b5-dau">Phiên làm việc đầu tiên</h2>
+      <p>Đi vào thư mục dự án rồi gõ <code>claude</code>. Lần đầu, nó mở trình duyệt để bạn đăng nhập.</p>
+<div class="lenh"><pre>cd hoc-lap-trinh
+claude</pre><button type="button" aria-label="Chép lệnh"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg><span>Chép</span></button></div>
+      <p>Việc đầu tiên nên làm với một kho code là <b>hỏi, chưa cho sửa</b>:</p>
+<div class="prompt"><div class="prompt-dau"><svg class="ic" aria-hidden="true"><use href="#i-message-square-text"/></svg><b>Lời nhắc làm quen một kho code</b><button type="button"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg><span>Chép lời nhắc</span></button></div><pre>Mình mới học lập trình. Đọc thư mục này và giải thích cho mình bằng tiếng Việt:
+1. Dự án làm gì, gồm những tệp nào, mỗi tệp lo việc gì.
+2. Khi mở trang, code chạy theo thứ tự nào.
+3. Hàm nào quan trọng nhất và nằm ở đâu.
+Chỉ đọc và giải thích, chưa sửa tệp nào.</pre></div>
+      <p>Trong lúc làm việc: bấm <b>Shift + Tab</b> để đổi chế độ hỏi quyền (hỏi trước mỗi lần sửa, hay tự sửa), bấm <b>Esc</b> để dừng Claude giữa chừng. Người mới nên để chế độ hỏi trước mỗi lần sửa.</p>
+<div class="quiz"><p class="quiz-dau"><svg class="ic" aria-hidden="true"><use href="#i-circle-help"/></svg><b>Câu hỏi nhanh</b></p><p class="quiz-hoi">Claude đề xuất chạy lệnh xóa cả thư mục <code>old/</code> để “dọn dẹp”. Bạn chưa rõ thư mục đó chứa gì. Nên làm gì?</p><div class="quiz-lc"><button type="button" data-dung="0"><span class="chu-cai">A</span><span>Đồng ý, vì Claude đã đọc kho rồi</span></button><button type="button" data-dung="1"><span class="chu-cai">B</span><span>Từ chối, hỏi Claude trong thư mục đó có gì và ai đang dùng, rồi mới quyết</span></button><button type="button" data-dung="0"><span class="chu-cai">C</span><span>Bấm Esc rồi tắt máy</span></button></div><p class="quiz-giai" hidden>Bạn là người duyệt. Lệnh xóa không hoàn tác được thì luôn hỏi rõ trước. Từ chối một đề xuất không làm hỏng gì cả, Claude sẽ hỏi bạn muốn làm gì tiếp.</p></div>
+
+      <h2 id="b5-claude-md">Tệp CLAUDE.md: bản ghi nhớ của dự án</h2>
+      <p>Mỗi phiên mới, Claude bắt đầu mà không nhớ gì phiên trước. Tệp <code>CLAUDE.md</code> đặt ở thư mục gốc của dự án sẽ được đọc mỗi lần mở, nên hãy ghi vào đó các quy tắc bạn không muốn nhắc lại. Gõ <code>/init</code> để Claude tự viết bản đầu, rồi bạn sửa thêm. Ví dụ cho một phần mềm tính kết cấu:</p>
+<div class="lenh"><pre># Quy tắc của dự án
+
+- Trả lời và viết ghi chú bằng tiếng Việt.
+- Đơn vị trong code: lực kN, moment kN·m, kích thước mm, ứng suất MPa.
+  Ghi đơn vị trong ghi chú của mọi biến và tham số.
+- Công thức theo TCVN 5574:2018. Không đổi công thức khi chưa có ví dụ giải tay.
+- Sửa xong phải chạy bộ kiểm chứng: node kiem-chung/chay-tat-ca.js
+  Báo lại ví dụ nào lệch quá 0.5 %.
+- Không sửa nhánh main. Làm trên nhánh riêng, mình tự gộp.
+- Trước khi sửa: nói kế hoạch, tệp nào, hàm nào.</pre><button type="button" aria-label="Chép lệnh"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg><span>Chép</span></button></div>
+
+      <h2 id="b5-quy-trinh">Quy trình giao việc an toàn</h2>
+<figure class="luong"><ol><li><span class="tron"><svg class="ic" aria-hidden="true"><use href="#i-git-branch"/></svg></span><b>Tạo nhánh riêng</b><small>không làm trên main</small></li><li><span class="tron"><svg class="ic" aria-hidden="true"><use href="#i-message-square-text"/></svg></span><b>Mô tả việc rõ</b><small>khuôn 5 phần ở bài 4</small></li><li><span class="tron"><svg class="ic" aria-hidden="true"><use href="#i-list-ordered"/></svg></span><b>Đọc kế hoạch</b><small>sửa kế hoạch nếu sai</small></li><li><span class="tron"><svg class="ic" aria-hidden="true"><use href="#i-file-pen-line"/></svg></span><b>Duyệt thay đổi</b><small>hỏi lại chỗ chưa hiểu</small></li><li><span class="tron"><svg class="ic" aria-hidden="true"><use href="#i-circle-check-big"/></svg></span><b>Chạy kiểm chứng</b><small>và mở trang thử</small></li><li><span class="tron"><svg class="ic" aria-hidden="true"><use href="#i-git-pull-request"/></svg></span><b>Commit, PR</b><small>tự đọc lại rồi mới gộp</small></li></ol><figcaption>Sáu bước cho mỗi việc giao cho Claude Code</figcaption></figure>
+      <figure class="hinh">
+        <svg viewBox="0 0 560 170" role="img" aria-label="Sơ đồ nhánh: nhánh main thẳng, một nhánh phụ tách ra có 2 commit, rồi gộp lại vào main bằng pull request">
+          <path class="net" d="M20 120H540"/>
+          <path class="net" d="M120 120C160 120 160 50 200 50H380C420 50 420 120 460 120" style="stroke:var(--tim-chu)"/>
+          <circle class="khoi" cx="60" cy="120" r="12"/><circle class="khoi" cx="120" cy="120" r="12"/>
+          <circle class="khoi-2" cx="240" cy="50" r="12"/><circle class="khoi-2" cx="330" cy="50" r="12"/>
+          <circle class="khoi" cx="460" cy="120" r="14"/><circle class="khoi" cx="520" cy="120" r="12"/>
+          <text x="30" y="155" class="nho">main (bản chính)</text>
+          <text x="285" y="28" text-anchor="middle" class="nho" style="fill:var(--tim-chu)">nhánh them-nut-in: Claude sửa ở đây</text>
+          <text x="460" y="155" text-anchor="middle" class="nho">gộp sau khi duyệt PR</text>
+        </svg>
+        <figcaption>Nhánh là bản làm thử. Hỏng thì bỏ nhánh, bản chính không bị ảnh hưởng. Bài 11 học kỹ hơn.</figcaption>
+      </figure>
+<div class="prompt"><div class="prompt-dau"><svg class="ic" aria-hidden="true"><use href="#i-message-square-text"/></svg><b>Lời nhắc giao một việc nhỏ</b><button type="button"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg><span>Chép lời nhắc</span></button></div><pre>Tạo nhánh mới tên [ten-nhanh].
+Việc: [mô tả một việc, ví dụ: thêm ô nhập lớp bảo vệ vào form tính dầm, mặc định 25 mm, nhận 15 đến 50].
+Giữ nguyên: [các hàm tính, tên tệp, giao diện các phần khác].
+Trước khi sửa: nói kế hoạch, tệp nào, khoảng bao nhiêu dòng, rồi chờ mình đồng ý.
+Sửa xong: chạy bộ kiểm chứng, giải thích từng thay đổi bằng tiếng Việt cho người mới học. Chưa commit, chờ mình xem.</pre></div>
+
+      <h2 id="b5-nhom">Làm việc nhóm với Claude Code</h2>
+      <p>Khi nhóm 3 người cùng dùng Claude Code trên một kho, cần quy ước để không giẫm chân nhau:</p>
+      <div class="ba-o">
+        <div><span class="o-icon" style="--mau:#ffd38a"><svg class="ic" aria-hidden="true"><use href="#i-file-text"/></svg></span><span><b>Tệp giao việc</b><p>Mỗi việc lớn là một tệp trong <code>docs/giao-viec/</code>: mục tiêu, phạm vi, cách kiểm tra. Ai cũng đưa đúng tệp đó cho Claude.</p></span></div>
+        <div><span class="o-icon" style="--mau:#d9d0ff"><svg class="ic" aria-hidden="true"><use href="#i-git-branch"/></svg></span><span><b>Mỗi người một nhánh</b><p>Đặt tên nhánh có tên người và việc, ví dụ <code>phat/kiem-chung</code>. Không ai đẩy thẳng lên main.</p></span></div>
+        <div><span class="o-icon" style="--mau:#8fe0c4"><svg class="ic" aria-hidden="true"><use href="#i-git-pull-request"/></svg></span><span><b>Gộp qua PR</b><p>Một người khác đọc pull request, chạy lại kiểm chứng, rồi mới gộp.</p></span></div>
+      </div>
+      <div class="phan-mem">
+        <p><b>Trong phần mềm của bạn:</b> giao cả một đợt kiểm tra dài cho Claude Code chạy trên máy một thành viên là được, miễn tệp giao việc ghi rõ: chỉ đẩy lên nhánh riêng, không sửa main, báo kết quả bằng tệp nhật ký. Người trưởng nhóm duyệt rồi mới gộp.</p>
+      </div>
+
+      <h2 id="b5-lenh">Bảng lệnh hay dùng</h2>
+      <div class="scroll">
+        <table class="stack">
+          <thead><tr><th>Lệnh</th><th>Làm gì</th></tr></thead>
+          <tbody>
+            <tr><td><code>claude</code></td><td>Mở phiên làm việc trong thư mục hiện tại</td></tr>
+            <tr><td><code>claude "việc cần làm"</code></td><td>Mở phiên và giao luôn việc đầu tiên</td></tr>
+            <tr><td><code>claude -c</code></td><td>Tiếp tục phiên gần nhất</td></tr>
+            <tr><td><code>claude -r</code></td><td>Chọn một phiên cũ để tiếp tục</td></tr>
+            <tr><td><code>/init</code></td><td>Tạo tệp CLAUDE.md cho dự án</td></tr>
+            <tr><td><code>/clear</code></td><td>Xóa ngữ cảnh, bắt đầu việc mới cho gọn</td></tr>
+            <tr><td><code>/help</code></td><td>Xem các lệnh</td></tr>
+            <tr><td><code>/exit</code></td><td>Thoát</td></tr>
+            <tr><td>Shift + Tab</td><td>Đổi chế độ hỏi quyền</td></tr>
+            <tr><td>Esc</td><td>Dừng Claude đang làm</td></tr>
+          </tbody>
+        </table>
+      </div>
+<div class="xep" data-n="6"><p class="quiz-dau"><svg class="ic" aria-hidden="true"><use href="#i-arrow-down-up"/></svg><b>Xếp lại cho đúng</b></p><p class="quiz-hoi">Xếp các bước giao một việc cho Claude Code theo đúng thứ tự an toàn.</p><ol class="xep-dap" aria-label="Thứ tự bạn đã chọn"></ol><p class="xep-goi">Bấm các dòng bên dưới theo đúng thứ tự. Bấm dòng đã chọn để bỏ.</p><div class="xep-kho"><button type="button" data-so="0"><code>Tạo nhánh mới cho việc này</code></button><button type="button" data-so="1"><code>Mô tả việc theo khuôn 5 phần</code></button><button type="button" data-so="2"><code>Đọc kế hoạch Claude đưa ra</code></button><button type="button" data-so="3"><code>Duyệt từng thay đổi trong tệp</code></button><button type="button" data-so="4"><code>Chạy bộ kiểm chứng và mở trang thử</code></button><button type="button" data-so="5"><code>Commit, tạo PR, tự đọc lại rồi gộp</code></button></div><div class="xep-nut"><button type="button" class="nut vien kiem-tra">Kiểm tra</button><button type="button" class="nut nhat lam-lai">Làm lại</button></div><p class="xep-kq" role="status"></p></div>
+
+      <h3><svg class="ic" aria-hidden="true"><use href="#i-clapperboard"/></svg> Video xem thêm</h3>
+      <div class="luoi-video">
+<div class="video" data-id="wLnHiS0XaXs"><button type="button" class="video-xem" aria-label="Phát video Học GitHub với Claude Code cho người mới trong 19 phút"><img loading="lazy" src="https://i.ytimg.com/vi/wLnHiS0XaXs/hqdefault.jpg" alt=""><svg class="ic nut-phat" aria-hidden="true"><use href="#i-play"/></svg><span class="dai">19:45</span></button><div class="video-chu"><b>Học GitHub với Claude Code cho người mới trong 19 phút</b><small>Hoang Tung AI · tiếng Việt</small><p>Làm theo từng bước: Claude Code và GitHub.</p><a href="https://www.youtube.com/watch?v=wLnHiS0XaXs" target="_blank" rel="noopener">Mở trên YouTube</a></div></div>
+<div class="video" data-id="gv0WHhKelSE"><button type="button" class="video-xem" aria-label="Phát video Claude Code best practices"><img loading="lazy" src="https://i.ytimg.com/vi/gv0WHhKelSE/hqdefault.jpg" alt=""><svg class="ic nut-phat" aria-hidden="true"><use href="#i-play"/></svg><span class="dai">25:53</span></button><div class="video-chu"><b>Claude Code best practices</b><small>Anthropic · tiếng Anh</small><p>Cách giao việc và duyệt thay đổi hiệu quả.</p><a href="https://www.youtube.com/watch?v=gv0WHhKelSE" target="_blank" rel="noopener">Mở trên YouTube</a></div></div>
+<div class="video" data-id="6eBSHbLKuN0"><button type="button" class="video-xem" aria-label="Phát video Mastering Claude Code in 30 minutes"><img loading="lazy" src="https://i.ytimg.com/vi/6eBSHbLKuN0/hqdefault.jpg" alt=""><svg class="ic nut-phat" aria-hidden="true"><use href="#i-play"/></svg><span class="dai">28:07</span></button><div class="video-chu"><b>Mastering Claude Code in 30 minutes</b><small>Anthropic · tiếng Anh</small><p>Mẹo thực tế khi làm việc lâu với một kho code.</p><a href="https://www.youtube.com/watch?v=6eBSHbLKuN0" target="_blank" rel="noopener">Mở trên YouTube</a></div></div>
+<div class="video" data-id="7l6bXLAKyEI"><button type="button" class="video-xem" aria-label="Phát video Claude Code Full Course"><img loading="lazy" src="https://i.ytimg.com/vi/7l6bXLAKyEI/hqdefault.jpg" alt=""><svg class="ic nut-phat" aria-hidden="true"><use href="#i-play"/></svg><span class="dai">khoảng 1,5 giờ</span></button><div class="video-chu"><b>Claude Code Full Course</b><small>freeCodeCamp.org · tiếng Anh</small><p>Khóa đầy đủ, xem từng đoạn khi cần.</p><a href="https://www.youtube.com/watch?v=7l6bXLAKyEI" target="_blank" rel="noopener">Mở trên YouTube</a></div></div>
+      </div>
+
+      <h2 id="b5-tap">Bài tập</h2>
+      <div class="bai-tap">
+        <h3>Bài 5.1: Cài đặt và làm quen</h3>
+        <p>Cài Claude Code, mở phiên trong thư mục <code>hoc-lap-trinh</code> của bạn, dùng lời nhắc làm quen ở trên. So lời giải thích của Claude với những gì bạn đã học ở bài 1: có khớp không?</p>
+      </div>
+      <div class="bai-tap">
+        <h3>Bài 5.2: Viết CLAUDE.md</h3>
+        <p>Gõ <code>/init</code>, đọc bản Claude viết, thêm 3 quy tắc của riêng bạn (ngôn ngữ, đơn vị, không sửa main). Mở phiên mới và hỏi Claude “dự án này có quy tắc gì” để thử.</p>
+      </div>
+      <div class="bai-tap">
+        <h3>Bài 5.3: Làm dự án 6</h3>
+        <p>Làm <a href="#thuc-hanh">dự án 6 ở trang Thực hành</a>: thêm nút “In bài này” bằng Claude Code trên nhánh riêng.</p>
+      </div>
+
+      <div class="tom-tat">
+        <h2><svg class="ic" aria-hidden="true"><use href="#i-list-checks"/></svg>Tóm tắt bài 5</h2>
+        <ul>
+          <li>Claude Code làm việc trong thư mục dự án: đọc, sửa tệp, chạy lệnh, hỏi bạn trước.</li>
+          <li>Cài bằng một lệnh, kiểm tra bằng <code>claude --version</code>, mở bằng <code>claude</code>.</li>
+          <li>Việc đầu tiên với kho lạ: hỏi giải thích, chưa cho sửa.</li>
+          <li>CLAUDE.md ghi quy tắc dự án; <code>/init</code> để tạo.</li>
+          <li>Sáu bước: nhánh, mô tả, kế hoạch, duyệt, kiểm chứng, PR.</li>
+        </ul>
+      </div>
+      <div class="danh-dau"><button class="nut" type="button" aria-pressed="false">Đánh dấu đã học</button></div>
+      <nav class="dieu-huong" aria-label="Chuyển bài"></nav>
+    </div>
+  </div>
+</section>
+
+<!-- ===== BÀI 6: GIAO DIỆN VÀ FORM ===== -->
+<section class="bai" id="bai-6">
+  <div class="bai-dau band">
+    <div class="hep">
+      <span class="o-icon" style="--mau:#d9d0ff"><svg class="ic" aria-hidden="true"><use href="#i-layout-template"/></svg></span>
+      <p class="chang-ten">Chặng 2 · Học cùng AI · Bài 6</p>
+      <h1>Nhờ AI làm giao diện và form</h1>
+      <p>Phần mềm của bạn cần ô nhập số liệu, nút Tính, bảng kết quả. Bài này giúp bạn hiểu một form gồm gì, mô tả giao diện cho AI đủ rõ, và kiểm tra giao diện trên điện thoại.</p>
+      <ul class="meta"><li><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg>1 buổi</li><li><svg class="ic" aria-hidden="true"><use href="#i-form-input"/></svg>Form chạy thật</li><li><svg class="ic" aria-hidden="true"><use href="#i-clipboard-check"/></svg>Danh sách kiểm tra</li></ul>
+    </div>
+  </div>
+  <div class="band than-bai" style="padding-top:12px">
+    <div class="hep">
+      <nav class="muc scroll" aria-label="Các mục trong bài 6">
+        <a href="#bai-6" data-den="b6-lop">Ba lớp của trang</a>
+        <a href="#bai-6" data-den="b6-form">Form mẫu</a>
+        <a href="#bai-6" data-den="b6-ma">Code của form</a>
+        <a href="#bai-6" data-den="b6-mo-ta">Mô tả cho AI</a>
+        <a href="#bai-6" data-den="b6-kiem">Kiểm tra giao diện</a>
+        <a href="#bai-6" data-den="b6-tap">Bài tập</a>
+      </nav>
+      <div class="muc-tieu"><svg class="ic" aria-hidden="true"><use href="#i-target"/></svg><div>
+        <b>Học xong bài này, bạn sẽ:</b>
+        <ul>
+          <li>Biết vai trò của HTML, CSS, JavaScript trong một trang.</li>
+          <li>Hiểu một form tính toán gồm những phần nào và vì sao phải kiểm tra số nhập vào.</li>
+          <li>Viết mô tả giao diện đủ rõ để AI làm đúng ngay.</li>
+          <li>Tự kiểm tra giao diện theo một danh sách trước khi dùng.</li>
+        </ul>
+      </div></div>
+
+      <h2 id="b6-lop">Ba lớp của một trang web</h2>
+      <div class="ba-o">
+        <div><span class="o-icon" style="--mau:#ffd38a"><svg class="ic" aria-hidden="true"><use href="#i-file-code"/></svg></span><span><b>HTML = kết cấu</b><p>Trang có những gì: tiêu đề, ô nhập, nút, bảng.</p></span></div>
+        <div><span class="o-icon" style="--mau:#8fe0c4"><svg class="ic" aria-hidden="true"><use href="#i-palette"/></svg></span><span><b>CSS = hoàn thiện</b><p>Màu, cỡ chữ, khoảng cách, bố cục trên điện thoại.</p></span></div>
+        <div><span class="o-icon" style="--mau:#d9d0ff"><svg class="ic" aria-hidden="true"><use href="#i-zap"/></svg></span><span><b>JavaScript = điện nước</b><p>Bấm nút thì đọc số, kiểm tra, tính, in kết quả.</p></span></div>
+      </div>
+
+      <h2 id="b6-form">Form mẫu: thử nhập sai xem sao</h2>
+      <p>Form dưới đây chạy thật. Thử để trống một ô, nhập số âm, nhập chữ, rồi bấm Tính.</p>
+      <form class="form-mau" id="form-thep" novalidate>
+        <h3><svg class="ic" aria-hidden="true"><use href="#i-calculator"/></svg>Máy tính thép</h3>
+        <p style="margin:0;color:var(--chu-phu)">Tổng diện tích và khối lượng của một nhóm thanh cùng đường kính.</p>
+        <div class="luoi-o">
+          <label>Đường kính <small>mm</small>
+            <select id="f-d"><option>6</option><option>8</option><option>10</option><option>12</option><option>14</option><option selected>16</option><option>18</option><option>20</option><option>22</option><option>25</option><option>28</option><option>32</option></select>
+          </label>
+          <label>Số thanh <small>số nguyên, 1 đến 20</small>
+            <input id="f-n" inputmode="numeric" value="4" aria-describedby="f-n-loi">
+            <span class="bao-loi" id="f-n-loi"></span>
+          </label>
+          <label>Dài 1 thanh <small>m, lớn hơn 0</small>
+            <input id="f-l" inputmode="decimal" value="6" aria-describedby="f-l-loi">
+            <span class="bao-loi" id="f-l-loi"></span>
+          </label>
+        </div>
+        <button class="nut dam" type="submit"><svg class="ic" aria-hidden="true"><use href="#i-calculator"/></svg>Tính</button>
+        <div class="ket-qua-form" aria-live="polite">
+          <div><small>Tổng diện tích</small><b id="f-a">804.2 mm²</b></div>
+          <div><small>Tổng khối lượng</small><b id="f-kg">37.9 kg</b></div>
+        </div>
+      </form>
+<figure class="luong"><ol><li><span class="tron"><svg class="ic" aria-hidden="true"><use href="#i-tag"/></svg></span><b>Nhãn và ô nhập</b><small>ghi rõ đơn vị</small></li><li><span class="tron"><svg class="ic" aria-hidden="true"><use href="#i-shield-check"/></svg></span><b>Kiểm tra</b><small>trống, âm, chữ, quá giới hạn</small></li><li><span class="tron"><svg class="ic" aria-hidden="true"><use href="#i-calculator"/></svg></span><b>Tính</b><small>gọi hàm đã viết ở bài 2</small></li><li><span class="tron"><svg class="ic" aria-hidden="true"><use href="#i-table-2"/></svg></span><b>Hiện kết quả</b><small>làm tròn khi hiển thị</small></li></ol><figcaption>Đường đi của số liệu trong form</figcaption></figure>
+
+      <h2 id="b6-ma">Phần JavaScript của form</h2>
+<figure class="dong-giai"><div class="dong-dau"><svg class="ic" aria-hidden="true"><use href="#i-scan-text"/></svg><b>Đọc phần JavaScript làm cho nút Tính chạy</b><button type="button" class="mo-het">Mở hết</button></div><ol><li><button type="button" aria-expanded="false"><code>form.addEventListener("submit", (e) =&gt; {</code><svg class="ic mo" aria-hidden="true"><use href="#i-chevron-down"/></svg></button><p>Gắn việc cần làm khi người dùng bấm nút Tính (gửi form).</p></li><li><button type="button" aria-expanded="false"><code>  e.preventDefault();</code><svg class="ic mo" aria-hidden="true"><use href="#i-chevron-down"/></svg></button><p>Chặn trình duyệt tải lại trang, như mặc định của form.</p></li><li><button type="button" aria-expanded="false"><code>  const n = Number(oN.value);</code><svg class="ic mo" aria-hidden="true"><use href="#i-chevron-down"/></svg></button><p>Đọc ô số thanh. Giá trị ô luôn là chuỗi, nên đổi sang số bằng <code>Number</code> (bài 2).</p></li><li><button type="button" aria-expanded="false"><code>  const L = Number(oL.value.replace(",", "."));</code><svg class="ic mo" aria-hidden="true"><use href="#i-chevron-down"/></svg></button><p>Người Việt hay gõ dấu phẩy thập phân, nên đổi “6,5” thành “6.5” trước.</p></li><li><button type="button" aria-expanded="false"><code>  if (!Number.isInteger(n) || n &lt; 1 || n &gt; 20) {</code><svg class="ic mo" aria-hidden="true"><use href="#i-chevron-down"/></svg></button><p>Kiểm tra: phải là số nguyên từ 1 đến 20. Chữ “abc” đổi ra <code>NaN</code>, cũng bị chặn ở đây.</p></li><li><button type="button" aria-expanded="false"><code>    baoLoi(oN, "Nhập số nguyên từ 1 đến 20"); return;</code><svg class="ic mo" aria-hidden="true"><use href="#i-chevron-down"/></svg></button><p>Hiện lỗi ngay dưới ô và dừng, không tính tiếp.</p></li><li><button type="button" aria-expanded="false"><code>  }</code><svg class="ic mo" aria-hidden="true"><use href="#i-chevron-down"/></svg></button><p>Ô chiều dài được kiểm tra y như vậy.</p></li><li><button type="button" aria-expanded="false"><code>  const A = n * dienTichThanh(d);</code><svg class="ic mo" aria-hidden="true"><use href="#i-chevron-down"/></svg></button><p>Dùng lại hàm của bài 2. Giao diện chỉ lo đọc và hiện, công thức nằm ở hàm riêng.</p></li><li><button type="button" aria-expanded="false"><code>  oA.textContent = A.toFixed(1) + " mm²";</code><svg class="ic mo" aria-hidden="true"><use href="#i-chevron-down"/></svg></button><p>Ghi kết quả vào trang. Làm tròn chỉ lúc hiển thị.</p></li></ol><figcaption>Bấm vào một dòng để xem nó làm gì.</figcaption></figure>
+<div class="quiz"><p class="quiz-dau"><svg class="ic" aria-hidden="true"><use href="#i-circle-help"/></svg><b>Câu hỏi nhanh</b></p><p class="quiz-hoi">Người dùng gõ “6m” vào ô chiều dài. Form nên làm gì?</p><div class="quiz-lc"><button type="button" data-dung="0"><span class="chu-cai">A</span><span>Tính với L = 6 cho tiện</span></button><button type="button" data-dung="0"><span class="chu-cai">B</span><span>Tính với L = 0</span></button><button type="button" data-dung="1"><span class="chu-cai">C</span><span>Báo lỗi ngay dưới ô, nói rõ cần nhập số, không tính</span></button></div><p class="quiz-giai" hidden><code>Number("6m")</code> ra <code>NaN</code>. Tự đoán ý người dùng dễ tính sai mà không ai biết; báo lỗi rõ ràng an toàn hơn.</p></div>
+
+      <h2 id="b6-mo-ta">Mô tả giao diện cho AI</h2>
+      <p>AI vẽ giao diện rất nhanh, nhưng sẽ tự chọn mọi thứ bạn không nói. Trước khi nhờ, ghi ra:</p>
+      <ul class="kiem">
+        <li>Ai dùng, trên thiết bị gì (điện thoại hay máy tính).</li>
+        <li>Từng ô nhập: tên, đơn vị, giá trị mặc định, khoảng hợp lệ.</li>
+        <li>Kết quả hiện gì, làm tròn mấy chữ số.</li>
+        <li>Nhập sai thì báo gì, báo ở đâu.</li>
+        <li>Cỡ chữ, cỡ nút, nền sáng tối; dùng chung kiểu với phần còn lại của phần mềm.</li>
+        <li>Không được đụng vào đâu: hàm tính, các trang khác.</li>
+      </ul>
+<div class="prompt"><div class="prompt-dau"><svg class="ic" aria-hidden="true"><use href="#i-message-square-text"/></svg><b>Lời nhắc thêm một form vào phần mềm</b><button type="button"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg><span>Chép lời nhắc</span></button></div><pre>Trong phần mềm tính kết cấu của mình (HTML, CSS, JavaScript thuần, không dùng thư viện), thêm một form "Kiểm tra bố trí thép 1 lớp".
+Ô nhập: bề rộng dầm b (mm, 150 đến 600, mặc định 220), lớp bảo vệ (mm, 15 đến 50, mặc định 25), đường kính cốt đai (mm, chọn 6, 8, 10), đường kính thanh (mm, chọn 12 đến 32), số thanh (2 đến 8).
+Kết quả: khoảng hở giữa các thanh (mm) và chữ ĐẠT hoặc KHÔNG ĐẠT so với max(d, 25 mm).
+Nhập sai: báo ngay dưới ô bằng tiếng Việt, không tính.
+Giao diện: dùng lại các lớp CSS đang có, chữ ít nhất 16px, nút cao ít nhất 44px, xem tốt trên điện thoại.
+Phần tính đặt trong một hàm riêng tên kiemTraKhoangHo, không viết lẫn vào phần đọc ô nhập.
+Trước khi viết, liệt kê các tệp sẽ sửa.</pre></div>
+
+      <h2 id="b6-kiem">Kiểm tra giao diện trước khi dùng</h2>
+      <ul class="kiem">
+        <li>Mở trên điện thoại: không phải kéo ngang, chữ đọc được không cần phóng to.</li>
+        <li>Bấm được mọi nút bằng ngón tay, không bấm nhầm nút bên cạnh.</li>
+        <li>Thử ô trống, số âm, số 0, chữ, dấu phẩy thập phân.</li>
+        <li>Thử một bộ số đã biết đáp số.</li>
+        <li>Đổi sang giao diện tối (nút mặt trời trên thanh trên cùng): chữ vẫn rõ, không mất viền.</li>
+        <li>Mở bằng một trình duyệt khác: Chrome, Safari, Edge.</li>
+      </ul>
+      <div class="ghi-chu">
+        <p><b>Lưu số liệu trên máy:</b> trang này nhớ bài bạn đã học bằng <code>localStorage</code>, một ngăn nhỏ trong trình duyệt của chính máy bạn. Phần mềm của bạn có thể dùng nó để nhớ số liệu lần nhập trước. Không cất mật khẩu hay thông tin nhạy cảm ở đây, vì ai dùng máy đó cũng đọc được.</p>
+      </div>
+
+      <h2 id="b6-tap">Bài tập</h2>
+      <div class="bai-tap">
+        <h3>Bài 6.1: Tự viết mô tả</h3>
+        <p>Viết mô tả giao diện cho form “Tính moment dầm đơn giản” (q, L, ra M) theo danh sách 6 ý ở trên, chưa gửi AI. Đổi vai: tự hỏi “nếu mình là AI, còn chỗ nào phải đoán?”, bổ sung rồi mới gửi.</p>
+      </div>
+      <div class="bai-tap">
+        <h3>Bài 6.2: Dự án 4</h3>
+        <p>Làm <a href="#thuc-hanh">dự án 4 ở trang Thực hành</a>: trang máy tính thép của riêng bạn.</p>
+      </div>
+
+      <div class="tom-tat">
+        <h2><svg class="ic" aria-hidden="true"><use href="#i-list-checks"/></svg>Tóm tắt bài 6</h2>
+        <ul>
+          <li>HTML là khung, CSS là hoàn thiện, JavaScript làm cho trang chạy.</li>
+          <li>Form: nhãn có đơn vị, kiểm tra số nhập, gọi hàm tính riêng, hiện kết quả.</li>
+          <li>Giá trị ô nhập là chuỗi: đổi bằng <code>Number</code>, chặn <code>NaN</code>.</li>
+          <li>Mô tả cho AI: người dùng, thiết bị, ô nhập, kết quả, lỗi, kiểu dáng, phạm vi không đụng tới.</li>
+          <li>Kiểm tra trên điện thoại, với số sai và số đã biết đáp số.</li>
+        </ul>
+      </div>
+      <div class="danh-dau"><button class="nut" type="button" aria-pressed="false">Đánh dấu đã học</button></div>
+      <nav class="dieu-huong" aria-label="Chuyển bài"></nav>
+    </div>
+  </div>
+</section>
+<!-- ===== BÀI 7 (đang soạn) ===== -->
+<section class="bai" id="bai-7">
   <div class="bai-dau band"><div class="hep">
-    <p class="chang-ten">Chặng 2 · Tư duy thuật toán và bài toán ngành · Bài 4</p>
+    <span class="o-icon" style="--mau:#8fe0c4"><svg class="ic" aria-hidden="true"><use href="#i-route"/></svg></span>
+    <p class="chang-ten">Chặng 3 · Bài toán ngành · Bài 7</p>
     <h1>Thuật toán cơ bản</h1>
     <p>Thuật toán là các bước rõ ràng, có thứ tự để giải một bài toán, giống quy trình tính toán trong thuyết minh. Bài này dạy cách nghĩ ra các bước trước khi viết code.</p>
   </div></div>
-  <div class="band"><div class="hep">
-    <p class="sap-viet">Bài đang soạn. Phần dưới là dàn ý và một ví dụ để xem trước.</p>
+  <div class="band than-bai"><div class="hep">
+    <p class="sap-viet"><svg class="ic" aria-hidden="true"><use href="#i-pencil-ruler"/></svg>Bài đang soạn. Phần dưới là dàn ý và một ví dụ để xem trước.</p>
     <h2 style="margin-top:0">Bài này sẽ có</h2>
     <ul>
       <li>Viết các bước bằng lời trước, rồi mới viết code (mã giả).</li>
@@ -728,7 +1299,7 @@ console.log(tot);</textarea><div class="ket-qua" role="log" aria-live="polite"><
     </ul>
     <h2>Xem trước: tính gần đúng bằng chia đôi</h2>
     <p>Tìm x sao cho x·x = 2 mà không dùng hàm căn. Mỗi lần chia đôi khoảng nghi ngờ, sai số giảm một nửa.</p>
-<div class="o-code" data-ngon-ngu="js"><div class="dau-o"><span>JavaScript · sửa được</span><button class="chay" type="button">Chạy</button><button class="lai" type="button">Khôi phục</button><button class="chep" type="button">Chép</button></div><textarea aria-label="Ô code JavaScript">let thap = 0, cao = 2;
+<div class="o-code" data-ngon-ngu="js"><div class="dau-o"><span><svg class="ic" aria-hidden="true"><use href="#i-code-xml"/></svg>JavaScript · sửa được</span><button class="chay" type="button"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg>Chạy</button><button class="lai" type="button">Khôi phục</button><button class="chep" type="button">Chép</button></div><textarea aria-label="Ô code JavaScript">let thap = 0, cao = 2;
 
 for (let lan = 1; lan &lt;= 30; lan++) {
   const giua = (thap + cao) / 2;
@@ -742,15 +1313,16 @@ console.log("Hàm có sẵn:     √2 =", Math.sqrt(2).toFixed(6));</textarea><d
   </div></div>
 </section>
 
-<!-- ===== BÀI 5 (đang soạn) ===== -->
-<section class="bai" id="bai-5">
+<!-- ===== BÀI 8 (đang soạn) ===== -->
+<section class="bai" id="bai-8">
   <div class="bai-dau band"><div class="hep">
-    <p class="chang-ten">Chặng 2 · Tư duy thuật toán và bài toán ngành · Bài 5</p>
+    <span class="o-icon" style="--mau:#8fe0c4"><svg class="ic" aria-hidden="true"><use href="#i-calculator"/></svg></span>
+    <p class="chang-ten">Chặng 3 · Bài toán ngành · Bài 8</p>
     <h1>Bài toán kết cấu bằng code</h1>
     <p>Gom mọi thứ đã học để viết một chương trình nhỏ: từ tải trọng ra moment, từ moment ra diện tích thép, rồi chọn thanh thép.</p>
   </div></div>
-  <div class="band"><div class="hep">
-    <p class="sap-viet">Bài đang soạn. Phần dưới là dàn ý và một ví dụ để xem trước.</p>
+  <div class="band than-bai"><div class="hep">
+    <p class="sap-viet"><svg class="ic" aria-hidden="true"><use href="#i-pencil-ruler"/></svg>Bài đang soạn. Phần dưới là dàn ý và một ví dụ để xem trước.</p>
     <h2 style="margin-top:0">Bài này sẽ có</h2>
     <ul>
       <li>Biến công thức trong giáo trình thành hàm: từng ký hiệu thành một biến có ghi đơn vị.</li>
@@ -760,7 +1332,7 @@ console.log("Hàm có sẵn:     √2 =", Math.sqrt(2).toFixed(6));</textarea><d
       <li>Kiểm tra chương trình bằng một ví dụ đã giải tay. Đây là cách các phần mềm kết cấu được kiểm chứng.</li>
     </ul>
     <h2>Xem trước: từ tải trọng ra As</h2>
-<div class="o-code" data-ngon-ngu="js"><div class="dau-o"><span>JavaScript · sửa được</span><button class="chay" type="button">Chạy</button><button class="lai" type="button">Khôi phục</button><button class="chep" type="button">Chép</button></div><textarea aria-label="Ô code JavaScript">// Dầm đơn giản chịu tải phân bố đều. Số liệu ví dụ.
+<div class="o-code" data-ngon-ngu="js"><div class="dau-o"><span><svg class="ic" aria-hidden="true"><use href="#i-code-xml"/></svg>JavaScript · sửa được</span><button class="chay" type="button"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg>Chạy</button><button class="lai" type="button">Khôi phục</button><button class="chep" type="button">Chép</button></div><textarea aria-label="Ô code JavaScript">// Dầm đơn giản chịu tải phân bố đều. Số liệu ví dụ.
 const q = 25, L = 6;              // kN/m, m
 const M = q * L ** 2 / 8;         // kN·m
 const b = 220, h = 500, a = 40;   // mm
@@ -780,20 +1352,21 @@ if (alphaM &gt; alphaR) {
   console.log("αm =", alphaM.toFixed(3), "≤ αR =", alphaR.toFixed(3));
   console.log("As cần =", As.toFixed(0), "mm²");
 }</textarea><div class="ket-qua" role="log" aria-live="polite"></div></div>
-    <p class="ghi-chu">Công thức cho tiết diện chữ nhật đặt cốt đơn theo TCVN 5574:2018. Bài 5 sẽ giải thích từng ký hiệu. Trước khi dùng cho đồ án, đối chiếu với giáo trình và tiêu chuẩn.</p>
+    <p class="ghi-chu">Công thức cho tiết diện chữ nhật đặt cốt đơn theo TCVN 5574:2018. Bài 8 sẽ giải thích từng ký hiệu. Trước khi dùng cho đồ án, đối chiếu với giáo trình và tiêu chuẩn.</p>
     <nav class="dieu-huong" aria-label="Chuyển bài"></nav>
   </div></div>
 </section>
 
-<!-- ===== BÀI 6 (đang soạn) ===== -->
-<section class="bai" id="bai-6">
+<!-- ===== BÀI 9 (đang soạn) ===== -->
+<section class="bai" id="bai-9">
   <div class="bai-dau band"><div class="hep">
-    <p class="chang-ten">Chặng 3 · Web và công cụ · Bài 6</p>
+    <span class="o-icon" style="--mau:#ffd38a"><svg class="ic" aria-hidden="true"><use href="#i-globe"/></svg></span>
+    <p class="chang-ten">Chặng 4 · Web và công cụ · Bài 9</p>
     <h1>Một trang web gồm những gì</h1>
     <p>Trang web giống một công trình: HTML là kết cấu và không gian, CSS là phần hoàn thiện, JavaScript là hệ thống điện nước làm mọi thứ hoạt động.</p>
   </div></div>
-  <div class="band"><div class="hep">
-    <p class="sap-viet">Bài đang soạn. Phần dưới là dàn ý.</p>
+  <div class="band than-bai"><div class="hep">
+    <p class="sap-viet"><svg class="ic" aria-hidden="true"><use href="#i-pencil-ruler"/></svg>Bài đang soạn. Phần dưới là dàn ý.</p>
     <h2 style="margin-top:0">Bài này sẽ có</h2>
     <ul>
       <li>HTML: các thẻ tiêu đề, đoạn văn, ô nhập, nút bấm.</li>
@@ -803,20 +1376,22 @@ if (alphaM &gt; alphaR) {
       <li>Trang tĩnh và trang động: khi nào cần máy chủ và cơ sở dữ liệu.</li>
       <li>Mở mã nguồn của chính trang này: <code>index.html</code>, <code>css/giao-dien.css</code>, <code>js/chay-code.js</code>.</li>
     </ul>
+<figure class="luong"><ol><li><span class="tron"><svg class="ic" aria-hidden="true"><use href="#i-smartphone"/></svg></span><b>Bạn gõ địa chỉ</b><small>trên điện thoại</small></li><li><span class="tron"><svg class="ic" aria-hidden="true"><use href="#i-send"/></svg></span><b>Trình duyệt gửi yêu cầu</b><small>qua mạng, có HTTPS</small></li><li><span class="tron"><svg class="ic" aria-hidden="true"><use href="#i-server"/></svg></span><b>Máy chủ trả tệp</b><small>index.html, css, js</small></li><li><span class="tron"><svg class="ic" aria-hidden="true"><use href="#i-monitor-check"/></svg></span><b>Trình duyệt vẽ trang</b><small>rồi chạy JavaScript</small></li></ol><figcaption>Khi bạn mở một trang web</figcaption></figure>
     <p>Thử ngay trên máy tính: bấm chuột phải vào trang này, chọn “Xem nguồn trang” (View page source). Bạn sẽ thấy đúng phần HTML đang hiển thị bài học.</p>
     <nav class="dieu-huong" aria-label="Chuyển bài"></nav>
   </div></div>
 </section>
 
-<!-- ===== BÀI 7 (đang soạn) ===== -->
-<section class="bai" id="bai-7">
+<!-- ===== BÀI 10 (đang soạn) ===== -->
+<section class="bai" id="bai-10">
   <div class="bai-dau band"><div class="hep">
-    <p class="chang-ten">Chặng 3 · Web và công cụ · Bài 7</p>
+    <span class="o-icon" style="--mau:#ffd38a"><svg class="ic" aria-hidden="true"><use href="#i-languages"/></svg></span>
+    <p class="chang-ten">Chặng 4 · Web và công cụ · Bài 10</p>
     <h1>Python, JavaScript, C, Java</h1>
     <p>Mọi ngôn ngữ đều có biến, hàm, điều kiện, vòng lặp như bạn đã học. Chúng khác nhau ở chỗ chạy ở đâu, nhanh hay chậm, dễ viết hay chặt chẽ.</p>
   </div></div>
-  <div class="band"><div class="hep">
-    <p class="sap-viet">Bài đang soạn. Phần dưới là dàn ý và bảng so sánh sơ bộ.</p>
+  <div class="band than-bai"><div class="hep">
+    <p class="sap-viet"><svg class="ic" aria-hidden="true"><use href="#i-pencil-ruler"/></svg>Bài đang soạn. Phần dưới là dàn ý và bảng so sánh sơ bộ.</p>
     <div class="scroll">
       <table class="stack">
         <thead><tr><th>Ngôn ngữ</th><th>Dùng nhiều cho</th><th>Đặc điểm</th></tr></thead>
@@ -836,23 +1411,27 @@ if (alphaM &gt; alphaR) {
       <li>Kiểu tĩnh và kiểu động: vì sao Java bắt khai báo kiểu, Python thì không.</li>
       <li>Nên học ngôn ngữ nào tiếp theo cho người làm kỹ thuật xây dựng.</li>
     </ul>
-<div class="o-code" data-ngon-ngu="python"><div class="dau-o"><span>Python · sửa được</span><button class="chay" type="button">Chạy</button><button class="lai" type="button">Khôi phục</button><button class="chep" type="button">Chép</button></div><textarea aria-label="Ô code Python"># Python: không cần dấu ; và ngoặc nhọn, thụt đầu dòng là bắt buộc
+<div class="o-code" data-ngon-ngu="python"><div class="dau-o"><span><svg class="ic" aria-hidden="true"><use href="#i-code-xml"/></svg>Python · sửa được</span><button class="chay" type="button"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg>Chạy</button><button class="lai" type="button">Khôi phục</button><button class="chep" type="button">Chép</button></div><textarea aria-label="Ô code Python"># Python: không cần dấu ; và ngoặc nhọn, thụt đầu dòng là bắt buộc
 duong_kinh = [12, 14, 16]
 for d in duong_kinh:
     print("Ø", d, "=", round(3.14159 * d ** 2 / 4, 1), "mm²")</textarea><div class="ket-qua" role="log" aria-live="polite"></div></div>
+    <div class="luoi-video">
+<div class="video" data-id="kqtD5dpn9C8"><button type="button" class="video-xem" aria-label="Phát video Python for Beginners: Learn Python in 1 Hour"><img loading="lazy" src="https://i.ytimg.com/vi/kqtD5dpn9C8/hqdefault.jpg" alt=""><svg class="ic nut-phat" aria-hidden="true"><use href="#i-play"/></svg><span class="dai">1 giờ</span></button><div class="video-chu"><b>Python for Beginners: Learn Python in 1 Hour</b><small>Programming with Mosh · tiếng Anh</small><p>Nhập môn Python gọn trong một giờ.</p><a href="https://www.youtube.com/watch?v=kqtD5dpn9C8" target="_blank" rel="noopener">Mở trên YouTube</a></div></div>
+    </div>
     <nav class="dieu-huong" aria-label="Chuyển bài"></nav>
   </div></div>
 </section>
 
-<!-- ===== BÀI 8 (đang soạn) ===== -->
-<section class="bai" id="bai-8">
+<!-- ===== BÀI 11 (đang soạn) ===== -->
+<section class="bai" id="bai-11">
   <div class="bai-dau band"><div class="hep">
-    <p class="chang-ten">Chặng 3 · Web và công cụ · Bài 8</p>
+    <span class="o-icon" style="--mau:#ffd38a"><svg class="ic" aria-hidden="true"><use href="#i-git-branch"/></svg></span>
+    <p class="chang-ten">Chặng 4 · Web và công cụ · Bài 11</p>
     <h1>Git và GitHub</h1>
     <p>Git ghi lại lịch sử thay đổi của code, giống sổ nhật ký công trình: ai sửa gì, lúc nào, vì sao, và quay về bản cũ được. GitHub là nơi cất kho code đó trên mạng để làm việc nhóm.</p>
   </div></div>
-  <div class="band"><div class="hep">
-    <p class="sap-viet">Bài đang soạn. Phần dưới là dàn ý.</p>
+  <div class="band than-bai"><div class="hep">
+    <p class="sap-viet"><svg class="ic" aria-hidden="true"><use href="#i-pencil-ruler"/></svg>Bài đang soạn. Phần dưới là dàn ý.</p>
     <h2 style="margin-top:0">Bài này sẽ có</h2>
     <ul>
       <li>Kho (repository), commit, lịch sử: lưu từng bước có ghi chú.</li>
@@ -862,19 +1441,25 @@ for d in duong_kinh:
       <li>Thực hành: đưa thư mục <code>hoc-lap-trinh</code> của bạn lên GitHub.</li>
       <li>Những thứ không bao giờ được đưa lên: mật khẩu, khóa API, dữ liệu khách hàng.</li>
     </ul>
+<figure class="luong"><ol><li><span class="tron"><svg class="ic" aria-hidden="true"><use href="#i-file-pen-line"/></svg></span><b>Sửa tệp</b><small>trong VS Code</small></li><li><span class="tron"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></span><b>git add</b><small>chọn thay đổi cần lưu</small></li><li><span class="tron"><svg class="ic" aria-hidden="true"><use href="#i-save"/></svg></span><b>git commit</b><small>lưu kèm ghi chú</small></li><li><span class="tron"><svg class="ic" aria-hidden="true"><use href="#i-upload"/></svg></span><b>git push</b><small>đẩy lên GitHub</small></li></ol><figcaption>Vòng làm việc hằng ngày với Git</figcaption></figure>
+    <div class="luoi-video">
+<div class="video" data-id="cC7vg8lWneo"><button type="button" class="video-xem" aria-label="Phát video Học GIT cơ bản trong 30 phút"><img loading="lazy" src="https://i.ytimg.com/vi/cC7vg8lWneo/hqdefault.jpg" alt=""><svg class="ic nut-phat" aria-hidden="true"><use href="#i-play"/></svg><span class="dai">34:24</span></button><div class="video-chu"><b>Học GIT cơ bản trong 30 phút</b><small>Holetex · tiếng Việt</small><p>Các lệnh Git cơ bản, giải thích dễ hiểu.</p><a href="https://www.youtube.com/watch?v=cC7vg8lWneo" target="_blank" rel="noopener">Mở trên YouTube</a></div></div>
+<div class="video" data-id="mZauyDawIxk"><button type="button" class="video-xem" aria-label="Phát video Cài đặt và sử dụng Git, GitHub từng bước cho người mới"><img loading="lazy" src="https://i.ytimg.com/vi/mZauyDawIxk/hqdefault.jpg" alt=""><svg class="ic nut-phat" aria-hidden="true"><use href="#i-play"/></svg><span class="dai">44:47</span></button><div class="video-chu"><b>Cài đặt và sử dụng Git, GitHub từng bước cho người mới</b><small>Hải Nam Tech · tiếng Việt</small><p>Làm theo trên Windows.</p><a href="https://www.youtube.com/watch?v=mZauyDawIxk" target="_blank" rel="noopener">Mở trên YouTube</a></div></div>
+    </div>
     <nav class="dieu-huong" aria-label="Chuyển bài"></nav>
   </div></div>
 </section>
 
-<!-- ===== BÀI 9 (đang soạn) ===== -->
-<section class="bai" id="bai-9">
+<!-- ===== BÀI 12 (đang soạn) ===== -->
+<section class="bai" id="bai-12">
   <div class="bai-dau band"><div class="hep">
-    <p class="chang-ten">Chặng 3 · Web và công cụ · Bài 9</p>
+    <span class="o-icon" style="--mau:#ffd38a"><svg class="ic" aria-hidden="true"><use href="#i-rocket"/></svg></span>
+    <p class="chang-ten">Chặng 4 · Web và công cụ · Bài 12</p>
     <h1>Đưa web lên mạng</h1>
     <p>Trang chạy trên máy bạn mới chỉ mình bạn xem được. Muốn người khác mở bằng điện thoại, cần đặt nó lên một máy chủ luôn bật và có địa chỉ.</p>
   </div></div>
-  <div class="band"><div class="hep">
-    <p class="sap-viet">Bài đang soạn. Phần dưới là dàn ý và danh sách kiểm tra.</p>
+  <div class="band than-bai"><div class="hep">
+    <p class="sap-viet"><svg class="ic" aria-hidden="true"><use href="#i-pencil-ruler"/></svg>Bài đang soạn. Phần dưới là dàn ý và danh sách kiểm tra.</p>
     <h2 style="margin-top:0">Bài này sẽ có</h2>
     <ul>
       <li>Hosting là gì; trang tĩnh thì dùng loại miễn phí như GitHub Pages.</li>
@@ -883,6 +1468,7 @@ for d in duong_kinh:
       <li>Từng bước bật GitHub Pages cho một kho.</li>
       <li>Trang có máy chủ riêng thì cần gì thêm: cơ sở dữ liệu, sao lưu, theo dõi lỗi.</li>
     </ul>
+<figure class="luong"><ol><li><span class="tron"><svg class="ic" aria-hidden="true"><use href="#i-folder-git-2"/></svg></span><b>Kho trên GitHub</b><small>có index.html ở gốc</small></li><li><span class="tron"><svg class="ic" aria-hidden="true"><use href="#i-settings"/></svg></span><b>Bật Pages</b><small>Settings, Pages, chọn nhánh</small></li><li><span class="tron"><svg class="ic" aria-hidden="true"><use href="#i-loader"/></svg></span><b>Chờ vài phút</b><small>GitHub dựng trang</small></li><li><span class="tron"><svg class="ic" aria-hidden="true"><use href="#i-globe"/></svg></span><b>Có địa chỉ</b><small>ten.github.io/kho</small></li></ol><figcaption>Đưa một trang tĩnh lên GitHub Pages</figcaption></figure>
     <h2>Trước khi đưa một trang lên mạng, kiểm tra</h2>
     <ul>
       <li>Mở tốt trên điện thoại, chữ đủ lớn, không tràn ngang.</li>
@@ -895,15 +1481,16 @@ for d in duong_kinh:
   </div></div>
 </section>
 
-<!-- ===== BÀI 10 (đang soạn) ===== -->
-<section class="bai" id="bai-10">
+<!-- ===== BÀI 13 (đang soạn) ===== -->
+<section class="bai" id="bai-13">
   <div class="bai-dau band"><div class="hep">
-    <p class="chang-ten">Chặng 4 · An toàn và AI · Bài 10</p>
+    <span class="o-icon" style="--mau:#ffb3a6"><svg class="ic" aria-hidden="true"><use href="#i-shield-check"/></svg></span>
+    <p class="chang-ten">Chặng 5 · An toàn · Bài 13</p>
     <h1>Bảo mật và dữ liệu người dùng</h1>
     <p>Khi phần mềm có người dùng thật, bạn giữ thông tin của họ. Bài này là những nguyên tắc tối thiểu để không làm lộ dữ liệu, của khách hàng lẫn của chính mình.</p>
   </div></div>
-  <div class="band"><div class="hep">
-    <p class="sap-viet">Bài đang soạn. Phần dưới là dàn ý.</p>
+  <div class="band than-bai"><div class="hep">
+    <p class="sap-viet"><svg class="ic" aria-hidden="true"><use href="#i-pencil-ruler"/></svg>Bài đang soạn. Phần dưới là dàn ý.</p>
     <h2 style="margin-top:0">Bài này sẽ có</h2>
     <ul>
       <li><b>Mật khẩu:</b> không bao giờ lưu mật khẩu gốc; chỉ lưu chuỗi băm (dùng thuật toán chuyên cho mật khẩu như bcrypt, Argon2).</li>
@@ -918,24 +1505,234 @@ for d in duong_kinh:
   </div></div>
 </section>
 
-<!-- ===== BÀI 11 (đang soạn) ===== -->
-<section class="bai" id="bai-11">
+
+<!-- ===== THỰC HÀNH: DỰ ÁN MẪU ===== -->
+<section class="bai" id="thuc-hanh">
   <div class="bai-dau band"><div class="hep">
-    <p class="chang-ten">Chặng 4 · An toàn và AI · Bài 11</p>
-    <h1>AI cơ bản và viết code cùng AI</h1>
-    <p>AI viết code rất nhanh, nhưng người chịu trách nhiệm về kết quả vẫn là bạn. Bài này giúp bạn dùng AI như một trợ lý giỏi, mà vẫn hiểu và kiểm soát được code.</p>
+    <span class="o-icon" style="--mau:#ffd38a"><svg class="ic" aria-hidden="true"><use href="#i-hammer"/></svg></span>
+    <p class="chang-ten">Thực hành</p>
+    <h1>6 dự án mẫu</h1>
+    <p>Mỗi dự án là một mảnh nhỏ của phần mềm tính kết cấu: bảng tra, tính As, thống kê thép, form nhập, xuất Excel, thêm tính năng bằng Claude Code. Tự làm trước, kẹt thì dùng lời nhắc mẫu để hỏi AI.</p>
   </div></div>
-  <div class="band"><div class="hep">
-    <p class="sap-viet">Bài đang soạn. Phần dưới là dàn ý.</p>
-    <h2 style="margin-top:0">Bài này sẽ có</h2>
-    <ul>
-      <li>Mô hình ngôn ngữ hoạt động ra sao, ở mức dễ hiểu: học từ rất nhiều văn bản, đoán chữ tiếp theo.</li>
-      <li>Vì sao AI có thể trả lời sai mà rất tự tin, và cách phát hiện.</li>
-      <li>Viết yêu cầu tốt: nêu đầu vào, đầu ra, đơn vị, tiêu chuẩn, ví dụ kiểm tra.</li>
-      <li>Quy trình “nhờ AI viết, mình hiểu”: yêu cầu AI giải thích từng dòng, tự chạy với ví dụ đã giải tay, tự sửa một chỗ nhỏ để chắc mình hiểu.</li>
-      <li>Những gì không đưa cho AI: mật khẩu, khóa API, dữ liệu cá nhân của người khác, tài liệu mật.</li>
-    </ul>
-    <nav class="dieu-huong" aria-label="Chuyển bài"></nav>
+  <div class="band than-bai"><div class="hep">
+
+    <article class="du-an" id="da-1">
+      <header><span class="o-icon" style="--mau:#e6f5c8"><svg class="ic" aria-hidden="true"><use href="#i-table-2"/></svg></span><div>
+        <h2>1. Bảng tra thép tự động</h2>
+        <p>Tự in bảng diện tích 1 đến 5 thanh và khối lượng theo mét cho mọi đường kính.</p>
+        <div class="chan"><span class="nhan viet">Dễ</span><span class="nhan soan">Cần bài 2, 3</span><span class="nhan soan">30 phút</span></div>
+      </div></header>
+      <h3><svg class="ic" aria-hidden="true"><use href="#i-list-ordered"/></svg>Các bước</h3>
+      <ol class="buoc-lam">
+        <li>Bấm Chạy để xem bảng đang có.</li>
+        <li>Thêm Ø28 và Ø32 vào mảng <code>duongKinh</code>.</li>
+        <li>Thêm cột khối lượng kg/m. Công thức: thể tích 1 m thép nhân 7850 kg/m³, tức <code>A * 1e-6 * 7850</code> với A tính bằng mm².</li>
+      </ol>
+<div class="o-code" data-ngon-ngu="js"><div class="dau-o"><span><svg class="ic" aria-hidden="true"><use href="#i-code-xml"/></svg>JavaScript · sửa được</span><button class="chay" type="button"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg>Chạy</button><button class="lai" type="button">Khôi phục</button><button class="chep" type="button">Chép</button></div><textarea aria-label="Ô code JavaScript">const duongKinh = [6, 8, 10, 12, 14, 16, 18, 20, 22, 25];
+
+console.log("Ø    1 thanh  2 thanh  3 thanh  4 thanh  5 thanh  (mm²)");
+for (const d of duongKinh) {
+  const A1 = Math.PI * d ** 2 / 4;
+  let dong = ("Ø" + d).padEnd(5);
+  for (let n = 1; n &lt;= 5; n++) {
+    dong += (n * A1).toFixed(1).padStart(8) + " ";
+  }
+  console.log(dong);
+}</textarea><div class="ket-qua" role="log" aria-live="polite"></div></div>
+      <h3><svg class="ic" aria-hidden="true"><use href="#i-clipboard-check"/></svg>Tự kiểm tra</h3>
+      <ul class="kiem">
+        <li>Ø16, 1 thanh ra 201.1 mm² và 1.578 kg/m, khớp bảng tra.</li>
+        <li>Các cột thẳng hàng. Gợi ý: <code>padStart(8)</code> đẩy chữ sang phải cho đủ 8 ký tự.</li>
+      </ul>
+      <details><summary><svg class="ic" aria-hidden="true"><use href="#i-eye"/></svg>Xem lời giải phần cột kg/m</summary>
+<div class="lenh"><pre>const kgm = A1 * 1e-6 * 7850;      // kg trên 1 m dài
+dong += kgm.toFixed(3).padStart(8);</pre><button type="button" aria-label="Chép lệnh"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg><span>Chép</span></button></div>
+      <p>Đặt hai dòng này sau vòng <code>for (let n ...)</code>, trước <code>console.log(dong)</code>.</p>
+      </details>
+    </article>
+
+    <article class="du-an" id="da-2">
+      <header><span class="o-icon" style="--mau:#8fe0c4"><svg class="ic" aria-hidden="true"><use href="#i-calculator"/></svg></span><div>
+        <h2>2. Tính As dầm và so với bài giải tay</h2>
+        <p>Viết hàm tính diện tích thép dầm chữ nhật cốt đơn, rồi tự kiểm tra bằng một ví dụ đã giải tay.</p>
+        <div class="chan"><span class="nhan viet">Vừa</span><span class="nhan soan">Cần bài 2, 3, 8</span><span class="nhan soan">45 phút</span></div>
+      </div></header>
+      <p>Đây đúng là cách phần mềm kết cấu được kiểm chứng: chạy lại những ví dụ đã biết đáp số, lệch quá giới hạn thì báo.</p>
+<div class="o-code" data-ngon-ngu="js"><div class="dau-o"><span><svg class="ic" aria-hidden="true"><use href="#i-code-xml"/></svg>JavaScript · sửa được</span><button class="chay" type="button"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg>Chạy</button><button class="lai" type="button">Khôi phục</button><button class="chep" type="button">Chép</button></div><textarea aria-label="Ô code JavaScript">// Tiết diện chữ nhật cốt đơn, TCVN 5574:2018. Đơn vị: N, mm, MPa.
+function tinhAs(M_kNm, b, h, a, Rb, Rs) {
+  const h0 = h - a;
+  const alphaM = M_kNm * 1e6 / (Rb * b * h0 ** 2);
+  const xiR = 0.8 / (1 + Rs / 700);
+  const alphaR = xiR * (1 - 0.5 * xiR);
+  if (alphaM &gt; alphaR) return null;            // cần tăng tiết diện hoặc đặt cốt kép
+  const xi = 1 - Math.sqrt(1 - 2 * alphaM);
+  return xi * Rb * b * h0 / Rs;                // mm²
+}
+
+// Ví dụ đã giải tay: M = 112.5 kN·m, 220x500, a = 40, B20, CB400-V
+const As = tinhAs(112.5, 220, 500, 40, 11.5, 350);
+const giaiTay = 793;                           // mm², số trong bài giải tay
+const lech = Math.abs(As - giaiTay) / giaiTay * 100;
+console.log("Code:", As.toFixed(1), "mm²  |  Giải tay:", giaiTay, "mm²");
+console.log(lech &lt;= 0.5 ? "ĐẠT, lệch " + lech.toFixed(2) + " %" : "KHÔNG ĐẠT, lệch " + lech.toFixed(2) + " %");</textarea><div class="ket-qua" role="log" aria-live="polite"></div></div>
+      <h3><svg class="ic" aria-hidden="true"><use href="#i-list-ordered"/></svg>Việc của bạn</h3>
+      <ol class="buoc-lam">
+        <li>Thêm một ví dụ thứ hai lấy từ giáo trình của bạn, có đáp số giải tay.</li>
+        <li>Thử M = 250 kN·m: hàm trả về <code>null</code>. Sửa phần in để báo “cần tăng tiết diện” thay vì lỗi.</li>
+      </ol>
+      <p class="ghi-chu">Công thức để học lập trình. Dùng cho đồ án thì đối chiếu giáo trình và TCVN 5574:2018.</p>
+    </article>
+
+    <article class="du-an" id="da-3">
+      <header><span class="o-icon" style="--mau:#ffd38a"><svg class="ic" aria-hidden="true"><use href="#i-chart-column"/></svg></span><div>
+        <h2>3. Thống kê thép theo đường kính</h2>
+        <p>Từ danh sách thanh trong bản vẽ, cộng ra khối lượng từng loại đường kính, như bảng thống kê thép.</p>
+        <div class="chan"><span class="nhan viet">Vừa</span><span class="nhan soan">Cần bài 3</span><span class="nhan soan">45 phút</span></div>
+      </div></header>
+      <p>Mỗi thanh là một <b>đối tượng</b> có tên các trường: số hiệu, đường kính, chiều dài một thanh, số lượng. Cả bảng là một <b>mảng</b> các đối tượng.</p>
+<div class="o-code" data-ngon-ngu="js"><div class="dau-o"><span><svg class="ic" aria-hidden="true"><use href="#i-code-xml"/></svg>JavaScript · sửa được</span><button class="chay" type="button"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg>Chạy</button><button class="lai" type="button">Khôi phục</button><button class="chep" type="button">Chép</button></div><textarea aria-label="Ô code JavaScript">const thanh = [
+  { kyHieu: 1, d: 18, dai: 6.2, soLuong: 3 },   // dai: m
+  { kyHieu: 2, d: 18, dai: 3.4, soLuong: 2 },
+  { kyHieu: 3, d: 16, dai: 6.2, soLuong: 2 },
+  { kyHieu: 4, d: 8,  dai: 1.5, soLuong: 40 },
+  { kyHieu: 5, d: 14, dai: 2.1, soLuong: 4 }
+];
+
+const kgMoiMet = (d) =&gt; Math.PI * d ** 2 / 4 * 1e-6 * 7850;
+
+const tong = {};                       // { 18: ..., 16: ..., 8: ... }
+for (const t of thanh) {
+  const kg = kgMoiMet(t.d) * t.dai * t.soLuong;
+  tong[t.d] = (tong[t.d] || 0) + kg;
+}
+
+for (const d in tong) {
+  console.log("Ø" + d, tong[d].toFixed(1), "kg");
+}
+// Việc của bạn: in thêm dòng TỔNG CỘNG</textarea><div class="ket-qua" role="log" aria-live="polite"></div></div>
+      <details><summary><svg class="ic" aria-hidden="true"><use href="#i-eye"/></svg>Xem lời giải</summary>
+<div class="lenh"><pre>let tongCong = 0;
+for (const d in tong) tongCong += tong[d];
+console.log("TỔNG CỘNG", tongCong.toFixed(1), "kg");</pre><button type="button" aria-label="Chép lệnh"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg><span>Chép</span></button></div>
+      <p>Kết quả đúng: Ø8 23.7 kg, Ø14 10.2 kg, Ø16 19.6 kg, Ø18 50.7 kg, tổng 104.1 kg.</p>
+      </details>
+<div class="prompt"><div class="prompt-dau"><svg class="ic" aria-hidden="true"><use href="#i-message-square-text"/></svg><b>Lời nhắc mẫu nếu bạn kẹt</b><button type="button"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg><span>Chép lời nhắc</span></button></div><pre>Mình đang học JavaScript. Mình có mảng các thanh thép, mỗi thanh có d (mm), dai (m), soLuong.
+Mình đã cộng được khối lượng theo từng đường kính vào object tong.
+Đừng viết lời giải ngay. Hãy gợi ý từng bước để mình tự in dòng tổng cộng, và giải thích for...in khác for...of thế nào.</pre></div>
+    </article>
+
+    <article class="du-an" id="da-4">
+      <header><span class="o-icon" style="--mau:#d9d0ff"><svg class="ic" aria-hidden="true"><use href="#i-form-input"/></svg></span><div>
+        <h2>4. Trang web có form tính thép</h2>
+        <p>Nhờ AI làm một trang HTML có ô nhập, nút Tính và vùng kết quả, chạy trên máy bạn rồi đưa lên mạng.</p>
+        <div class="chan"><span class="nhan ai">Dùng AI</span><span class="nhan soan">Cần bài 4, 6</span><span class="nhan soan">1 buổi</span></div>
+      </div></header>
+      <ol class="buoc-lam">
+        <li>Xem form mẫu ở bài 6 và đọc code của nó.</li>
+        <li>Dán lời nhắc bên dưới cho AI, lưu kết quả thành tệp <code>may-tinh-thep.html</code>, bấm đúp để mở bằng trình duyệt.</li>
+        <li>Kiểm tra theo danh sách ở bài 6: điện thoại, ô trống, số âm, chữ trong ô số.</li>
+        <li>Hỏi AI giải thích những dòng bạn chưa hiểu. Tự sửa một chỗ nhỏ, ví dụ đổi màu nút.</li>
+        <li>Khi đã học bài 11, 12: đưa trang lên GitHub Pages.</li>
+      </ol>
+<div class="prompt"><div class="prompt-dau"><svg class="ic" aria-hidden="true"><use href="#i-message-square-text"/></svg><b>Lời nhắc tạo trang</b><button type="button"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg><span>Chép lời nhắc</span></button></div><pre>Viết cho mình MỘT tệp HTML duy nhất (CSS và JavaScript đặt luôn trong tệp), không dùng thư viện ngoài.
+Trang: "Máy tính diện tích và khối lượng thép" cho sinh viên xây dựng, dùng chủ yếu trên điện thoại.
+Ô nhập: đường kính (mm, chọn từ 6, 8, 10, 12, 14, 16, 18, 20, 22, 25, 28, 32), số thanh (số nguyên 1 đến 20), chiều dài 1 thanh (m, lớn hơn 0).
+Kết quả: diện tích (mm²), khối lượng (kg), làm tròn 1 chữ số. Khối lượng riêng thép 7850 kg/m³.
+Khi nhập sai: báo ngay dưới ô bằng tiếng Việt, không tính.
+Yêu cầu giao diện: chữ ít nhất 16px, nút cao ít nhất 44px, dễ đọc cả nền sáng và tối.
+Viết ghi chú tiếng Việt cho từng khối code. Cuối cùng cho mình 2 bộ số để tự kiểm tra kết quả.</pre></div>
+    </article>
+
+    <article class="du-an" id="da-5">
+      <header><span class="o-icon" style="--mau:#8fe0c4"><svg class="ic" aria-hidden="true"><use href="#i-file-spreadsheet"/></svg></span><div>
+        <h2>5. Xuất kết quả ra Excel (CSV)</h2>
+        <p>Biến bảng thống kê thành tệp CSV, mở bằng Excel được. Đây là bước đầu của tính năng “xuất bảng” trong phần mềm.</p>
+        <div class="chan"><span class="nhan viet">Vừa</span><span class="nhan soan">Cần bài 1, 3</span><span class="nhan soan">30 phút</span></div>
+      </div></header>
+      <p>CSV là văn bản thuần: mỗi dòng là một hàng, các ô cách nhau bằng dấu phẩy. Excel đọc được ngay.</p>
+<div class="o-code" data-ngon-ngu="js"><div class="dau-o"><span><svg class="ic" aria-hidden="true"><use href="#i-code-xml"/></svg>JavaScript · sửa được</span><button class="chay" type="button"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg>Chạy</button><button class="lai" type="button">Khôi phục</button><button class="chep" type="button">Chép</button></div><textarea aria-label="Ô code JavaScript">const bang = [
+  ["Đường kính", "Khối lượng (kg)"],
+  ["Ø8", 23.7],
+  ["Ø14", 10.2],
+  ["Ø16", 19.6],
+  ["Ø18", 50.7]
+];
+const csv = bang.map(hang =&gt; hang.join(",")).join("\n");
+console.log(csv);</textarea><div class="ket-qua" role="log" aria-live="polite"></div></div>
+      <p>Trên máy bạn (đã cài Node.js ở bài 1), lưu đoạn sau thành <code>xuat.js</code> rồi chạy <code>node xuat.js</code>. Ký tự <code>﻿</code> ở đầu giúp Excel đọc đúng dấu tiếng Việt.</p>
+<div class="lenh"><pre>const fs = require("fs");
+const csv = "Đường kính,Khối lượng (kg)\nØ8,23.7\nØ18,50.7";
+fs.writeFileSync("thong-ke-thep.csv", "﻿" + csv);
+console.log("Đã ghi tệp thong-ke-thep.csv");</pre><button type="button" aria-label="Chép lệnh"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg><span>Chép</span></button></div>
+    </article>
+
+    <article class="du-an" id="da-6">
+      <header><span class="o-icon" style="--mau:#d9d0ff"><svg class="ic" aria-hidden="true"><use href="#i-git-pull-request"/></svg></span><div>
+        <h2>6. Thêm một tính năng bằng Claude Code</h2>
+        <p>Giao cho Claude Code một việc nhỏ trong kho của bạn, trên nhánh riêng, rồi tự duyệt trước khi gộp.</p>
+        <div class="chan"><span class="nhan ai">Dùng AI</span><span class="nhan soan">Cần bài 5, 11</span><span class="nhan soan">1 buổi</span></div>
+      </div></header>
+      <ol class="buoc-lam">
+        <li>Mở cửa sổ dòng lệnh trong thư mục kho <code>hoc-lap-trinh</code> của bạn, gõ <code>claude</code>.</li>
+        <li>Dán lời nhắc bên dưới. Đọc kế hoạch Claude đưa ra trước khi cho làm.</li>
+        <li>Xem từng thay đổi (Claude hiện ra trước khi sửa). Hỏi lại chỗ nào chưa hiểu.</li>
+        <li>Mở trang trên máy, thử nút mới. Ổn thì nhờ Claude commit và đẩy nhánh, rồi tạo pull request trên GitHub.</li>
+        <li>Tự đọc pull request một lần nữa rồi mới gộp vào <code>main</code>.</li>
+      </ol>
+<div class="prompt"><div class="prompt-dau"><svg class="ic" aria-hidden="true"><use href="#i-message-square-text"/></svg><b>Lời nhắc giao việc</b><button type="button"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg><span>Chép lời nhắc</span></button></div><pre>Tạo nhánh mới tên them-nut-in. Trên trang index.html, thêm nút "In bài này" ở cuối mỗi bài học, bấm thì mở hộp in của trình duyệt.
+Khi in: ẩn thanh trên cùng, thanh dưới cùng và các nút; giữ nguyên ô code.
+Không sửa nội dung bài học. Không đổi tên tệp.
+Trước khi sửa, nói kế hoạch: sửa tệp nào, thêm khoảng bao nhiêu dòng.
+Sửa xong, giải thích từng thay đổi bằng tiếng Việt cho người mới học, rồi chờ mình kiểm tra trước khi commit.</pre></div>
+    </article>
+
+  </div></div>
+</section>
+
+<!-- ===== VIDEO GỢI Ý ===== -->
+<section class="bai" id="video">
+  <div class="bai-dau band"><div class="hep">
+    <span class="o-icon" style="--mau:#ffb3a6"><svg class="ic" aria-hidden="true"><use href="#i-clapperboard"/></svg></span>
+    <p class="chang-ten">Xem thêm</p>
+    <h1>Video gợi ý</h1>
+    <p>Chọn lọc theo đúng thứ tự lộ trình. Video tiếng Việt đặt trước; video tiếng Anh bật phụ đề tự dịch nếu cần. Bấm vào ảnh để xem ngay trên trang.</p>
+  </div></div>
+  <div class="band than-bai"><div class="rong">
+    <h2 style="margin-top:0"><svg class="ic" aria-hidden="true"><use href="#i-code-xml"/></svg> Nền tảng: JavaScript, Python</h2>
+    <div class="luoi-video">
+<div class="video" data-id="0SJE9dYdpps"><button type="button" class="video-xem" aria-label="Phát video JavaScript có thể làm được gì? (bài mở đầu khóa JS cơ bản)"><img loading="lazy" src="https://i.ytimg.com/vi/0SJE9dYdpps/hqdefault.jpg" alt=""><svg class="ic nut-phat" aria-hidden="true"><use href="#i-play"/></svg><span class="dai">7:53</span></button><div class="video-chu"><b>JavaScript có thể làm được gì? (bài mở đầu khóa JS cơ bản)</b><small>F8 Official · tiếng Việt</small><p>Xem cùng bài 1, 2. Khóa này có cả loạt bài tiếp theo trên kênh.</p><a href="https://www.youtube.com/watch?v=0SJE9dYdpps" target="_blank" rel="noopener">Mở trên YouTube</a></div></div>
+<div class="video" data-id="kqtD5dpn9C8"><button type="button" class="video-xem" aria-label="Phát video Python for Beginners: Learn Python in 1 Hour"><img loading="lazy" src="https://i.ytimg.com/vi/kqtD5dpn9C8/hqdefault.jpg" alt=""><svg class="ic nut-phat" aria-hidden="true"><use href="#i-play"/></svg><span class="dai">1 giờ</span></button><div class="video-chu"><b>Python for Beginners: Learn Python in 1 Hour</b><small>Programming with Mosh · tiếng Anh</small><p>Xem cùng bài 10, khi muốn thử Python.</p><a href="https://www.youtube.com/watch?v=kqtD5dpn9C8" target="_blank" rel="noopener">Mở trên YouTube</a></div></div>
+    </div>
+    <h2><svg class="ic" aria-hidden="true"><use href="#i-bot"/></svg> Học cùng AI</h2>
+    <div class="luoi-video">
+<div class="video" data-id="LPZh9BOjkQs"><button type="button" class="video-xem" aria-label="Phát video Large Language Models explained briefly"><img loading="lazy" src="https://i.ytimg.com/vi/LPZh9BOjkQs/hqdefault.jpg" alt=""><svg class="ic nut-phat" aria-hidden="true"><use href="#i-play"/></svg><span class="dai">8 phút</span></button><div class="video-chu"><b>Large Language Models explained briefly</b><small>3Blue1Brown · tiếng Anh</small><p>AI tạo chữ thế nào, có hình động rất dễ hiểu. Xem cùng bài 4.</p><a href="https://www.youtube.com/watch?v=LPZh9BOjkQs" target="_blank" rel="noopener">Mở trên YouTube</a></div></div>
+<div class="video" data-id="ysPbXH0LpIE"><button type="button" class="video-xem" aria-label="Phát video Prompting 101"><img loading="lazy" src="https://i.ytimg.com/vi/ysPbXH0LpIE/hqdefault.jpg" alt=""><svg class="ic nut-phat" aria-hidden="true"><use href="#i-play"/></svg><span class="dai">25 phút</span></button><div class="video-chu"><b>Prompting 101</b><small>Anthropic · tiếng Anh</small><p>Cách viết lời nhắc, do người của Anthropic trình bày. Xem cùng bài 4.</p><a href="https://www.youtube.com/watch?v=ysPbXH0LpIE" target="_blank" rel="noopener">Mở trên YouTube</a></div></div>
+<div class="video" data-id="wLnHiS0XaXs"><button type="button" class="video-xem" aria-label="Phát video Học GitHub với Claude Code cho người mới trong 19 phút"><img loading="lazy" src="https://i.ytimg.com/vi/wLnHiS0XaXs/hqdefault.jpg" alt=""><svg class="ic nut-phat" aria-hidden="true"><use href="#i-play"/></svg><span class="dai">19:45</span></button><div class="video-chu"><b>Học GitHub với Claude Code cho người mới trong 19 phút</b><small>Hoang Tung AI · tiếng Việt</small><p>Xem cùng bài 5 và bài 11.</p><a href="https://www.youtube.com/watch?v=wLnHiS0XaXs" target="_blank" rel="noopener">Mở trên YouTube</a></div></div>
+<div class="video" data-id="gv0WHhKelSE"><button type="button" class="video-xem" aria-label="Phát video Claude Code best practices"><img loading="lazy" src="https://i.ytimg.com/vi/gv0WHhKelSE/hqdefault.jpg" alt=""><svg class="ic nut-phat" aria-hidden="true"><use href="#i-play"/></svg><span class="dai">25:53</span></button><div class="video-chu"><b>Claude Code best practices</b><small>Anthropic · tiếng Anh</small><p>Cách dùng Claude Code hiệu quả, xem sau khi đã cài và thử.</p><a href="https://www.youtube.com/watch?v=gv0WHhKelSE" target="_blank" rel="noopener">Mở trên YouTube</a></div></div>
+<div class="video" data-id="6eBSHbLKuN0"><button type="button" class="video-xem" aria-label="Phát video Mastering Claude Code in 30 minutes"><img loading="lazy" src="https://i.ytimg.com/vi/6eBSHbLKuN0/hqdefault.jpg" alt=""><svg class="ic nut-phat" aria-hidden="true"><use href="#i-play"/></svg><span class="dai">28:07</span></button><div class="video-chu"><b>Mastering Claude Code in 30 minutes</b><small>Anthropic · tiếng Anh</small><p>Nhiều mẹo thực tế khi làm việc lâu với một kho code.</p><a href="https://www.youtube.com/watch?v=6eBSHbLKuN0" target="_blank" rel="noopener">Mở trên YouTube</a></div></div>
+<div class="video" data-id="7l6bXLAKyEI"><button type="button" class="video-xem" aria-label="Phát video Claude Code Full Course"><img loading="lazy" src="https://i.ytimg.com/vi/7l6bXLAKyEI/hqdefault.jpg" alt=""><svg class="ic nut-phat" aria-hidden="true"><use href="#i-play"/></svg><span class="dai">khoảng 1,5 giờ</span></button><div class="video-chu"><b>Claude Code Full Course</b><small>freeCodeCamp.org · tiếng Anh</small><p>Khóa đầy đủ, xem từng đoạn khi cần.</p><a href="https://www.youtube.com/watch?v=7l6bXLAKyEI" target="_blank" rel="noopener">Mở trên YouTube</a></div></div>
+    </div>
+    <h2><svg class="ic" aria-hidden="true"><use href="#i-git-branch"/></svg> Git và GitHub</h2>
+    <div class="luoi-video">
+<div class="video" data-id="cC7vg8lWneo"><button type="button" class="video-xem" aria-label="Phát video Học GIT cơ bản trong 30 phút"><img loading="lazy" src="https://i.ytimg.com/vi/cC7vg8lWneo/hqdefault.jpg" alt=""><svg class="ic nut-phat" aria-hidden="true"><use href="#i-play"/></svg><span class="dai">34:24</span></button><div class="video-chu"><b>Học GIT cơ bản trong 30 phút</b><small>Holetex · tiếng Việt</small><p>Xem cùng bài 11.</p><a href="https://www.youtube.com/watch?v=cC7vg8lWneo" target="_blank" rel="noopener">Mở trên YouTube</a></div></div>
+<div class="video" data-id="mZauyDawIxk"><button type="button" class="video-xem" aria-label="Phát video Cài đặt và sử dụng Git, GitHub từng bước cho người mới"><img loading="lazy" src="https://i.ytimg.com/vi/mZauyDawIxk/hqdefault.jpg" alt=""><svg class="ic nut-phat" aria-hidden="true"><use href="#i-play"/></svg><span class="dai">44:47</span></button><div class="video-chu"><b>Cài đặt và sử dụng Git, GitHub từng bước cho người mới</b><small>Hải Nam Tech · tiếng Việt</small><p>Làm theo trên Windows: cài, commit, push, pull.</p><a href="https://www.youtube.com/watch?v=mZauyDawIxk" target="_blank" rel="noopener">Mở trên YouTube</a></div></div>
+    </div>
+    <p style="color:var(--chu-phu)">Video là của các kênh trên YouTube, không thuộc trang này. Danh sách kiểm tra lần cuối ngày 15/12/2026.</p>
+  </div></div>
+</section>
+
+<!-- ===== TRA NHANH ===== -->
+<section class="bai" id="tra-nhanh">
+  <div class="bai-dau band"><div class="hep">
+    <span class="o-icon" style="--mau:#8fe0c4"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg></span>
+    <p class="chang-ten">Sổ tay</p>
+    <h1>Tra nhanh thuật ngữ</h1>
+    <p>Gõ một từ để lọc. Mỗi thuật ngữ ghi bài nào giải thích kỹ hơn.</p>
+  </div></div>
+  <div class="band than-bai"><div class="rong">
+    <label for="o-tim" class="an">Tìm thuật ngữ</label>
+    <div class="o-tim"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg><input class="tim" id="o-tim" type="search" placeholder="Ví dụ: hàm, prompt, nhánh" autocomplete="off"></div>
+    <div class="tu-dien" id="tu-dien" aria-live="polite"></div>
   </div></div>
 </section>
 
@@ -943,11 +1740,21 @@ for d in duong_kinh:
 
 <footer class="band">
   <div class="rong">
-    <p>Các ví dụ kỹ thuật trên trang dùng để học lập trình. Khi làm đồ án hay công trình thật, đối chiếu với tiêu chuẩn TCVN và giáo trình.</p>
+    <p><b>Học lập trình từ nền tảng</b>. Trang tự học cá nhân, viết cho người học kỹ thuật xây dựng.</p>
+    <p>Công thức kết cấu trên trang dùng để học lập trình. Khi làm đồ án, đối chiếu giáo trình và TCVN 5574:2018.</p>
+    <p>Icon: bộ Lucide (giấy phép ISC). Chạy Python trên trang: Pyodide. Video thuộc về các kênh YouTube được ghi tên.</p>
   </div>
 </footer>
 
-<!-- Tệp JavaScript đặt cuối trang, để nội dung hiện ra trước -->
+<!-- Thanh điều hướng dưới cùng, chỉ hiện trên điện thoại -->
+<nav class="thanh-duoi" aria-label="Các trang chính">
+  <a href="#lo-trinh" data-trang="lo-trinh"><svg class="ic" aria-hidden="true"><use href="#i-map"/></svg>Lộ trình</a>
+  <a href="#thuc-hanh" data-trang="thuc-hanh"><svg class="ic" aria-hidden="true"><use href="#i-hammer"/></svg>Thực hành</a>
+  <a href="#video" data-trang="video"><svg class="ic" aria-hidden="true"><use href="#i-clapperboard"/></svg>Video</a>
+  <a href="#tra-nhanh" data-trang="tra-nhanh"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>Tra nhanh</a>
+</nav>
+
+<!-- Phần "điện nước" của trang: chạy code, lộ trình, câu hỏi, sáng tối -->
 <script src="js/chay-code.js"></script>
 </body>
 </html>
