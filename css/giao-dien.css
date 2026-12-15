@@ -673,7 +673,8 @@ a.vong-nho{text-decoration:none}
 .keo-san svg{width:100%;max-width:380px;justify-self:center;touch-action:none}
 .ks-o{fill:var(--la-nen);stroke:var(--xanh-chu);stroke-width:2.5;transition:fill .2s}
 .ks-o.mot{fill:var(--vang-nen);stroke:#b07a00}
-.ks-mt{stroke:var(--chu);fill:none;stroke-linecap:round}
+.ks-mt{stroke:var(--xanh-chu);fill:none;stroke-linecap:round}
+.ks-dau{fill:var(--xanh-chu)}
 .ks-c{fill:var(--chu);font:600 14px Inter,sans-serif}
 .ks-goc{fill:var(--xanh-chu);stroke:var(--mat);stroke-width:4;cursor:grab}
 .keo-san label{font-weight:600;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
