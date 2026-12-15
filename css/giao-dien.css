@@ -483,3 +483,69 @@ footer p{margin:6px 0}
 .diem-bai b{color:var(--xanh-chu)}
 
 @media print{.thanh,.thanh-duoi,.thanh-doc,.o-code .dau-o button,.danh-dau,.dieu-huong,.nut-mau{display:none!important}}
+
+/* 20. Lộ trình dạng chuỗi bước (giống app học: vòng tròn icon nối bằng đường dọc) */
+.chang-the{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:14px;padding:16px 18px;border-radius:22px;color:#10201c;
+  background:linear-gradient(135deg,var(--mau),color-mix(in oklab,var(--mau) 55%,#fff));box-shadow:var(--bong-2)}
+.chang-the small{display:block;font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:#2b443d}
+.chang-the b{display:block;font:700 20px/1.25 "Inter Tight",Inter,sans-serif}
+.chang-the b+span{display:block;font-size:14.5px;color:#2b443d;line-height:1.4}
+.chang-so{width:46px;height:46px;border-radius:15px;display:grid;place-items:center;background:#ffffffb3;font:700 21px "Inter Tight",sans-serif;color:#00463c}
+.chang-dem{font:700 15px "Inter Tight",sans-serif;background:#ffffffb3;border-radius:99px;padding:5px 11px;color:#00463c}
+.duong{list-style:none;margin:8px 0 0;padding:0}
+.duong li{position:relative}
+.duong li::before{content:"";position:absolute;left:31px;top:0;bottom:0;width:3px;border-radius:2px;background:var(--vien)}
+.duong li:first-child::before{top:50%}
+.duong li:last-child::before{bottom:50%}
+.duong li:only-child::before{display:none}
+.duong li.xong::before{background:color-mix(in oklab,var(--xanh-chu) 55%,transparent)}
+.duong a{position:relative;display:grid;grid-template-columns:64px 1fr 30px;align-items:center;gap:14px;padding:12px 4px 12px 0;
+  color:inherit;text-decoration:none;border-radius:18px}
+.duong a:hover .nut-tron{transform:scale(1.05)}
+.nut-tron{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;color:#10201c;position:relative;transition:transform .15s;
+  background:radial-gradient(circle at 35% 30%,#ffffff99,transparent 60%),var(--mau);
+  box-shadow:0 0 0 6px color-mix(in oklab,var(--mau) 30%,var(--nen)),0 6px 16px #0b2a221f}
+.nut-tron .ic{width:28px;height:28px}
+.nd-chu small{display:block;font-size:12.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--xanh-chu)}
+.nd-chu b{display:block;font:700 18px/1.3 "Inter Tight",Inter,sans-serif;margin-top:2px}
+.nd-co{display:inline-block;margin-top:5px;font-size:13px;color:var(--chu-phu);background:var(--mat-2);border-radius:99px;padding:1px 9px}
+.nd-dau{display:grid;place-items:center;color:var(--chu-phu)}
+.nd-dau .ic{width:24px;height:24px}
+.duong-bai li:not(.xong) .nd-dau{opacity:0}
+.duong li.xong .nd-dau{color:var(--xanh-chu)}
+.duong li.xong .nd-dau .ic{width:28px;height:28px;stroke-width:2.6}
+.duong li.xong .nut-tron{box-shadow:0 0 0 6px color-mix(in oklab,var(--xanh-chu) 35%,var(--nen)),0 6px 16px #0b2a221f}
+.duong li.soan .nut-tron{filter:saturate(.55);opacity:.8}
+.duong li.soan .nd-chu small{color:var(--chu-phu)}
+#lo-trinh-the .chang-khoi{margin:0 0 30px}
+#lo-trinh-the{max-width:760px}
+
+/* 21. Đầu bài: thẻ tình huống và thanh tiến độ của bài */
+.tinh-huong{display:flex;gap:12px;align-items:flex-start;margin:14px 0 4px;padding:16px;border-radius:22px;color:#fff;
+  background:radial-gradient(120% 140% at 100% 0%,#1f5a4e 0%,transparent 55%),#0b1714;box-shadow:0 10px 30px #0006}
+.tinh-huong p{margin:0;color:#eef6f2;font-size:16.5px;line-height:1.5}
+.tinh-huong small{display:block;font-size:12.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--chanh);margin-bottom:2px}
+.th-icon{flex:none;width:40px;height:40px;border-radius:13px;display:grid;place-items:center;background:#ffffff1a;color:var(--chanh)}
+.tien-bai{display:flex;align-items:center;gap:10px;margin-top:14px}
+.tien-bai span{flex:1;height:8px;border-radius:99px;background:#ffffff26;overflow:hidden;position:relative}
+.tien-bai span::after{content:"";position:absolute;inset:0 auto 0 0;width:calc(var(--p,0)*1%);background:var(--chanh);border-radius:99px;transition:width .3s}
+.tien-bai small{font-size:14px;font-weight:600;color:var(--chanh);white-space:nowrap}
+.bai-dau .hep>p:not(.chang-ten){display:none}
+
+/* 22. Một bước đang mở: chỉ hiện nội dung bước đó */
+.bai.dang-buoc .bai-dau,.bai.dang-buoc .duong-bai,.bai.dang-buoc .danh-dau,.bai.dang-buoc .dieu-huong{display:none}
+.buoc-tren{display:flex;align-items:center;gap:12px;padding:6px 0 4px}
+.buoc-tren small{display:block;font-size:12.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--xanh-chu)}
+.buoc-tren b{display:block;font-size:15px;color:var(--chu-phu);font-weight:600;line-height:1.3}
+.buoc-ve{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--mat);border:1px solid var(--vien);color:var(--chu)}
+.buoc .buoc-ten{margin-top:14px}
+.buoc-cuoi{display:flex;justify-content:space-between;gap:10px;margin-top:30px;padding-top:16px;border-top:1px solid var(--vien)}
+.buoc-cuoi .nut{text-decoration:none}
+.buoc-xong{background:var(--xanh)!important;color:#fff!important;flex:1;max-width:280px;margin-left:auto}
+.buoc .tom-tat{margin-top:10px}
+.buoc .tom-tat h2{display:none}
+
+/* 23. Từ tiếng Anh, viết tắt: nghĩa tiếng Việt ghi ngay bên cạnh */
+.vt-nghia{display:inline-block;margin-left:5px;padding:0 7px;border-radius:7px;font-size:12.5px;line-height:1.55;font-weight:600;
+  vertical-align:1px;background:var(--tim-nen);color:var(--tim-chu);border:1px solid var(--tim-vien);white-space:nowrap}
+.tom-tat .vt-nghia,.chang-the .vt-nghia{background:#ffffffa6;color:#3d3570;border-color:#d4cbfb}
