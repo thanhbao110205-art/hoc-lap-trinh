@@ -549,3 +549,45 @@ footer p{margin:6px 0}
 .vt-nghia{display:inline-block;margin-left:5px;padding:0 7px;border-radius:7px;font-size:12.5px;line-height:1.55;font-weight:600;
   vertical-align:1px;background:var(--tim-nen);color:var(--tim-chu);border:1px solid var(--tim-vien);white-space:nowrap}
 .tom-tat .vt-nghia,.chang-the .vt-nghia{background:#ffffffa6;color:#3d3570;border-color:#d4cbfb}
+
+/* ô tự làm trang web: sửa HTML bên trái, xem kết quả trong khung cách ly */
+.o-web{margin:18px 0;border-radius:var(--r);overflow:hidden;border:1px solid #1d3a32;background:var(--code-nen);box-shadow:var(--bong)}
+.o-web .dau-o{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px 10px;background:#0a2a24;color:var(--chanh)}
+.o-web .dau-o span{display:inline-flex;align-items:center;gap:7px;font-size:14px;font-weight:600;margin-right:auto}
+.o-web button{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:6px 14px;border-radius:10px;border:1px solid #4d7d70;background:transparent;color:var(--chanh);font:600 15px Inter,sans-serif;cursor:pointer}
+.o-web button.xem-web{background:var(--chanh);color:#00463c;border-color:var(--chanh)}
+.o-web textarea{display:block;width:100%;min-height:220px;border:0;resize:vertical;padding:12px 14px;margin:0;background:var(--code-nen);color:var(--code-chu);
+  font:14.5px/1.55 "JetBrains Mono",ui-monospace,Consolas,monospace;tab-size:2;white-space:pre;overflow-x:auto}
+.o-web textarea:focus-visible{outline:3px solid #ff6f59;outline-offset:-3px}
+.web-nhan{display:flex;align-items:center;gap:7px;padding:6px 12px;background:#0a2a24;color:var(--chanh);font-size:13px;font-weight:600;border-top:1px solid #24443b}
+.khung-web{display:block;width:100%;height:280px;border:0;background:#fff}
+
+/* phần nâng cao */
+.bai-tap.nang-cao{border-top-color:#b07cff;background:linear-gradient(var(--tim-nen),var(--mat) 120px)}
+.bai-tap.nang-cao h3{color:var(--tim-chu)}
+
+/* hình chụp màn hình vẽ lại: cửa sổ, vùng tối của trình soạn code, khung tô cam, số chú thích */
+.hinh .mh-khung{fill:var(--mat);stroke:var(--vien);stroke-width:2}
+.hinh .mh-thanh{fill:light-dark(#e9efec,#1b2a25)}
+.hinh .mh-toi{fill:#1e1e1e}
+.hinh .mh-toi-2{fill:#252526}
+.hinh .mh-nut{fill:#2ea043}
+.hinh .mh-nut-2{fill:light-dark(#ffffff,#21302b);stroke:var(--vien);stroke-width:1.5}
+.hinh text.mh-ma{fill:#d4d4d4;font:500 13px "JetBrains Mono",monospace}
+.hinh text.mh-ma.k{fill:#569cd6}.hinh text.mh-ma.s{fill:#ce9178}.hinh text.mh-ma.c{fill:#6a9955}.hinh text.mh-ma.d{fill:#f48771}
+.hinh text.mh-trang{fill:#ffffff;font:600 13px Inter,sans-serif}
+.hinh .mh-sang{fill:none;stroke:#ff6a2b;stroke-width:3;stroke-dasharray:7 4}
+.hinh .so{fill:#c2410c}
+.hinh text.so-chu{fill:#fff;font:700 14px Inter,sans-serif}
+ol.chu-thich{list-style:none;counter-reset:ct;padding:0;margin:12px 0 0;display:grid;gap:8px}
+ol.chu-thich li{counter-increment:ct;display:flex;gap:10px;align-items:flex-start;font-size:15px;line-height:1.45}
+ol.chu-thich li::before{content:counter(ct);flex:none;width:24px;height:24px;border-radius:50%;background:#c2410c;color:#fff;font:700 13px/24px Inter,sans-serif;text-align:center}
+.hinh text.th{font:700 16px Inter,sans-serif}
+.nhan-nn{margin:18px 0 -8px;font-size:15px}
+ul.kiem-tra{list-style:none;padding:0;margin:14px 0;display:grid;gap:8px}
+ul.kiem-tra li{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--vien);border-radius:12px;background:var(--mat);line-height:1.45}
+ul.kiem-tra li::before{content:"✓";flex:none;width:24px;height:24px;border-radius:50%;background:var(--xanh);color:#fff;font:700 14px/24px Inter,sans-serif;text-align:center}
+kbd{display:inline-block;min-width:24px;padding:1px 7px;border:1px solid var(--vien);border-bottom-width:3px;border-radius:6px;background:var(--mat);font:600 14px "JetBrains Mono",monospace;text-align:center}
+details.goi-y-sua{margin:-6px 0 18px;padding:10px 14px;border:1px solid var(--vang-vien);background:var(--vang-nen);border-radius:12px}
+details.goi-y-sua summary{cursor:pointer;font-weight:600;min-height:32px;display:flex;align-items:center}
+details.goi-y-sua p{margin:8px 0 0}

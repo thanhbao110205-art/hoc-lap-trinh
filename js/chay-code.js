@@ -19,7 +19,8 @@
     { ten: 'Học cùng AI', mo: 'Ra lệnh cho AI, Claude Code, giao diện', mau: '#d9d0ff' },
     { ten: 'Bài toán ngành', mo: 'Thuật toán, tính kết cấu bằng code', mau: '#8fe0c4' },
     { ten: 'Web và công cụ', mo: 'Trang web, ngôn ngữ, Git, đưa lên mạng', mau: '#ffd38a' },
-    { ten: 'An toàn', mo: 'Bảo mật, dữ liệu người dùng', mau: '#ffb3a6' }
+    { ten: 'An toàn', mo: 'Bảo mật, dữ liệu người dùng', mau: '#ffb3a6' },
+    { ten: 'Thành thạo', mo: 'Gỡ lỗi, AI nâng cao, xử lý dữ liệu', mau: '#b9e4ff' }
   ];
   const BAI = [
     { so: 1, chang: 0, icon: ic('monitor'), ten: 'Máy tính, tệp và dòng lệnh', mo: 'Code nằm ở đâu, chạy dòng code đầu tiên', gio: '45 phút', viet: true },
@@ -28,13 +29,16 @@
     { so: 4, chang: 1, icon: ic('message-square-text'), ten: 'AI là gì, ra lệnh cho AI viết code', mo: 'Khuôn lời nhắc 5 phần, bắt lỗi AI', gio: '1 buổi', viet: true, ai: true },
     { so: 5, chang: 1, icon: ic('square-terminal'), ten: 'Claude Code', mo: 'Giao việc trong kho code, làm việc nhóm', gio: '1 đến 2 buổi', viet: true, ai: true },
     { so: 6, chang: 1, icon: ic('layout-template'), ten: 'Nhờ AI làm giao diện và form', mo: 'Form chạy thật, mô tả giao diện cho AI', gio: '1 buổi', viet: true, ai: true },
-    { so: 7, chang: 2, icon: ic('route'), ten: 'Thuật toán cơ bản', mo: 'Tìm kiếm, sắp xếp, chia đôi', gio: '', viet: false },
-    { so: 8, chang: 2, icon: ic('calculator'), ten: 'Bài toán kết cấu bằng code', mo: 'Moment, As, chọn thép, kiểm chứng', gio: '', viet: false },
-    { so: 9, chang: 3, icon: ic('globe'), ten: 'Một trang web gồm những gì', mo: 'HTML, CSS, JavaScript, máy chủ', gio: '', viet: false },
-    { so: 10, chang: 3, icon: ic('languages'), ten: 'Python, JavaScript, C, Java', mo: 'Mỗi ngôn ngữ dùng làm gì', gio: '', viet: false },
-    { so: 11, chang: 3, icon: ic('git-branch'), ten: 'Git và GitHub', mo: 'Lịch sử, nhánh, pull request', gio: '', viet: false },
-    { so: 12, chang: 3, icon: ic('rocket'), ten: 'Đưa web lên mạng', mo: 'Hosting, tên miền, HTTPS, GitHub Pages', gio: '', viet: false },
-    { so: 13, chang: 4, icon: ic('shield-check'), ten: 'Bảo mật và dữ liệu người dùng', mo: 'Mật khẩu, khóa API, Luật 91/2025/QH15', gio: '', viet: false }
+    { so: 7, chang: 2, icon: ic('route'), ten: 'Thuật toán cơ bản', mo: 'Tìm nhẹ nhất, sắp xếp, chia đôi, nội suy', gio: '1 đến 2 buổi', viet: true },
+    { so: 8, chang: 2, icon: ic('calculator'), ten: 'Bài toán sàn bằng code', mo: 'Tải sàn, moment, As, chọn thép, kiểm chứng', gio: '2 buổi', viet: true },
+    { so: 9, chang: 3, icon: ic('globe'), ten: 'Một trang web gồm những gì', mo: 'Tự làm trang tính thép, hộp đồ nghề F12', gio: '1 buổi', viet: true },
+    { so: 10, chang: 3, icon: ic('languages'), ten: 'Python, JavaScript, C, Java', mo: 'Một hàm bốn ngôn ngữ, nên học gì', gio: '1 buổi', viet: true },
+    { so: 11, chang: 3, icon: ic('git-branch'), ten: 'Git và GitHub', mo: 'Nhánh, pull request, gỡ xung đột', gio: '1 đến 2 buổi', viet: true },
+    { so: 12, chang: 3, icon: ic('rocket'), ten: 'Đưa web lên mạng', mo: 'Bật GitHub Pages từng màn hình, DNS, HTTPS', gio: '1 buổi', viet: true },
+    { so: 13, chang: 4, icon: ic('shield-check'), ten: 'Bảo mật và dữ liệu người dùng', mo: 'Băm mật khẩu, chèn mã, khóa API', gio: '1 buổi', viet: true },
+    { so: 14, chang: 5, icon: ic('bug'), ten: 'Gỡ lỗi và thao tác nhanh', mo: 'Đọc lỗi, chia đôi tìm lỗi, phím tắt', gio: '1 buổi', viet: true },
+    { so: 15, chang: 5, icon: ic('bot'), ten: 'Làm việc với AI nâng cao', mo: 'Đặc tả, kiểm thử trước, đọc thay đổi', gio: '1 buổi', viet: true, ai: true },
+    { so: 16, chang: 5, icon: ic('table-2'), ten: 'Dữ liệu: đối tượng, JSON, CSV', mo: 'map, filter, reduce, thống kê thép', gio: '1 đến 2 buổi', viet: true }
   ];
 
   // ---------- 2. Ghi nhớ trong trình duyệt (có thể bị chặn, nên bọc try/catch) ----------
@@ -78,7 +82,10 @@
     10: 'Bạn bè bảo học Python, thầy bảo học C. Ngôn ngữ nào hợp với việc bạn định làm?',
     11: 'Hôm qua code còn chạy, hôm nay hỏng. Bạn muốn quay lại bản hôm qua và biết ai đã sửa gì.',
     12: 'Trang của bạn chạy tốt trên máy. Giờ bạn muốn gửi đường dẫn để cả lớp mở được.',
-    13: 'Trang của bạn sắp cho người khác đăng nhập và lưu số liệu. Cần giữ an toàn những gì?'
+    13: 'Trang của bạn sắp cho người khác đăng nhập và lưu số liệu. Cần giữ an toàn những gì?',
+    14: 'Code chạy ra As gần bằng 0 mà không báo lỗi gì. Tìm chỗ sai thế nào cho nhanh?',
+    15: 'Bạn muốn AI làm cả bảng thống kê thép sàn, mà vẫn chắc chắn số liệu đúng.',
+    16: 'Danh sách ô sàn nằm trong Excel. Làm sao đọc vào code, tính, rồi xuất lại bảng thống kê?'
   };
 
   // ---------- 3b. Chia mỗi bài thành các bước nhỏ, giống lộ trình trong app học ----------
@@ -96,6 +103,7 @@
     [(k, t) => k.querySelector('.buoc-chay'), 'Chạy từng bước', ic('footprints'), '#ffd38a'],
     [(k, t) => k.querySelector('.lenh'), 'Dòng lệnh', ic('square-terminal'), '#ffb3a6'],
     [(k, t) => k.querySelector('.video'), 'Xem video', ic('clapperboard'), '#ffb3a6'],
+    [(k, t) => k.querySelector('.o-web'), 'Tự làm trang', ic('app-window'), '#ffd38a'],
     [(k, t) => k.querySelector('.o-code'), 'Thử code', ic('code-xml'), '#8fe0c4'],
     [(k, t) => k.querySelector('.xep'), 'Xếp code', ic('list-ordered'), '#ffd38a'],
     [(k, t) => /\bAI\b|Claude|lời nhắc/.test(t), 'Học cùng AI', ic('sparkles'), '#d9d0ff'],
@@ -105,6 +113,12 @@
   ];
   // Icon theo chủ đề của bước, để chuỗi bước nhìn đa dạng hơn
   const ICON_TU = [
+    [/xung đột/i, ic('git-merge')], [/git|nhánh|pull request|kho trên github/i, ic('git-branch')], [/đặc tả|nghiệm thu|giao việc|đọc lại trước/i, ic('clipboard-list')],
+    [/kiểm thử/i, ic('test-tube')], [/json/i, ic('braces')], [/csv|excel|bốn dạng/i, ic('sheet')], [/phím tắt/i, ic('keyboard')],
+    [/mật khẩu/i, ic('key-round')], [/khóa api/i, ic('key-round')], [/chèn mã/i, ic('syringe')], [/dns|tên miền/i, ic('globe')],
+    [/f12|đồ nghề/i, ic('wrench')], [/vs code/i, ic('monitor')], [/thống kê|gom nhóm/i, ic('chart-column')], [/dây chuyền/i, ic('filter')],
+    [/trang web|trang đầu|bảng ô sàn/i, ic('globe')], [/github pages|đưa lên|gửi đường dẫn/i, ic('rocket')], [/trí nhớ/i, ic('brain')],
+    [/dữ liệu cá nhân/i, ic('scale')], [/claude code/i, ic('square-terminal')], [/ngôn ngữ|biên dịch/i, ic('languages')], [/tốc độ/i, ic('gauge')],
     [/thế nào|là gì/i, ic('brain')], [/khuôn|mẫu/i, ic('layout-list')], [/vòng làm việc|quy trình/i, ic('refresh-cw')],
     [/để học/i, ic('graduation-cap')], [/bắt lỗi|lỗi/i, ic('bug')], [/không đưa|an toàn|bảo mật/i, ic('shield-alert')],
     [/cài/i, ic('download')], [/nhóm/i, ic('users')], [/bảng lệnh/i, ic('table-2')], [/claude\.md|ghi nhớ/i, ic('file-text')],
@@ -162,6 +176,8 @@
       const icon = theoTu ? theoTu[1] : iconLoai;
       const dem = [
         [k.querySelectorAll('.o-code').length, 'ô code'],
+        [k.querySelectorAll('.o-web').length, 'trang thử'],
+        [k.querySelectorAll('.hinh, .man-hinh').length, 'hình'],
         [k.querySelectorAll('.quiz').length, 'câu hỏi'],
         [k.querySelectorAll('.xep').length, 'bài xếp'],
         [k.querySelectorAll('.video').length, 'video']
@@ -231,6 +247,8 @@
     prompt: 'lời nhắc', commit: 'lần chốt thay đổi', branch: 'nhánh', repo: 'kho code', terminal: 'cửa sổ dòng lệnh',
     server: 'máy chủ', hosting: 'chỗ đặt trang web', deploy: 'đưa lên mạng', debug: 'tìm và sửa lỗi', bug: 'lỗi',
     frontend: 'phần giao diện', backend: 'phần chạy trên máy chủ', framework: 'bộ khung dựng sẵn', token: 'mẩu chữ AI đọc',
+    DNS: 'danh bạ đổi tên miền ra địa chỉ máy chủ', XSS: 'lỗi chèn mã vào trang', VPS: 'máy chủ ảo thuê theo tháng',
+    OWASP: 'tổ chức về bảo mật web', cache: 'bộ nhớ đệm', 'SHA-256': 'một hàm băm', TypeScript: 'JavaScript có ghi kiểu',
     'pull request': 'đề nghị gộp code', localStorage: 'ngăn lưu trong trình duyệt', 'console.log': 'lệnh in ra màn hình'
   };
   const khoaNghia = Object.keys(NGHIA).sort((a, b) => b.length - a.length);
@@ -376,6 +394,7 @@
   // ---------- 7. Ô chạy JavaScript ----------
   // Code của bạn được chạy trong một "Web Worker": một luồng riêng, tách khỏi trang.
   // Nhờ vậy, nếu code lặp vô hạn, ta dừng được nó sau 3 giây mà trang không bị treo.
+  // Code được bọc trong một hàm async nên dùng được await (ví dụ băm mật khẩu ở bài 13).
   const MO_DAU = [
     'const __gui = (t, v) => postMessage({ t, v });',
     'const __viet = (x, trong) => {',
@@ -388,10 +407,10 @@
     'console.log = (...a) => __gui("log", a.map(x => __viet(x)).join(" "));',
     'console.warn = console.log;',
     'console.error = (...a) => __gui("err", a.map(x => __viet(x)).join(" "));',
-    'try {'
+    '(async () => { try {'
   ].join('\n');
   const DOI_DONG = MO_DAU.split('\n').length; // số dòng phải trừ đi để ra đúng số dòng code của bạn
-  const KET_THUC = '\n__gui("xong");\n} catch (e) {\n  const m = /blob:[^\\n]*?:(\\d+):(\\d+)/.exec(e.stack || "");\n  __gui("loi", { ten: e.name, tin: e.message, dong: m ? +m[1] : 0 });\n}';
+  const KET_THUC = '\n__gui("xong");\n} catch (e) {\n  const m = /blob:[^\\n]*?:(\\d+):(\\d+)/.exec(e.stack || "");\n  __gui("loi", { ten: e.name, tin: e.message, dong: m ? +m[1] : 0 });\n}\n})();';
 
   // Dịch thông báo lỗi tiếng Anh sang lời gợi ý dễ hiểu
   const goiY = (ten, tin) => {
@@ -532,6 +551,21 @@
   for (const hop of document.querySelectorAll('.prompt')) {
     const nut = hop.querySelector('button');
     nut.addEventListener('click', () => chep(hop.querySelector('pre').textContent, nut));
+  }
+
+  // ---------- 9b. Ô tự làm trang web: vẽ HTML vào khung cách ly (sandbox, không đụng tới trang này) ----------
+  for (const hop of document.querySelectorAll('.o-web')) {
+    const ta = hop.querySelector('textarea');
+    const khung = hop.querySelector('iframe');
+    const goc = ta.value;
+    const ve = () => { khung.srcdoc = ta.value; };
+    hop.querySelector('.xem-web').addEventListener('click', ve);
+    hop.querySelector('.lai').addEventListener('click', () => { ta.value = goc; ve(); });
+    ta.addEventListener('keydown', (e) => {
+      if (e.key === 'Tab') { e.preventDefault(); ta.setRangeText('  ', ta.selectionStart, ta.selectionEnd, 'end'); }
+      if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') ve();
+    });
+    ve();
   }
 
   // ---------- 10. Câu hỏi nhanh: bấm chọn đáp án ----------
@@ -721,7 +755,18 @@
     ['HTTPS', 'Kết nối có mã hóa giữa trình duyệt và máy chủ. Có ổ khóa trên thanh địa chỉ.', 12],
     ['Khóa API', 'Mật khẩu để dùng một dịch vụ qua API. Lộ khóa là người khác dùng tiền của bạn.', 13],
     ['Băm mật khẩu', 'Biến mật khẩu thành chuỗi không đảo ngược được. Máy chủ chỉ cất chuỗi băm.', 13],
-    ['Xác thực / phân quyền', 'Xác thực: bạn là ai (đăng nhập). Phân quyền: bạn được làm gì.', 13]
+    ['Xác thực / phân quyền', 'Xác thực: bạn là ai (đăng nhập). Phân quyền: bạn được làm gì.', 13],
+    ['DevTools (F12)', 'Hộp đồ nghề của trình duyệt: xem HTML, đọc lỗi ở thẻ Console.', 9],
+    ['DNS', 'Danh bạ của Internet: đổi tên miền thành địa chỉ IP của máy chủ.', 12],
+    ['Bộ nhớ đệm (cache)', 'Bản sao tệp trình duyệt giữ lại để tải nhanh. Sửa xong thấy bản cũ là do nó.', 12],
+    ['XSS', 'Lỗi chèn mã: chữ người dùng gõ bị trình duyệt chạy như code. Chặn bằng textContent.', 13],
+    ['Xung đột (conflict)', 'Hai người sửa cùng một dòng, Git không tự gộp được, phải chọn bằng tay.', 11],
+    ['Đặc tả (spec)', 'Tài liệu nói rõ tính năng làm gì, đầu vào, đầu ra, ví dụ nghiệm thu.', 15],
+    ['Kiểm thử (test)', 'Đoạn code tự kiểm tra kết quả với số đã biết trước.', 15],
+    ['Ngữ cảnh (context)', 'Phần chữ AI đọc được một lúc. Hết chỗ thì phần cũ bị bỏ hoặc tóm tắt.', 15],
+    ['map / filter / reduce', 'Biến đổi từng phần tử / lọc / gộp cả mảng thành một giá trị.', 16],
+    ['JSON', 'Dữ liệu dạng chữ giống đối tượng JavaScript, dùng để lưu và gửi.', 16],
+    ['CSV', 'Bảng dạng chữ, mỗi dòng một hàng, dấu phẩy ngăn cột. Excel mở được.', 16]
   ];
   const veTu = (loc) => {
     const q = loc.trim().toLowerCase();

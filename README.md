@@ -1,6 +1,6 @@
 # Học lập trình từ nền tảng
 
-Trang tự học lập trình bằng tiếng Việt cho người học kỹ thuật xây dựng: 13 bài chia 5 chặng, từ máy tính và dòng lệnh tới hàm, vòng lặp, cách dùng AI và Claude Code, thuật toán, web, Git, bảo mật. Mỗi bài có ô chạy code ngay trên trình duyệt, câu hỏi nhanh, bài xếp code và phần chạy code từng bước. Có giao diện sáng và tối, 6 dự án thực hành và video gợi ý.
+Trang tự học lập trình bằng tiếng Việt cho người học kỹ thuật xây dựng: 16 bài chia 6 chặng, từ máy tính và dòng lệnh tới hàm, vòng lặp, cách dùng AI và Claude Code, thuật toán, web, Git, bảo mật, gỡ lỗi và dữ liệu JSON, CSV. Ví dụ là bài toán sàn: tải sàn, ô bản, chọn thép. Mỗi bài có ô chạy code ngay trên trình duyệt, câu hỏi nhanh, bài xếp code và phần chạy code từng bước. Có giao diện sáng và tối, 6 dự án thực hành và video gợi ý.
 
 ## Cấu trúc
 
