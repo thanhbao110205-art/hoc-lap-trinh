@@ -276,7 +276,7 @@
   const ghiNghia = (vung) => {
     const daGhi = new Set();
     const di = document.createTreeWalker(vung, NodeFilter.SHOW_TEXT, {
-      acceptNode: (n) => n.parentElement.closest('code, pre, textarea, script, style, button, svg, h1, h2, h3, .vt, .nd-chu, .buoc-tren, .tu-dien, .the-bai, .chang-the, label, select, option, output')
+      acceptNode: (n) => n.parentElement.closest('code, pre, textarea, script, style, button, svg, h1, h2, h3, .vt, .nd-chu, .buoc-tren, .tu-dien, .the-bai, .chang-the, label, select, option, output, small')
         ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT
     });
     const ds = [];
