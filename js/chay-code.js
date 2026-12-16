@@ -21,7 +21,8 @@
     { ten: 'Web và công cụ', mo: 'Trang web, ngôn ngữ, Git, đưa lên mạng', mau: '#ffd38a' },
     { ten: 'An toàn', mo: 'Bảo mật, dữ liệu người dùng', mau: '#ffb3a6' },
     { ten: 'Thành thạo', mo: 'Gỡ lỗi, AI nâng cao, xử lý dữ liệu', mau: '#b9e4ff' },
-    { ten: 'Về đích', mo: 'Dự án cuối: máy tính sàn hoàn chỉnh', mau: '#ffe08a' }
+    { ten: 'Về đích', mo: 'Dự án cuối: máy tính sàn hoàn chỉnh', mau: '#ffe08a' },
+    { ten: 'Khám phá thêm', mo: 'Bên trong máy tính, dòng lệnh, bên trong AI', mau: '#c9f0ff' }
   ];
   const BAI = [
     { so: 1, chang: 0, icon: ic('monitor'), ten: 'Máy tính, tệp và dòng lệnh', mo: 'Code nằm ở đâu, chạy dòng code đầu tiên', gio: '45 phút', viet: true },
@@ -40,7 +41,11 @@
     { so: 14, chang: 5, icon: ic('bug'), ten: 'Gỡ lỗi và thao tác nhanh', mo: 'Đọc lỗi, chia đôi tìm lỗi, phím tắt', gio: '1 buổi', viet: true },
     { so: 15, chang: 5, icon: ic('bot'), ten: 'Làm việc với AI nâng cao', mo: 'Đặc tả, kiểm thử trước, đọc thay đổi', gio: '1 buổi', viet: true, ai: true },
     { so: 16, chang: 5, icon: ic('table-2'), ten: 'Dữ liệu: đối tượng, JSON, CSV', mo: 'map, filter, reduce, thống kê thép', gio: '1 đến 2 buổi', viet: true },
-    { so: 17, chang: 6, icon: ic('trophy'), ten: 'Dự án cuối: máy tính sàn hoàn chỉnh', mo: 'Đặc tả, 6 hàm, kiểm chứng, trang chạy thật', gio: '3 đến 4 buổi', viet: true }
+    { so: 17, chang: 6, icon: ic('trophy'), ten: 'Dự án cuối: máy tính sàn hoàn chỉnh', mo: 'Đặc tả, 6 hàm, kiểm chứng, trang chạy thật', gio: '3 đến 4 buổi', viet: true },
+    { so: 18, chang: 7, icon: ic('cpu'), ten: 'Bên trong máy tính', mo: 'Bit, CPU chạy lệnh, RAM và ổ đĩa, số thực', gio: '1 buổi', viet: true },
+    { so: 19, chang: 7, icon: ic('split'), ten: 'Máy chia việc thế nào', mo: '100 ô sàn trên 8 nhân, luồng, Task Manager', gio: '1 buổi', viet: true },
+    { so: 20, chang: 7, icon: ic('square-terminal'), ten: 'Dòng lệnh thú vị', mo: 'Cửa sổ lệnh tập, 6 nhiệm vụ, 10 lệnh Windows', gio: '1 buổi', viet: true },
+    { so: 21, chang: 7, icon: ic('brain-circuit'), ten: 'Bên trong AI: token, nơ-ron', mo: 'Cắt token, dạy một nơ-ron, độ sáng tạo', gio: '1 đến 2 buổi', viet: true, ai: true }
   ];
 
   // ---------- 2. Ghi nhớ trong trình duyệt (có thể bị chặn, nên bọc try/catch) ----------
@@ -88,7 +93,11 @@
     14: 'Code chạy ra As gần bằng 0 mà không báo lỗi gì. Tìm chỗ sai thế nào cho nhanh?',
     15: 'Bạn muốn AI làm cả bảng thống kê thép sàn, mà vẫn chắc chắn số liệu đúng.',
     16: 'Danh sách ô sàn nằm trong Excel. Làm sao đọc vào code, tính, rồi xuất lại bảng thống kê?',
-    17: 'Thầy giao tính thép sàn cho cả tầng, mười mấy ô. Bạn muốn một trang nhập ô, bấm Tính là ra bảng thép và kg.'
+    17: 'Thầy giao tính thép sàn cho cả tầng, mười mấy ô. Bạn muốn một trang nhập ô, bấm Tính là ra bảng thép và kg.',
+    18: 'Bạn bấm Lưu thuyết minh, tắt máy, mai mở lại vẫn còn. Nhưng code tính sàn thì mất số khi tắt trang. Máy cất số ở đâu?',
+    19: 'Tính 12 ô sàn thì nhanh, nhưng 1000 ô thì máy quay mãi. Máy bạn có 8 nhân, sao không chia việc cho cả 8?',
+    20: 'Hướng dẫn trên mạng toàn bảo “mở terminal gõ lệnh này”. Bạn muốn hiểu mình đang gõ gì, và lệnh nào an toàn.',
+    21: 'Hỏi AI cùng một câu hai lần, ra hai câu trả lời khác nhau, có lúc còn bịa số. Bên trong AI đang làm gì?'
   };
 
   // ---------- 3b. Chia mỗi bài thành các bước nhỏ, giống lộ trình trong app học ----------
@@ -117,6 +126,10 @@
   ];
   // Icon theo chủ đề của bước, để chuỗi bước nhìn đa dạng hơn
   const ICON_TU = [
+    [/công trường/i, ic('hard-hat')], [/\bbit\b/i, ic('binary')], [/cpu chạy/i, ic('cpu')], [/tốc độ: gần/i, ic('gauge')], [/số thực/i, ic('hash')],
+    [/nhân, tiến trình/i, ic('users')], [/100 ô sàn/i, ic('grid-3x3')], [/thêm nhân/i, ic('chart-line')], [/lần lượt và làm cùng lúc/i, ic('timer')],
+    [/task manager/i, ic('activity')], [/câu lệnh gồm/i, ic('text-cursor-input')], [/dòng lệnh giả/i, ic('square-terminal')], [/lệnh windows/i, ic('monitor')],
+    [/lệnh nguy hiểm/i, ic('shield-alert')], [/token/i, ic('scissors')], [/nơ-ron/i, ic('brain-circuit')], [/độ sáng tạo/i, ic('dices')], [/cửa sổ ngữ cảnh/i, ic('scan')],
     [/bản đồ dự án/i, ic('map')], [/dữ liệu và kiểm tra/i, ic('database')], [/chia tải/i, ic('chart-column')],
     [/ghép thành trang/i, ic('app-window')], [/mở rộng/i, ic('sparkles')], [/tải và phân loại/i, ic('layers')],
     [/xung đột/i, ic('git-merge')], [/git|nhánh|pull request|kho trên github/i, ic('git-branch')], [/đặc tả|nghiệm thu|giao việc|đọc lại trước/i, ic('clipboard-list')],
@@ -255,7 +268,8 @@
     frontend: 'phần giao diện', backend: 'phần chạy trên máy chủ', framework: 'bộ khung dựng sẵn', token: 'mẩu chữ AI đọc',
     DNS: 'danh bạ đổi tên miền ra địa chỉ máy chủ', XSS: 'lỗi chèn mã vào trang', VPS: 'máy chủ ảo thuê theo tháng',
     OWASP: 'tổ chức về bảo mật web', cache: 'bộ nhớ đệm', 'SHA-256': 'một hàm băm', TypeScript: 'JavaScript có ghi kiểu',
-    'pull request': 'đề nghị gộp code', localStorage: 'ngăn lưu trong trình duyệt', 'console.log': 'lệnh in ra màn hình'
+    'pull request': 'đề nghị gộp code', localStorage: 'ngăn lưu trong trình duyệt', 'console.log': 'lệnh in ra màn hình',
+    SSD: 'ổ đĩa thể rắn', HDD: 'ổ cứng đĩa quay', GPU: 'bộ xử lý đồ họa', ASCII: 'bảng mã chữ cơ bản', GHz: 'tỉ nhịp mỗi giây'
   };
   const khoaNghia = Object.keys(NGHIA).sort((a, b) => b.length - a.length);
   const reNghia = new RegExp('(?<![\\p{L}\\p{N}_.])(' + khoaNghia.map(k => k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')(?![\\p{L}\\p{N}_])', 'gu');
@@ -635,7 +649,7 @@
       ds[chang] = Math.max(ds[chang] || 0, diem);
       ghi('hlt-kt', ds);
       kq.innerHTML = `<div class="ktc-diem ${dat ? 'dat' : 'chua'}">${ic(dat ? 'trophy' : 'rotate-ccw')}<div><b>${diem}/${cau.length} câu đúng</b>
-        <span>${dat ? 'Đạt chặng ' + chang + '. Sang chặng tiếp được rồi.' : 'Chưa đạt. Xem lại lời giải từng câu rồi làm lại.'}</span></div></div>
+        <span>${dat ? 'Đạt chặng ' + chang + (+chang >= CHANG.length ? '. Bạn đã đi hết khóa học.' : '. Sang chặng tiếp được rồi.') : 'Chưa đạt. Xem lại lời giải từng câu rồi làm lại.'}</span></div></div>
         <button type="button" class="nut nhat ktc-lai">${ic('rotate-ccw')}Làm lại cả bài</button>`;
       kq.querySelector('.ktc-lai').addEventListener('click', () => { for (const q of cau) q.lamLai(); ve(); kt.scrollIntoView({ behavior: 'smooth' }); });
     };
@@ -818,7 +832,21 @@
     ['Ngữ cảnh (context)', 'Phần chữ AI đọc được một lúc. Hết chỗ thì phần cũ bị bỏ hoặc tóm tắt.', 15],
     ['map / filter / reduce', 'Biến đổi từng phần tử / lọc / gộp cả mảng thành một giá trị.', 16],
     ['JSON', 'Dữ liệu dạng chữ giống đối tượng JavaScript, dùng để lưu và gửi.', 16],
-    ['CSV', 'Bảng dạng chữ, mỗi dòng một hàng, dấu phẩy ngăn cột. Excel mở được.', 16]
+    ['CSV', 'Bảng dạng chữ, mỗi dòng một hàng, dấu phẩy ngăn cột. Excel mở được.', 16],
+    ['Bit và byte', 'Bit là một công tắc 0 hoặc 1. Tám bit là một byte, ghi được một số từ 0 đến 255.', 18],
+    ['ASCII', 'Bảng quy ước đổi chữ thành số: A là 65, a là 97, chữ số 0 là 48.', 18],
+    ['Thanh ghi (register)', 'Vài ô nhớ nằm ngay trong CPU, nhanh nhất máy nhưng rất ít.', 18],
+    ['Số thực (floating point)', 'Cách máy cất số có phần lẻ. Bị làm tròn nên 0.1 + 0.2 không đúng bằng 0.3.', 18],
+    ['Nhân CPU (core)', 'Một bộ xử lý con. Máy 8 nhân làm được 8 việc cùng lúc thật sự.', 19],
+    ['Tiến trình (process)', 'Một chương trình đang chạy, có vùng nhớ riêng. Mỗi tab Chrome thường là một tiến trình.', 19],
+    ['Luồng (thread)', 'Một dòng việc trong tiến trình, dùng chung vùng nhớ của tiến trình đó.', 19],
+    ['Định luật Amdahl', 'Phần việc phải làm lần lượt giới hạn mức nhanh lên tối đa khi thêm nhân.', 19],
+    ['Thư mục cha (..)', 'Thư mục chứa thư mục đang đứng. Gõ cd .. để lùi lên một cấp.', 20],
+    ['PowerShell', 'Cửa sổ dòng lệnh có sẵn trên Windows, hiểu cả lệnh cũ lẫn lệnh mới.', 20],
+    ['Token', 'Mẩu chữ AI đọc: cả từ, một phần từ hoặc dấu câu. AI tính giá và giới hạn theo token.', 21],
+    ['Nơ-ron, trọng số', 'Nơ-ron nhân đầu vào với trọng số, cộng độ lệch rồi quyết định. Huấn luyện là chỉnh trọng số.', 21],
+    ['Độ sáng tạo (temperature)', 'Núm chỉnh AI chọn chữ tiếp theo liều cỡ nào. Thấp thì ổn định, cao thì đa dạng.', 21],
+    ['Ảo giác (hallucination)', 'Khi AI tự tin đưa ra thông tin sai hoặc bịa. Luôn kiểm tra lại nguồn gốc.', 21]
   ];
   const veTu = (loc) => {
     const q = loc.trim().toLowerCase();
@@ -872,7 +900,7 @@
     document.getElementById('td-so').innerHTML =
       o('book-open', `${daHoc.length}/${BAI.length}`, 'bài đã học', '#e6f5c8') +
       o('circle-help', `${dung.length}/${daLam.length}`, `đúng trên số câu đã làm, cả khóa có ${tatCaCau.length} câu`, '#d9d0ff') +
-      o('trophy', `${datChang}/6`, 'chặng đã đạt', '#ffe08a') +
+      o('trophy', `${datChang}/${document.querySelectorAll('.kiem-tra-chang').length}`, 'bài kiểm tra chặng đã đạt', '#ffe08a') +
       o('layers-2', `${nhoThe}/${THE.length}`, 'thẻ từ đã nhớ', '#8fe0c4');
     document.getElementById('td-chang').innerHTML = CHANG.map((c, i) => {
       const ds = BAI.filter(b => b.chang === i);
@@ -1022,6 +1050,606 @@
     goc.addEventListener('pointerdown', (ev) => { ev.preventDefault(); goc.setPointerCapture(ev.pointerId); goc.addEventListener('pointermove', keo); });
     goc.addEventListener('pointerup', () => goc.removeEventListener('pointermove', keo));
     goc.addEventListener('pointercancel', () => goc.removeEventListener('pointermove', keo));
+    capNhat();
+  }
+
+  // ---------- 24. Khám phá thêm (bài 18 đến 21): các hình bấm thử ----------
+  const theoId = (id) => document.getElementById(id);
+
+  // 24a. Tám bit bật tắt (bài 18)
+  const kBit = theoId('kp-bit');
+  if (kBit) {
+    const hang = kBit.querySelector('.kp-bit-hang');
+    const GT = [128, 64, 32, 16, 8, 4, 2, 1];
+    const DE = [65, 66, 83, 90, 97, 48, 55, 255, 128, 42, 100, 77];
+    let so = 0, de = 65, iDe = 0;
+    hang.innerHTML = GT.map(g => `<button type="button" class="kp-bit-nut" data-g="${g}" aria-pressed="false"><b>0</b><small>${g}</small></button>`).join('');
+    const chuCua = (n) => n >= 33 && n <= 126 ? '“' + String.fromCharCode(n) + '”' : n === 32 ? 'dấu cách' : '';
+    const ve = () => {
+      for (const b of hang.children) {
+        const bat = (so & +b.dataset.g) !== 0;
+        b.setAttribute('aria-pressed', String(bat));
+        b.querySelector('b').textContent = bat ? '1' : '0';
+        b.setAttribute('aria-label', `Bit giá trị ${b.dataset.g}, đang ${bat ? 'bật' : 'tắt'}`);
+      }
+      theoId('kb-so').textContent = so;
+      theoId('kb-nhi').textContent = so.toString(2).padStart(8, '0');
+      theoId('kb-chu').textContent = chuCua(so) || 'không in được';
+      theoId('kb-mau').style.background = `rgb(${so},${so},${so})`;
+      theoId('kb-mau').title = `Mức xám ${so} trên 255`;
+      const deEl = theoId('kb-de'), dat = so === de;
+      deEl.textContent = dat ? `Đúng rồi! ${de} là ${chuCua(de) || 'một số không in thành chữ'}. Bấm Đề khác để chơi tiếp.`
+        : `Thử thách: bật bit để ra số ${de}${chuCua(de) ? ', là chữ ' + chuCua(de) : ''}.`;
+      deEl.classList.toggle('dat', dat);
+    };
+    hang.addEventListener('click', (ev) => {
+      const b = ev.target.closest('.kp-bit-nut');
+      if (!b) return;
+      so ^= +b.dataset.g;
+      ve();
+    });
+    theoId('kb-moi').addEventListener('click', () => { iDe = (iDe + 1) % DE.length; de = DE[iDe]; so = 0; ve(); });
+    ve();
+  }
+
+  // 24b. CPU chạy từng lệnh (bài 18)
+  const kCpu = theoId('kp-cpu');
+  if (kCpu) {
+    const LENH = [
+      { ma: 'NẠP A, ô 4', hieu: 'chép số ở ô 4 (tĩnh tải g) vào thanh ghi A', lam: (s) => { s.A = s.ram[4]; return 'A = ' + s.A; } },
+      { ma: 'NẠP B, ô 5', hieu: 'chép số ở ô 5 (hoạt tải p) vào thanh ghi B', lam: (s) => { s.B = s.ram[5]; return 'B = ' + s.B; } },
+      { ma: 'CỘNG A, B', hieu: 'cộng A với B, cất kết quả lại vào A', lam: (s) => { s.A = +(s.A + s.B).toFixed(2); return 'A = ' + s.A; } },
+      { ma: 'GHI A, ô 6', hieu: 'chép số trong A về ô 6 của RAM', lam: (s) => { s.ram[6] = s.A; return 'ô 6 = ' + s.A; } }
+    ];
+    const PHA = ['1. Lấy lệnh', '2. Hiểu lệnh', '3. Làm lệnh'];
+    const NS = 'http://www.w3.org/2000/svg';
+    const tao = (ten, thuoc, chu) => {
+      const e = document.createElementNS(NS, ten);
+      for (const [k, v] of Object.entries(thuoc)) e.setAttribute(k, v);
+      if (chu !== undefined) e.textContent = chu;
+      return e;
+    };
+    const gRam = theoId('kc-ram'), gPha = theoId('kc-pha');
+    const oRam = [], oPha = [], chuRam = [];
+    for (let i = 0; i < 7; i++) {
+      const y = 46 + i * 27;
+      const r = tao('rect', { x: 18, y, width: 206, height: 23, rx: 5, class: 'kp-o' });
+      oRam.push(r);
+      gRam.append(r, tao('text', { x: 26, y: y + 16, class: 'kp-nho' }, 'ô ' + i));
+      const t = tao('text', { x: 64, y: y + 16, class: 'kp-ma' });
+      chuRam.push(t);
+      gRam.append(t);
+    }
+    PHA.forEach((p, k) => {
+      const r = tao('rect', { x: 268, y: 46 + k * 32, width: 192, height: 26, rx: 6, class: 'kp-o' });
+      oPha.push(r);
+      gPha.append(r, tao('text', { x: 280, y: 64 + k * 32, class: 'kp-chu' }, p));
+    });
+    let s, buoc, hen = null;
+    const datLai = () => { s = { A: '?', B: '?', ram: [0, 0, 0, 0, 4.5, 1.95, '?'] }; buoc = -1; };
+    const ve = (loi) => {
+      LENH.forEach((l, i) => { chuRam[i].textContent = l.ma; });
+      chuRam[4].textContent = 'g = ' + s.ram[4];
+      chuRam[5].textContent = 'p = ' + s.ram[5];
+      chuRam[6].textContent = 'q = ' + s.ram[6];
+      const lenh = buoc < 0 ? -1 : Math.floor(buoc / 3), pha = buoc < 0 ? -1 : buoc % 3;
+      oRam.forEach((r, i) => r.classList.toggle('kp-dang', i === lenh || (lenh === 3 && pha === 2 && i === 6)));
+      oPha.forEach((r, k) => r.classList.toggle('kp-dang', k === pha));
+      theoId('kc-a').textContent = s.A;
+      theoId('kc-b').textContent = s.B;
+      theoId('kc-loi').textContent = loi;
+    };
+    const tien = () => {
+      if (buoc >= LENH.length * 3 - 1) { datLai(); ve('Chạy lại từ đầu. Bấm Bước tiếp để CPU lấy lệnh đầu tiên.'); return false; }
+      buoc++;
+      const l = LENH[Math.floor(buoc / 3)], pha = buoc % 3;
+      let loi;
+      if (pha === 0) loi = `Lấy lệnh ở ô ${Math.floor(buoc / 3)}: “${l.ma}”.`;
+      else if (pha === 1) loi = `Hiểu lệnh: ${l.hieu}.`;
+      else loi = 'Làm lệnh: ' + l.lam(s) + '.';
+      if (buoc === LENH.length * 3 - 1) loi += ' Xong chương trình: q = g + p = 6.45 kN/m² đã nằm ở ô 6.';
+      ve(loi);
+      return buoc < LENH.length * 3 - 1;
+    };
+    const dungTu = () => { clearInterval(hen); hen = null; theoId('kc-tu').innerHTML = ic('play') + 'Tự chạy'; };
+    theoId('kc-toi').addEventListener('click', () => { dungTu(); tien(); });
+    theoId('kc-tu').addEventListener('click', () => {
+      if (hen) { dungTu(); return; }
+      if (buoc >= LENH.length * 3 - 1) { datLai(); }
+      theoId('kc-tu').innerHTML = ic('pause') + 'Dừng';
+      hen = setInterval(() => { if (!tien()) dungTu(); }, 1100);
+    });
+    datLai();
+    ve('Bấm Bước tiếp để CPU lấy lệnh đầu tiên.');
+  }
+
+  // 24c. 100 ô sàn chia cho nhiều nhân (bài 19)
+  const kLoi = theoId('kp-loi');
+  if (kLoi) {
+    const luoi = theoId('kl-luoi');
+    const SO_O = 100;
+    const THOI = Array.from({ length: SO_O }, (_, i) => 30 + (i * 37) % 41);   // mỗi ô mất 30 đến 70 phần nghìn giây
+    luoi.innerHTML = '<span></span>'.repeat(SO_O);
+    const oNho = [...luoi.children];
+    let n = 1, lanChay = 0, dangChay = false;
+    const ketQua = {};
+    const nutChon = [...kLoi.querySelectorAll('.kp-chon button')];
+    for (const b of nutChon) b.addEventListener('click', () => {
+      if (dangChay) return;
+      n = +b.dataset.n;
+      for (const x of nutChon) x.setAttribute('aria-pressed', String(x === b));
+    });
+    const lamSach = () => { for (const o of oNho) o.className = ''; theoId('kl-xong').textContent = '0/' + SO_O; theoId('kl-gio').textContent = '0.0 s'; };
+    const xongLuot = (giay) => {
+      dangChay = false;
+      for (const x of nutChon) x.disabled = false;
+      theoId('kl-chay').disabled = false;
+      ketQua[n] = giay;
+      theoId('kl-truoc').textContent = `${n} nhân: ${giay.toFixed(1)} s`;
+      let loi = `${n} nhân tính xong 100 ô trong ${giay.toFixed(1)} giây.`;
+      if (n > 1 && ketQua[1]) loi += ` Nhanh gấp ${(ketQua[1] / giay).toFixed(1)} lần so với 1 nhân.`;
+      else if (n === 1) loi += ' Giờ chọn 8 nhân rồi bấm Chạy để so.';
+      else loi += ' Thử chạy 1 nhân để có số so sánh.';
+      theoId('kl-loi').textContent = loi;
+    };
+    theoId('kl-chay').addEventListener('click', () => {
+      if (dangChay) return;
+      dangChay = true;
+      const luot = ++lanChay;
+      for (const x of nutChon) x.disabled = true;
+      theoId('kl-chay').disabled = true;
+      lamSach();
+      theoId('kl-loi').textContent = `Đang chạy trên ${n} nhân…`;
+      let ke = 0, xong = 0;
+      const batDau = performance.now();
+      const dongHo = setInterval(() => {
+        if (luot !== lanChay) { clearInterval(dongHo); return; }
+        theoId('kl-gio').textContent = ((performance.now() - batDau) / 1000).toFixed(1) + ' s';
+      }, 100);
+      const lam = (k) => {
+        if (luot !== lanChay || ke >= SO_O) return;
+        const i = ke++;
+        oNho[i].className = 'l' + k + ' dang';
+        setTimeout(() => {
+          if (luot !== lanChay) return;
+          oNho[i].className = 'l' + k;
+          xong++;
+          theoId('kl-xong').textContent = xong + '/' + SO_O;
+          if (xong === SO_O) {
+            clearInterval(dongHo);
+            const giay = (performance.now() - batDau) / 1000;
+            theoId('kl-gio').textContent = giay.toFixed(1) + ' s';
+            xongLuot(giay);
+          } else lam(k);
+        }, THOI[i]);
+      };
+      for (let k = 0; k < n; k++) lam(k);
+    });
+    theoId('kl-lai').addEventListener('click', () => {
+      lanChay++;
+      dangChay = false;
+      for (const x of nutChon) x.disabled = false;
+      theoId('kl-chay').disabled = false;
+      lamSach();
+      theoId('kl-loi').textContent = 'Đã làm lại. Chọn số nhân rồi bấm Chạy.';
+    });
+  }
+
+  // 24d. Định luật Amdahl (bài 19)
+  const kAm = theoId('kp-amdahl');
+  if (kAm) {
+    const W = 380, X = 86;
+    const capNhat = () => {
+      const p = +theoId('ka-p').value / 100, n = +theoId('ka-n').value;
+      const nhanh = 1 / ((1 - p) + p / n);
+      theoId('ka-pv').textContent = Math.round(p * 100) + '%';
+      theoId('ka-nv').textContent = n;
+      theoId('ka-nhan').textContent = n + ' nhân';
+      const dat = (id, x, w) => { const r = theoId(id); r.setAttribute('x', x); r.setAttribute('width', Math.max(0, w)); };
+      dat('ka-t1', X, (1 - p) * W); dat('ka-s1', X + (1 - p) * W, p * W);
+      dat('ka-t2', X, (1 - p) * W); dat('ka-s2', X + (1 - p) * W, p * W / n);
+      theoId('ka-kq').textContent = nhanh.toFixed(1);
+      theoId('ka-max').textContent = p >= 1 ? 'vô số' : (1 / (1 - p)).toFixed(1);
+      theoId('ka-p').setAttribute('aria-valuetext', Math.round(p * 100) + ' phần trăm');
+    };
+    theoId('ka-p').addEventListener('input', capNhat);
+    theoId('ka-n').addEventListener('input', capNhat);
+    capNhat();
+  }
+
+  // 24e. Cửa sổ dòng lệnh giả (bài 20)
+  const kTerm = theoId('kp-term');
+  if (kTerm) {
+    const GOC = {
+      'do-an-san': {
+        'README.md': '# Đồ án sàn tầng 3\nTính thép cho 12 ô sàn, xuất bảng thống kê.\nChạy: node code/tinh-san.js',
+        'du-lieu': {
+          'o-san.csv': 'ten,l1,l2,lienKet\nS1,3.3,3.6,ngam\nS2,4.2,5.4,ngam\nS3,2.4,6.0,ngam',
+          'tai-trong.txt': 'Tĩnh tải g = 4.5 kN/m²\nHoạt tải p = 1.95 kN/m²'
+        },
+        'code': {
+          'tinh-san.js': '// Đọc o-san.csv, tính moment, As, chọn thép\nconst q = 6.423; // kN/m², đã nhân hệ số\nconsole.log("Đang tính...");',
+          'kiem-chung.js': '// So kết quả với số tính tay, lệch quá 0.5% thì báo'
+        },
+        'ket-qua': { 'thong-ke.txt': 'Ø6: 156.6 kg\nØ8: 38.1 kg\nØ10: 36.8 kg\nTổng: 231.5 kg' }
+      },
+      'tai-lieu': { 'de-cuong-on-thi.txt': 'Kết cấu thép, cấp thoát nước, kỹ thuật thi công.' }
+    };
+    const NHA = ['do-an-san'];
+    let cwd = [...NHA];
+    const lichSu = [];
+    let viTriLS = 0;
+    const NV = [
+      ['Xem mình đang ở đâu', 'pwd'],
+      ['Xem trong thư mục có gì', 'ls'],
+      ['Đi vào thư mục du-lieu', 'cd du-lieu'],
+      ['Đọc tệp o-san.csv', 'cat o-san.csv'],
+      ['Quay ra rồi vẽ cây cả đồ án', 'cd ..  rồi  tree'],
+      ['Tạo tệp ghi-chu.txt bằng echo', 'echo On thi 24/12 > ghi-chu.txt']
+    ];
+    const daXong = NV.map(() => false);
+    const ra = theoId('kt-ra'), go = theoId('kt-go');
+    const veNV = () => {
+      theoId('kt-nv').innerHTML = NV.map(([ten, goiY], i) => {
+        const hienTai = !daXong[i] && daXong.indexOf(false) === i;
+        return `<li class="${daXong[i] ? 'xong' : hienTai ? 'dang' : ''}">${ic(daXong[i] ? 'circle-check-big' : 'circle')}<span>${ten}${hienTai ? `<small>Gợi ý: <code>${goiY}</code></small>` : ''}</span></li>`;
+      }).join('');
+    };
+    const xongNV = (i) => {
+      if (daXong[i]) return;
+      daXong[i] = true;
+      veNV();
+      if (daXong.every(Boolean)) in1('Xong cả 6 nhiệm vụ! Bạn đã đi lại, đọc và tạo tệp chỉ bằng bàn phím.', 'kp-dat');
+    };
+    const in1 = (chu, lop) => {
+      const d = document.createElement('div');
+      if (lop) d.className = lop;
+      d.textContent = chu;
+      ra.append(d);
+    };
+    const inTen = (ds) => {   // in danh sách tên, thư mục tô màu khác
+      const d = document.createElement('div');
+      for (const [ten, laTM] of ds) {
+        const s = document.createElement('span');
+        s.className = laTM ? 'kp-tm' : 'kp-tep';
+        s.textContent = ten + (laTM ? '/' : '');
+        d.append(s);
+      }
+      ra.append(d);
+    };
+    const nhac = () => '~/' + cwd.join('/') + ' $';
+    const theoDuong = (duong) => {   // đổi chuỗi đường dẫn thành mảng thư mục, trả null nếu sai
+      let p = duong.startsWith('~') || duong.startsWith('/') ? [] : [...cwd];
+      for (const phan of duong.replace(/^~\/?|^\//, '').split('/')) {
+        if (!phan || phan === '.') continue;
+        if (phan === '..') { p.pop(); continue; }
+        p.push(phan);
+      }
+      return p;
+    };
+    const lay = (p) => { let o = GOC; for (const x of p) { if (!o || typeof o !== 'object' || !(x in o)) return undefined; o = o[x]; } return o; };
+    const veCay = (o, dau) => {
+      const ten = Object.keys(o);
+      ten.forEach((t, i) => {
+        const cuoi = i === ten.length - 1;
+        in1(dau + (cuoi ? '└── ' : '├── ') + t + (typeof o[t] === 'object' ? '/' : ''));
+        if (typeof o[t] === 'object') veCay(o[t], dau + (cuoi ? '    ' : '│   '));
+      });
+    };
+    const LENH_GIUP = [
+      ['pwd', 'in thư mục đang đứng'], ['ls (hoặc dir)', 'liệt kê tệp và thư mục'], ['cd tên', 'đi vào thư mục, cd .. để lùi ra'],
+      ['cat tên (hoặc type)', 'đọc nội dung tệp, thêm -n để đánh số dòng'], ['tree', 'vẽ cây thư mục'], ['mkdir tên', 'tạo thư mục'],
+      ['echo chữ > tên', 'ghi chữ vào tệp mới'], ['clear (hoặc cls)', 'xóa màn hình'], ['history', 'các lệnh đã gõ'],
+      ['date, whoami', 'ngày giờ, tên người dùng'], ['ping, ipconfig, systeminfo', 'lệnh mạng và máy, kết quả mẫu']
+    ];
+    const chay = (dong) => {
+      const tu = dong.trim().split(/\s+/);
+      const lenh = (tu[0] || '').toLowerCase(), thamSo = tu.slice(1);
+      switch (lenh) {
+        case '': return;
+        case 'help': case '?':
+          in1('Các lệnh dùng được:');
+          for (const [l, g] of LENH_GIUP) in1('  ' + l + ': ' + g);
+          return;
+        case 'pwd': in1('/home/ban/' + cwd.join('/')); xongNV(0); return;
+        case 'ls': case 'dir': {
+          const dich = thamSo.find(x => !x.startsWith('-'));
+          const p = dich ? theoDuong(dich) : cwd, o = lay(p);
+          if (o === undefined) { in1(`ls: không có thư mục "${dich}"`, 'kp-sai'); return; }
+          if (typeof o === 'string') { in1(dich); return; }
+          const ds = Object.keys(o).map(t => [t, typeof o[t] === 'object']);
+          if (!ds.length) in1('(thư mục trống)'); else inTen(ds);
+          if (!dich) xongNV(1);
+          return;
+        }
+        case 'cd': {
+          const dich = thamSo[0] || '~';
+          const p = theoDuong(dich), o = lay(p);
+          if (o === undefined) { in1(`cd: không có thư mục "${dich}". Gõ ls để xem tên đúng.`, 'kp-sai'); return; }
+          if (typeof o === 'string') { in1(`cd: "${dich}" là tệp, không phải thư mục. Đọc tệp thì dùng cat.`, 'kp-sai'); return; }
+          cwd = p;
+          if (cwd.join('/') === 'do-an-san/du-lieu') xongNV(2);
+          return;
+        }
+        case 'cat': case 'type': {
+          const soDong = thamSo.includes('-n');
+          const dich = thamSo.find(x => !x.startsWith('-'));
+          if (!dich) { in1('cat: cần tên tệp, ví dụ cat README.md', 'kp-sai'); return; }
+          const p = theoDuong(dich), o = lay(p);
+          if (o === undefined) { in1(`cat: không có tệp "${dich}"`, 'kp-sai'); return; }
+          if (typeof o === 'object') { in1(`cat: "${dich}" là thư mục. Vào trong bằng cd ${dich}`, 'kp-sai'); return; }
+          o.split('\n').forEach((d, i) => in1((soDong ? String(i + 1).padStart(3) + '  ' : '') + d));
+          if (p[p.length - 1] === 'o-san.csv') xongNV(3);
+          return;
+        }
+        case 'tree': {
+          in1('.');
+          veCay(lay(cwd), '');
+          if (cwd.join('/') === 'do-an-san') xongNV(4);
+          return;
+        }
+        case 'mkdir': {
+          if (!thamSo[0]) { in1('mkdir: cần tên thư mục', 'kp-sai'); return; }
+          const o = lay(cwd);
+          if (thamSo[0] in o) { in1(`mkdir: "${thamSo[0]}" đã có rồi`, 'kp-sai'); return; }
+          o[thamSo[0]] = {};
+          return;
+        }
+        case 'echo': {
+          const m = /^echo\s*(.*?)\s*>\s*(\S+)\s*$/i.exec(dong.trim());
+          if (m) {
+            const o = lay(cwd);
+            if (typeof o[m[2]] === 'object') { in1(`echo: "${m[2]}" là thư mục`, 'kp-sai'); return; }
+            o[m[2]] = m[1].replace(/^["']|["']$/g, '');
+            in1(`Đã ghi vào ${m[2]}. Đọc lại bằng cat ${m[2]}`);
+            if (m[2] === 'ghi-chu.txt') xongNV(5);
+          } else in1(dong.trim().slice(4).trim());
+          return;
+        }
+        case 'clear': case 'cls': ra.textContent = ''; return;
+        case 'history': lichSu.forEach((l, i) => in1(String(i + 1).padStart(3) + '  ' + l)); return;
+        case 'date': in1(new Date().toLocaleString('vi-VN')); return;
+        case 'whoami': in1('ban'); return;
+        case 'ping': {
+          const may = thamSo[0] || 'github.com';
+          in1(`Đang ping ${may} (kết quả mẫu):`);
+          [24, 22, 27, 23].forEach(ms => in1(`  Trả lời từ ${may}: time=${ms}ms`));
+          in1('  Gửi 4, nhận 4, mất 0 (0%). Trung bình 24ms.');
+          return;
+        }
+        case 'ipconfig':
+          in1('Wireless LAN adapter Wi-Fi (kết quả mẫu):');
+          in1('  IPv4 Address . . . . : 192.168.1.23');
+          in1('  Default Gateway . . . : 192.168.1.1');
+          return;
+        case 'systeminfo':
+          in1('OS Name:            Microsoft Windows 11 (kết quả mẫu)');
+          in1('Processor(s):       ' + (navigator.hardwareConcurrency || 8) + ' luồng');
+          in1('Total Memory:       16 GB');
+          return;
+        case 'rm': case 'del': case 'rmdir': case 'format':
+          in1(`${lenh}: lệnh xóa bị tắt trong cửa sổ tập này. Trên máy thật, ${lenh} xóa thẳng, không vào Thùng rác.`, 'kp-sai');
+          return;
+        case 'sudo': in1('sudo: ở đây bạn đã là chủ rồi, không cần quyền cao hơn.'); return;
+        default:
+          in1(`Không biết lệnh "${tu[0]}". Gõ help để xem danh sách.`, 'kp-sai');
+      }
+    };
+    go.addEventListener('keydown', (ev) => {
+      if (ev.key === 'Enter') {
+        ev.preventDefault();
+        const dong = go.value;
+        in1(nhac() + ' ' + dong, 'kp-lenh');
+        if (dong.trim()) { lichSu.push(dong.trim()); viTriLS = lichSu.length; }
+        go.value = '';
+        chay(dong);
+        theoId('kt-nhac').textContent = nhac();
+        ra.scrollTop = ra.scrollHeight;
+      } else if (ev.key === 'ArrowUp' || ev.key === 'ArrowDown') {
+        if (!lichSu.length) return;
+        ev.preventDefault();
+        viTriLS = Math.max(0, Math.min(lichSu.length, viTriLS + (ev.key === 'ArrowUp' ? -1 : 1)));
+        go.value = lichSu[viTriLS] || '';
+      } else if (ev.key === 'Tab') {
+        const tu = go.value.split(' '), cuoi = tu[tu.length - 1];
+        if (!cuoi || tu.length < 2) return;
+        ev.preventDefault();
+        const cat = cuoi.lastIndexOf('/');
+        const thuMuc = cat >= 0 ? theoDuong(cuoi.slice(0, cat + 1)) : cwd, dau = cuoi.slice(cat + 1);
+        const o = lay(thuMuc);
+        if (!o || typeof o !== 'object') return;
+        const hop = Object.keys(o).filter(t => t.startsWith(dau));
+        if (hop.length === 1) { tu[tu.length - 1] = cuoi.slice(0, cat + 1) + hop[0] + (typeof o[hop[0]] === 'object' ? '/' : ''); go.value = tu.join(' '); }
+        else if (hop.length > 1) inTen(hop.map(t => [t, typeof o[t] === 'object']));
+      }
+    });
+    theoId('kt-man').addEventListener('click', (ev) => { if (!ev.target.closest('code')) go.focus({ preventScroll: true }); });
+    in1('Chào bạn. Đây là cửa sổ dòng lệnh tập, gõ gì cũng không hỏng máy.');
+    in1('Gõ help rồi bấm Enter để xem lệnh.');
+    veNV();
+  }
+
+  // 24f. Cắt câu thành token (bài 21)
+  const kTok = theoId('kp-token');
+  if (kTok) {
+    const PHO_BIEN = new Set(('the a an of to and in for is on with this that it be are by as at from or not use code calculate slab steel beam column load ' +
+      'design concrete check area moment reinforcement span width height length table result value number').split(' '));
+    const catTu = (w) => {
+      if (/^[A-Za-z]+$/.test(w)) {
+        if (w.length <= 5 || PHO_BIEN.has(w.toLowerCase())) return [w];
+        return w.match(/.{1,4}/g);
+      }
+      if (/^\d+$/.test(w)) return w.match(/\d{1,3}/g);
+      return w.match(/[A-Za-z]*[^\x00-\x7F]+|[A-Za-z]+/g) || [w];
+    };
+    const maSo = (t) => { let h = 7; for (const c of t) h = (h * 31 + c.codePointAt(0)) % 99991; return h; };
+    const capNhat = () => {
+      const chu = theoId('kk-vao').value;
+      const tok = [];
+      for (const m of chu.matchAll(/(\s*)(\p{L}+|\d+|[^\s\p{L}\d])/gu)) {
+        catTu(m[2]).forEach((p, i) => tok.push((i === 0 ? m[1] : '') + p));
+      }
+      const ra = theoId('kk-ra');
+      ra.textContent = '';
+      tok.forEach((t, i) => {
+        const s = document.createElement('span');
+        s.className = 'kp-tok m' + (i % 5);
+        const b = document.createElement('b');
+        b.textContent = t.replace(/ /g, '·');
+        const sm = document.createElement('small');
+        sm.textContent = maSo(t);
+        s.append(b, sm);
+        ra.append(s);
+      });
+      theoId('kk-so').textContent = tok.length;
+      theoId('kk-chu').textContent = [...chu].length;
+    };
+    theoId('kk-vao').addEventListener('input', capNhat);
+    capNhat();
+  }
+
+  // 24g. Một nơ-ron phân loại ô sàn (bài 21)
+  const kNo = theoId('kp-noron');
+  if (kNo) {
+    const MAU_O = [
+      [2, 3, 1], [2.5, 4, 1], [3, 4.2, 1], [3.5, 5, 1], [4, 6, 1], [4.5, 7.5, 1], [5, 6, 1], [6, 8, 1],
+      [2, 5, 0], [2.5, 6, 0], [3, 7, 0], [3.5, 8, 0], [2, 7, 0], [4, 9, 0], [2.4, 6.5, 0], [3, 8.5, 0]
+    ];   // [l1, l2, 1 nếu hai phương]
+    const NS = 'http://www.w3.org/2000/svg';
+    const px = (v) => 40 + v * 25, py = (v) => 260 - v * 25;
+    const truc = theoId('kn-truc');
+    for (let v = 0; v <= 10; v += 2) {
+      for (const [x, y, chu] of [[px(v), 274, v], [32, py(v) + 5, v]]) {
+        const t = document.createElementNS(NS, 'text');
+        t.setAttribute('x', x); t.setAttribute('y', y); t.setAttribute('class', 'kp-nho');
+        t.setAttribute('text-anchor', x === 32 ? 'end' : 'middle');
+        t.textContent = chu;
+        truc.append(t);
+      }
+    }
+    const gDiem = theoId('kn-diem');
+    const diem = MAU_O.map(([l1, l2, hai]) => {
+      const e = document.createElementNS(NS, hai ? 'circle' : 'rect');
+      if (hai) { e.setAttribute('cx', px(l1)); e.setAttribute('cy', py(l2)); e.setAttribute('r', 7); }
+      else { e.setAttribute('x', px(l1) - 6.5); e.setAttribute('y', py(l2) - 6.5); e.setAttribute('width', 13); e.setAttribute('height', 13); e.setAttribute('rx', 2); }
+      gDiem.append(e);
+      return e;
+    });
+    const w = { w1: 0.5, w2: 0.5, b: -3 };
+    let hen = null;
+    const z = (l1, l2) => w.w1 * l1 + w.w2 * l2 + w.b;
+    const catMien = () => {   // phần hình vuông 0..10 nơi z > 0
+      const goc = [[0, 0], [10, 0], [10, 10], [0, 10]], ra = [];
+      for (let i = 0; i < 4; i++) {
+        const a = goc[i], c = goc[(i + 1) % 4], za = z(...a), zc = z(...c);
+        if (za > 0) ra.push(a);
+        if ((za > 0) !== (zc > 0)) { const t = za / (za - zc); ra.push([a[0] + t * (c[0] - a[0]), a[1] + t * (c[1] - a[1])]); }
+      }
+      return ra;
+    };
+    const ve = () => {
+      const mien = catMien();
+      theoId('kn-mien').setAttribute('d', mien.length ? 'M' + mien.map(([a, c]) => px(a).toFixed(1) + ' ' + py(c).toFixed(1)).join('L') + 'Z' : '');
+      const doan = mien.filter(([a, c]) => Math.abs(z(a, c)) < 1e-9);
+      theoId('kn-duong').setAttribute('d', doan.length >= 2 ? `M${px(doan[0][0])} ${py(doan[0][1])}L${px(doan[1][0])} ${py(doan[1][1])}` : '');
+      let dung = 0;
+      MAU_O.forEach(([l1, l2, hai], i) => {
+        const doanHai = z(l1, l2) > 0, ok = doanHai === (hai === 1);
+        if (ok) dung++;
+        diem[i].setAttribute('class', (hai ? 'kp-hai' : 'kp-dam') + (ok ? '' : ' kp-sai-o'));
+      });
+      const so = (v) => (v < 0 ? '− ' + (-v).toFixed(2) : '+ ' + v.toFixed(2));
+      theoId('kn-cong').textContent = `z = ${w.w1.toFixed(2)}·l1 ${so(w.w2)}·l2 ${so(w.b)}`;
+      theoId('kn-v1').textContent = w.w1.toFixed(2);
+      theoId('kn-v2').textContent = w.w2.toFixed(2);
+      theoId('kn-vb').textContent = w.b.toFixed(2);
+      theoId('kn-dung').textContent = dung + '/' + MAU_O.length;
+      kNo.classList.toggle('dat', dung === MAU_O.length);
+      return dung;
+    };
+    const tuThanh = () => { w.w1 = +theoId('kn-w1').value; w.w2 = +theoId('kn-w2').value; w.b = +theoId('kn-b').value; };
+    const raThanh = () => { theoId('kn-w1').value = w.w1; theoId('kn-w2').value = w.w2; theoId('kn-b').value = w.b; };
+    const dungHoc = () => { clearInterval(hen); hen = null; theoId('kn-hoc').innerHTML = ic('wand-sparkles') + 'Cho máy tự học'; };
+    for (const id of ['kn-w1', 'kn-w2', 'kn-b']) theoId(id).addEventListener('input', () => {
+      dungHoc(); tuThanh();
+      const d = ve();
+      theoId('kn-loi').textContent = d === MAU_O.length ? 'Tách đúng hết 16 ô. Bạn vừa làm việc của thuật toán huấn luyện.' : `Còn ${MAU_O.length - d} ô đoán sai, có viền đỏ.`;
+    });
+    // Huấn luyện kiểu perceptron: mỗi lượt đi qua 16 ô, ô nào đoán sai thì nhích trọng số
+    const hocMotLuot = () => {
+      let sua = 0;
+      for (const [l1, l2, hai] of MAU_O) {
+        if ((z(l1, l2) > 0) !== (hai === 1)) {
+          const h = hai ? 1 : -1, toc = 0.05;
+          w.w1 += toc * h * l1; w.w2 += toc * h * l2; w.b += toc * h;
+          sua++;
+        }
+      }
+      const lon = Math.max(Math.abs(w.w1) / 3, Math.abs(w.w2) / 3, Math.abs(w.b) / 6, 1);
+      w.w1 /= lon; w.w2 /= lon; w.b /= lon;   // thu nhỏ cả ba cùng tỉ lệ: đường thẳng không đổi
+      return sua;
+    };
+    theoId('kn-hoc').addEventListener('click', () => {
+      if (hen) { dungHoc(); return; }
+      let luot = 0, tongSua = 0;
+      theoId('kn-hoc').innerHTML = ic('pause') + 'Dừng';
+      hen = setInterval(() => {
+        luot++;
+        const sua = hocMotLuot();
+        tongSua += sua;
+        raThanh();
+        const d = ve();
+        if (d === MAU_O.length) {
+          dungHoc();
+          theoId('kn-loi').textContent = `Học xong sau ${luot} lượt, sửa trọng số ${tongSua} lần. Đúng 16/16.`;
+        } else if (luot >= 400) {
+          dungHoc();
+          theoId('kn-loi').textContent = 'Chưa học xong sau 400 lượt. Bấm lần nữa để học tiếp.';
+        } else theoId('kn-loi').textContent = `Lượt ${luot}: còn ${MAU_O.length - d} ô sai, đang nhích trọng số…`;
+      }, 120);
+    });
+    theoId('kn-lai').addEventListener('click', () => {
+      dungHoc();
+      Object.assign(w, { w1: 0.5, w2: 0.5, b: -3 });
+      raThanh(); ve();
+      theoId('kn-loi').textContent = 'Đã đặt lại. Kéo thanh trượt, hoặc cho máy tự học.';
+    });
+    raThanh(); ve();
+  }
+
+  // 24h. Độ sáng tạo và bốc thăm token tiếp theo (bài 21)
+  const kNh = theoId('kp-nhiet');
+  if (kNh) {
+    const UNG = [['8', 2.3], ['6', 2.0], ['10', 1.4], ['12', 0.6], ['16', -0.4], ['“con mèo”', -3.0]];
+    const cot = theoId('kd-cot');
+    cot.innerHTML = UNG.map(([t]) => `<div class="kp-hang"><span class="kp-ten"></span><span class="kp-vach"><i></i></span><b></b></div>`).join('');
+    const hang = [...cot.children];
+    hang.forEach((h, i) => { h.querySelector('.kp-ten').textContent = UNG[i][0]; });
+    let xs = [];
+    const capNhat = () => {
+      const T = +theoId('kd-t').value;
+      theoId('kd-tv').textContent = T.toFixed(1);
+      const e = UNG.map(([, d]) => Math.exp(d / T)), tong = e.reduce((a, b) => a + b, 0);
+      xs = e.map(x => x / tong);
+      hang.forEach((h, i) => {
+        h.querySelector('i').style.width = (xs[i] * 100).toFixed(1) + '%';
+        h.querySelector('b').textContent = xs[i] < 0.001 ? '< 0.1%' : (xs[i] * 100).toFixed(1) + '%';
+        h.classList.remove('chon');
+      });
+    };
+    theoId('kd-t').addEventListener('input', capNhat);
+    theoId('kd-boc').addEventListener('click', () => {
+      const dem = UNG.map(() => 0);
+      for (let k = 0; k < 20; k++) {
+        let r = Math.random(), i = 0;
+        while (i < xs.length - 1 && r >= xs[i]) { r -= xs[i]; i++; }
+        dem[i]++;
+      }
+      hang.forEach((h, i) => h.classList.toggle('chon', dem[i] > 0));
+      const ds = UNG.map(([t], i) => [t, dem[i]]).filter(([, d]) => d).sort((a, b) => b[1] - a[1]);
+      theoId('kd-kq').textContent = '20 lần bốc ra: ' + ds.map(([t, d]) => `${t} (${d} lần)`).join(', ') + '.' +
+        (dem[5] ? ' Có cả “con mèo”: đó là lúc AI nói nhảm.' : '');
+    });
     capNhat();
   }
 
