@@ -1185,7 +1185,7 @@
       for (const x of nutChon) x.disabled = false;
       theoId('kl-chay').disabled = false;
       ketQua[n] = giay;
-      theoId('kl-truoc').textContent = `${n} nhân: ${giay.toFixed(1)} s`;
+      theoId('kl-truoc').innerHTML = `${giay.toFixed(1)} s<small>${n} nhân</small>`;
       let loi = `${n} nhân tính xong 100 ô trong ${giay.toFixed(1)} giây.`;
       if (n > 1 && ketQua[1]) loi += ` Nhanh gấp ${(ketQua[1] / giay).toFixed(1)} lần so với 1 nhân.`;
       else if (n === 1) loi += ' Giờ chọn 8 nhân rồi bấm Chạy để so.';
