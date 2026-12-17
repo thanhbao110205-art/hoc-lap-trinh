@@ -6,7 +6,8 @@
    3. Ghi nhớ bài đã học và giao diện sáng / tối (lưu trong trình duyệt).
    4. Chạy code JavaScript / Python trong các ô code.
    5. Các phần tương tác: câu hỏi nhanh, xếp code, giải thích từng dòng,
-      chạy từng bước, thanh trượt, form mẫu, video, sổ tra nhanh.
+      chạy từng bước, thanh trượt, form mẫu, video, sổ tra nhanh,
+      các hình kéo thả và hiệu ứng chuyển trang, chạm bấm.
    Toàn bộ nằm trong một khối { } để không "đụng tên" với code khác.
    ========================================================= */
 {
@@ -22,7 +23,8 @@
     { ten: 'An toàn', mo: 'Bảo mật, dữ liệu người dùng', mau: '#ffb3a6' },
     { ten: 'Thành thạo', mo: 'Gỡ lỗi, AI nâng cao, xử lý dữ liệu', mau: '#b9e4ff' },
     { ten: 'Về đích', mo: 'Dự án cuối: máy tính sàn hoàn chỉnh', mau: '#ffe08a' },
-    { ten: 'Khám phá thêm', mo: 'Bên trong máy tính, dòng lệnh, bên trong AI', mau: '#c9f0ff' }
+    { ten: 'Khám phá thêm', mo: 'Bên trong máy tính, dòng lệnh, bên trong AI', mau: '#c9f0ff' },
+    { ten: 'Kết cấu sống động', mo: 'Dầm cột làm việc thế nào, vẽ bằng code', mau: '#ffd9b3' }
   ];
   const BAI = [
     { so: 1, chang: 0, icon: ic('monitor'), ten: 'Máy tính, tệp và dòng lệnh', mo: 'Code nằm ở đâu, chạy dòng code đầu tiên', gio: '45 phút', viet: true },
@@ -45,7 +47,9 @@
     { so: 18, chang: 7, icon: ic('cpu'), ten: 'Bên trong máy tính', mo: 'Bit, CPU chạy lệnh, RAM và ổ đĩa, số thực', gio: '1 buổi', viet: true },
     { so: 19, chang: 7, icon: ic('split'), ten: 'Máy chia việc thế nào', mo: '100 ô sàn trên 8 nhân, luồng, Task Manager', gio: '1 buổi', viet: true },
     { so: 20, chang: 7, icon: ic('square-terminal'), ten: 'Dòng lệnh thú vị', mo: 'Cửa sổ lệnh tập, 6 nhiệm vụ, 10 lệnh Windows', gio: '1 buổi', viet: true },
-    { so: 21, chang: 7, icon: ic('brain-circuit'), ten: 'Bên trong AI: token, nơ-ron', mo: 'Cắt token, dạy một nơ-ron, độ sáng tạo', gio: '1 đến 2 buổi', viet: true, ai: true }
+    { so: 21, chang: 7, icon: ic('brain-circuit'), ten: 'Bên trong AI: token, nơ-ron', mo: 'Cắt token, dạy một nơ-ron, độ sáng tạo', gio: '1 đến 2 buổi', viet: true, ai: true },
+    { so: 22, chang: 8, icon: ic('construction'), ten: 'Dầm, cột làm việc thế nào', mo: 'Nứt và võng, biểu đồ nội lực, cột cong vênh', gio: '1 đến 2 buổi', viet: true },
+    { so: 23, chang: 8, icon: ic('pen-tool'), ten: 'Vẽ bằng code: hình, biểu đồ, CAD', mo: 'Canvas, matplotlib, tệp DXF, AutoLISP', gio: '1 đến 2 buổi', viet: true }
   ];
 
   // ---------- 2. Ghi nhớ trong trình duyệt (có thể bị chặn, nên bọc try/catch) ----------
@@ -97,7 +101,9 @@
     18: 'Bạn bấm Lưu thuyết minh, tắt máy, mai mở lại vẫn còn. Nhưng code tính sàn thì mất số khi tắt trang. Máy cất số ở đâu?',
     19: 'Tính 12 ô sàn thì nhanh, nhưng 1000 ô thì máy quay mãi. Máy bạn có 8 nhân, sao không chia việc cho cả 8?',
     20: 'Hướng dẫn trên mạng toàn bảo “mở terminal gõ lệnh này”. Bạn muốn hiểu mình đang gõ gì, và lệnh nào an toàn.',
-    21: 'Hỏi AI cùng một câu hai lần, ra hai câu trả lời khác nhau, có lúc còn bịa số. Bên trong AI đang làm gì?'
+    21: 'Hỏi AI cùng một câu hai lần, ra hai câu trả lời khác nhau, có lúc còn bịa số. Bên trong AI đang làm gì?',
+    22: 'Học Sức bền, Bê tông, bạn thuộc công thức nhưng chưa từng thấy dầm nứt, võng, hay cột cong vênh trước mắt. Giờ thì thấy được.',
+    23: 'Bạn vẽ tay mặt cắt dầm trong AutoCAD cả chục lần, mỗi lần đổi kích thước lại vẽ lại. Có cách nào để code vẽ thay?'
   };
 
   // ---------- 3b. Chia mỗi bài thành các bước nhỏ, giống lộ trình trong app học ----------
@@ -112,7 +118,8 @@
     [(k, t) => k.querySelector('.sap-viet'), 'Giới thiệu', ic('pencil-ruler'), '#ffd38a'],
     [(k, t) => k.querySelector('.prompt'), 'Học cùng AI', ic('bot'), '#d9d0ff'],
     [(k, t) => k.querySelector('form'), 'Thực hành form', ic('form-input'), '#8fe0c4'],
-    [(k, t) => k.querySelector('.keo-thep, .keo-san'), 'Kéo thả', ic('sliders-horizontal'), '#8fe0c4'],
+    [(k, t) => k.querySelector('.keo-thep, .keo-san, .kp.keo'), 'Kéo thả', ic('hand-grab'), '#8fe0c4'],
+    [(k, t) => k.querySelector('.kp'), 'Bấm thử', ic('mouse-pointer-click'), '#c9f0ff'],
     [(k, t) => k.querySelector('.buoc-chay'), 'Chạy từng bước', ic('footprints'), '#ffd38a'],
     [(k, t) => k.querySelector('.lenh'), 'Dòng lệnh', ic('square-terminal'), '#ffb3a6'],
     [(k, t) => k.querySelector('.video'), 'Xem video', ic('clapperboard'), '#ffb3a6'],
@@ -130,6 +137,9 @@
     [/nhân, tiến trình/i, ic('users')], [/100 ô sàn/i, ic('grid-3x3')], [/thêm nhân/i, ic('chart-line')], [/lần lượt và làm cùng lúc/i, ic('timer')],
     [/task manager/i, ic('activity')], [/câu lệnh gồm/i, ic('text-cursor-input')], [/dòng lệnh giả/i, ic('square-terminal')], [/lệnh windows/i, ic('monitor')],
     [/lệnh nguy hiểm/i, ic('shield-alert')], [/token/i, ic('scissors')], [/nơ-ron/i, ic('brain-circuit')], [/độ sáng tạo/i, ic('dices')], [/cửa sổ ngữ cảnh/i, ic('scan')],
+    [/nứt, võng/i, ic('construction')], [/moment và lực cắt/i, ic('chart-area')], [/cột: vì sao/i, ic('align-vertical-space-around')],
+    [/lệch tâm/i, ic('crosshair')], [/điều thú vị/i, ic('sparkles')], [/tọa độ/i, ic('axis-3d')], [/canvas/i, ic('brush')],
+    [/matplotlib|biểu đồ bằng python/i, ic('chart-line')], [/dxf/i, ic('file-down')], [/autolisp/i, ic('pen-tool')], [/chọn công cụ/i, ic('table-2')],
     [/bản đồ dự án/i, ic('map')], [/dữ liệu và kiểm tra/i, ic('database')], [/chia tải/i, ic('chart-column')],
     [/ghép thành trang/i, ic('app-window')], [/mở rộng/i, ic('sparkles')], [/tải và phân loại/i, ic('layers')],
     [/xung đột/i, ic('git-merge')], [/git|nhánh|pull request|kho trên github/i, ic('git-branch')], [/đặc tả|nghiệm thu|giao việc|đọc lại trước/i, ic('clipboard-list')],
@@ -369,6 +379,7 @@
     const tieuDe = khoi ? khoi.querySelector('.buoc-ten') : document.querySelector('.bai.hien h1');
     document.title = (tieuDe && ma !== 'lo-trinh' ? tieuDe.textContent + ' · ' : '') + 'Học lập trình từ nền tảng';
     window.scrollTo(0, 0);
+    chuyenCanh(trang, khoi);
     capNhatThanhDoc();
     if (ma === 'tien-do') veTienDo();
   };
@@ -525,8 +536,32 @@
     let coIn = false;
     py.setStdout({ batched: s => { coIn = true; themDong(o, s); } });
     py.setStderr({ batched: s => { coIn = true; themDong(o, s, 'loi'); } });
+    const coVe = /\bmatplotlib\b/.test(code);
     try {
+      if (/^\s*(import|from)\s+(matplotlib|numpy)/m.test(code)) {
+        themDong(o, 'Đang tải thư viện vẽ (lần đầu vài MB)...', 'cho');
+        await py.loadPackagesFromImports(code);
+        o.textContent = '';
+      }
+      // matplotlib không có màn hình trong trình duyệt: vẽ ra ảnh rồi gắn vào khung kết quả
+      if (coVe) await py.runPythonAsync("import matplotlib\nmatplotlib.use('agg')\nmatplotlib.rcParams.update({'font.size': 13})\nimport matplotlib.pyplot as _plt\n_plt.show = lambda *a, **k: None");
       await py.runPythonAsync(code);
+      if (coVe) {
+        const anh = py.runPython([
+          'import io, base64, matplotlib.pyplot as _plt',
+          '_ds = []',
+          'for _n in _plt.get_fignums():',
+          '    _b = io.BytesIO(); _plt.figure(_n).savefig(_b, format="png", dpi=110, bbox_inches="tight")',
+          '    _ds.append(base64.b64encode(_b.getvalue()).decode())',
+          "_plt.close('all')",
+          '"|".join(_ds)'].join('\n'));
+        for (const b64 of String(anh || '').split('|').filter(Boolean)) {
+          const img = document.createElement('img');
+          img.className = 'anh-ve'; img.alt = 'Hình do code Python vẽ';
+          img.src = 'data:image/png;base64,' + b64;
+          o.append(img); coIn = true;
+        }
+      }
       if (!coIn) themDong(o, 'Code đã chạy xong nhưng không in gì. Dùng print(...) để in kết quả.', 'cho');
     } catch (e) {
       const dongCuoi = String(e.message).trim().split('\n').pop();
@@ -846,7 +881,14 @@
     ['Token', 'Mẩu chữ AI đọc: cả từ, một phần từ hoặc dấu câu. AI tính giá và giới hạn theo token.', 21],
     ['Nơ-ron, trọng số', 'Nơ-ron nhân đầu vào với trọng số, cộng độ lệch rồi quyết định. Huấn luyện là chỉnh trọng số.', 21],
     ['Độ sáng tạo (temperature)', 'Núm chỉnh AI chọn chữ tiếp theo liều cỡ nào. Thấp thì ổn định, cao thì đa dạng.', 21],
-    ['Ảo giác (hallucination)', 'Khi AI tự tin đưa ra thông tin sai hoặc bịa. Luôn kiểm tra lại nguồn gốc.', 21]
+    ['Ảo giác (hallucination)', 'Khi AI tự tin đưa ra thông tin sai hoặc bịa. Luôn kiểm tra lại nguồn gốc.', 21],
+    ['Hỏng dẻo, hỏng giòn', 'Dẻo: thép chảy trước, dầm võng nhiều, có báo trước. Giòn: bê tông vỡ đột ngột, như khi đặt quá nhiều thép.', 22],
+    ['Mất ổn định (uốn dọc)', 'Cột mảnh bị nén đột ngột cong sang một bên khi lực đạt Ncr = π²EI/(μL)², dù ứng suất còn thấp.', 22],
+    ['Lõi tiết diện', 'Vùng quanh tâm mặt cắt: lực nén đặt trong đó thì cả mặt cắt chịu nén. Mặt cắt chữ nhật: cách tâm b/6.', 22],
+    ['Canvas', 'Thẻ HTML để vẽ bằng JavaScript: đường, hình chữ nhật, hình tròn, chữ, theo tọa độ điểm ảnh.', 23],
+    ['matplotlib', 'Thư viện Python vẽ biểu đồ: đường, cột, tròn. Lưu ra ảnh PNG hoặc PDF cho thuyết minh.', 23],
+    ['DXF', 'Định dạng tệp bản vẽ dạng chữ của AutoCAD. Code ghi được DXF thì AutoCAD mở được.', 23],
+    ['AutoLISP', 'Ngôn ngữ viết lệnh riêng chạy bên trong AutoCAD. Nạp bằng APPLOAD rồi gõ tên lệnh.', 23]
   ];
   const veTu = (loc) => {
     const q = loc.trim().toLowerCase();
@@ -1035,7 +1077,9 @@
       document.getElementById('ks-tai').textContent = (6.423 * l1 * l2).toFixed(1) + ' kN';
       document.getElementById('ks-ma').textContent = `loaiO(${l1.toFixed(1)}, ${l2.toFixed(1)}) → tiSo ${ts.toFixed(2)}, ${hai ? 'hai phương' : 'bản dầm'}`;
       s1.setAttribute('aria-valuetext', l1.toFixed(1) + ' mét'); s2.setAttribute('aria-valuetext', l2.toFixed(1) + ' mét');
+      keoSan.dispatchEvent(new CustomEvent('doi', { detail: { l1, l2, k, hai } }));   // dải bản 1 m ở mục 25e vẽ theo
     };
+    keoSan.capNhat = capNhat;
     s1.addEventListener('input', capNhat); s2.addEventListener('input', capNhat);
     // Kéo góc ô bằng ngón tay hoặc chuột
     const goc = document.getElementById('ks-goc');
@@ -1652,6 +1696,736 @@
     });
     capNhat();
   }
+
+  // ---------- 26. Hiệu ứng: chuyển trang trượt, gợn sóng khi chạm, pháo giấy khi làm đúng ----------
+  // Người dùng chọn "giảm chuyển động" trong máy thì bỏ hết các hiệu ứng này.
+  const itDong = () => !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+  let viTriCu = -1;
+  const chuyenCanh = (trang, khoi) => {
+    const el = khoi || trang;
+    for (const x of document.querySelectorAll('.vao-tien, .vao-lui')) x.classList.remove('vao-tien', 'vao-lui');
+    const so = /^bai-(\d+)$/.exec(trang.id);
+    const viTri = so ? +so[1] * 100 + (khoi ? +khoi.dataset.so : 0) : 0;   // trang chủ là 0, bài 3 bước 2 là 302
+    const huong = viTri >= viTriCu ? 'vao-tien' : 'vao-lui';
+    viTriCu = viTri;
+    if (itDong()) return;
+    [...el.querySelectorAll('.duong > li')].forEach((li, i) => li.style.setProperty('--i', Math.min(i, 12)));
+    void el.offsetWidth;                                  // ép trình duyệt vẽ lại để hiệu ứng chạy lại từ đầu
+    el.classList.add(huong);
+  };
+  // Gợn sóng tại chỗ ngón tay chạm vào nút
+  document.addEventListener('pointerdown', (e) => {
+    const n = e.target.closest('.nut, .quiz-lc button, .kp-chon button, .kg-lop, .tt-chip button');
+    if (!n || n.disabled || itDong()) return;
+    const r = n.getBoundingClientRect(), co = Math.max(r.width, r.height) * 2;
+    const g = document.createElement('span');
+    g.className = 'gon';
+    g.style.cssText = `width:${co}px;height:${co}px;left:${e.clientX - r.left - co / 2}px;top:${e.clientY - r.top - co / 2}px`;
+    n.append(g);
+    setTimeout(() => g.remove(), 650);
+  });
+  // Pháo giấy: vài chục mảnh màu bay ra từ chỗ vừa làm đúng
+  const MAU_GIAY = ['#2f9e7a', '#e0892b', '#7c5cff', '#ffd38a', '#d94f3d', '#2b86d9', '#8fe0c4'];
+  const mungVui = (tu, lon) => {
+    if (navigator.vibrate) try { navigator.vibrate(lon ? [20, 40, 20] : 15); } catch (e) { /* bỏ qua */ }
+    if (itDong() || !tu) return;
+    const r = tu.getBoundingClientRect();
+    const lop = document.createElement('div');
+    lop.className = 'phao-giay';
+    lop.setAttribute('aria-hidden', 'true');
+    const x = r.left + r.width / 2, y = r.top + Math.min(r.height, 60) / 2;
+    const n = lon ? 46 : 22;
+    for (let i = 0; i < n; i++) {
+      const m = document.createElement('i');
+      const goc = Math.random() * Math.PI * 2, xa = (lon ? 120 : 70) + Math.random() * (lon ? 140 : 80);
+      m.style.cssText = `left:${x}px;top:${y}px;background:${MAU_GIAY[i % MAU_GIAY.length]};` +
+        `--dx:${(Math.cos(goc) * xa).toFixed(0)}px;--dy:${(Math.sin(goc) * xa * 0.7 - 60).toFixed(0)}px;--q:${(Math.random() * 720 - 360).toFixed(0)}deg;` +
+        `animation-delay:${(Math.random() * 80).toFixed(0)}ms`;
+      lop.append(m);
+    }
+    document.body.append(lop);
+    setTimeout(() => lop.remove(), 1400);
+  };
+  // Trả lời đúng câu hỏi nhanh
+  document.addEventListener('da-tra-loi', (e) => {
+    const q = e.target;
+    if (!q.classList?.contains('quiz') || q.dataset.kq !== '1') return;
+    const dat = q.closest('.kiem-tra-chang')?.querySelector('.ktc-diem.dat');
+    mungVui(dat || q.querySelector('.quiz-lc button.dung'), !!dat);
+  });
+  // Xếp code đúng thứ tự
+  document.addEventListener('click', (e) => {
+    const kt = e.target.closest('.xep .kiem-tra');
+    if (kt) { const kq = kt.closest('.xep').querySelector('.xep-kq'); if (kq.classList.contains('dung')) mungVui(kq); }
+    const xong = e.target.closest('.buoc-xong');
+    if (xong && /Xong bài/.test(xong.textContent)) mungVui(xong, true);
+  });
+
+  // ---------- 25. Kéo thả: lực trên dầm, thép vào dầm, xếp code, ghép trang ----------
+  // Dụng cụ chung: điểm đang chạm có nằm trong khung không; kéo một "bóng" đi theo ngón tay.
+  const trongKhung = (el, e) => { const r = el.getBoundingClientRect(); return e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom; };
+  const toaDo = (svg, e, rong, cao) => { const r = svg.getBoundingClientRect(); return [(e.clientX - r.left) / r.width * rong, (e.clientY - r.top) / r.height * cao]; };
+  // Kéo "bóng": dịch dưới 8 điểm ảnh thì coi như bấm, để nút vẫn bấm được như cũ.
+  const keoBong = (nguon, ev, baoTin, taoBong) => {
+    const x0 = ev.clientX, y0 = ev.clientY;
+    let bong = null;
+    const di = (e) => {
+      if (!bong && Math.hypot(e.clientX - x0, e.clientY - y0) < 8) return;
+      if (!bong) {
+        bong = taoBong ? taoBong() : nguon.cloneNode(true);
+        bong.classList.add('bong-keo');
+        bong.removeAttribute('id');
+        if (!taoBong) bong.style.width = nguon.getBoundingClientRect().width + 'px';
+        document.body.append(bong);
+        nguon.classList.add('dang-keo');
+      }
+      bong.style.transform = `translate(${e.clientX - 18}px, ${e.clientY - 18}px)`;
+      baoTin('di', e);
+    };
+    const xong = (e, huy) => {
+      removeEventListener('pointermove', di);
+      removeEventListener('pointerup', len);
+      removeEventListener('pointercancel', thoi);
+      if (!bong) return;
+      bong.remove();
+      nguon.classList.remove('dang-keo');
+      nguon.dataset.vuaKeo = '1';                  // chặn cú "click" trình duyệt gửi ngay sau khi thả
+      setTimeout(() => { delete nguon.dataset.vuaKeo; }, 0);
+      baoTin(huy ? 'huy' : 'tha', e);
+    };
+    const len = (e) => xong(e, false), thoi = (e) => xong(e, true);
+    addEventListener('pointermove', di);
+    addEventListener('pointerup', len);
+    addEventListener('pointercancel', thoi);
+  };
+  const vuaKeo = (el) => !!el.dataset.vuaKeo;
+
+  // 25a. Kéo lực trên dầm (bài 2)
+  const kDam = theoId('kp-dam');
+  if (kDam) {
+    const L = 6, X0 = 40, TL = 320 / L;
+    let a = 3;
+    const pr = theoId('ld-pr'), nam = theoId('ld-nam'), svg = kDam.querySelector('svg');
+    const ve = () => {
+      const P = +pr.value, b = L - a, VA = P * b / L, VB = P * a / L, M = P * a * b / L;
+      const x = X0 + a * TL;
+      nam.setAttribute('cx', x);
+      theoId('ld-luc').setAttribute('d', `M${x} 34V66`);
+      const tp = theoId('ld-p');
+      tp.setAttribute('x', Math.min(330, Math.max(70, x)));
+      tp.textContent = 'P = ' + P + ' kN';
+      theoId('ld-pa').setAttribute('d', `M40 ${112 + VA / 100 * 32}V106`);
+      theoId('ld-pb').setAttribute('d', `M360 ${112 + VB / 100 * 32}V106`);
+      theoId('ld-ta').textContent = 'VA'; theoId('ld-tb').textContent = 'VB';
+      const sau = M / 150 * 60;                         // 150 kN·m là lớn nhất có thể (P 100 ở giữa)
+      theoId('ld-m').setAttribute('d', `M40 150L${x} ${150 + sau}L360 150Z`);
+      const tm = theoId('ld-tm');
+      tm.setAttribute('x', Math.min(320, Math.max(80, x)));
+      tm.setAttribute('y', 150 + sau + 22);
+      tm.textContent = M.toFixed(1) + ' kN·m';
+      theoId('ld-pv').textContent = P + ' kN';
+      theoId('ld-va').textContent = VA.toFixed(1) + ' kN';
+      theoId('ld-vb').textContent = VB.toFixed(1) + ' kN';
+      theoId('ld-mm').textContent = M.toFixed(1) + ' kN·m';
+      theoId('ld-ma').textContent = `momentDam(${P}, ${a.toFixed(1)}, 6) → ${M.toFixed(1)}`;
+      nam.setAttribute('aria-valuenow', a.toFixed(1));
+      nam.setAttribute('aria-valuetext', `a = ${a.toFixed(1)} mét, moment lớn nhất ${M.toFixed(1)} kN·m`);
+    };
+    const datA = (v) => { a = Math.min(5.5, Math.max(0.5, Math.round(v * 10) / 10)); ve(); };
+    const keo = (e) => { const [x] = toaDo(svg, e, 400, 250); datA((x - X0) / TL); };
+    nam.addEventListener('pointerdown', (e) => {
+      e.preventDefault();
+      nam.setPointerCapture?.(e.pointerId);
+      nam.classList.add('dang');
+      nam.addEventListener('pointermove', keo);
+    });
+    const tha = () => { nam.classList.remove('dang'); nam.removeEventListener('pointermove', keo); };
+    nam.addEventListener('pointerup', tha);
+    nam.addEventListener('pointercancel', tha);
+    nam.addEventListener('keydown', (e) => {
+      const buoc = { ArrowLeft: -0.1, ArrowDown: -0.1, ArrowRight: 0.1, ArrowUp: 0.1, PageDown: -0.5, PageUp: 0.5 }[e.key];
+      if (buoc) { e.preventDefault(); datA(a + buoc); }
+      if (e.key === 'Home') { e.preventDefault(); datA(0.5); }
+      if (e.key === 'End') { e.preventDefault(); datA(5.5); }
+    });
+    pr.addEventListener('input', ve);
+    ve();
+  }
+
+  // 25b. Thả thép vào mặt cắt dầm 220 (bài 3)
+  const kTha = theoId('kp-tha');
+  if (kTha) {
+    const CO = [14, 16, 18, 20, 22, 25], DE = [750, 1000, 1200, 1400];
+    const RONG = 220 - 2 * 33;                       // 154 mm cho thép: trừ 25 bảo vệ và 8 đai mỗi bên
+    let de = 1, thanh = [], soId = 0;
+    const A1 = (d) => Math.PI * d * d / 4;
+    const chip = theoId('tt-chip'), g = theoId('tt-thanh'), svg = theoId('tt-hinh');
+    chip.innerHTML = CO.map(d => `<button type="button" data-d="${d}" aria-label="Thêm một thanh Ø${d}"><span class="tt-tron" style="--d:${d}px"></span><b>Ø${d}</b></button>`).join('');
+    const xep = () => {                              // thanh to nhất ra hai góc, thanh nhỏ ở giữa
+      const s = [...thanh].sort((x, y) => y.d - x.d);
+      return s.length < 2 ? s : [s[0], ...s.slice(2), s[1]];
+    };
+    const khe = (ds) => ds.length < 2 ? Infinity : (RONG - ds.reduce((t, x) => t + x.d, 0)) / (ds.length - 1);
+    const ve = () => {
+      const ds = xep(), n = ds.length, k = khe(ds);
+      const tong = ds.reduce((t, x) => t + A1(x.d), 0);
+      const dmax = Math.max(0, ...ds.map(x => x.d)), kMin = Math.max(25, dmax);
+      let x = 73;
+      g.innerHTML = ds.map((t, i) => {
+        const cx = n === 1 ? 150 : x + t.d / 2;
+        x += t.d + (n > 1 ? k : 0);
+        return `<circle class="tt-cay" data-id="${t.id}" cx="${cx.toFixed(1)}" cy="${217 - t.d / 2}" r="${t.d / 2}"><title>Ø${t.d}, bấm để bỏ</title></circle>`;
+      }).join('');
+      const can = DE[de];
+      theoId('tt-de').innerHTML = `Đề: As cần = <b>${can}</b> mm²`;
+      theoId('tt-as').textContent = tong.toFixed(0) + ' mm²';
+      theoId('tt-n').textContent = n;
+      theoId('tt-khe').textContent = n < 2 ? '–' : k.toFixed(1) + ' mm';
+      theoId('tt-min').textContent = kMin + ' mm';
+      let loi, dat = false;
+      if (!n) loi = 'Chưa có thanh nào. Kéo một cỡ thép vào mặt cắt.';
+      else if (n < 2) loi = 'Dầm cần ít nhất 2 thanh để buộc vào hai góc cốt đai.';
+      else if (k < kMin) loi = `Khe hở ${k.toFixed(1)} mm nhỏ hơn ${kMin} mm: đá trong bê tông khó lọt qua. Thử thanh to hơn và ít thanh hơn.`;
+      else if (tong < can) loi = `Còn thiếu ${(can - tong).toFixed(0)} mm². Thêm thanh hoặc đổi cỡ to hơn.`;
+      else {
+        dat = true;
+        const du = (tong - can) / can * 100;
+        loi = `Đạt: As = ${tong.toFixed(0)} mm², dư ${du.toFixed(1)}%, khe hở ${k.toFixed(1)} mm.` + (du > 25 ? ' Dư khá nhiều, thử bớt thanh hoặc dùng cỡ nhỏ hơn.' : '');
+      }
+      const kq = theoId('tt-kq');
+      const vuaDat = dat && !kTha.classList.contains('dat');
+      kTha.classList.toggle('dat', dat);
+      kq.textContent = loi;
+      if (vuaDat) mungVui(kq);
+    };
+    const them = (d) => {
+      const thu = [...thanh, { d, id: ++soId }];
+      if (thu.length > 1 && khe(thu) < 0) { theoId('tt-kq').textContent = `Hết chỗ: thêm Ø${d} thì các thanh chồng lên nhau.`; return; }
+      thanh = thu; ve();
+    };
+    const bo = (id) => { thanh = thanh.filter(t => t.id !== +id); ve(); };
+    chip.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b && !vuaKeo(b)) them(+b.dataset.d); });
+    chip.addEventListener('pointerdown', (e) => {
+      const b = e.target.closest('button');
+      if (!b || e.button) return;
+      keoBong(b, e, (loai, ev) => {
+        svg.classList.toggle('nhan', loai === 'di' && trongKhung(svg, ev));
+        if (loai === 'tha' && trongKhung(svg, ev)) them(+b.dataset.d);
+        if (loai !== 'di') svg.classList.remove('nhan');
+      });
+    });
+    g.addEventListener('click', (e) => { const c = e.target.closest('circle'); if (c && !vuaKeo(c)) bo(c.dataset.id); });
+    g.addEventListener('pointerdown', (e) => {
+      const c = e.target.closest('circle');
+      if (!c || e.button) return;
+      e.preventDefault();
+      const d = +c.getAttribute('r') * 2;
+      keoBong(c, e, (loai, ev) => { if (loai === 'tha' && !trongKhung(svg, ev)) bo(c.dataset.id); }, () => {
+        const s = document.createElement('span'); s.className = 'tt-tron'; s.style.setProperty('--d', d + 'px'); return s;
+      });
+    });
+    theoId('tt-xoa').addEventListener('click', () => { thanh = []; ve(); });
+    theoId('tt-moi').addEventListener('click', () => { de = (de + 1) % DE.length; thanh = []; ve(); });
+    ve();
+  }
+
+  // 25c. Xếp dòng code: kéo dòng bằng chuột, hoặc giữ tay cầm ⋮⋮ trên điện thoại
+  for (const x of document.querySelectorAll('.xep')) {
+    const kho = x.querySelector('.xep-kho'), dap = x.querySelector('.xep-dap'), kq = x.querySelector('.xep-kq');
+    for (const b of x.querySelectorAll('button[data-so]')) {
+      b.insertAdjacentHTML('afterbegin', `<span class="xep-cam" aria-hidden="true">${ic('grip-vertical')}</span>`);
+      // bấm thường vẫn chạy theo mục 11; cú bấm ngay sau khi kéo thì bỏ qua
+      b.addEventListener('click', (e) => { if (vuaKeo(b)) e.stopImmediatePropagation(); }, true);
+      b.addEventListener('pointerdown', (e) => {
+        if (e.button || (e.pointerType !== 'mouse' && !e.target.closest('.xep-cam'))) return;
+        e.preventDefault();
+        keoBong(b, e, (loai, ev) => {
+          dap.classList.toggle('nhan', loai === 'di' && trongKhung(dap, ev));
+          if (loai !== 'tha') { if (loai === 'huy') dap.classList.remove('nhan'); return; }
+          dap.classList.remove('nhan');
+          kq.textContent = ''; kq.className = 'xep-kq';
+          const liCu = b.parentElement.tagName === 'LI' ? b.parentElement : null;
+          if (trongKhung(dap, ev)) {
+            const truoc = [...dap.children].filter(li => li !== liCu).find(li => { const r = li.getBoundingClientRect(); return ev.clientY < r.top + r.height / 2; });
+            const li = liCu || document.createElement('li');
+            li.append(b);
+            dap.insertBefore(li, truoc || null);
+          } else if (liCu) { kho.append(b); liCu.remove(); }
+        });
+      });
+    }
+  }
+
+  // 25d. Ghép ba lớp của một trang web (bài 9)
+  const kGhep = theoId('kp-ghep');
+  if (kGhep) {
+    const LOP = [
+      { k: 'html', ten: 'HTML', mo: 'kết cấu: chữ, ô nhập, nút', icon: ic('brick-wall'),
+        ma: '<h2>Tính thép sàn</h2>\n<label>M (kN·m) <input id="m" type="number" value="8" step="0.5"></label>\n<button id="tinh">Tính As</button>\n<p id="kq">As = ? mm²</p>' },
+      { k: 'css', ten: 'CSS', mo: 'hoàn thiện: màu, cỡ chữ', icon: ic('paint-roller'),
+        ma: 'body { font-family: system-ui, sans-serif; background: #eef8e0; color: #10201c; padding: 12px; }\nh2 { color: #00634f; margin: 0 0 10px; }\ninput { font-size: 18px; width: 90px; padding: 6px; border: 2px solid #00634f; border-radius: 8px; }\nbutton { font-size: 17px; padding: 8px 16px; margin-left: 8px; background: #00463c; color: #fff; border: 0; border-radius: 10px; }\n#kq { font-size: 20px; font-weight: 700; }' },
+      { k: 'js', ten: 'JavaScript', mo: 'điện nước: bấm nút thì tính', icon: ic('plug-zap'),
+        ma: 'document.getElementById("tinh").onclick = () => {\n  const M = +document.getElementById("m").value;   // kN·m\n  const As = M * 1e6 / (0.9 * 260 * 100);          // mm², gần đúng: z ≈ 0.9 h0, h0 = 100\n  document.getElementById("kq").textContent = "As ≈ " + As.toFixed(1) + " mm²";\n};' }
+    ];
+    const kho = theoId('kg-kho'), khung = theoId('kg-khung'), xem = theoId('kg-xem');
+    const co = new Set();
+    kho.innerHTML = LOP.map(l => `<button type="button" class="kg-lop kg-${l.k}" data-k="${l.k}">${l.icon}<span><b>${l.ten}</b><small>${l.mo}</small></span></button>`).join('');
+    const nut = Object.fromEntries([...kho.children].map(b => [b.dataset.k, b]));
+    const ve = () => {
+      for (const l of LOP) (co.has(l.k) ? khung : kho).append(nut[l.k]);   // trong khung luôn xếp HTML, CSS, JS
+      khung.classList.toggle('trong', !co.size);
+      const lay = (k) => co.has(k) ? LOP.find(l => l.k === k).ma : '';
+      let trang, loi;
+      if (!co.has('html')) {
+        trang = '<p style="font:16px system-ui,sans-serif;color:#667;padding:12px">(trang trắng)</p>';
+        loi = co.size ? 'Có ' + [...co].map(k => LOP.find(l => l.k === k).ten).join(' và ') + ' nhưng chưa có HTML: không có gì để hiện ra.' : 'Chưa có lớp nào. Thả HTML vào trước.';
+      } else {
+        trang = `<style>${lay('css')}</style>\n${lay('html')}\n` + (co.has('js') ? `<script>\n${lay('js')}\n<\/script>` : '');
+        loi = !co.has('css') && !co.has('js') ? 'Có khung HTML: chữ và nút hiện ra nhưng trơn, bấm nút chưa có gì xảy ra.'
+          : !co.has('js') ? 'Đã đẹp hơn nhờ CSS, nhưng bấm Tính As vẫn chưa có gì: thiếu JavaScript.'
+          : !co.has('css') ? 'Bấm Tính As đã chạy, nhưng trang còn trơn: thiếu CSS.'
+          : 'Đủ ba lớp. Đổi M rồi bấm Tính As thử.';
+      }
+      xem.srcdoc = '<!doctype html><meta charset="utf-8">' + trang;
+      theoId('kg-loi').textContent = loi;
+      theoId('kg-ma').textContent = co.size ? trang : '(chưa có gì)';
+      const du = co.size === 3 && !kGhep.classList.contains('du');
+      kGhep.classList.toggle('du', co.size === 3);
+      if (du) mungVui(khung);
+    };
+    const doi = (k, vao) => { if (vao) co.add(k); else co.delete(k); ve(); };
+    kGhep.addEventListener('click', (e) => { const b = e.target.closest('.kg-lop'); if (b && !vuaKeo(b)) doi(b.dataset.k, !co.has(b.dataset.k)); });
+    kGhep.addEventListener('pointerdown', (e) => {
+      const b = e.target.closest('.kg-lop');
+      if (!b || e.button) return;
+      keoBong(b, e, (loai, ev) => {
+        const vao = trongKhung(khung, ev) || trongKhung(xem, ev);
+        khung.classList.toggle('nhan', loai === 'di' && vao);
+        if (loai === 'tha') doi(b.dataset.k, vao);
+        if (loai !== 'di') khung.classList.remove('nhan');
+      });
+    });
+    ve();
+  }
+
+  // 25e. Dải bản 1 m theo phương ngắn của ô sàn kéo thả (bài 8)
+  if (keoSan && keoSan.capNhat) {
+    let lk = 'ngam';
+    const chon = theoId('ks-lk');
+    keoSan.addEventListener('doi', (e) => {
+      const { l1, l2, k } = e.detail;
+      const l = Math.min(l1, l2), q1 = k * 6.423, TL = 70 / 65;   // 65 kN·m ứng với 70 điểm ảnh
+      const M = (x) => lk === 'khop' ? q1 * x * (l - x) / 2 : q1 * x * (l - x) / 2 - q1 * l * l / 12;
+      let d = 'M40 70';
+      for (let i = 0; i <= 40; i++) { const x = l * i / 40; d += `L${(40 + i * 8).toFixed(1)} ${(70 + M(x) * TL).toFixed(1)}`; }
+      theoId('ks-mm').setAttribute('d', d + 'L360 70Z');
+      const mn = lk === 'khop' ? q1 * l * l / 8 : q1 * l * l / 24, mg = q1 * l * l / 12;
+      const tn = theoId('ks-tn');
+      tn.setAttribute('y', 70 + mn * TL + 20);
+      tn.textContent = 'nhịp ' + mn.toFixed(2) + ' kN·m';
+      const tg = theoId('ks-tg');
+      tg.setAttribute('y', Math.max(18, 70 - mg * TL - 8));
+      tg.textContent = lk === 'khop' ? '' : 'gối −' + mg.toFixed(2) + ' kN·m';
+      theoId('ks-tl').textContent = `Dải 1 m dài ${l.toFixed(1)} m, nhận q1 = ${q1.toFixed(2)} kN/m (${Math.round(k * 100)}% tải)`;
+    });
+    chon.addEventListener('click', (e) => {
+      const b = e.target.closest('button');
+      if (!b) return;
+      lk = b.dataset.lk;
+      for (const x of chon.querySelectorAll('button')) x.setAttribute('aria-pressed', String(x === b));
+      keoSan.capNhat();
+    });
+    keoSan.capNhat();
+  }
+
+  // ---------- 27. Kết cấu sống động (bài 22): dầm BTCT, biểu đồ nội lực, cột, lệch tâm ----------
+  const chonMot = (nhom, ham) => nhom.addEventListener('click', (e) => {   // nhóm nút chọn một trong nhiều
+    const b = e.target.closest('button');
+    if (!b) return;
+    for (const x of nhom.querySelectorAll('button')) x.setAttribute('aria-pressed', String(x === b));
+    ham(b);
+  });
+
+  // 27a. Dầm bê tông cốt thép qua ba giai đoạn (số liệu minh họa)
+  const kBt = theoId('kp-btct');
+  if (kBt) {
+    const KIEU = {   // tải gây nứt, tải làm thép chảy, tải phá hoại, trục trung hòa giai đoạn II và III, độ võng sau khi chảy
+      vua: { nut: 6, chay: 34, pha: 40, na2: 204, na3: 186, deo: 2.2 },
+      nhieu: { nut: 7, chay: null, pha: 58, na2: 236, na3: 236, deo: 0 },
+      it: { nut: 6, chay: 6.5, pha: 9, na2: 180, na3: 172, deo: 8 }
+    };
+    let kieu = 'vua';
+    const q = theoId('bt-q');
+    const vong = (k, t) => {                       // độ võng theo tải, đơn vị tương đối
+      const fNut = k.nut * 0.12;
+      if (t < k.nut) return t * 0.12;
+      const den = k.chay ?? k.pha;
+      if (t < den) return fNut + (t - k.nut) * 0.45;
+      return fNut + (den - k.nut) * 0.45 + (Math.min(t, k.pha) - den) * k.deo;
+    };
+    const ve = () => {
+      const k = KIEU[kieu], t = +q.value;
+      const hong = t >= k.pha, den = k.chay ?? k.pha;
+      const gd = t < k.nut ? 1 : t < den ? 2 : hong ? 4 : 3;
+      const f = vong(k, t), fp = Math.min(32, f * 1.2);   // độ võng vẽ phóng to, chặn để không đè chữ
+      const y = (x) => fp * 4 * ((x - 30) / 340) * (1 - (x - 30) / 340);
+      let tren = '', duoi = '';
+      for (let i = 0; i <= 34; i++) { const x = 30 + i * 10; tren += (i ? 'L' : 'M') + x + ' ' + (80 + y(x)).toFixed(1); }
+      for (let i = 34; i >= 0; i--) { const x = 30 + i * 10; duoi += 'L' + x + ' ' + (104 + y(x)).toFixed(1); }
+      theoId('bt-dam').setAttribute('d', tren + duoi + 'Z');
+      let thep = '';
+      for (let i = 0; i <= 34; i++) { const x = 30 + i * 10; thep += (i ? 'L' : 'M') + x + ' ' + (99 + y(x)).toFixed(1); }
+      theoId('bt-thepd').setAttribute('d', thep);
+      // mũi tên tải
+      let tai = '';
+      if (t > 0) for (let x = 40; x <= 360; x += 32) { const yc = 78 + y(x), dai = 8 + t / 60 * 24; tai += `<path class="bt-mt" d="M${x} ${yc - dai}V${yc}M${x - 4} ${yc - 6}L${x} ${yc}L${x + 4} ${yc - 6}"/>`; }
+      theoId('bt-tai').innerHTML = tai;
+      // vết nứt: số vết và độ cao tăng theo tải
+      let n = 0, cao = 0, rong = 1.5;
+      if (gd >= 2) {
+        const tienDo = Math.min(1, (t - k.nut) / (den - k.nut));
+        n = kieu === 'it' ? 3 : 1 + Math.floor(tienDo * 8);
+        cao = 8 + 6 * tienDo;
+      }
+      if (gd >= 3) { n = kieu === 'it' ? 3 : 9; cao = 18; rong = 2.5; }
+      let nut = '';
+      for (let i = 0; i < n; i++) {
+        const lech = Math.ceil(i / 2) * 26 * (i % 2 ? -1 : 1), x = 200 + lech, yd = 104 + y(x);
+        const h = cao * (1 - Math.abs(lech) / 260), w = i === 0 && gd >= 3 ? rong + 1 : rong;
+        nut += `<path class="bt-vn" style="stroke-width:${w}" d="M${x} ${yd.toFixed(1)}l-2 ${(-h * 0.4).toFixed(1)}l3 ${(-h * 0.3).toFixed(1)}l-1 ${(-h * 0.3).toFixed(1)}"/>`;
+      }
+      if (hong && kieu === 'it') nut += `<path class="bt-vo" d="M197 ${(104 + fp).toFixed(1)}l-3 -10l5 -8l-4 -6"/>`;
+      if (hong && kieu !== 'it') nut += `<path class="bt-vo" d="M184 ${(80 + fp).toFixed(1)}l6 6l5 -6l5 6l5 -6l5 6l6 -6"/>`;
+      theoId('bt-nut').innerHTML = nut;
+      // mặt cắt và biểu đồ ứng suất
+      const tron = { vua: [[78, 271, 5], [95, 271, 5], [112, 271, 5]],
+        nhieu: [[74, 272, 6], [88, 272, 6], [102, 272, 6], [116, 272, 6], [74, 256, 6], [88, 256, 6], [102, 256, 6], [116, 256, 6]],
+        it: [[76, 272, 3], [114, 272, 3]] }[kieu];
+      theoId('bt-tron').innerHTML = tron.map(([cx, cy, r]) => `<circle class="bt-cay" cx="${cx}" cy="${cy}" r="${r}"/>`).join('');
+      const na = gd === 1 ? 224 : gd === 2 ? k.na2 : k.na3;
+      theoId('bt-trung').setAttribute('d', `M50 ${na}H140`);
+      theoId('bt-ttr').setAttribute('y', na + 4);
+      const ss = gd === 1 ? t / k.nut * 8 : gd === 2 ? 8 + (t - k.nut) / (den - k.nut) * (k.chay ? 92 : 62) : k.chay ? 100 : 70;
+      const nen = Math.min(90, 12 + t * 1.6), X = 280;
+      theoId('bt-nen').setAttribute('d', gd >= 3 && kieu !== 'nhieu'
+        ? `M${X} 164H${X + nen}V${(164 + (na - 164) * 0.8).toFixed(1)}H${X}Z`
+        : `M${X} 164H${X + nen}L${X} ${na}Z`);
+      theoId('bt-keo').setAttribute('d', gd === 1 ? `M${X} ${na}L${X - t * 5} 284H${X}Z` : '');
+      const yt = kieu === 'nhieu' ? 264 : 271;
+      theoId('bt-ft').setAttribute('d', gd === 1 ? '' : `M${X} ${yt}H${X - ss * 0.8}M${X - ss * 0.8 + 8} ${yt - 5}L${X - ss * 0.8} ${yt}L${X - ss * 0.8 + 8} ${yt + 5}`);
+      kBt.classList.toggle('hong', hong);
+      theoId('bt-qv').textContent = t + ' kN/m';
+      theoId('bt-gd').textContent = ['', 'I, chưa nứt', 'II, đã nứt', 'III, thép chảy', 'Đã hỏng'][gd];
+      const fNut = k.nut * 0.12;
+      theoId('bt-f').textContent = t < k.nut ? 'nhỏ' : '×' + (f / fNut).toFixed(1) + ' lúc nứt';
+      theoId('bt-s').textContent = Math.round(Math.min(100, ss)) + '%';
+      theoId('bt-sn').textContent = n;
+      const GHI = {
+        vua: ['Chưa nứt: bê tông và thép cùng chịu. Tăng tải tới khoảng ' + k.nut + ' để thấy vết nứt đầu tiên.',
+          'Đã nứt: thép gánh lực kéo, bê tông phía trên chịu nén. Dầm thật trong nhà làm việc ở đây.',
+          'Thép chảy dẻo: võng tăng nhanh, nứt mở rộng. Dầm đang báo trước rất rõ.',
+          'Dầm hỏng: thép chảy dẻo lâu, võng lớn, rồi bê tông vùng nén vỡ. Kiểu hỏng dẻo, có báo trước.'],
+        nhieu: ['Chưa nứt. Dầm này nhiều thép nên cứng hơn, nhưng xem nó hỏng thế nào.',
+          'Đã nứt, nhưng nứt ít và nhỏ. Thép còn lâu mới chảy, vùng nén bê tông thì rất sâu.',
+          '', 'Dầm hỏng đột ngột: bê tông vùng nén vỡ khi thép mới dùng khoảng 70% sức. Gần như không báo trước. Thép thừa là lãng phí, lại nguy hiểm.'],
+        it: ['Chưa nứt. Dầm này rất ít thép.',
+          'Vừa nứt là thép đã gần hết sức.',
+          'Thép chảy ngay sau khi nứt, dầm võng nhanh.',
+          'Dầm gãy ngay sau khi nứt: tải phá hoại chỉ hơn tải gây nứt một chút. Vì vậy có hàm lượng thép tối thiểu.']
+      };
+      theoId('bt-ghi').textContent = GHI[kieu][gd - 1];
+      q.setAttribute('aria-valuetext', `${t} kN/m, giai đoạn ${theoId('bt-gd').textContent}`);
+    };
+    chonMot(theoId('bt-kieu'), (b) => { kieu = b.dataset.k; ve(); });
+    q.addEventListener('input', ve);
+    ve();
+  }
+
+  // 27b. Biểu đồ moment, lực cắt cho ba loại dầm
+  const kBd = theoId('kp-bd');
+  if (kBd) {
+    let loai = 'don';
+    const sq = theoId('bd-q'), sl = theoId('bd-l');
+    const noiLuc = (x, q, L) => {                  // trả [M, V] tại x (m)
+      if (loai === 'don') return [q * x * (L - x) / 2, q * (L / 2 - x)];
+      if (loai === 'cx') return [-q * (L - x) ** 2 / 2, q * (L - x)];
+      const xx = x <= L ? x : 2 * L - x, s = x <= L ? 1 : -1;
+      return [3 * q * L * xx / 8 - q * xx * xx / 2, s * (3 * q * L / 8 - q * xx)];
+    };
+    const ve = () => {
+      const q = +sq.value, L = +sl.value, T = loai === 'lt' ? 2 * L : L, px = (x) => 30 + x / T * 360;
+      const diem = [];
+      for (let i = 0; i <= 240; i++) {
+        const x = T * i / 240;
+        if (loai === 'lt' && i === 120) { diem.push([x - 1e-9, ...noiLuc(x - 1e-9, q, L)]); diem.push([x + 1e-9, ...noiLuc(x + 1e-9, q, L)]); }
+        else diem.push([x, ...noiLuc(x, q, L)]);
+      }
+      const mMax = Math.max(...diem.map(d => Math.abs(d[1]))), vMax = Math.max(...diem.map(d => Math.abs(d[2])));
+      const tm = 58 / mMax, tv = 36 / vMax;
+      theoId('bd-m').setAttribute('d', 'M30 160' + diem.map(([x, m]) => `L${px(x).toFixed(1)} ${(160 + m * tm).toFixed(1)}`).join('') + 'L390 160Z');
+      theoId('bd-v').setAttribute('d', 'M30 280' + diem.map(([x, , v]) => `L${px(x).toFixed(1)} ${(280 - v * tv).toFixed(1)}`).join('') + 'L390 280Z');
+      // thớ chịu kéo: dưới khi M dương, trên khi M âm
+      let keo = '';
+      for (let i = 1; i < diem.length; i++) {
+        const [x0, m0] = diem[i - 1], [x1] = diem[i];
+        if (Math.abs(m0) < mMax * 0.02) continue;
+        const yk = m0 > 0 ? 71 : 53;
+        keo += `M${px(x0).toFixed(1)} ${yk}L${px(x1).toFixed(1)} ${yk}`;
+      }
+      theoId('bd-keo').setAttribute('d', keo);
+      // cốt đai: khoảng cách nhỏ ở nơi lực cắt lớn
+      let dai = '', x = 0.02 * T;
+      while (x < T) {
+        dai += `M${px(x).toFixed(1)} 56V68`;
+        const v = Math.abs(noiLuc(x, q, L)[1]);
+        x += T * (0.022 + 0.05 * (1 - v / vMax));
+      }
+      theoId('bd-dai').innerHTML = `<path class="bd-dai" d="${dai}"/>`;
+      // tải phân bố
+      let mt = '<path class="bd-ql" d="M30 18H390"/>';
+      for (let i = 0; i <= 18; i++) { const xx = 30 + i * 20; mt += `<path class="bd-qm" d="M${xx} 18V52M${xx - 4} 46L${xx} 52L${xx + 4} 46"/>`; }
+      theoId('bd-q-mt').innerHTML = mt + `<text class="kp-nho" x="390" y="12" text-anchor="end">q = ${q} kN/m</text>`;
+      // gối
+      const khop = (xx) => `<path class="ld-goi" d="M${xx} 68l-9 15h18z"/>`, lan = (xx) => `<circle class="ld-goi" cx="${xx}" cy="76" r="7"/>`;
+      theoId('bd-goi').innerHTML = loai === 'don' ? khop(30) + lan(390)
+        : loai === 'cx' ? '<rect class="bd-ngam" x="16" y="38" width="14" height="48"/><path class="bd-gach" d="M16 46l-6 6M16 58l-6 6M16 70l-6 6M16 82l-6 6"/>'
+        : khop(30) + khop(210) + lan(390);
+      // giá trị
+      const nhan = (x, y, t, cls = '') => `<text class="${cls}" x="${x}" y="${y}" text-anchor="middle">${t}</text>`;
+      const so = (v) => (Math.round(v * 10) / 10).toString().replace('-', '−');
+      let mt2 = '', vt = '', kq, ma;
+      if (loai === 'don') {
+        const M = q * L * L / 8, V = q * L / 2;
+        mt2 = nhan(210, 160 + M * tm + 20, so(M));
+        vt = nhan(56, 280 - V * tv - 6, so(V)) + nhan(364, 280 + V * tv + 18, so(-V));
+        kq = `Moment lớn nhất ${so(M)} kN·m ở giữa nhịp, thớ dưới chịu kéo. Lực cắt lớn nhất ${so(V)} kN ở hai gối.`;
+        ma = `q·L²/8 = ${q}·${L}²/8 → ${so(M)}`;
+      } else if (loai === 'cx') {
+        const M = q * L * L / 2, V = q * L;
+        mt2 = `<text x="36" y="${160 - M * tm - 8}">${so(-M)}</text>`;
+        vt = `<text x="36" y="${280 - V * tv - 6}">${so(V)}</text>`;
+        kq = `Moment lớn nhất ${so(-M)} kN·m ở ngàm, thớ trên chịu kéo: thép chịu lực đặt ở trên. Lực cắt lớn nhất ${so(V)} kN ở ngàm.`;
+        ma = `−q·L²/2 = −${q}·${L}²/2 → ${so(-M)}`;
+      } else {
+        const Mg = q * L * L / 8, Mn = 9 * q * L * L / 128, Vg = 5 * q * L / 8;
+        mt2 = `<text x="222" y="${160 - Mg * tm - 2}">${so(-Mg)}</text>` + nhan(px(3 * L / 8), 160 + Mn * tm + 20, so(Mn)) + nhan(px(2 * L - 3 * L / 8), 160 + Mn * tm + 20, so(Mn));
+        vt = nhan(196, 280 + Vg * tv + 18, so(-Vg)) + nhan(224, 280 - Vg * tv - 6, so(Vg));
+        kq = `Gối giữa ${so(-Mg)} kN·m: thớ trên kéo, cần thép mũ. Trong nhịp ${so(Mn)} kN·m. Lực cắt lớn nhất ${so(Vg)} kN ở hai bên gối giữa.`;
+        ma = `gối −q·L²/8 → ${so(-Mg)}; nhịp 9·q·L²/128 → ${so(Mn)}`;
+      }
+      theoId('bd-mt').innerHTML = mt2;
+      theoId('bd-vt').innerHTML = vt;
+      theoId('bd-kq').textContent = kq;
+      theoId('bd-ma').textContent = ma;
+      theoId('bd-qv').textContent = q + ' kN/m';
+      theoId('bd-lv').textContent = L + ' m';
+    };
+    chonMot(theoId('bd-loai'), (b) => { loai = b.dataset.k; ve(); });
+    sq.addEventListener('input', ve); sl.addEventListener('input', ve);
+    ve();
+  }
+
+  // 27c. Cột thép chịu nén: mất ổn định hay thép chảy
+  const kCot = theoId('kp-cot');
+  if (kCot) {
+    const EI = 21000 * 1600, A = 63.53, I_ = 5.02, NY = A * 23.5;   // kN·cm², cm², cm, kN
+    let mu = 1;
+    const sl = theoId('co-l'), sn = theoId('co-n');
+    const ncr = (L) => Math.PI ** 2 * EI / (mu * L * 100) ** 2;
+    const kL = 4.4934;                              // ngàm chân, khớp đầu: tan(kL) = kL
+    const dangCong = (xi) => mu === 1 ? Math.sin(Math.PI * xi)
+      : mu === 2 ? 1 - Math.cos(Math.PI * xi / 2)
+      : mu === 0.5 ? (1 - Math.cos(2 * Math.PI * xi)) / 2
+      : (Math.sin(kL * xi) - kL * Math.cos(kL * xi) - kL * xi + kL) / 6.283;
+    const gx = (L) => 200 + (L - 2) * 20.5, gy = (N) => 250 - Math.min(3000, N) / 3000 * 220;
+    const ve = () => {
+      const L = +sl.value, N = +sn.value, Ncr = ncr(L), cap = Math.min(Ncr, NY);
+      const r = N / Ncr, hong = N >= cap;
+      const bien = hong ? 50 : Math.min(46, 3 / (1 - r));
+      let d = '';
+      for (let i = 0; i <= 40; i++) { const xi = i / 40; d += (i ? 'L' : 'M') + (90 + bien * dangCong(xi)).toFixed(1) + ' ' + (260 - xi * 220).toFixed(1); }
+      const cot = theoId('co-cot');
+      cot.setAttribute('d', d);
+      kCot.classList.toggle('hong', hong);
+      const dinh = 90 + bien * dangCong(1);
+      theoId('co-mt').setAttribute('d', `M${dinh.toFixed(1)} 6V34`);
+      const khopDau = (x, y, len) => `<path class="ld-goi" d="M${x} ${y}l-9 ${len ? -15 : 15}h18z"/>`;
+      const ngam = (y) => `<rect class="bd-ngam" x="66" y="${y}" width="48" height="10"/>`;
+      const day = mu === 1 ? khopDau(90, 260, 0) : ngam(260);
+      const dau = mu === 2 ? '' : mu === 0.5 ? ngam(30) : khopDau(dinh, 40, 1);
+      theoId('co-dau').innerHTML = day + dau;
+      theoId('co-tl').textContent = `L = ${L} m, μL = ${(mu * L).toFixed(2).replace(/\.?0+$/, '')} m`;
+      // đồ thị: đường Euler, đường thép chảy, lực đang đặt
+      let cr = '';
+      for (let i = 0; i <= 50; i++) { const LL = 2 + i * 0.2; cr += (i ? 'L' : 'M') + gx(LL).toFixed(1) + ' ' + gy(ncr(LL)).toFixed(1); }
+      theoId('co-cr').setAttribute('d', cr);
+      theoId('co-ny').setAttribute('d', `M200 ${gy(NY).toFixed(1)}H405`);
+      theoId('co-nn').setAttribute('d', `M200 ${gy(N).toFixed(1)}H405`);
+      const dm = theoId('co-diem');
+      dm.setAttribute('cx', gx(L)); dm.setAttribute('cy', gy(N));
+      const tny = theoId('co-tny'); tny.setAttribute('y', gy(NY) - 6);
+      const Lnhan = Math.sqrt(Math.PI ** 2 * EI / 2600) / (mu * 100);
+      const tcr = theoId('co-tcr');
+      if (Lnhan >= 2) { tcr.setAttribute('x', gx(Lnhan) + 8); tcr.setAttribute('y', 62); }
+      else { tcr.setAttribute('x', 208); tcr.setAttribute('y', gy(ncr(2)) - 8); }
+      theoId('co-lv').textContent = L + ' m';
+      theoId('co-nv').textContent = N + ' kN';
+      theoId('co-la').textContent = Math.round(mu * L * 100 / I_);
+      theoId('co-cr-v').textContent = Math.round(Ncr) + ' kN';
+      theoId('co-ny-v').textContent = Math.round(NY) + ' kN';
+      theoId('co-ti').textContent = Math.round(N / cap * 100) + '%';
+      const sigma = (Math.min(N, Ncr) / A * 10).toFixed(0);   // ứng suất lúc cột bắt đầu cong
+      theoId('co-ghi').textContent = hong
+        ? (Ncr <= NY ? `Cột mất ổn định: cong đột ngột sang một bên, khi ứng suất mới ${sigma} MPa, còn thấp hơn 235 MPa của thép.`
+          : 'Thép bị nén tới chảy: cột ngắn nên hỏng do vật liệu, chưa kịp cong.')
+        : (Ncr < NY ? 'Cột mảnh: giới hạn là mất ổn định (đường Euler nằm dưới đường thép chảy).' : 'Cột ngắn: giới hạn là thép chảy.') +
+          ' Độ cong trên hình được phóng to để dễ thấy, nó tăng vọt khi N gần lực tới hạn.';
+    };
+    chonMot(theoId('co-lk'), (b) => { mu = +b.dataset.mu; ve(); });
+    sl.addEventListener('input', ve); sn.addEventListener('input', ve);
+    ve();
+  }
+
+  // 27d. Kéo điểm đặt lực trên mặt cắt cột 400×400
+  const kLt = theoId('kp-lt');
+  if (kLt) {
+    const B = 400, N_A = 1000 * 1000 / (B * B), TL = 0.6;   // N/A = 6.25 MPa; 0.6 điểm ảnh cho 1 mm
+    let ex = 0, ey = 0;
+    const svg = theoId('lt-hinh'), diem = theoId('lt-diem');
+    const sig = (x, y) => N_A * (1 + 12 * ex * x / (B * B) + 12 * ey * y / (B * B));
+    const mau = (s) => s >= 0 ? `hsl(165 55% ${(86 - Math.min(1, s / 25) * 54).toFixed(0)}%)` : `hsl(6 78% ${(84 - Math.min(1, -s / 12) * 38).toFixed(0)}%)`;
+    const ve = () => {
+      let o = '';
+      for (let i = 0; i < 12; i++) for (let j = 0; j < 12; j++) {
+        const x = -B / 2 + (i + 0.5) * B / 12, y = B / 2 - (j + 0.5) * B / 12;
+        o += `<rect x="${60 + i * 20}" y="${20 + j * 20}" width="20" height="20" fill="${mau(sig(x, y))}"/>`;
+      }
+      theoId('lt-luoi').innerHTML = o;
+      // đường trung hòa: 1 + a·x + c·y = 0, cắt với khung mặt cắt
+      const a = 12 * ex / (B * B), c = 12 * ey / (B * B), h = B / 2, cat = [];
+      if (Math.abs(c) > 1e-12) for (const x of [-h, h]) { const y = -(1 + a * x) / c; if (Math.abs(y) <= h) cat.push([x, y]); }
+      if (Math.abs(a) > 1e-12) for (const y of [-h, h]) { const x = -(1 + c * y) / a; if (Math.abs(x) <= h) cat.push([x, y]); }
+      theoId('lt-tt').setAttribute('d', cat.length >= 2 ? `M${180 + cat[0][0] * TL} ${140 - cat[0][1] * TL}L${180 + cat[1][0] * TL} ${140 - cat[1][1] * TL}` : '');
+      diem.setAttribute('cx', 180 + ex * TL); diem.setAttribute('cy', 140 - ey * TL);
+      const goc = [[h, h], [h, -h], [-h, h], [-h, -h]].map(([x, y]) => sig(x, y));
+      const lon = Math.max(...goc), nho = Math.min(...goc);
+      theoId('lt-max').textContent = lon.toFixed(2) + ' MPa';
+      theoId('lt-min').textContent = (nho < 0 ? 'kéo ' + (-nho).toFixed(2) : 'nén ' + nho.toFixed(2)) + ' MPa';
+      theoId('lt-tex').textContent = `ex = ${ex} mm, ey = ${ey} mm`;
+      const trongLoi = Math.abs(ex) / B + Math.abs(ey) / B <= 1 / 6 + 1e-9;
+      kLt.classList.toggle('keo-co', nho < 0);
+      theoId('lt-ghi').textContent = trongLoi
+        ? 'Điểm đặt lực trong lõi: cả mặt cắt chịu nén.'
+        : `Ra ngoài lõi: một góc mặt cắt bị kéo ${(-nho).toFixed(2)} MPa. Bê tông chỉ chịu kéo cỡ 1 MPa nên dễ nứt ở mép đó.`;
+      diem.setAttribute('aria-valuenow', ex);
+      diem.setAttribute('aria-valuetext', `ex ${ex} mm, ey ${ey} mm, ${trongLoi ? 'trong lõi' : 'ngoài lõi, có kéo'}`);
+    };
+    const dat = (x, y) => {
+      ex = Math.max(-200, Math.min(200, Math.round(x / 10) * 10));
+      ey = Math.max(-200, Math.min(200, Math.round(y / 10) * 10));
+      ve();
+    };
+    const keo = (e) => { const [x, y] = toaDo(svg, e, 360, 320); dat((x - 180) / TL, (140 - y) / TL); };
+    svg.addEventListener('pointerdown', (e) => {
+      if (e.button) return;
+      e.preventDefault();
+      svg.setPointerCapture?.(e.pointerId);
+      keo(e);
+      svg.addEventListener('pointermove', keo);
+    });
+    const tha = () => svg.removeEventListener('pointermove', keo);
+    svg.addEventListener('pointerup', tha); svg.addEventListener('pointercancel', tha);
+    diem.addEventListener('keydown', (e) => {
+      const d = { ArrowLeft: [-10, 0], ArrowRight: [10, 0], ArrowUp: [0, 10], ArrowDown: [0, -10] }[e.key];
+      if (d) { e.preventDefault(); dat(ex + d[0], ey + d[1]); }
+      if (e.key === 'Home') { e.preventDefault(); dat(0, 0); }
+    });
+    ve();
+  }
+
+  // ---------- 28. Bài 23: xuất mặt cắt dầm ra tệp DXF ----------
+  (() => {
+    const hop = document.getElementById('kp-dxf');
+    if (!hop) return;
+    const $ = id => document.getElementById(id);
+    const SVGNS = 'http://www.w3.org/2000/svg';
+    const o = { b: $('dx-b'), h: $('dx-h'), n: $('dx-n'), d: $('dx-d'), c: $('dx-c') };
+    const hinh = $('dx-hinh');
+    let tep = '';
+    const kep = (v, a, z, md) => { const x = Number(v); return String(v).trim() !== '' && Number.isFinite(x) ? Math.min(z, Math.max(a, x)) : md; };
+    const so = x => String(Math.round(x * 100) / 100);
+    const tao = () => {
+      const b = kep(o.b.value, 150, 600, 220), h = kep(o.h.value, 200, 1200, 400);
+      const n = Math.round(kep(o.n.value, 2, 8, 3)), d = kep(o.d.value, 10, 32, 18), c = kep(o.c.value, 15, 50, 25);
+      const DAI = 8, TR = 12;
+      const lop = c + DAI;                           // từ mép bê tông tới mép thép dọc
+      const kc = (b - 2 * lop - d) / (n - 1);         // khoảng cách tâm
+      const khe = kc - d;
+      const hinhVe = [];                              // {loai, lop, ...} theo tọa độ CAD (mm, y lên)
+      const L = (x1, y1, x2, y2, l) => hinhVe.push({ k: 'L', l, x1, y1, x2, y2 });
+      const C = (x, y, r, l) => hinhVe.push({ k: 'C', l, x, y, r });
+      const T = (x, y, ch, s, l) => hinhVe.push({ k: 'T', l, x, y, ch, s });
+      const chuNhat = (x1, y1, x2, y2, l) => { L(x1, y1, x2, y1, l); L(x2, y1, x2, y2, l); L(x2, y2, x1, y2, l); L(x1, y2, x1, y1, l); };
+      chuNhat(0, 0, b, h, 'BT');
+      chuNhat(c + DAI / 2, c + DAI / 2, b - c - DAI / 2, h - c - DAI / 2, 'DAI');
+      for (let i = 0; i < n; i++) C(lop + d / 2 + i * kc, lop + d / 2, d / 2, 'THEP');
+      for (const x of [lop + TR / 2, b - lop - TR / 2]) C(x, h - lop - TR / 2, TR / 2, 'THEP');
+      const cao = Math.max(20, Math.round(b / 9));
+      T(0, h + cao * 0.6, `${so(b)}x${so(h)}`, cao, 'CHU');
+      T(0, -cao * 1.6, `${n}D${so(d)} + 2D12, dai D8`, cao, 'CHU');
+      // Ghép tệp DXF R12: chỉ cần phần ENTITIES
+      const MAU = { BT: 7, DAI: 3, THEP: 1, CHU: 2 };
+      const r = ['0', 'SECTION', '2', 'ENTITIES'];
+      for (const e of hinhVe) {
+        if (e.k === 'L') r.push('0', 'LINE', '8', e.l, '62', MAU[e.l], '10', so(e.x1), '20', so(e.y1), '30', '0', '11', so(e.x2), '21', so(e.y2), '31', '0');
+        if (e.k === 'C') r.push('0', 'CIRCLE', '8', e.l, '62', MAU[e.l], '10', so(e.x), '20', so(e.y), '30', '0', '40', so(e.r));
+        if (e.k === 'T') r.push('0', 'TEXT', '8', e.l, '62', MAU[e.l], '10', so(e.x), '20', so(e.y), '30', '0', '40', so(e.s), '1', e.ch);
+      }
+      r.push('0', 'ENDSEC', '0', 'EOF');
+      tep = r.join('\r\n') + '\r\n';
+      // Xem trước bằng SVG: lật trục y như bài vừa học
+      const W = 300, vungX = [-10, b + 10], vungY = [-cao * 2.4, h + cao * 1.4];
+      const tl = Math.min(260 / (vungX[1] - vungX[0]), 270 / (vungY[1] - vungY[0]));
+      const X = x => (W - (vungX[1] - vungX[0]) * tl) / 2 + (x - vungX[0]) * tl;
+      const Y = y => 290 - (y - vungY[0]) * tl;
+      hinh.replaceChildren();
+      const them = (ten, thuocTinh, chu) => {
+        const e = document.createElementNS(SVGNS, ten);
+        for (const [k, v] of Object.entries(thuocTinh)) e.setAttribute(k, v);
+        if (chu) e.textContent = chu;
+        hinh.append(e); return e;
+      };
+      for (const e of hinhVe) {
+        if (e.k === 'L') them('line', { x1: X(e.x1), y1: Y(e.y1), x2: X(e.x2), y2: Y(e.y2), class: 'dx-' + e.l.toLowerCase() });
+        if (e.k === 'C') them('circle', { cx: X(e.x), cy: Y(e.y), r: Math.max(2, e.r * tl), class: 'dx-thep' });
+        if (e.k === 'T') them('text', { x: X(b / 2), y: Y(e.y), class: 'dx-chu', 'text-anchor': 'middle' }, e.ch.replace(/D/g, 'Ø').replace('x', '×').replace('dai', 'đai'));
+      }
+      const dem = k => hinhVe.filter(e => e.k === k).length;
+      $('dx-sl').textContent = dem('L'); $('dx-st').textContent = dem('C'); $('dx-sc').textContent = dem('T');
+      $('dx-khe').textContent = so(khe) + ' mm';
+      const kMin = Math.max(25, d);
+      const loi = $('dx-loi');
+      loi.textContent = khe < kMin
+        ? `Khe ${so(khe)} mm nhỏ hơn ${kMin} mm: không đủ chỗ đổ bê tông. Bớt thanh hoặc tăng b.`
+        : `Khe ${so(khe)} mm, đủ chỗ (tối thiểu ${kMin} mm). Tệp có ${r.length / 2} cặp mã nhóm.`;
+      loi.classList.toggle('dx-sai', khe < kMin);
+      const dongDau = tep.split('\r\n').slice(0, 44).join('\n');
+      $('dx-ma').textContent = dongDau + '\n... (còn ' + Math.max(0, r.length - 44) + ' dòng)';
+    };
+    for (const i of Object.values(o)) { i.addEventListener('input', tao); i.addEventListener('change', tao); }
+    $('dx-tai').addEventListener('click', () => {
+      tao();
+      if (!window.URL || !URL.createObjectURL) { $('dx-loi').textContent = 'Trình duyệt này không cho tải tệp. Mở nội dung tệp bên dưới và chép ra Notepad, lưu đuôi .dxf.'; return; }
+      const url = URL.createObjectURL(new Blob([tep], { type: 'application/dxf' }));
+      const a = document.createElement('a');
+      a.href = url; a.download = `mat-cat-dam-${o.b.value}x${o.h.value}.dxf`;
+      document.body.append(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 4000);
+      if (typeof mungVui === 'function') mungVui(document.getElementById('dx-tai'));
+    });
+    hop.layTep = () => tep;
+    tao();
+  })();
 
   // ---------- 23. Học không cần mạng: nhờ "service worker" lưu trang vào máy ----------
   // Chỉ bật khi trang chạy trên địa chỉ https thật (ví dụ GitHub Pages).
