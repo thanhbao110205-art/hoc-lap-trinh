@@ -299,7 +299,7 @@ summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:
   background:var(--code-nen);color:var(--code-chu);font:15.5px/1.6 "JetBrains Mono",ui-monospace,Consolas,monospace;
   tab-size:2;white-space:pre;overflow-x:auto}
 .o-code textarea:focus-visible{outline:3px solid #ff6f59;outline-offset:-3px}
-.o-code .ket-qua{margin:0;padding:10px 14px;min-height:44px;background:light-dark(#f7faf8,#0f1a17);color:var(--chu);
+.o-code .ket-qua{margin:0;padding:10px 14px;min-height:44px;background:light-dark(#f3ebe0,#1f1813);color:var(--chu);
   border-top:1px solid #24443b;font:15px/1.5 "JetBrains Mono",ui-monospace,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
 .o-code .ket-qua:empty::before{content:"Bấm Chạy để xem kết quả ở đây";color:var(--chu-phu);font:italic 14px Inter,sans-serif}
 .ket-qua .loi{color:var(--cam-chu);font-weight:600}
@@ -572,7 +572,7 @@ footer p{margin:6px 0}
 .hinh .mh-toi{fill:#1e1e1e}
 .hinh .mh-toi-2{fill:#252526}
 .hinh .mh-nut{fill:#2ea043}
-.hinh .mh-nut-2{fill:light-dark(#ffffff,#21302b);stroke:var(--vien);stroke-width:1.5}
+.hinh .mh-nut-2{fill:var(--mat);stroke:var(--vien);stroke-width:1.5}
 .hinh text.mh-ma{fill:#d4d4d4;font:500 13px "JetBrains Mono",monospace}
 .hinh text.mh-ma.k{fill:#569cd6}.hinh text.mh-ma.s{fill:#ce9178}.hinh text.mh-ma.c{fill:#6a9955}.hinh text.mh-ma.d{fill:#f48771}
 .hinh text.mh-trang{fill:#ffffff;font:600 13px Inter,sans-serif}
@@ -1018,34 +1018,34 @@ a.vong-nho{text-decoration:none}
    Chế độ tối là cà phê đậm. Khối đầu trang, đầu bài dùng nền sáng, chữ đậm.
    ========================================================= */
 :root{
-  --nen:light-dark(#f7f0e6,#16110d);
-  --mat:light-dark(#fffcf8,#201913);
-  --mat-2:light-dark(#f3e9dc,#2b221a);
-  --chu:light-dark(#2b1f16,#f3eae0);
-  --chu-phu:light-dark(#6b5645,#c7b5a3);
-  --vien:light-dark(#e8d9c5,#3d3126);
+  --nen:light-dark(#efe5d8,#1c1612);
+  --mat:light-dark(#f8f1e7,#251d17);
+  --mat-2:light-dark(#ebdfcf,#2f261e);
+  --chu:light-dark(#3a2b20,#e2d5c6);
+  --chu-phu:light-dark(#6b5544,#b8a693);
+  --vien:light-dark(#e0cfb9,#3d3126);
   --xanh:#8a5634;
   --xanh-2:#a36a42;
-  --xanh-chu:light-dark(#7a4523,#e9c49d);
+  --xanh-chu:light-dark(#7a4523,#dcb892);
   --chanh:light-dark(#f2dcc0,#e9cfae);
   --dam-chu:#4a2c18;
   --la-nen:light-dark(#f1f6e6,#18231a);
   --code-nen:#1f1812;
-  --code-chu:#f3e3cd;
+  --code-chu:#e6d6c0;
   --bong:light-dark(0 1px 2px #4a2c1814, 0 0 0 transparent);
   --bong-2:light-dark(0 6px 24px #4a2c181f, 0 0 0 transparent);
-  --dau-nen:light-dark(#fffaf3,#1f1812);
-  --hero-nen:light-dark(linear-gradient(135deg,#f4e4cf 0%,#ead3b6 100%),linear-gradient(135deg,#2a2018 0%,#1c1510 100%));
-  --dau-chu:light-dark(#2b1f16,#f3eae0);
-  --dau-phu:light-dark(#5e4835,#d2bfac);
-  --dau-the:light-dark(#fffaf3b3,#ffffff10);
-  --dau-the-2:light-dark(#fffaf3,#ffffff1c);
+  --dau-nen:light-dark(#f6eee3,#221b15);
+  --hero-nen:light-dark(linear-gradient(135deg,#ecdcc6 0%,#e3cfb4 100%),linear-gradient(135deg,#2a2018 0%,#1c1510 100%));
+  --dau-chu:light-dark(#3a2b20,#e2d5c6);
+  --dau-phu:light-dark(#5e4835,#c8b5a1);
+  --dau-the:light-dark(#f8f1e7b3,#ffffff10);
+  --dau-the-2:light-dark(#fbf6ee,#ffffff1c);
   --dau-vien:light-dark(#dcc3a4,#ffffff26);
   --vach-nen:light-dark(#e3cdb2,#ffffff26);
 }
 :root[data-theme=trang]{color-scheme:light;
-  --nen:#ffffff;--mat:#ffffff;--mat-2:#f7f4f0;--vien:#ece5dc;--dau-nen:#ffffff;
-  --hero-nen:linear-gradient(135deg,#fbf6f0 0%,#f5ebdf 100%);--dau-the:#ffffffcc;--dau-vien:#e6d6c3;--vach-nen:#eadbc8}
+  --nen:#f6f4f1;--mat:#fbfaf8;--mat-2:#efeae4;--vien:#e6ded4;--dau-nen:#fbfaf8;
+  --hero-nen:linear-gradient(135deg,#fbf6f0 0%,#f5ebdf 100%);--dau-the:#fbfaf8cc;--dau-vien:#e6d6c3;--vach-nen:#eadbc8}
 .thanh{background:var(--dau-nen);color:var(--dau-chu);box-shadow:0 1px 0 var(--vien)}
 .thanh .ten{color:var(--dau-chu)}
 .thanh .logo{background:var(--xanh);color:#fff}
@@ -1057,7 +1057,7 @@ a.vong-nho{text-decoration:none}
 .nut-mau{border-color:var(--vien);background:var(--mat-2);color:var(--dau-chu)}
 .nut-mau:hover{background:var(--vien)}
 .hero,.bai-dau{background:var(--hero-nen);color:var(--dau-chu)}
-.hero::after{background:radial-gradient(circle,#ffffff55,transparent 70%)}
+.hero::after{background:radial-gradient(circle,#ffffff26,transparent 70%)}
 .hero p,.bai-dau p{color:var(--dau-phu)}
 .hero .the-tiep{background:var(--dau-the);border-color:var(--dau-vien);color:var(--dau-chu)}
 .hero .the-tiep:hover{background:var(--dau-the-2)}
@@ -1071,7 +1071,7 @@ a.vong-nho{text-decoration:none}
 .tien-bai span{background:var(--vach-nen)}
 .tien-bai span::after{background:var(--xanh)}
 .tinh-huong{background:radial-gradient(120% 140% at 100% 0%,#6b4529 0%,transparent 55%),#1f1712}
-.tinh-huong p{color:#f6ece0}
+.tinh-huong p{color:#eadfd2}
 .tinh-huong small,.th-icon{color:#f2d3ad}
 .minh-hoa{filter:drop-shadow(0 14px 30px #4a2c1833)}
 
