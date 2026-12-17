@@ -24,7 +24,8 @@
     { ten: 'Thành thạo', mo: 'Gỡ lỗi, AI nâng cao, xử lý dữ liệu', mau: '#b9e4ff' },
     { ten: 'Về đích', mo: 'Dự án cuối: máy tính sàn hoàn chỉnh', mau: '#ffe08a' },
     { ten: 'Khám phá thêm', mo: 'Bên trong máy tính, dòng lệnh, bên trong AI', mau: '#c9f0ff' },
-    { ten: 'Kết cấu sống động', mo: 'Dầm cột làm việc thế nào, vẽ bằng code', mau: '#ffd9b3' }
+    { ten: 'Kết cấu sống động', mo: 'Dầm cột làm việc thế nào, vẽ bằng code', mau: '#ffd9b3' },
+    { ten: 'Hiểu và dùng AI', mo: 'Bức tranh AI, mô hình, công ty, tác tử', mau: '#e9dcff' }
   ];
   const BAI = [
     { so: 1, chang: 0, icon: ic('monitor'), ten: 'Máy tính, tệp và dòng lệnh', mo: 'Code nằm ở đâu, chạy dòng code đầu tiên', gio: '45 phút', viet: true },
@@ -49,7 +50,11 @@
     { so: 20, chang: 7, icon: ic('square-terminal'), ten: 'Dòng lệnh thú vị', mo: 'Cửa sổ lệnh tập, 6 nhiệm vụ, 10 lệnh Windows', gio: '1 buổi', viet: true },
     { so: 21, chang: 7, icon: ic('brain-circuit'), ten: 'Bên trong AI: token, nơ-ron', mo: 'Cắt token, dạy một nơ-ron, độ sáng tạo', gio: '1 đến 2 buổi', viet: true, ai: true },
     { so: 22, chang: 8, icon: ic('construction'), ten: 'Dầm, cột làm việc thế nào', mo: 'Nứt và võng, biểu đồ nội lực, cột cong vênh', gio: '1 đến 2 buổi', viet: true },
-    { so: 23, chang: 8, icon: ic('pen-tool'), ten: 'Vẽ bằng code: hình, biểu đồ, CAD', mo: 'Canvas, matplotlib, tệp DXF, AutoLISP', gio: '1 đến 2 buổi', viet: true }
+    { so: 23, chang: 8, icon: ic('pen-tool'), ten: 'Vẽ bằng code: hình, biểu đồ, CAD', mo: 'Canvas, matplotlib, tệp DXF, AutoLISP', gio: '1 đến 2 buổi', viet: true },
+    { so: 24, chang: 9, icon: ic('orbit'), ten: 'Bức tranh AI', mo: 'AI, học máy, học sâu, các mốc, lời đồn', gio: '1 buổi', viet: true, ai: true },
+    { so: 25, chang: 9, icon: ic('factory'), ten: 'Một mô hình AI ra đời thế nào', mo: 'Huấn luyện, máy đoán chữ, embedding, RAG', gio: '1 đến 2 buổi', viet: true, ai: true },
+    { so: 26, chang: 9, icon: ic('building-2'), ten: 'Các công ty AI và cách chọn công cụ', mo: 'Hãng, mô hình đóng và mở, chi phí', gio: '1 buổi', viet: true, ai: true },
+    { so: 27, chang: 9, icon: ic('waypoints'), ten: 'AI tác tử và tối ưu công việc', mo: 'Tác tử, kết nối, giao việc, lời nhắc mẫu', gio: '1 đến 2 buổi', viet: true, ai: true }
   ];
 
   // ---------- 2. Ghi nhớ trong trình duyệt (có thể bị chặn, nên bọc try/catch) ----------
@@ -59,8 +64,9 @@
 
   // ---------- 3. Giao diện sáng / tối ----------
   const MAU = [
-    { ma: '', ten: 'theo máy', icon: ic('sun-moon') },
-    { ma: 'light', ten: 'sáng', icon: ic('sun') },
+    { ma: '', ten: 'theo máy (latte hoặc tối)', icon: ic('sun-moon') },
+    { ma: 'light', ten: 'latte', icon: ic('coffee') },
+    { ma: 'trang', ten: 'trắng', icon: ic('sun') },
     { ma: 'dark', ten: 'tối', icon: ic('moon') }
   ];
   const nutMau = document.getElementById('nut-mau');
@@ -103,7 +109,11 @@
     20: 'Hướng dẫn trên mạng toàn bảo “mở terminal gõ lệnh này”. Bạn muốn hiểu mình đang gõ gì, và lệnh nào an toàn.',
     21: 'Hỏi AI cùng một câu hai lần, ra hai câu trả lời khác nhau, có lúc còn bịa số. Bên trong AI đang làm gì?',
     22: 'Học Sức bền, Bê tông, bạn thuộc công thức nhưng chưa từng thấy dầm nứt, võng, hay cột cong vênh trước mắt. Giờ thì thấy được.',
-    23: 'Bạn vẽ tay mặt cắt dầm trong AutoCAD cả chục lần, mỗi lần đổi kích thước lại vẽ lại. Có cách nào để code vẽ thay?'
+    23: 'Bạn vẽ tay mặt cắt dầm trong AutoCAD cả chục lần, mỗi lần đổi kích thước lại vẽ lại. Có cách nào để code vẽ thay?',
+    24: 'Ai cũng nói về AI, nhưng máy đánh cờ năm 1997, bộ lọc thư rác và trợ lý viết code có phải cùng một thứ không?',
+    25: 'Bạn dùng AI mỗi ngày. Nhưng ai dạy nó, dạy bằng gì, và vì sao nó biết cả quy chuẩn lẫn công thức nấu ăn?',
+    26: 'Claude, ChatGPT, Gemini, Llama, DeepSeek... Mỗi tuần một cái tên mới. Ai làm ra chúng, và bạn nên dùng cái nào?',
+    27: 'Bạn muốn AI không chỉ trả lời, mà tự làm hẳn một việc: đọc tài liệu, sửa code, chạy thử. Giao bao nhiêu là vừa?'
   };
 
   // ---------- 3b. Chia mỗi bài thành các bước nhỏ, giống lộ trình trong app học ----------
@@ -133,6 +143,13 @@
   ];
   // Icon theo chủ đề của bước, để chuỗi bước nhìn đa dạng hơn
   const ICON_TU = [
+    [/vòng lồng/i, ic('circle-dot')], [/viết luật hay học/i, ic('git-compare-arrows')], [/mốc đáng nhớ/i, ic('milestone')],
+    [/ai tạo sinh/i, ic('wand-sparkles')], [/lời đồn/i, ic('badge-help')], [/năm bước từ dữ liệu/i, ic('footprints')],
+    [/máy đoán chữ/i, ic('text-cursor')], [/quy mô/i, ic('rocket')], [/embedding/i, ic('compass')], [/^rag/i, ic('book-search')],
+    [/chuỗi ai/i, ic('link-2')], [/các hãng/i, ic('building-2')], [/đóng và mô hình mở/i, ic('lock-keyhole-open')],
+    [/theo token/i, ic('coins')], [/công cụ theo việc/i, ic('wrench')], [/trò chuyện đến tác tử/i, ic('bot')],
+    [/kết nối: cho ai/i, ic('plug')], [/giao việc nào/i, ic('hand-helping')], [/bộ lời nhắc/i, ic('notebook-pen')],
+    [/liêm chính/i, ic('scale')], [/biến sống ở đâu/i, ic('box-select')], [/try\/catch|đón lỗi/i, ic('shield-check')],
     [/công trường/i, ic('hard-hat')], [/\bbit\b/i, ic('binary')], [/cpu chạy/i, ic('cpu')], [/tốc độ: gần/i, ic('gauge')], [/số thực/i, ic('hash')],
     [/nhân, tiến trình/i, ic('users')], [/100 ô sàn/i, ic('grid-3x3')], [/thêm nhân/i, ic('chart-line')], [/lần lượt và làm cùng lúc/i, ic('timer')],
     [/task manager/i, ic('activity')], [/câu lệnh gồm/i, ic('text-cursor-input')], [/dòng lệnh giả/i, ic('square-terminal')], [/lệnh windows/i, ic('monitor')],
@@ -888,7 +905,23 @@
     ['Canvas', 'Thẻ HTML để vẽ bằng JavaScript: đường, hình chữ nhật, hình tròn, chữ, theo tọa độ điểm ảnh.', 23],
     ['matplotlib', 'Thư viện Python vẽ biểu đồ: đường, cột, tròn. Lưu ra ảnh PNG hoặc PDF cho thuyết minh.', 23],
     ['DXF', 'Định dạng tệp bản vẽ dạng chữ của AutoCAD. Code ghi được DXF thì AutoCAD mở được.', 23],
-    ['AutoLISP', 'Ngôn ngữ viết lệnh riêng chạy bên trong AutoCAD. Nạp bằng APPLOAD rồi gõ tên lệnh.', 23]
+    ['AutoLISP', 'Ngôn ngữ viết lệnh riêng chạy bên trong AutoCAD. Nạp bằng APPLOAD rồi gõ tên lệnh.', 23],
+    ['Phạm vi biến (scope)', 'Nơi một biến còn dùng được. Biến tạo trong hàm chỉ sống trong hàm đó; muốn đưa ra ngoài thì return.', 2],
+    ['try/catch', 'Bọc đoạn code có thể hỏng vì lý do bên ngoài. Lỗi xảy ra thì nhảy vào catch thay vì làm sập cả trang.', 14],
+    ['Học máy', 'Cách làm phần mềm bằng cách cho máy xem nhiều ví dụ để tự tìm quy luật, thay vì người viết từng luật.', 24],
+    ['Học sâu', 'Học máy dùng mạng nơ-ron nhiều lớp. Nền của nhận dạng ảnh, giọng nói và các mô hình ngôn ngữ.', 24],
+    ['LLM (mô hình ngôn ngữ lớn)', 'Mô hình học sâu học từ rất nhiều chữ, giỏi đoán token tiếp theo. Claude, ChatGPT, Gemini đều là LLM.', 24],
+    ['Transformer', 'Kiểu mạng nơ-ron ra đời năm 2017, cho mỗi chữ “nhìn” mọi chữ khác trong câu. Nền của hầu hết LLM hiện nay.', 24],
+    ['Mốc kiến thức', 'Thời điểm dữ liệu huấn luyện dừng lại. Chuyện xảy ra sau mốc này mô hình không biết, trừ khi được tra cứu.', 24],
+    ['Tham số', 'Các con số bên trong mô hình được chỉnh trong lúc học. Mô hình lớn có hàng tỉ tới hàng nghìn tỉ tham số.', 25],
+    ['RLHF', 'Học từ đánh giá của con người: người chấm câu trả lời tốt hay dở, mô hình được chỉnh để trả lời giống câu tốt.', 25],
+    ['Embedding', 'Biến một câu thành dãy số chỉ nghĩa. Hai câu nghĩa gần nhau thì hai dãy số nằm gần nhau.', 25],
+    ['RAG', 'Cho AI tìm đoạn tài liệu liên quan trước, rồi trả lời dựa trên đoạn đó. Giảm bịa, trích được nguồn.', 25],
+    ['Mô hình mở trọng số', 'Mô hình mà hãng cho tải cả tham số về, chạy được trên máy riêng. Ví dụ Llama, Gemma, Qwen, DeepSeek.', 26],
+    ['API', 'Cửa để chương trình gọi dịch vụ khác. Gọi AI qua API thì trả tiền theo số token đọc vào và viết ra.', 26],
+    ['AI tác tử', 'AI tự lập kế hoạch, dùng công cụ (đọc tệp, chạy lệnh, tìm web), xem kết quả rồi làm bước tiếp cho tới xong việc.', 27],
+    ['MCP', 'Chuẩn chung để nối AI với ứng dụng và dữ liệu như lịch, thư, thư mục. Anthropic đề xuất cuối năm 2024.', 27],
+    ['Chèn lệnh (prompt injection)', 'Lệnh giấu trong tài liệu hay trang web mà AI đọc, nhằm sai AI làm việc người dùng không muốn.', 27]
   ];
   const veTu = (loc) => {
     const q = loc.trim().toLowerCase();
@@ -975,7 +1008,7 @@
   };
   document.getElementById('td-xoa').addEventListener('click', () => {
     if (!confirm('Xóa hết tiến độ học trên máy này?')) return;
-    for (const k of ['hlt-da-hoc', 'hlt-buoc', 'hlt-quiz', 'hlt-kt', 'hlt-the']) { try { localStorage.removeItem(k); } catch (e) { /* bỏ qua */ } }
+    for (const k of ['hlt-da-hoc', 'hlt-buoc', 'hlt-quiz', 'hlt-kt', 'hlt-the', 'hlt-thoi-gian', 'hlt-huy-hieu', 'hlt-cap', 'hlt-muc-tieu']) { try { localStorage.removeItem(k); } catch (e) { /* bỏ qua */ } }
     location.hash = '#lo-trinh';
     location.reload();
   });
@@ -2425,6 +2458,341 @@
     });
     hop.layTep = () => tep;
     tao();
+  })();
+
+  // ---------- 29. Chặng 10 (bài 24 đến 27): hiểu và dùng AI ----------
+  // 29a. Bốn vòng lồng nhau: bấm ví dụ, tô vòng chứa nó
+  (() => {
+    const hop = document.getElementById('kp-vong');
+    if (!hop) return;
+    const vong = [...hop.querySelectorAll('.kv-vong')];
+    const giai = document.getElementById('kv-giai');
+    const TEN = ['phần mềm thường', 'AI', 'học máy', 'học sâu', 'mô hình ngôn ngữ lớn'];
+    for (const nut of hop.querySelectorAll('.kv-chon button')) {
+      nut.addEventListener('click', () => {
+        const v = nut.dataset.vong;
+        for (const b of hop.querySelectorAll('.kv-chon button')) b.setAttribute('aria-pressed', b === nut);
+        for (const e of vong) e.classList.toggle('kv-dang', e.dataset.vong === v);
+        giai.innerHTML = `<b>${v === '0' ? 'Nằm ở ô dưới' : 'Nằm ở vòng'}: ${TEN[v]}.</b> `;
+        giai.append(nut.dataset.giai);
+      });
+    }
+  })();
+
+  // 29b. Bản đồ nghĩa: câu hỏi nối tới 3 thuật ngữ gần nhất
+  (() => {
+    const hop = document.getElementById('kp-nghia');
+    if (!hop) return;
+    const SVGNS = 'http://www.w3.org/2000/svg';
+    const TU2 = [ // [chữ, x, y, nhóm] trên lưới 0..100; chữ nằm bên phải chấm
+      ['cột', 0, 4, 0], ['moment', 24, 4, 0], ['dầm', 0, 20, 0], ['cốt thép', 24, 20, 0],
+      ['sàn', 0, 36, 0], ['bê tông', 24, 36, 0], ['móng', 0, 52, 0], ['nền đất', 24, 52, 0],
+      ['ống nước', 58, 4, 1], ['van', 58, 20, 1], ['rò rỉ', 76, 20, 1], ['máy bơm', 76, 36, 1], ['bể nước', 62, 52, 1],
+      ['quạt', 40, 66, 2], ['thông gió', 62, 66, 2], ['điều hòa', 46, 80, 2], ['dàn nóng', 28, 94, 2], ['gas lạnh', 64, 94, 2]
+    ];
+    const X = x => 22 + x * 3.16, Y = y => 22 + y * 2.56;
+    const gDiem = document.getElementById('kn2-diem'), gNoi = document.getElementById('kn2-noi');
+    const kq = document.getElementById('kn2-kq');
+    const tao = (cha, ten, tt, chu) => {
+      const e = document.createElementNS(SVGNS, ten);
+      for (const [k, v] of Object.entries(tt)) e.setAttribute(k, v);
+      if (chu) e.textContent = chu;
+      cha.append(e); return e;
+    };
+    const nutDiem = [];
+    for (const [chu, x, y, nh] of TU2) {
+      const g = tao(gDiem, 'g', { class: 'kn2-tu kn2-n' + nh, tabindex: 0, role: 'button', 'aria-label': 'Thuật ngữ ' + chu });
+      tao(g, 'circle', { cx: X(x), cy: Y(y), r: 6 });
+      tao(g, 'text', { x: X(x) + 10, y: Y(y) + 5, class: 'kp-chu' }, chu);
+      const chon = () => hien(x, y, chu);
+      g.addEventListener('click', chon);
+      g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); chon(); } });
+      nutDiem.push(g);
+    }
+    const hien = (x, y, cau, laCau) => {
+      gNoi.replaceChildren();
+      const gan = TU2.filter(t => t[0] !== cau).map(t => ({ t, d: Math.hypot(t[1] - x, t[2] - y) })).sort((a, b) => a.d - b.d).slice(0, 3);
+      for (const { t } of gan) tao(gNoi, 'line', { x1: X(x), y1: Y(y), x2: X(t[1]), y2: Y(t[2]), class: 'kn2-noi' });
+      if (laCau) {
+        tao(gNoi, 'circle', { cx: X(x), cy: Y(y), r: 9, class: 'kn2-cau' });
+      }
+      for (const g of nutDiem) g.classList.toggle('kn2-gan', gan.some(({ t }) => g.getAttribute('aria-label') === 'Thuật ngữ ' + t[0]));
+      kq.innerHTML = '';
+      const b = document.createElement('b'); b.textContent = '“' + cau + '”';
+      kq.append(b, ' gần nhất với: ' + gan.map(({ t, d }) => `${t[0]} (cách ${Math.round(d)})`).join(', ') + '.');
+    };
+    for (const nut of hop.querySelectorAll('.kp-chon button')) {
+      nut.addEventListener('click', () => {
+        for (const b of hop.querySelectorAll('.kp-chon button')) b.setAttribute('aria-pressed', b === nut);
+        hien(+nut.dataset.x, +nut.dataset.y, nut.textContent, true);
+      });
+    }
+  })();
+
+  // 29c. Máy tính chi phí theo token
+  (() => {
+    const hop = document.getElementById('kp-phi');
+    if (!hop) return;
+    const $ = id => document.getElementById(id);
+    const o = ['ph-cau', 'ph-vao', 'ph-ra', 'ph-gv', 'ph-gr', 'ph-goi'].map($);
+    const so = (v, md) => { const x = Number(v); return String(v).trim() !== '' && Number.isFinite(x) && x >= 0 ? x : md; };
+    const usd = x => x < 0.01 ? x.toFixed(4) + ' USD' : x < 10 ? x.toFixed(2) + ' USD' : Math.round(x).toLocaleString('vi-VN') + ' USD';
+    const TI_GIA = 26000;
+    const tinh = () => {
+      const [cau, vao, ra, gv, gr, goi] = o.map((e, i) => so(e.value, [30, 4000, 800, 3, 15, 20][i]));
+      const mot = (vao * gv + ra * gr) / 1e6;
+      const thang = mot * cau * 30;
+      $('ph-1').textContent = usd(mot);
+      $('ph-th').textContent = usd(thang);
+      const vnd = Math.round(thang * TI_GIA / 1000) * 1000;
+      $('ph-vnd').textContent = vnd.toLocaleString('vi-VN') + ' đ';
+      let ss = '';
+      if (goi > 0 && thang < goi) ss = `Với cách dùng này, trả theo token rẻ hơn gói ${goi} USD/tháng. Trả theo token cũng không bị giới hạn lượt như gói.`;
+      if (goi > 0 && thang >= goi) ss = `Với cách dùng này, trả theo token tốn gấp khoảng ${(thang / goi).toFixed(1)} lần gói ${goi} USD/tháng. Gói tháng có lợi hơn, nếu giới hạn của gói đủ cho bạn.`;
+      $('ph-ss').textContent = ss;
+    };
+    for (const e of o) { e.addEventListener('input', tinh); e.addEventListener('change', tinh); }
+    tinh();
+  })();
+
+  // 29d. Một AI tác tử làm việc: bấm qua từng bước
+  (() => {
+    const hop = document.getElementById('kp-tactu');
+    if (!hop) return;
+    const BUOC = [
+      [ic('list-todo'), 'Lập kế hoạch', 'Đọc mục lục, tìm chương Sàn, rồi soạn câu theo các dạng bài chính.'],
+      [ic('file-search'), 'Dùng công cụ đọc tệp', 'Đọc chương 3, trang 45 đến 62. Thấy 4 dạng: phân loại ô, tải, moment, chọn thép.'],
+      [ic('code-xml'), 'Dùng công cụ chạy code', 'Tính lại 3 ví dụ mẫu bằng code để chắc chắn đáp số trước khi ra đề.'],
+      [ic('triangle-alert'), 'Thấy chỗ lạ thì báo', 'Ví dụ 3.2 trong sách ghi h0 = 85 cm, có lẽ là 85 mm. Ghi chú để bạn kiểm, không tự sửa.'],
+      [ic('search-check'), 'Tự kiểm tra', 'Soạn 10 câu, đủ 4 dạng, mỗi câu ghi số trang. Đối chiếu đáp số với code: khớp cả 10.'],
+      [ic('user-check'), 'Hỏi người duyệt', 'Xong bộ câu hỏi. Hỏi bạn: “Có gửi bộ này vào nhóm ôn thi không?” Tác tử chờ bạn trả lời, không tự gửi.']
+    ];
+    const ds = document.getElementById('tt2-ds');
+    const toi = document.getElementById('tt2-toi');
+    let dang = 0;
+    ds.innerHTML = BUOC.map(([i, t, m]) => `<li>${i}<span><b>${t}</b><small>${m}</small></span></li>`).join('');
+    const ve = () => {
+      [...ds.children].forEach((li, i) => { li.hidden = i >= dang; li.classList.toggle('dang', i === dang - 1); });
+      toi.disabled = dang >= BUOC.length;
+      if (dang >= BUOC.length && typeof mungVui === 'function') mungVui(toi);
+    };
+    toi.addEventListener('click', () => { dang = Math.min(BUOC.length, dang + 1); ve(); });
+    document.getElementById('tt2-lai').addEventListener('click', () => { dang = 1; ve(); });
+    dang = 1; ve();
+  })();
+
+  // 29e. Giao việc nào cho AI: xếp 7 việc vào 3 mức
+  (() => {
+    const hop = document.getElementById('kp-giao');
+    if (!hop) return;
+    const MUC = ['Tự làm', 'AI nháp, mình duyệt', 'Giao hẳn'];
+    const VIEC = [
+      ['Tính As để nộp trong đồ án', 1, 'Nhờ AI viết hàm hoặc công thức, nhưng bạn chạy, so với ví dụ giải tay và chịu trách nhiệm số nộp.'],
+      ['Tóm tắt một chương giáo trình để ôn', 1, 'AI nháp nhanh, bạn đối chiếu với sách theo số trang. Bỏ bước kiểm thì dễ học nhầm.'],
+      ['Đổi bảng số liệu từ cm sang mm', 2, 'Việc máy móc, dễ kiểm bằng vài ô. Giao hẳn, rồi nhìn lướt một hai dòng.'],
+      ['Tự giải đề ôn thi kết cấu thép', 0, 'Bạn cần học cách giải, nên tự làm trước. AI chấm và chỉ bước sai sau.'],
+      ['Gửi email xin thầy góp ý đồ án', 1, 'AI nháp lời lẽ, bạn đọc lại, sửa giọng của mình rồi tự bấm gửi.'],
+      ['Tra hệ số trong tiêu chuẩn TCVN', 0, 'AI có thể bịa số điều, hệ số. Tự mở văn bản gốc; AI chỉ giúp gợi ý tìm ở mục nào.'],
+      ['Xếp lịch ôn 7 ngày từ danh sách môn', 2, 'Sai thì sửa trong một phút và không ai bị ảnh hưởng. Giao hẳn, chỉnh lại nếu chưa hợp.']
+    ];
+    const ds = document.getElementById('gv-ds'), diem = document.getElementById('gv-diem');
+    const da = {};
+    ds.innerHTML = VIEC.map(([t], i) => `<li data-i="${i}"><b>${t}</b><div class="gv-nut" role="group" aria-label="Chọn mức cho: ${t}">${MUC.map((m, j) => `<button type="button" data-j="${j}">${m}</button>`).join('')}</div><p class="gv-giai" hidden></p></li>`).join('');
+    const veDiem = () => {
+      const n = Object.keys(da).length, dung = Object.values(da).filter(Boolean).length;
+      diem.textContent = n < VIEC.length ? `Đã xếp ${n}/${VIEC.length} việc` : `Xong: ${dung}/${VIEC.length} việc khớp với gợi ý. Lệch vài việc không sao, miễn bạn nêu được lý do.`;
+      if (n === VIEC.length && dung >= 5 && typeof mungVui === 'function') mungVui(diem);
+    };
+    for (const li of ds.children) {
+      const i = +li.dataset.i, [, goiY, ly] = VIEC[i];
+      for (const nut of li.querySelectorAll('button')) {
+        nut.addEventListener('click', () => {
+          const j = +nut.dataset.j;
+          da[i] = j === goiY;
+          for (const b of li.querySelectorAll('button')) {
+            b.setAttribute('aria-pressed', b === nut);
+            b.classList.toggle('gv-goi-y', +b.dataset.j === goiY);
+          }
+          const p = li.querySelector('.gv-giai');
+          p.hidden = false;
+          p.className = 'gv-giai ' + (j === goiY ? 'dung' : 'lech');
+          p.textContent = (j === goiY ? 'Khớp gợi ý. ' : `Gợi ý: ${MUC[goiY]}. `) + ly;
+          veDiem();
+        });
+      }
+    }
+    veDiem();
+  })();
+
+  // ---------- 30. Danh hiệu, huy hiệu, chuỗi ngày học, thời gian học ----------
+  // Mọi số lưu trong trình duyệt (localStorage), không gửi đi đâu.
+  (() => {
+    const $ = id => document.getElementById(id);
+    const ngayCua = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    const homNay = () => ngayCua(new Date());
+    const lui = (k, n) => { const [y, m, d] = k.split('-').map(Number); return ngayCua(new Date(y, m - 1, d - n)); };
+    const NGUONG = 120; // giây: học từ 2 phút trở lên thì ngày đó tính vào chuỗi
+    const BUOC_GIAY = 15;
+    const mucTieu = () => doc('hlt-muc-tieu', 15);
+
+    // Danh hiệu theo điểm, đi từ công trường lên
+    const DANH = [
+      [0, 'Người mới vào công trường', ic('hard-hat')],
+      [300, 'Thợ phụ code', ic('hammer')],
+      [900, 'Thợ chính', ic('wrench')],
+      [1800, 'Kỹ sư tập sự', ic('ruler')],
+      [3000, 'Kỹ sư code', ic('code-xml')],
+      [4500, 'Chỉ huy trưởng', ic('clipboard-check')],
+      [6500, 'Tổng công trình sư', ic('crown')]
+    ];
+    // Huy hiệu: [mã, tên, cách có, icon, số hiện có, số cần]
+    const HUY = [
+      ['b1', 'Dòng code đầu tiên', 'Học xong bài 1', ic('code-xml'), s => +s.daHoc.includes(1), 1],
+      ['c3', 'Ba ngày liền', 'Học 3 ngày liên tiếp', ic('flame'), s => s.dai, 3],
+      ['c7', 'Một tuần bền bỉ', 'Học 7 ngày liên tiếp', ic('zap'), s => s.dai, 7],
+      ['c30', 'Một tháng không nghỉ', 'Học 30 ngày liên tiếp', ic('calendar-check'), s => s.dai, 30],
+      ['g1', 'Giờ học đầu tiên', 'Học tổng cộng 60 phút', ic('clock'), s => s.phut, 60],
+      ['g10', 'Mười giờ miệt mài', 'Học tổng cộng 10 giờ', ic('hourglass'), s => s.phut, 600],
+      ['m5', 'Giữ lời hứa', 'Đạt mục tiêu ngày 5 lần', ic('target'), s => s.ngayDat, 5],
+      ['q50', 'Tay giải đề', 'Trả lời đúng 50 câu hỏi', ic('circle-check-big'), s => s.dung, 50],
+      ['k1', 'Qua chặng đầu', 'Đạt bài kiểm tra chặng 1', ic('trophy'), s => +s.datChang.includes(1), 1],
+      ['nua', 'Nửa chặng đường', 'Học xong 14 bài', ic('milestone'), s => s.daHoc.length, 14],
+      ['t30', 'Thợ nhớ từ', 'Nhớ 30 thẻ từ', ic('layers-2'), s => s.nhoThe, 30],
+      ['ai', 'Hiểu về AI', 'Đạt bài kiểm tra chặng 10', ic('brain-circuit'), s => +s.datChang.includes(10), 1],
+      ['dich', 'Về đích', 'Học xong cả 27 bài', ic('flag'), s => s.daHoc.length, BAI.length]
+    ];
+
+    const coNgay = (tg, k) => (tg[k] || 0) >= NGUONG;
+    const chuoiNay = tg => {
+      let k = homNay(); if (!coNgay(tg, k)) k = lui(k, 1);
+      let n = 0; while (coNgay(tg, k)) { n++; k = lui(k, 1); }
+      return n;
+    };
+    const chuoiDai = tg => {
+      let dai = 0, n = 0, truoc = '';
+      for (const k of Object.keys(tg).filter(x => coNgay(tg, x)).sort()) {
+        n = truoc && lui(k, 1) === truoc ? n + 1 : 1; truoc = k; dai = Math.max(dai, n);
+      }
+      return dai;
+    };
+    const soLieu = () => {
+      const tg = doc('hlt-thoi-gian', {}), quiz = docQuiz(), kt = docKT(), the = doc('hlt-the', {});
+      const daHoc = docDaHoc(), muc = mucTieu();
+      const dung = Object.values(quiz).filter(x => x && x.d === 1).length;
+      const datChang = Object.entries(kt).filter(([, d]) => d >= 4).map(([c]) => +c);
+      const nhoThe = Object.values(the).filter(h => h >= 2).length;
+      const giay = Object.values(tg).reduce((a, b) => a + b, 0);
+      const phut = Math.floor(giay / 60);
+      const s = {
+        tg, daHoc, dung, datChang, nhoThe, phut, muc,
+        chuoi: chuoiNay(tg), dai: chuoiDai(tg), homNay: Math.floor((tg[homNay()] || 0) / 60),
+        ngayDat: Object.values(tg).filter(x => x >= muc * 60).length,
+        diem: daHoc.length * 100 + dung * 10 + datChang.length * 200 + nhoThe * 5 + phut
+      };
+      s.cap = DANH.reduce((c, d, i) => (s.diem >= d[0] ? i : c), 0);
+      return s;
+    };
+
+    // Thông báo nhỏ ở cuối màn hình, lần lượt từng cái
+    const hang = [];
+    let dangBao = false;
+    const bao = (icon, nhan, ten) => { hang.push([icon, nhan, ten]); if (!dangBao) baoTiep(); };
+    const baoTiep = () => {
+      const hop = $('bao-moi');
+      if (!hop || !hang.length) { dangBao = false; return; }
+      dangBao = true;
+      const [icon, nhan, ten] = hang.shift();
+      hop.innerHTML = `<span class="bm-ic">${icon}</span><span><small></small><b></b></span>`;
+      hop.querySelector('small').textContent = nhan;
+      hop.querySelector('b').textContent = ten;
+      hop.hidden = false;
+      requestAnimationFrame(() => hop.classList.add('hien'));
+      if (typeof mungVui === 'function') mungVui(hop);
+      setTimeout(() => { hop.classList.remove('hien'); setTimeout(() => { hop.hidden = true; baoTiep(); }, 300); }, 4200);
+    };
+
+    const THU = ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'];
+    const ve = (s) => {
+      const danh = DANH[s.cap], sau = DANH[s.cap + 1];
+      const chay = coNgay(s.tg, homNay());
+      if ($('chuoi-so')) {
+        $('chuoi-so').textContent = s.chuoi;
+        $('chuoi-nho').classList.toggle('chay', chay);
+        $('chuoi-nho').title = s.chuoi ? `Chuỗi ${s.chuoi} ngày học liên tiếp` + (chay ? '' : '. Học 2 phút hôm nay để giữ chuỗi') : 'Học 2 phút mỗi ngày để bắt đầu chuỗi';
+      }
+      if ($('tt-chuoi')) {
+        $('tt-chuoi').textContent = s.chuoi;
+        $('the-thanh-tich').classList.toggle('chay', chay);
+        $('tt-phut').textContent = `${s.homNay}/${s.muc}`;
+        $('tt-vach').style.width = Math.min(100, s.homNay / s.muc * 100) + '%';
+        $('tt-danh-ic').innerHTML = danh[2];
+        $('tt-danh').textContent = danh[1];
+        $('tt-diem').textContent = s.diem.toLocaleString('vi-VN') + ' điểm';
+      }
+      if (!$('dh-the')) return;
+      const phan = sau ? (s.diem - danh[0]) / (sau[0] - danh[0]) * 100 : 100;
+      $('dh-the').innerHTML = `<span class="dh-ic">${danh[2]}</span><div><small>Danh hiệu hiện tại · bậc ${s.cap + 1}/${DANH.length}</small><b></b>
+        <div class="td-vach"><span style="width:${Math.min(100, phan)}%"></span></div><small class="dh-sau"></small></div><span class="dh-diem"></span>`;
+      $('dh-the').querySelector('b').textContent = danh[1];
+      $('dh-the').querySelector('.dh-diem').textContent = s.diem.toLocaleString('vi-VN') + ' điểm';
+      $('dh-the').querySelector('.dh-sau').textContent = sau ? `Còn ${(sau[0] - s.diem).toLocaleString('vi-VN')} điểm để lên ${sau[1]}` : 'Bậc cao nhất. Bạn đã đi hết công trường.';
+      const o = (icon, so, ten) => `<div class="td-o">${icon}<b>${so}</b><span>${ten}</span></div>`;
+      $('tg-tom').innerHTML = o(ic('flame'), s.chuoi, 'ngày liền, hiện tại') + o(ic('medal'), s.dai, 'ngày liền, dài nhất')
+        + o(ic('clock'), `${s.homNay}/${s.muc}`, 'phút hôm nay') + o(ic('hourglass'), s.phut >= 60 ? (s.phut / 60).toFixed(1).replace('.', ',') + ' giờ' : s.phut + ' phút', 'tổng thời gian học');
+      const ngay = [...Array(7)].map((_, i) => lui(homNay(), 6 - i));
+      const phutNgay = ngay.map(k => Math.floor((s.tg[k] || 0) / 60));
+      const tran = Math.max(s.muc, ...phutNgay);
+      $('tg-tuan').innerHTML = ngay.map((k, i) => {
+        const [y, m, d] = k.split('-').map(Number);
+        const p = phutNgay[i];
+        return `<div class="${p >= s.muc ? 'dat' : ''}${i === 6 ? ' nay' : ''}"><small>${p}</small><span><i style="height:${Math.max(p ? 4 : 0, p / tran * 100)}%"></i></span><b>${i === 6 ? 'Nay' : THU[new Date(y, m - 1, d).getDay()]}</b></div>`;
+      }).join('') + `<em style="bottom:calc(${s.muc / tran} * var(--cao-cot))" aria-hidden="true">mục tiêu</em>`;
+      $('tg-tuan').setAttribute('aria-label', 'Số phút học 7 ngày gần nhất: ' + phutNgay.join(', ') + `. Mục tiêu ${s.muc} phút mỗi ngày.`);
+      for (const b of $('tg-muc').querySelectorAll('button')) b.setAttribute('aria-pressed', String(+b.dataset.p === s.muc));
+      const co = doc('hlt-huy-hieu', {});
+      $('hh-dem').textContent = `Đã có ${Object.keys(co).length}/${HUY.length} huy hiệu.`;
+      $('hh-luoi').innerHTML = HUY.map(([ma, ten, mo, icon, f, can]) => {
+        const da = co[ma], hien = Math.min(can, f(s));
+        const chu = da ? 'Có ngày ' + da.split('-').reverse().join('/') : can > 1 ? `${hien}/${can}` : 'Chưa có';
+        return `<li class="${da ? 'co' : ''}"><span class="hh-ic">${icon}</span><b>${ten}</b><small>${mo}</small><em>${chu}</em></li>`;
+      }).join('');
+    };
+
+    const capNhat = () => {
+      const s = soLieu();
+      // huy hiệu mới
+      const co = doc('hlt-huy-hieu', null), lanDau = co === null, ds = { ...(co || {}) };
+      for (const [ma, ten, , icon, f, can] of HUY) {
+        if (!ds[ma] && f(s) >= can) { ds[ma] = homNay(); if (!lanDau) bao(icon, 'Huy hiệu mới', ten); }
+      }
+      if (lanDau || Object.keys(ds).length !== Object.keys(co || {}).length) ghi('hlt-huy-hieu', ds);
+      // danh hiệu mới
+      const capCu = doc('hlt-cap', null);
+      if (capCu !== null && s.cap > capCu) bao(DANH[s.cap][2], 'Danh hiệu mới', DANH[s.cap][1]);
+      if (capCu !== s.cap) ghi('hlt-cap', s.cap);
+      ve(s);
+    };
+
+    // Đếm thời gian học: chỉ khi trang đang mở và có thao tác trong 90 giây gần nhất
+    let lanCuoi = Date.now();
+    for (const ev of ['pointerdown', 'keydown', 'scroll', 'input', 'touchstart']) {
+      addEventListener(ev, () => { lanCuoi = Date.now(); }, { passive: true, capture: true });
+    }
+    setInterval(() => {
+      if (document.visibilityState !== 'visible' || Date.now() - lanCuoi > 90000) return;
+      const tg = doc('hlt-thoi-gian', {}), k = homNay();
+      tg[k] = (tg[k] || 0) + BUOC_GIAY;
+      ghi('hlt-thoi-gian', tg);
+      capNhat();
+    }, BUOC_GIAY * 1000);
+    // Sau mỗi lần bấm (xong bài, trả lời câu hỏi, nhớ thẻ), tính lại huy hiệu
+    let hen = 0;
+    document.addEventListener('click', () => { clearTimeout(hen); hen = setTimeout(capNhat, 300); }, true);
+    $('tg-muc')?.addEventListener('click', e => {
+      const b = e.target.closest('button[data-p]');
+      if (b) { ghi('hlt-muc-tieu', +b.dataset.p); capNhat(); }
+    });
+    capNhat();
   })();
 
   // ---------- 23. Học không cần mạng: nhờ "service worker" lưu trang vào máy ----------
