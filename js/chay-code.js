@@ -2741,12 +2741,12 @@
         + o(ic('clock'), `${s.homNay}/${s.muc}`, 'phút hôm nay') + o(ic('hourglass'), s.phut >= 60 ? (s.phut / 60).toFixed(1).replace('.', ',') + ' giờ' : s.phut + ' phút', 'tổng thời gian học');
       const ngay = [...Array(7)].map((_, i) => lui(homNay(), 6 - i));
       const phutNgay = ngay.map(k => Math.floor((s.tg[k] || 0) / 60));
-      const tran = Math.max(s.muc, ...phutNgay);
+      const tran = Math.max(s.muc, ...phutNgay) * 1.25;
       $('tg-tuan').innerHTML = ngay.map((k, i) => {
         const [y, m, d] = k.split('-').map(Number);
         const p = phutNgay[i];
-        return `<div class="${p >= s.muc ? 'dat' : ''}${i === 6 ? ' nay' : ''}"><small>${p}</small><span><i style="height:${Math.max(p ? 4 : 0, p / tran * 100)}%"></i></span><b>${i === 6 ? 'Nay' : THU[new Date(y, m - 1, d).getDay()]}</b></div>`;
-      }).join('') + `<em style="bottom:calc(${s.muc / tran} * var(--cao-cot))" aria-hidden="true">mục tiêu</em>`;
+        return `<div class="${p >= s.muc ? 'dat' : ''}${i === 6 ? ' nay' : ''}"><span><small>${p}</small><i style="height:${Math.max(p ? 4 : 0, p / tran * 100)}%"></i></span><b>${i === 6 ? 'Nay' : THU[new Date(y, m - 1, d).getDay()]}</b></div>`;
+      }).join('') + `<em style="bottom:calc(${s.muc / tran} * var(--cao-cot))" aria-hidden="true"></em><p class="tg-chu" aria-hidden="true"><s></s>Đường nét đứt: mục tiêu ${s.muc} phút mỗi ngày</p>`;
       $('tg-tuan').setAttribute('aria-label', 'Số phút học 7 ngày gần nhất: ' + phutNgay.join(', ') + `. Mục tiêu ${s.muc} phút mỗi ngày.`);
       for (const b of $('tg-muc').querySelectorAll('button')) b.setAttribute('aria-pressed', String(+b.dataset.p === s.muc));
       const co = doc('hlt-huy-hieu', {});
