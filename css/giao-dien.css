@@ -1145,3 +1145,6 @@ a.vong-nho{text-decoration:none}
 .bao-moi small{display:block;font-size:13px;font-weight:700;color:var(--xanh-chu);text-transform:uppercase;letter-spacing:.04em}
 .bao-moi b{display:block;font-size:17px}
 @media (prefers-reduced-motion:reduce){.bao-moi{transition:none}}
+
+/* Điện thoại: nghĩa tiếng Việt dài được xuống dòng, không đẩy trang tràn ngang (bài 12, bước 6) */
+@media(max-width:600px){.vt-nghia{white-space:normal}}
