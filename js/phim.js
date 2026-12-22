@@ -196,6 +196,8 @@
   const docLuu = () => { try { return localStorage.getItem('hlt-giong') === '1'; } catch (e) { return false; } };
   const noi = window.speechSynthesis;
   const giongViet = () => noi ? noi.getVoices().find(g => /^vi/i.test(g.lang)) : null;
+  // Tìm phần tử cuối thỏa điều kiện; không dùng findLast vì trình duyệt cũ chưa có
+  const cuoiCung = (ds, dk) => { for (let i = ds.length - 1; i > 0; i--) if (dk(ds[i])) return i; return 0; };
   const tatCa = [];                      // mọi bộ phát, để phim này chạy thì phim kia dừng
 
   const dungPhim = (cho, P) => {
@@ -211,10 +213,10 @@
     const $ = (s) => cho.querySelector(s);
     const man = $('.phim-man'), loi = $('.phim-loi'), tua = $('input'), gio = $('output'), nutPhat = $('.phim-phat'), nutGiong = $('.phim-giong'), nutTo = $('.phim-to');
     const nutCanh = [...$('.phim-canh').children], nhom = [...man.children];
-    let t = 0, dang = false, truoc = 0, cauCu = '', icCu = '', dangNoi = false;
+    let t = 0, dang = false, truoc = 0, cauCu = '', icCu = '', dangNoi = false, hanNoi = 0;
 
     const ve = () => {
-      const k = Math.max(0, CANH.findLastIndex(c => t >= c.dau)), c = CANH[k], s = t - c.dau;
+      const k = cuoiCung(CANH, c => t >= c.dau), c = CANH[k], s = t - c.dau;
       nhom.forEach((g, i) => { g.style.display = i === k ? '' : 'none'; });
       [...nhom[k].children].forEach((g, i) => {
         const x = c.hinh[i], hien = x.v ? muot((s - x.v) / (x.ve ? 1 : .45)) : 1, tat = x.r ? 1 - muot((s - x.r) / .3) : 1;
@@ -223,7 +225,7 @@
         const d = x.di ? muot((s - x.di[0]) / (x.di[1] - x.di[0])) : 0;
         g.setAttribute('transform', `translate(${x.di ? x.di[2] * d : 0} ${(x.di ? x.di[3] * d : 0) + (1 - hien) * 14})`);
       });
-      const cau = c.loi.findLast(l => s >= l[0])[1];
+      const cau = c.loi[cuoiCung(c.loi, l => s >= l[0])][1];
       if (cau !== cauCu) { loi.textContent = cauCu = cau; if (dang) docCau(cau); }
       nutCanh.forEach((b, i) => { b.setAttribute('aria-current', i === k); });
       tua.value = t; gio.textContent = phut(t) + ' / ' + phut(TONG);
@@ -237,13 +239,19 @@
       const u = new SpeechSynthesisUtterance(cau);
       u.voice = giongViet(); u.lang = 'vi-VN';
       dangNoi = u; u.onend = u.onerror = () => { if (dangNoi === u) dangNoi = false; };
+      hanNoi = performance.now() + 1500;               // 1,5 giây mà chưa cất tiếng thì thôi chờ
+      u.onstart = () => { hanNoi = performance.now() + 2500 + cau.length * 110; };
       noi.speak(u);
     };
     const mocSau = () => { for (const c of CANH) for (const l of c.loi) if (c.dau + l[0] > t + 1e-6) return c.dau + l[0]; return TONG; };
     const khung = (luc) => {
       if (!dang) return;
       if (!cho.isConnected || !cho.offsetParent && !document.fullscreenElement) { dung(); return; }   // rời trang thì dừng
-      const moi = Math.min(TONG, t + Math.min(.25, (luc - truoc) / 1000)), moc = mocSau();
+      // Trên điện thoại, mốc giờ của khung hình đầu có thể sớm hơn lúc bấm vài phần nghìn giây.
+      // Không chặn số âm thì phim lùi về trước giây 0, báo lỗi và đứng hình.
+      const buoc = Math.max(0, Math.min(.25, (luc - truoc) / 1000));
+      if (dangNoi && luc > hanNoi) dangNoi = false;    // máy không báo đã đọc xong thì phim vẫn chạy tiếp
+      const moi = Math.min(TONG, t + buoc), moc = mocSau();
       truoc = luc;
       t = dangNoi && moi >= moc ? moc - .001 : moi;
       if (t >= TONG) dang = false;

@@ -1315,3 +1315,16 @@ details[open]>.chang-the .chang-dem .ic{transform:rotate(180deg)}
 .video-chu a{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;margin-top:10px;padding:8px 14px;border-radius:10px;border:2px solid var(--vien-nut);
   color:var(--chu);text-decoration:none;font-size:15.5px}
 .video-chu a:hover{background:var(--mat-2)}
+
+/* =========================================================
+   29. Trình duyệt cũ chưa hiểu light-dark(): dùng bộ màu sáng
+   ========================================================= */
+@supports not (color:light-dark(#000,#fff)){
+  :root{--nen:#efe5d8;--mat:#f8f1e7;--mat-2:#ebdfcf;--chu:#3a2b20;--chu-phu:#574334;--vien:#d8c4a8;--xanh-chu:#7a4523;--cam-chu:#b8321e;--vang-nen:#fff6df;--vang-vien:#f2d58c;--do-nen:#fff1ee;--do-vien:#ffc9bf;--la-nen:#f1f6e6;--la-vien:#c9e6a4;--tim-nen:#f1eefe;--tim-vien:#d4cbfb;--tim-chu:#5b3fd6;--bong:0 1px 2px #4a2c1814;--bong-2:0 6px 24px #4a2c181f;--vien-nut:#8f6d4a;--xanh:#8a5634;--chanh:#f2dcc0;--dau-nen:#f6eee3;--hero-nen:linear-gradient(135deg,#ecdcc6 0%,#e3cfb4 100%);--dau-chu:#3a2b20;--dau-phu:#4f3b2a;--dau-the:#f8f1e7b3;--dau-the-2:#fbf6ee;--dau-vien:#dcc3a4;--vach-nen:#e3cdb2}
+  .phim,.ql{--p-vien:#d3bd9f;--p-tim-nen:#eae5fc;--p-la:#276935;--p-la-nen:#e2efd2;--p-do-nen:#fde5df}
+}
+/* Máy rất hẹp */
+@media(max-width:359px){
+  .thanh .ten>span:last-child{display:none}
+  .bai.dang-buoc .buoc-cuoi .nut{padding-inline:10px;font-size:15px;gap:6px}
+}
