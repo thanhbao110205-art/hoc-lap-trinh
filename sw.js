@@ -1,7 +1,7 @@
 /* sw.js — "service worker": chạy ngầm, lưu trang vào máy để mất mạng vẫn mở được.
    Tệp của trang: lấy bản mới trên mạng trước, mất mạng thì dùng bản đã lưu.
    Phông chữ và bộ chạy Python: dùng bản đã lưu trước cho nhanh. */
-const KHO = 'hoc-lap-trinh-v14';
+const KHO = 'hoc-lap-trinh-v15';
 const TEP = ['./', 'index.html', 'css/giao-dien.css', 'js/chay-code.js', 'js/phim.js', 'js/quan-ly.js', 'manifest.webmanifest', 'icon.svg', 'icon-192.png'];
 
 self.addEventListener('install', (e) => {
@@ -23,7 +23,7 @@ self.addEventListener('fetch', (e) => {
     (url.hostname === 'cdn.jsdelivr.net' && url.pathname.startsWith('/pyodide/'));
   if (cungTrang) {
     // Mạng trước: luôn thấy bản mới nhất khi có mạng
-    e.respondWith(fetch(req).then((res) => {
+    e.respondWith(fetch(req, { cache: 'no-cache' }).then((res) => {   // hỏi lại máy chủ, không dùng bản cũ trình duyệt giữ 10 phút
       if (res.ok) { const ban = res.clone(); caches.open(KHO).then((c) => c.put(req, ban)); }
       return res;
     }).catch(() => caches.match(req, { ignoreSearch: true }).then((r) => r || caches.match('index.html'))));
