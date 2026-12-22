@@ -257,6 +257,7 @@
       dang = true; cauCu = ''; truoc = performance.now(); ve(); requestAnimationFrame(khung);
     };
     tatCa.push(dung);
+    cho.phatPhim = phat;                 // danh sách phim ở trang Video gọi vào đây
     nutPhat.addEventListener('click', () => (dang ? dung() : phat()));
     $('.phim-lon').addEventListener('click', phat);
     man.addEventListener('click', () => (dang ? dung() : phat()));
@@ -300,8 +301,14 @@
   if (ds) ds.innerHTML = Object.entries(PHIM).map(([ma, P]) => {
     const cho = document.querySelector(`.phim[data-phim="${ma}"]`), buoc = cho?.closest('.buoc');
     const giay = P.canh.reduce((s, c) => s + c.dai, 0);
-    return `<li><a href="#bai-${P.bai}${buoc ? '/' + buoc.dataset.so : ''}"><span class="phim-ic">${ic('play')}</span><span><b>${P.ten}</b><small>${window.tenBai ? window.tenBai(P.bai) : 'Bài ' + P.bai} · ${phut(giay)}</small></span></a></li>`;
+    return `<li><a data-ma="${ma}" href="#bai-${P.bai}${buoc ? '/' + buoc.dataset.so : ''}"><span class="phim-ic">${ic('play')}</span><span><b>${P.ten}</b><small>${window.tenBai ? window.tenBai(P.bai) : 'Bài ' + P.bai} · ${phut(giay)}</small></span></a></li>`;
   }).join('');
+  // Bấm một phim trong danh sách: sang đúng bước học rồi phát luôn, khỏi bấm lần nữa
+  ds?.addEventListener('click', (e) => {
+    const a = e.target.closest('a[data-ma]'); if (!a) return;
+    const cho = document.querySelector(`.phim[data-phim="${a.dataset.ma}"]`);
+    addEventListener('hashchange', () => setTimeout(() => cho?.phatPhim(), 250), { once: true });
+  });
   const dem = document.getElementById('so-phim');
   if (dem) dem.textContent = Object.keys(PHIM).length;
 }

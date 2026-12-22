@@ -847,10 +847,12 @@
     });
   }
 
-  // ---------- 16. Video: chỉ tải trình phát YouTube khi bấm vào ảnh ----------
+  // ---------- 16. Video YouTube: máy tính phát ngay trong trang, điện thoại mở YouTube ----------
   for (const v of document.querySelectorAll('.video')) {
     const nut = v.querySelector('.video-xem');
-    nut.addEventListener('click', () => {
+    nut.addEventListener('click', (e) => {
+      if (matchMedia('(pointer: coarse)').matches) return;   // điện thoại: để liên kết mở thẳng ứng dụng YouTube
+      e.preventDefault();
       const f = document.createElement('iframe');
       f.src = `https://www.youtube-nocookie.com/embed/${v.dataset.id}?autoplay=1&rel=0`;
       f.title = v.querySelector('.video-chu b').textContent;
