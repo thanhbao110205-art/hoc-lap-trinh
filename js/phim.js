@@ -202,6 +202,7 @@
     let dau = 0;
     const CANH = P.canh.map(c => { const x = { ...c, dau }; dau += c.dai; return x; }), TONG = dau;
     cho.innerHTML = `<svg class="phim-man" viewBox="0 0 640 360" role="img" aria-label="Phim: ${P.ten}">${CANH.map(c => `<g>${c.hinh.map(x => `<g>${x.h}</g>`).join('')}</g>`).join('')}</svg>
+      <button type="button" class="phim-lon" aria-hidden="true" tabindex="-1"><span>${ic('play')}</span></button>
       <p class="phim-loi"></p>
       <div class="phim-dk"><button type="button" class="phim-phat" aria-label="Phát phim">${ic('play')}</button>
         <input type="range" min="0" max="${TONG}" step="0.05" value="0" aria-label="Tua phim ${P.ten}"><output></output>
@@ -252,12 +253,14 @@
     const phat = () => {
       for (const d of tatCa) if (d !== dung) d();
       if (t >= TONG) t = 0;
+      $('.phim-lon').hidden = true;                  // nút to chỉ hiện trước lần phát đầu
       dang = true; cauCu = ''; truoc = performance.now(); ve(); requestAnimationFrame(khung);
     };
     tatCa.push(dung);
     nutPhat.addEventListener('click', () => (dang ? dung() : phat()));
+    $('.phim-lon').addEventListener('click', phat);
     man.addEventListener('click', () => (dang ? dung() : phat()));
-    tua.addEventListener('input', () => { t = +tua.value; dung(); });
+    tua.addEventListener('input', () => { $('.phim-lon').hidden = true; t = +tua.value; dung(); });
     nutCanh.forEach((b, i) => b.addEventListener('click', () => { dung(); t = CANH[i].dau; phat(); }));
 
     const veGiong = () => {

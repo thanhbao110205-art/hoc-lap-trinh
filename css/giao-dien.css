@@ -1160,6 +1160,11 @@ a.vong-nho{text-decoration:none}
 .phim-man text{font:500 21px Inter,sans-serif;fill:var(--p-chu)}
 .phim-man text.d{font-weight:700}.phim-man text.p{fill:var(--p-phu)}.phim-man text.s{font:700 58px "Inter Tight",Inter,sans-serif}
 .phim-man text.g{text-anchor:middle}.phim-man text.c{text-anchor:end}
+.phim{position:relative}
+.phim-lon{position:absolute;inset:0 0 auto;aspect-ratio:16/9;width:100%;display:grid;place-items:center;border:0;padding:0;background:#1f181233;cursor:pointer}
+.phim-lon[hidden],.phim:fullscreen .phim-lon{display:none}
+.phim-lon span{display:grid;place-items:center;width:76px;height:76px;border-radius:50%;background:var(--xanh);color:#fff;box-shadow:0 6px 20px #0005}
+.phim-lon .ic{width:34px;height:34px}
 .phim-loi{display:grid;align-items:center;min-height:86px;margin:0;padding:12px 18px;background:#1f1812;color:#f3e3cd;font-size:18px;line-height:1.5}
 .phim-dk{display:flex;align-items:center;gap:10px;padding:10px 12px}
 .phim-dk button{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;border:2px solid var(--vien);background:var(--mat);color:var(--chu);cursor:pointer}

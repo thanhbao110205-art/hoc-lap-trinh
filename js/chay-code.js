@@ -856,6 +856,7 @@
       f.title = v.querySelector('.video-chu b').textContent;
       f.allow = 'accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen';
       f.allowFullscreen = true;
+      f.referrerPolicy = 'strict-origin-when-cross-origin';   // YouTube cần biết trang nào nhúng, thiếu thì báo lỗi 153
       nut.replaceWith(f);
     });
   }
