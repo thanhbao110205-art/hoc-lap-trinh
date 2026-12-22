@@ -1,8 +1,8 @@
 /* sw.js — "service worker": chạy ngầm, lưu trang vào máy để mất mạng vẫn mở được.
    Tệp của trang: lấy bản mới trên mạng trước, mất mạng thì dùng bản đã lưu.
    Phông chữ và bộ chạy Python: dùng bản đã lưu trước cho nhanh. */
-const KHO = 'hoc-lap-trinh-v12';
-const TEP = ['./', 'index.html', 'css/giao-dien.css', 'js/chay-code.js', 'manifest.webmanifest', 'icon.svg', 'icon-192.png'];
+const KHO = 'hoc-lap-trinh-v13';
+const TEP = ['./', 'index.html', 'css/giao-dien.css', 'js/chay-code.js', 'js/phim.js', 'js/quan-ly.js', 'manifest.webmanifest', 'icon.svg', 'icon-192.png'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(KHO).then((c) => c.addAll(TEP)).then(() => self.skipWaiting()));

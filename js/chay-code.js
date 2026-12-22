@@ -25,9 +25,19 @@
     { ten: 'Về đích', mo: 'Dự án cuối: máy tính sàn hoàn chỉnh', mau: '#ffe08a' },
     { ten: 'Khám phá thêm', mo: 'Bên trong máy tính, dòng lệnh, bên trong AI', mau: '#c9f0ff' },
     { ten: 'Kết cấu sống động', mo: 'Dầm cột làm việc thế nào, vẽ bằng code', mau: '#ffd9b3' },
-    { ten: 'Hiểu và dùng AI', mo: 'Bức tranh AI, mô hình, công ty, tác tử', mau: '#e9dcff' }
+    { ten: 'Hiểu và dùng AI', mo: 'Bức tranh AI, mô hình, công ty, tác tử', mau: '#e9dcff' },
+    { ten: 'Quản lý AI', mo: 'Ra đề, duyệt, kiểm, gộp. Không cần viết code', mau: '#cfe3ff' }
   ];
+  const THU_TU_CHANG = [10, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
+  const CHANG_CHINH = 10;   // chặng "Quản lý AI" là lộ trình chính, luôn hiện đầu tiên
+  // Sáu bài Q1 đến Q6 đứng đầu danh sách vì học trước. Số 28 đến 33 giữ để không đụng tiến độ đã lưu của bài 1 đến 27.
   const BAI = [
+    { so: 28, chang: 10, icon: ic('layers'), ten: 'Phần mềm gồm những phần nào', mo: 'Bốn trạm và chỗ lưu', gio: '15 phút', viet: true, ai: true },
+    { so: 29, chang: 10, icon: ic('clipboard-list'), ten: 'Viết phiếu giao việc', mo: 'Năm dòng, có số nghiệm thu', gio: '20 phút', viet: true, ai: true },
+    { so: 30, chang: 10, icon: ic('list-checks'), ten: 'Duyệt kế hoạch của AI', mo: 'Gạch việc thừa trước khi cho sửa', gio: '15 phút', viet: true, ai: true },
+    { so: 31, chang: 10, icon: ic('git-branch'), ten: 'Nhánh và gộp', mo: 'Bản nháp an toàn, sân tập ba nhiệm vụ', gio: '15 phút', viet: true, ai: true },
+    { so: 32, chang: 10, icon: ic('scan-search'), ten: 'Kiểm kết quả mà không đọc code', mo: 'Ba phép thử, trả việc kèm bằng chứng', gio: '20 phút', viet: true, ai: true },
+    { so: 33, chang: 10, icon: ic('users'), ten: 'Điều phối nhiều AI', mo: 'Hai AI, năm việc, không giẫm chân', gio: '20 phút', viet: true, ai: true },
     { so: 1, chang: 0, icon: ic('monitor'), ten: 'Máy tính, tệp và dòng lệnh', mo: 'Code nằm ở đâu, chạy dòng code đầu tiên', gio: '45 phút', viet: true },
     { so: 2, chang: 0, icon: ic('function-square'), ten: 'Biến, phép tính và hàm', mo: 'Hàm là công thức có tên, đọc từng dòng', gio: '1 đến 2 buổi', viet: true },
     { so: 3, chang: 0, icon: ic('repeat'), ten: 'Điều kiện, vòng lặp và mảng', mo: 'Tự liệt kê phương án chọn thép', gio: '1 đến 2 buổi', viet: true },
@@ -56,6 +66,10 @@
     { so: 26, chang: 9, icon: ic('building-2'), ten: 'Các công ty AI và cách chọn công cụ', mo: 'Hãng, mô hình đóng và mở, chi phí', gio: '1 buổi', viet: true, ai: true },
     { so: 27, chang: 9, icon: ic('waypoints'), ten: 'AI tác tử và tối ưu công việc', mo: 'Tác tử, kết nối, giao việc, lời nhắc mẫu', gio: '1 đến 2 buổi', viet: true, ai: true }
   ];
+
+  // Tên ngắn của bài: 28 đến 33 gọi là Q1 đến Q6
+  const maBai = (so) => (so > 27 ? 'Q' + (so - 27) : String(so));
+  const tenBai = window.tenBai = (so) => 'Bài ' + maBai(so);
 
   // ---------- 2. Ghi nhớ trong trình duyệt (có thể bị chặn, nên bọc try/catch) ----------
   const doc = (khoa, macDinh) => { try { return JSON.parse(localStorage.getItem(khoa)) ?? macDinh; } catch (e) { return macDinh; } };
@@ -113,7 +127,13 @@
     24: 'Ai cũng nói về AI, nhưng máy đánh cờ năm 1997, bộ lọc thư rác và trợ lý viết code có phải cùng một thứ không?',
     25: 'Bạn dùng AI mỗi ngày. Nhưng ai dạy nó, dạy bằng gì, và vì sao nó biết cả quy chuẩn lẫn công thức nấu ăn?',
     26: 'Claude, ChatGPT, Gemini, Llama, DeepSeek... Mỗi tuần một cái tên mới. Ai làm ra chúng, và bạn nên dùng cái nào?',
-    27: 'Bạn muốn AI không chỉ trả lời, mà tự làm hẳn một việc: đọc tài liệu, sửa code, chạy thử. Giao bao nhiêu là vừa?'
+    27: 'Bạn muốn AI không chỉ trả lời, mà tự làm hẳn một việc: đọc tài liệu, sửa code, chạy thử. Giao bao nhiêu là vừa?',
+    28: 'Phần mềm tính sàn ra số sai. Bạn muốn nhờ AI sửa mà chỉ biết nói “nó bị lỗi”.',
+    29: 'Bạn bảo AI “làm giúp cái bảng thép”. Nó làm rất nhanh, rất đẹp, và sai ý hoàn toàn.',
+    30: 'AI trình một kế hoạch bảy bước. Bạn không biết code, vậy duyệt bằng cách nào?',
+    31: 'Tuần sau báo cáo. Bạn muốn AI thêm tính năng mà lỡ hỏng thì bản đang chạy vẫn còn nguyên.',
+    32: 'AI báo “đã kiểm tra, tất cả đều đạt”. Bạn sẽ ký tên vào thuyết minh dựa trên con số đó.',
+    33: 'Còn năm việc, hai tài khoản AI, một buổi chiều. Giao thế nào để không phải ngồi gỡ rối?'
   };
 
   // ---------- 3b. Chia mỗi bài thành các bước nhỏ, giống lộ trình trong app học ----------
@@ -123,6 +143,8 @@
     [(k, t) => k.querySelector('.muc-tieu'), 'Mục tiêu', ic('target'), '#e6f5c8'],
     [(k, t) => k.querySelector('.tom-tat'), 'Tóm tắt', ic('bookmark-check'), '#e6f5c8'],
     [(k, t) => k.querySelector('.kiem-tra-chang'), 'Kiểm tra chặng', ic('trophy'), '#ffe08a'],
+    [(k, t) => k.querySelector('.phim'), 'Xem phim', ic('clapperboard'), '#ffb3a6'],
+    [(k, t) => k.querySelector('.ql'), 'Bài tập trực quan', ic('mouse-pointer-click'), '#c9f0ff'],
     [(k, t) => /bài tập/i.test(t), 'Bài tập', ic('dumbbell'), '#ffd38a'],
     [(k, t) => /xem trước/i.test(t), 'Xem trước', ic('eye'), '#8fe0c4'],
     [(k, t) => k.querySelector('.sap-viet'), 'Giới thiệu', ic('pencil-ruler'), '#ffd38a'],
@@ -173,7 +195,7 @@
     [/python/i, ic('file-code')], [/tệp|thư mục/i, ic('folder-tree')], [/máy tính/i, ic('cpu')], [/ba lớp/i, ic('layers')],
     [/kiểm tra/i, ic('scan-search')], [/hàm/i, ic('function-square')], [/ghép lại|chọn thép/i, ic('puzzle')], [/chạy/i, ic('play')]
   ];
-  const GIU_ICON = ['Mục tiêu', 'Tóm tắt', 'Bài tập', 'Giới thiệu', 'Xem trước', 'Kiểm tra chặng', 'Kéo thả'];
+  const GIU_ICON = ['Xem phim', 'Mục tiêu', 'Tóm tắt', 'Bài tập', 'Giới thiệu', 'Xem trước', 'Kiểm tra chặng', 'Kéo thả'];
   const docBuoc = () => doc('hlt-buoc', {});
   const SO_BUOC = {};   // số bước của mỗi bài
   const chiaBuoc = (b) => {
@@ -206,7 +228,7 @@
     // Dựng chuỗi bước và các khung nội dung
     const duong = document.createElement('ol');
     duong.className = 'duong duong-bai';
-    duong.setAttribute('aria-label', 'Các bước của bài ' + b.so);
+    duong.setAttribute('aria-label', 'Các bước của ' + tenBai(b.so));
     const khoiBuoc = [];
     nhom.forEach((g, i) => {
       const k = document.createElement('div');
@@ -216,11 +238,12 @@
       for (const el of g.el) k.append(el);
       const h2 = k.querySelector(':scope > h2');
       const ten = g.kieu === 'muc-tieu' ? 'Mục tiêu bài học'
-        : h2 ? h2.textContent.trim() : (k.querySelector('.tom-tat') ? 'Tóm tắt bài ' + b.so : 'Giới thiệu');
+        : h2 ? h2.textContent.trim() : (k.querySelector('.tom-tat') ? 'Tóm tắt bài ' + maBai(b.so) : 'Giới thiệu');
       const [, nhan, iconLoai, mau] = LOAI.find(([f]) => f(k, ten));
       const theoTu = GIU_ICON.includes(nhan) ? null : ICON_TU.find(([re]) => re.test(ten));
       const icon = theoTu ? theoTu[1] : iconLoai;
       const dem = [
+        [k.querySelectorAll('.phim').length, 'phim'],
         [k.querySelectorAll('.o-code').length, 'ô code'],
         [k.querySelectorAll('.o-web').length, 'trang thử'],
         [k.querySelectorAll('.hinh, .man-hinh').length, 'hình'],
@@ -231,9 +254,9 @@
       // Thanh trên của bước: quay lại, tên, số thứ tự
       const tren = document.createElement('div');
       tren.className = 'buoc-tren';
-      tren.innerHTML = `<a class="buoc-ve" href="#bai-${b.so}" aria-label="Về các bước của bài ${b.so}">${ic('arrow-left')}</a>
+      tren.innerHTML = `<a class="buoc-ve" href="#bai-${b.so}" aria-label="Về các bước của bài ${maBai(b.so)}">${ic('arrow-left')}</a>
         <span><small>${nhan} · Bước ${i + 1}/${nhom.length}</small><b></b></span>`;
-      tren.querySelector('b').textContent = 'Bài ' + b.so + '. ' + b.ten;
+      tren.querySelector('b').textContent = tenBai(b.so) + '. ' + b.ten;
       k.prepend(tren);
       if (h2) h2.classList.add('buoc-ten'); else {
         const h = document.createElement('h2'); h.className = 'buoc-ten'; h.textContent = ten; tren.after(h);
@@ -303,7 +326,7 @@
   const ghiNghia = (vung) => {
     const daGhi = new Set();
     const di = document.createTreeWalker(vung, NodeFilter.SHOW_TEXT, {
-      acceptNode: (n) => n.parentElement.closest('code, pre, textarea, script, style, button, svg, h1, h2, h3, .vt, .nd-chu, .buoc-tren, .tu-dien, .the-bai, .chang-the, label, select, option, output, small')
+      acceptNode: (n) => n.parentElement.closest('code, pre, textarea, script, style, button, svg, h1, h2, h3, .vt, .chang-ten, .phim, .ql, .nd-chu, .buoc-tren, .tu-dien, .the-bai, .chang-the, label, select, option, output, small')
         ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT
     });
     const ds = [];
@@ -340,24 +363,29 @@
   const veLoTrinh = () => {
     const daHoc = docDaHoc();
     const buoc = docBuoc();
-    document.getElementById('lo-trinh-the').innerHTML = CHANG.map((c, i) => {
+    const hop = document.getElementById('lo-trinh-the');
+    const baiTiep = BAI.find(b => !daHoc.includes(b.so));
+    // Lần đầu: mở lộ trình chính và chặng đang học. Vẽ lại thì giữ chặng nào bạn đang mở.
+    const dangMo = hop.children.length ? new Set([...hop.querySelectorAll('details[open]')].map(d => +d.dataset.chang)) : new Set([CHANG_CHINH, baiTiep?.chang]);
+    hop.innerHTML = THU_TU_CHANG.map((i) => {
+      const c = CHANG[i], chinh = i === CHANG_CHINH;
       const ds = BAI.filter(b => b.chang === i);
       const xongChang = ds.filter(b => daHoc.includes(b.so)).length;
-      return `<div class="chang-khoi">
-        <div class="chang-the" style="--mau:${c.mau}">
-          <span class="chang-so">${i + 1}</span>
-          <span><small>Chặng ${i + 1} · ${ds.length} bài</small><b>${c.ten}</b><span>${c.mo}</span></span>
-          <span class="chang-dem">${xongChang}/${ds.length}</span>
-        </div>
+      return `${i === 0 ? '<h3 class="doc-them">Đọc thêm: hiểu sâu bên trong</h3>' : ''}<details class="chang-khoi${chinh ? ' chinh' : ''}" data-chang="${i}"${dangMo.has(i) ? ' open' : ''}>
+        <summary class="chang-the" style="--mau:${c.mau}">
+          <span class="chang-so">${chinh ? ic('users') : i + 1}</span>
+          <span><small>${chinh ? 'Lộ trình chính' : 'Chặng ' + (i + 1)} · ${ds.length} bài</small><b>${c.ten}</b><span>${c.mo}</span></span>
+          <span class="chang-dem">${xongChang}/${ds.length}${ic('chevron-down')}</span>
+        </summary>
         <ol class="duong">${ds.map(b => {
           const da = daHoc.includes(b.so);
           const nb = (buoc[b.so] || []).length, tong = SO_BUOC[b.so] || 0;
           const co = da ? '' : nb && tong ? `<span class="nd-co">${nb}/${tong} bước</span>` : '';
           return `<li class="${da ? 'xong' : ''}${b.viet ? '' : ' soan'}"><a href="#bai-${b.so}">
             <span class="nut-tron" style="--mau:${c.mau}">${b.icon}</span>
-            <span class="nd-chu"><small>Bài ${b.so} · ${nhanBai(b, da)}${b.ai ? ' · AI' : ''}</small><b>${b.ten}</b>${co}</span>
+            <span class="nd-chu"><small>${tenBai(b.so)} · ${nhanBai(b, da)}${b.ai && !chinh ? ' · AI' : ''}</small><b>${b.ten}</b>${co}</span>
             <span class="nd-dau" aria-hidden="true">${da ? ic('check') : b.viet ? ic('chevron-right') : ic('pencil-ruler')}</span></a></li>`;
-        }).join('')}</ol></div>`;
+        }).join('')}</ol></details>`;
     }).join('');
     const n = daHoc.length;
     const pt = Math.round(n / BAI.length * 100);
@@ -371,7 +399,7 @@
     if (tiep) {
       theTiep.href = '#bai-' + tiep.so;
       document.getElementById('tiep-nhan').textContent = n ? 'Học tiếp' : 'Bắt đầu từ đây';
-      document.getElementById('tiep-ten').textContent = `Bài ${tiep.so}. ${tiep.ten}`;
+      document.getElementById('tiep-ten').textContent = `${tenBai(tiep.so)}. ${tiep.ten}`;
     } else {
       theTiep.href = '#thuc-hanh';
       document.getElementById('tiep-nhan').textContent = 'Đã học hết các bài';
@@ -416,11 +444,10 @@
       const trang = document.getElementById('bai-' + b.so);
       if (!trang) continue;
       const cho = trang.querySelector('.dieu-huong');
-      const truoc = BAI.find(x => x.so === b.so - 1);
-      const sau = BAI.find(x => x.so === b.so + 1);
+      const truoc = BAI[BAI.indexOf(b) - 1], sau = BAI[BAI.indexOf(b) + 1];   // theo thứ tự học, không theo số
       if (cho) cho.innerHTML =
-        (truoc ? `<a href="#bai-${truoc.so}"><small>← Bài trước</small><b>Bài ${truoc.so}. ${truoc.ten}</b></a>` : '<a href="#lo-trinh"><small>← Quay lại</small><b>Lộ trình</b></a>') +
-        (sau ? `<a class="sau" href="#bai-${sau.so}"><small>Bài tiếp →</small><b>Bài ${sau.so}. ${sau.ten}</b></a>` : '<a class="sau" href="#thuc-hanh"><small>Tiếp →</small><b>6 dự án thực hành</b></a>');
+        (truoc ? `<a href="#bai-${truoc.so}"><small>← Bài trước</small><b>${tenBai(truoc.so)}. ${truoc.ten}</b></a>` : '<a href="#lo-trinh"><small>← Quay lại</small><b>Lộ trình</b></a>') +
+        (sau ? `<a class="sau" href="#bai-${sau.so}"><small>Bài tiếp →</small><b>${tenBai(sau.so)}. ${sau.ten}</b></a>` : '<a class="sau" href="#thuc-hanh"><small>Tiếp →</small><b>6 dự án thực hành</b></a>');
       const nutDD = trang.querySelector('.danh-dau button');
       if (!nutDD) continue;
       const capNhat = () => {
@@ -701,7 +728,7 @@
       ds[chang] = Math.max(ds[chang] || 0, diem);
       ghi('hlt-kt', ds);
       kq.innerHTML = `<div class="ktc-diem ${dat ? 'dat' : 'chua'}">${ic(dat ? 'trophy' : 'rotate-ccw')}<div><b>${diem}/${cau.length} câu đúng</b>
-        <span>${dat ? 'Đạt chặng ' + chang + (+chang >= CHANG.length ? '. Bạn đã đi hết khóa học.' : '. Sang chặng tiếp được rồi.') : 'Chưa đạt. Xem lại lời giải từng câu rồi làm lại.'}</span></div></div>
+        <span>${dat ? (+chang === CHANG_CHINH + 1 ? 'Đạt lộ trình chính. Giờ bạn điều phối được AI rồi.' : 'Đạt chặng ' + chang + (+chang === 10 ? '. Bạn đã đọc hết phần đọc thêm.' : '. Sang chặng tiếp được rồi.')) : 'Chưa đạt. Xem lại lời giải từng câu rồi làm lại.'}</span></div></div>
         <button type="button" class="nut nhat ktc-lai">${ic('rotate-ccw')}Làm lại cả bài</button>`;
       kq.querySelector('.ktc-lai').addEventListener('click', () => { for (const q of cau) q.lamLai(); ve(); kt.scrollIntoView({ behavior: 'smooth' }); });
     };
@@ -921,7 +948,13 @@
     ['API', 'Cửa để chương trình gọi dịch vụ khác. Gọi AI qua API thì trả tiền theo số token đọc vào và viết ra.', 26],
     ['AI tác tử', 'AI tự lập kế hoạch, dùng công cụ (đọc tệp, chạy lệnh, tìm web), xem kết quả rồi làm bước tiếp cho tới xong việc.', 27],
     ['MCP', 'Chuẩn chung để nối AI với ứng dụng và dữ liệu như lịch, thư, thư mục. Anthropic đề xuất cuối năm 2024.', 27],
-    ['Chèn lệnh (prompt injection)', 'Lệnh giấu trong tài liệu hay trang web mà AI đọc, nhằm sai AI làm việc người dùng không muốn.', 27]
+    ['Chèn lệnh (prompt injection)', 'Lệnh giấu trong tài liệu hay trang web mà AI đọc, nhằm sai AI làm việc người dùng không muốn.', 27],
+    ['Phiếu giao việc', 'Năm dòng giao cho AI: mục tiêu, phạm vi, không đụng, nghiệm thu, dừng lại hỏi.', 29],
+    ['Nghiệm thu', 'Điều kiện để coi là xong, nên có con số đã giải tay để so.', 29],
+    ['Kế hoạch (plan)', 'Danh sách bước AI trình trước khi sửa. Bạn gạch việc thừa rồi mới duyệt.', 30],
+    ['Gộp (merge)', 'Đưa thay đổi trong nhánh vào bản chính. Chỉ làm sau khi đã mở thử.', 31],
+    ['Số mong đợi', 'Kết quả đúng đã biết trước, dùng làm thước đo. Không cho AI sửa.', 32],
+    ['Chạy song song', 'Hai việc làm cùng lúc. Được khi khác tệp và không phải chờ nhau.', 33]
   ];
   const veTu = (loc) => {
     const q = loc.trim().toLowerCase();
@@ -935,7 +968,7 @@
       the.querySelector('b').textContent = t;
       the.querySelector('p').textContent = g;
       const a = the.querySelector('a');
-      a.textContent = 'Xem bài ' + so;
+      a.textContent = 'Xem bài ' + maBai(so);
       a.href = '#bai-' + so;
       hop.append(the);
     }
@@ -977,14 +1010,15 @@
       o('circle-help', `${dung.length}/${daLam.length}`, `đúng trên số câu đã làm, cả khóa có ${tatCaCau.length} câu`, '#d9d0ff') +
       o('trophy', `${datChang}/${document.querySelectorAll('.kiem-tra-chang').length}`, 'bài kiểm tra chặng đã đạt', '#ffe08a') +
       o('layers-2', `${nhoThe}/${THE.length}`, 'thẻ từ đã nhớ', '#8fe0c4');
-    document.getElementById('td-chang').innerHTML = CHANG.map((c, i) => {
+    document.getElementById('td-chang').innerHTML = THU_TU_CHANG.map((i) => {
+      const c = CHANG[i];
       const ds = BAI.filter(b => b.chang === i);
       const xong = ds.filter(b => daHoc.includes(b.so)).length;
       const hop = document.querySelector(`.kiem-tra-chang[data-chang="${i + 1}"]`);
       const diem = kt[i + 1];
       const nhan = !hop ? '' : diem === undefined ? `<a href="${viTriBuoc(hop)}">${ic('trophy')}Làm kiểm tra</a>`
         : `<a href="${viTriBuoc(hop)}" class="${diem >= 4 ? 'dat' : 'chua'}">${ic(diem >= 4 ? 'circle-check-big' : 'rotate-ccw')}Kiểm tra ${diem}/5</a>`;
-      return `<div class="td-hang"><span class="chang-so" style="--mau:${c.mau}">${i + 1}</span>
+      return `<div class="td-hang"><span class="chang-so" style="--mau:${c.mau}">${i === CHANG_CHINH ? ic('users') : i + 1}</span>
         <div><b>${c.ten}</b><div class="td-vach"><span style="width:${xong / ds.length * 100}%"></span></div><small>${xong}/${ds.length} bài</small></div>${nhan}</div>`;
     }).join('');
     const sai = tatCaCau.filter(q => quiz[q.dataset.q] && quiz[q.dataset.q].d === 0);
@@ -997,7 +1031,7 @@
       const a = li.querySelector('a');
       a.href = viTriBuoc(q);
       const so = q.closest('.bai').id.replace('bai-', '');
-      a.textContent = /^\d+$/.test(so) ? 'Ôn lại ở bài ' + so : 'Ôn lại';
+      a.textContent = /^\d+$/.test(so) ? 'Ôn lại ở bài ' + maBai(+so) : 'Ôn lại';
       ol.append(li);
     }
     if (!sai.length) ol.innerHTML = `<li class="td-trong">${ic('party-popper')}<span>${daLam.length ? 'Không còn câu sai nào. Giỏi lắm.' : 'Chưa làm câu hỏi nào. Câu sai sẽ hiện ở đây để ôn.'}</span></li>`;
@@ -1039,7 +1073,7 @@
     const a = document.getElementById('the-bai');
     a.hidden = true;
     a.href = '#bai-' + theNay.bai;
-    a.textContent = 'Xem lại ở bài ' + theNay.bai;
+    a.textContent = 'Xem lại ở bài ' + maBai(theNay.bai);
     const nho = ds.filter(x => (hop[x.k] || 0) >= 2).length;
     document.getElementById('the-dem').textContent = `Đã nhớ ${nho}/${ds.length}`;
     document.getElementById('vach-nho').style.width = (nho / ds.length * 100) + '%';
@@ -1779,6 +1813,7 @@
     document.body.append(lop);
     setTimeout(() => lop.remove(), 1400);
   };
+  window.mungVui = mungVui;   // cho quan-ly.js dùng chung
   // Trả lời đúng câu hỏi nhanh
   document.addEventListener('da-tra-loi', (e) => {
     const q = e.target;
@@ -2656,10 +2691,11 @@
       ['m5', 'Giữ lời hứa', 'Đạt mục tiêu ngày 5 lần', ic('target'), s => s.ngayDat, 5],
       ['q50', 'Tay giải đề', 'Trả lời đúng 50 câu hỏi', ic('circle-check-big'), s => s.dung, 50],
       ['k1', 'Qua chặng đầu', 'Đạt bài kiểm tra chặng 1', ic('trophy'), s => +s.datChang.includes(1), 1],
+      ['ql', 'Người điều phối', 'Đạt bài kiểm tra Quản lý AI', ic('users'), s => +s.datChang.includes(11), 1],
       ['nua', 'Nửa chặng đường', 'Học xong 14 bài', ic('milestone'), s => s.daHoc.length, 14],
       ['t30', 'Thợ nhớ từ', 'Nhớ 30 thẻ từ', ic('layers-2'), s => s.nhoThe, 30],
       ['ai', 'Hiểu về AI', 'Đạt bài kiểm tra chặng 10', ic('brain-circuit'), s => +s.datChang.includes(10), 1],
-      ['dich', 'Về đích', 'Học xong cả 27 bài', ic('flag'), s => s.daHoc.length, BAI.length]
+      ['dich', 'Về đích', 'Học xong cả ' + BAI.length + ' bài', ic('flag'), s => s.daHoc.length, BAI.length]
     ];
 
     const coNgay = (tg, k) => (tg[k] || 0) >= NGUONG;
@@ -2799,6 +2835,19 @@
   // Chỉ bật khi trang chạy trên địa chỉ https thật (ví dụ GitHub Pages).
   if ('serviceWorker' in navigator && location.protocol === 'https:' && /github\.io$/.test(location.hostname)) {
     addEventListener('load', () => { navigator.serviceWorker.register('sw.js').catch(() => { /* bỏ qua */ }); });
+  }
+
+  // ---------- 24b. Hình tĩnh trên điện thoại: giữ chữ đủ đọc, hình rộng hơn màn thì vuốt ngang ----------
+  // Tính sẵn bề rộng để chữ nhỏ nhất trong hình còn khoảng 11 điểm ảnh; CSS chỉ dùng số này trên màn hẹp.
+  for (const svg of document.querySelectorAll('.hinh svg:not(.ic), .man-hinh svg:not(.ic)')) {
+    if (svg.closest('.kp, .phim') || !svg.viewBox.baseVal.width) continue;
+    const co = [...svg.querySelectorAll('text')].map(t => parseFloat(getComputedStyle(t).fontSize)).filter(Boolean);
+    if (!co.length) continue;
+    const rong = Math.min(640, Math.round(11.2 / Math.min(...co) * svg.viewBox.baseVal.width));
+    const cuon = document.createElement('div');
+    cuon.className = 'hinh-cuon'; cuon.style.setProperty('--rong', rong + 'px');
+    svg.before(cuon); cuon.append(svg);
+    if (rong > 330) { const p = document.createElement('p'); p.className = 'hinh-vuot'; p.innerHTML = ic('arrow-right') + 'Vuốt ngang để xem hết hình'; cuon.after(p); }
   }
 
   // ---------- Khởi động ----------
