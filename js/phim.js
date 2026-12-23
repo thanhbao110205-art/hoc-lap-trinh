@@ -327,6 +327,11 @@
     // Không tải được video: dùng bản hình vẽ
     video.addEventListener('error', () => {
       const dangXem = nutLon.hidden;
+      if (!P.canh) {                       // phim không có bản hình vẽ
+        nutLon.hidden = true;
+        if (!cho.querySelector('.phim-hong')) cho.insertAdjacentHTML('beforeend', '<p class="phim-hong">Chưa tải được phim. Kiểm tra mạng rồi tải lại trang; trong lúc chờ, mở “Đọc lời phim” ở trên.</p>');
+        return;
+      }
       tatCa.splice(tatCa.indexOf(dung), 1);
       dungPhim(cho, P);
       cho.insertAdjacentHTML('beforeend', '<p class="phim-bao">Chưa tải được bản video, đây là bản hình vẽ xem khi mất mạng.</p>');
@@ -337,7 +342,7 @@
   document.addEventListener('visibilitychange', () => { if (document.hidden) for (const d of tatCa) d(); });
 
   for (const cho of document.querySelectorAll('.phim[data-phim]')) {
-    const ma = cho.dataset.phim, P = PHIM[ma], V = window.PHIM_VIDEO?.[ma];
+    const V = window.PHIM_VIDEO?.[cho.dataset.phim], ma = cho.dataset.phim, P = PHIM[ma] || V?.ten && V;   // phim Vật lý chỉ có bản video, tên nằm trong tệp phim-vat-ly.js
     if (P) V ? dungVideo(cho, P, ma, V) : dungPhim(cho, P);
   }
 

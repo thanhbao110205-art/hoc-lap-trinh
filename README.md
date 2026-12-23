@@ -4,6 +4,8 @@ Trang tự học bằng tiếng Việt cho người học kỹ thuật xây dự
 
 Phần đọc thêm: 27 bài chia 10 chặng, từ máy tính và dòng lệnh tới hàm, vòng lặp, cách dùng AI và Claude Code, thuật toán, web, Git, bảo mật, gỡ lỗi, dữ liệu JSON, CSV, dự án cuối là một máy tính sàn hoàn chỉnh, và chặng khám phá thêm: bên trong máy tính, chia việc cho nhiều nhân CPU, dòng lệnh, bên trong AI, và chặng kết cấu sống động: dầm, cột làm việc thế nào, vẽ biểu đồ và bản vẽ CAD (DXF, AutoLISP) bằng code, và chặng hiểu và dùng AI: bức tranh AI, mô hình học thế nào, các công ty AI, tác tử AI. Ví dụ là bài toán sàn: tải sàn, ô bản, chọn thép. Mỗi bài có ô chạy code ngay trên trình duyệt, câu hỏi nhanh, bài xếp code, phần chạy code từng bước và các hình bấm thử, kéo thả. Hầu hết các chặng có bài kiểm tra 5 câu; trang Tiến độ lưu điểm và câu cần ôn; có thẻ từ để ôn từ viết tắt và khái niệm. Có chuỗi ngày học, phút học mỗi ngày, danh hiệu và huy hiệu để giữ nhịp học. Giao diện có 4 chế độ: theo máy, latte (mặc định), trắng và tối; 6 dự án thực hành và video gợi ý.
 
+**Hướng Vật lý** ở trang riêng `vat-ly.html`: mỗi bài một câu hỏi đời thường, có phim ngắn, công thức giải từng bước (chép được sang Word để đổi bằng MathType), mô phỏng, biểu đồ bấm thử và một thử thách nhỏ. Đợt đầu 6 bài: rơi tự do, ba định luật Newton, năng lượng, con lắc và cộng hưởng, vì sao trời xanh, thời gian chậm lại. Công thức và số liệu ghi nguồn ở cuối mỗi bài.
+
 ## Cấu trúc
 
 - `index.html`: nội dung các bài (phần khung).
@@ -13,6 +15,8 @@ Phần đọc thêm: 27 bài chia 10 chặng, từ máy tính và dòng lệnh t
 - `js/phim-video.js`: độ dài, mốc cảnh và lời của từng phim, do bộ dựng phim ghi ra.
 - `js/phim.js`: bộ phát phim. Có thêm bản vẽ bằng SVG của mỗi phim, dùng khi mất mạng hoặc không tải được video.
 - `js/quan-ly.js`: sáu bài tập của lộ trình Quản lý AI.
+- `vat-ly.html`, `css/vat-ly.css`, `js/vat-ly.js`: trang Vật lý. Công thức viết bằng mã TeX trong thẻ có lớp `ct`; sáu mô phỏng nằm trong `js/vat-ly.js`, công thức tính ghi ở đầu mỗi khối.
+- `js/phim-vat-ly.js`: độ dài, mốc cảnh và lời của 6 phim Vật lý, do bộ dựng phim ghi ra.
 - `cong-cu/so-do.mjs`: vẽ các sơ đồ tĩnh trong bài. Sửa hình thì sửa ở tệp này rồi chạy `node cong-cu/so-do.mjs`, không sửa tay phần `<svg class="sd">` trong `index.html`.
 
 ## Mở trên máy
