@@ -580,8 +580,8 @@ footer p{margin:6px 0}
 .hinh .so{fill:#c2410c}
 .hinh text.so-chu{fill:#fff;font:700 14px Inter,sans-serif}
 ol.chu-thich{list-style:none;counter-reset:ct;padding:0;margin:12px 0 0;display:grid;gap:8px}
-ol.chu-thich li{counter-increment:ct;display:flex;gap:10px;align-items:flex-start;font-size:15px;line-height:1.45}
-ol.chu-thich li::before{content:counter(ct);flex:none;width:24px;height:24px;border-radius:50%;background:#c2410c;color:#fff;font:700 13px/24px Inter,sans-serif;text-align:center}
+ol.chu-thich li{counter-increment:ct;position:relative;padding-left:34px;min-height:24px;font-size:15px;line-height:1.55}
+ol.chu-thich li::before{content:counter(ct);position:absolute;left:0;top:0;width:24px;height:24px;border-radius:50%;background:#c2410c;color:#fff;font:700 13px/24px Inter,sans-serif;text-align:center}
 .hinh text.th{font:700 16px Inter,sans-serif}
 .nhan-nn{margin:18px 0 -8px;font-size:15px}
 ul.kiem-tra{list-style:none;padding:0;margin:14px 0;display:grid;gap:8px}
@@ -1328,3 +1328,55 @@ details[open]>.chang-the .chang-dem .ic{transform:rotate(180deg)}
   .thanh .ten>span:last-child{display:none}
   .bai.dang-buoc .buoc-cuoi .nut{padding-inline:10px;font-size:15px;gap:6px}
 }
+
+/* =========================================================
+   30. Sơ đồ tĩnh (class sd), vẽ bằng cong-cu/so-do.mjs
+   Rộng 360 đơn vị để vừa màn điện thoại. Mỗi hình chỉ tô nổi 1–2 chỗ (class nhan).
+   ========================================================= */
+:root{
+  --sd-hop:light-dark(#fffaf2,#2d241c);
+  --sd-nen:light-dark(#ead9c1,#40332a);
+  --sd-vung:light-dark(#efe5d8,#1e1712);
+  --sd-net:light-dark(#574334,#cbbba8);
+  --sd-nhan:light-dark(#a8431c,#f0a27a);
+  --sd-nhan-nen:light-dark(#fbe0cf,#51301f);
+  --sd-dung:light-dark(#3f7038,#9ccf8e);
+  --sd-dung-nen:light-dark(#e6f0d8,#22341f);
+}
+.hinh .sd{max-width:500px;max-height:none;margin-inline:auto}
+.hinh .sd .hop{fill:var(--sd-hop);stroke:var(--sd-net);stroke-width:1.4}
+.hinh .sd .hop.nen{fill:var(--sd-nen)}
+.hinh .sd .hop.be{fill:color-mix(in srgb,var(--sd-net) 28%,var(--sd-hop))}
+.hinh .sd .hop.nhan{fill:var(--sd-nhan-nen);stroke:var(--sd-nhan);stroke-width:2}
+.hinh .sd .hop.dung{fill:var(--sd-dung-nen);stroke:var(--sd-dung);stroke-width:1.8}
+.hinh .sd .hop.dut{stroke-dasharray:5 3}
+.hinh .sd .vung{fill:var(--sd-vung);stroke:var(--sd-net);stroke-width:1.1;stroke-dasharray:5 4}
+.hinh .sd .vung.nhan{fill:none;stroke:var(--sd-nhan);stroke-width:2}
+.hinh .sd .ke{fill:var(--sd-hop);stroke:var(--sd-net);stroke-width:1}
+.hinh .sd .noi{fill:none;stroke:var(--sd-net);stroke-width:1.7}
+.hinh .sd .noi.nhan{stroke:var(--sd-nhan);stroke-width:2.2}
+.hinh .sd .noi.day{stroke-width:3}
+.hinh .sd .noi.manh{stroke-width:1}
+.hinh .sd .noi.dut{stroke-dasharray:5 4}
+.hinh .sd .noi.mo{opacity:.6}
+.hinh .sd .noi.thep{stroke-width:2.4}
+.hinh .sd .thep-tron{fill:var(--sd-net)}
+.hinh .sd .dau-noi{fill:var(--sd-net)}
+.hinh .sd .dau-noi.nhan{fill:var(--sd-nhan)}
+.hinh .sd .mo-men{fill:var(--sd-nhan-nen);stroke:var(--sd-nhan);stroke-width:2.2}
+.hinh .sd .gach-cam{fill:none;stroke:var(--sd-nhan);stroke-width:3}
+.hinh .sd .gach-xanh{fill:none;stroke:#569cd6;stroke-width:3}
+.hinh .sd .mh-sang{stroke-width:2.2;stroke-dasharray:6 4}
+.hinh .sd text{font:500 14.5px Inter,sans-serif;fill:var(--chu)}
+.hinh .sd text.th{font:700 15.5px "Inter Tight",Inter,sans-serif}
+.hinh .sd text.nho{font:500 13.5px Inter,sans-serif;fill:var(--chu-phu)}
+.hinh .sd text.ma{font:600 14px "JetBrains Mono",monospace}
+.hinh .sd text.ma.nho-ma{font-size:12.8px}
+.hinh .sd text.ten-vung{font:700 13px "Inter Tight",Inter,sans-serif;letter-spacing:.07em;fill:var(--chu-phu)}
+/* Tắt chữ nối để >= hiện đúng hai ký tự như khi gõ */
+.hinh .sd text.ma,.hinh .sd text.mh-ma{font-variant-ligatures:none}
+.hinh .sd text.nhan-chu{fill:var(--sd-nhan)}
+.hinh .sd text.mh-ma{font:500 12.8px "JetBrains Mono",monospace;fill:#d4d4d4}
+.hinh .sd text.mh-ma.k{fill:#6cb2ea}.hinh .sd text.mh-ma.s{fill:#ce9178}.hinh .sd text.mh-ma.c{fill:#7cb668}.hinh .sd text.mh-ma.d{fill:#f48771}
+.hinh .sd text.mh-trang{font:600 13px Inter,sans-serif;fill:#fff}
+.hinh .sd text.so-chu{font:700 13px Inter,sans-serif;fill:#fff}

@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap">
 <!-- Tệp giao diện của trang (CSS) -->
-<link rel="stylesheet" href="css/giao-dien.css?v=18">
+<link rel="stylesheet" href="css/giao-dien.css?v=19">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -676,17 +676,7 @@ console.log(trongLuongThep(4, 16, 6).toFixed(1), "kg");</pre><button type="butto
       <h2 id="b3-if">Điều kiện: nếu ... thì ... không thì ...</h2>
       <p>Trong thuyết minh bạn hay viết “As chọn ≥ As cần, vậy đạt”. Code viết đúng như thế. Vẽ thành sơ đồ khối:</p>
       <figure class="hinh">
-        <svg viewBox="0 0 560 250" role="img" aria-label="Sơ đồ khối: nếu As chọn lớn hơn hoặc bằng As cần thì in Đạt, ngược lại in Không đạt">
-          <defs><marker id="mt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="mui-ten" d="M0 0L10 5L0 10z"/></marker></defs>
-          <rect class="khoi" x="190" y="8" width="180" height="44" rx="22"/><text x="280" y="36" text-anchor="middle">Tính AsChon</text>
-          <path class="net" d="M280 52V76" marker-end="url(#mt)"/>
-          <path class="khoi-3" d="M280 80L390 128L280 176L170 128Z"/>
-          <text x="280" y="124" text-anchor="middle" class="ma">AsChon &gt;= AsCan</text><text x="280" y="146" text-anchor="middle" class="nho">đúng hay sai?</text>
-          <path class="net" d="M170 128H86V186" marker-end="url(#mt)"/><text x="122" y="118" text-anchor="middle" class="nho">sai (else)</text>
-          <path class="net" d="M390 128H474V186" marker-end="url(#mt)"/><text x="436" y="118" text-anchor="middle" class="nho">đúng (if)</text>
-          <rect class="khoi-4" x="10" y="190" width="152" height="50" rx="12"/><text x="86" y="220" text-anchor="middle">In “Không đạt”</text>
-          <rect class="khoi" x="398" y="190" width="152" height="50" rx="12"/><text x="474" y="220" text-anchor="middle">In “Đạt, dư …%”</text>
-        </svg>
+        <svg class="sd" viewBox="0 0 360 312" role="img" aria-label="Sơ đồ khối: nếu As chọn lớn hơn hoặc bằng As cần thì in Đạt, ngược lại in Không đạt"><defs><marker id="sd-neu-thi-m" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" class="dau-noi"/></marker></defs><rect x="105" y="8" width="150" height="40" rx="20" class="hop"/><text x="180" y="33" text-anchor="middle" class="th">Tính AsChon</text><path d="M180 48V80" class="noi" marker-end="url(#sd-neu-thi-m)"/><path d="M180 82L292 134L180 186L68 134Z" class="hop nen"/><text x="180" y="132" text-anchor="middle" class="ma">AsChon &gt;= AsCan</text><text x="180" y="152" text-anchor="middle" class="nho">đúng hay sai?</text><path d="M68 134H48Q40 134 40 142V246" class="noi" marker-end="url(#sd-neu-thi-m)"/><path d="M292 134H312Q320 134 320 142V246" class="noi" marker-end="url(#sd-neu-thi-m)"/><text x="50" y="218" class="nho">sai (else)</text><text x="310" y="218" text-anchor="end" class="nho">đúng (if)</text><rect x="8" y="250" width="160" height="50" rx="7" class="hop nhan"/><text x="88" y="280" text-anchor="middle" class="th">In “Không đạt”</text><rect x="192" y="250" width="160" height="50" rx="7" class="hop dung"/><text x="272" y="280" text-anchor="middle" class="th">In “Đạt, dư …%”</text></svg>
         <figcaption>Chỉ một trong hai nhánh được chạy, không bao giờ cả hai.</figcaption>
       </figure>
       <p>Viết thành code:</p>
@@ -1168,16 +1158,7 @@ Chỉ đọc và giải thích, chưa sửa tệp nào.</pre></div>
       <h2 id="b5-quy-trinh">Quy trình giao việc an toàn</h2>
 <figure class="luong"><ol><li><span class="tron"><svg class="ic" aria-hidden="true"><use href="#i-git-branch"/></svg></span><b>Tạo nhánh riêng</b><small>không làm trên main</small></li><li><span class="tron"><svg class="ic" aria-hidden="true"><use href="#i-message-square-text"/></svg></span><b>Mô tả việc rõ</b><small>khuôn 5 phần ở bài 4</small></li><li><span class="tron"><svg class="ic" aria-hidden="true"><use href="#i-list-ordered"/></svg></span><b>Đọc kế hoạch</b><small>sửa kế hoạch nếu sai</small></li><li><span class="tron"><svg class="ic" aria-hidden="true"><use href="#i-file-pen-line"/></svg></span><b>Duyệt thay đổi</b><small>hỏi lại chỗ chưa hiểu</small></li><li><span class="tron"><svg class="ic" aria-hidden="true"><use href="#i-circle-check-big"/></svg></span><b>Chạy kiểm chứng</b><small>và mở trang thử</small></li><li><span class="tron"><svg class="ic" aria-hidden="true"><use href="#i-git-pull-request"/></svg></span><b>Commit, PR</b><small>tự đọc lại rồi mới gộp</small></li></ol><figcaption>Sáu bước cho mỗi việc giao cho Claude Code</figcaption></figure>
       <figure class="hinh">
-        <svg viewBox="0 0 560 170" role="img" aria-label="Sơ đồ nhánh: nhánh main thẳng, một nhánh phụ tách ra có 2 commit, rồi gộp lại vào main bằng pull request">
-          <path class="net" d="M20 120H540"/>
-          <path class="net" d="M120 120C160 120 160 50 200 50H380C420 50 420 120 460 120" style="stroke:var(--tim-chu)"/>
-          <circle class="khoi" cx="60" cy="120" r="12"/><circle class="khoi" cx="120" cy="120" r="12"/>
-          <circle class="khoi-2" cx="240" cy="50" r="12"/><circle class="khoi-2" cx="330" cy="50" r="12"/>
-          <circle class="khoi" cx="460" cy="120" r="14"/><circle class="khoi" cx="520" cy="120" r="12"/>
-          <text x="30" y="155" class="nho">main (bản chính)</text>
-          <text x="285" y="28" text-anchor="middle" class="nho" style="fill:var(--tim-chu)">nhánh them-nut-in: Claude sửa ở đây</text>
-          <text x="460" y="155" text-anchor="middle" class="nho">gộp sau khi duyệt PR</text>
-        </svg>
+        <svg class="sd" viewBox="0 0 360 178" role="img" aria-label="Sơ đồ nhánh: nhánh main thẳng, một nhánh phụ tách ra có 2 commit, rồi gộp lại vào main bằng pull request"><path d="M12 122H348" class="noi day"/><path d="M84 122C120 122 108 56 146 56H214C252 56 240 122 276 122" class="noi day nhan"/><circle cx="38" cy="122" r="9" class="hop"/><circle cx="84" cy="122" r="9" class="hop"/><circle cx="152" cy="56" r="9" class="hop nhan"/><circle cx="208" cy="56" r="9" class="hop nhan"/><circle cx="276" cy="122" r="11" class="hop"/><circle cx="326" cy="122" r="9" class="hop"/><text x="180" y="20" text-anchor="middle" class="th nhan-chu">nhánh them-nut-in</text><text x="180" y="38" text-anchor="middle" class="nho">Claude sửa ở đây</text><text x="12" y="154" class="th">main</text><text x="12" y="172" class="nho">bản chính</text><text x="348" y="154" text-anchor="end" class="nho">gộp sau khi</text><text x="348" y="172" text-anchor="end" class="nho">duyệt PR</text></svg>
         <figcaption>Nhánh là bản làm thử. Hỏng thì bỏ nhánh, bản chính không bị ảnh hưởng. Bài 11 học kỹ hơn.</figcaption>
       </figure>
 <div class="prompt"><div class="prompt-dau"><svg class="ic" aria-hidden="true"><use href="#i-message-square-text"/></svg><b>Lời nhắc giao một việc nhỏ</b><button type="button"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg><span>Chép lời nhắc</span></button></div><pre>Tạo nhánh mới tên [ten-nhanh].
@@ -1527,17 +1508,7 @@ console.log("Công thức:      ξ =", (1 - Math.sqrt(1 - 2 * alphaM)).toFixed(5
     <h2>Nội suy tuyến tính trong bảng tra</h2>
     <p>Tính ô bản kê bốn cạnh, bạn tra hệ số moment theo tỉ số cạnh l2/l1, giữa hai dòng thì nội suy. Viết thành hàm thì không bao giờ tính nhầm nữa:</p>
     <figure class="hinh">
-      <svg viewBox="0 0 560 170" role="img" aria-label="Nội suy: điểm cần tìm nằm trên đoạn thẳng nối hai dòng của bảng">
-        <path class="net" d="M40 140H530M40 140V14"/>
-        <path class="net" d="M120 118L300 58L480 30" style="stroke-dasharray:6 5;opacity:.5"/>
-        <circle cx="120" cy="118" r="8" class="khoi"/><circle cx="300" cy="58" r="8" class="khoi"/>
-        <circle cx="210" cy="88" r="9" class="khoi-4"/>
-        <path class="net" d="M210 140V98" style="stroke-dasharray:4 4"/>
-        <text x="120" y="160" text-anchor="middle" class="nho">1.2</text><text x="300" y="160" text-anchor="middle" class="nho">1.4</text>
-        <text x="210" y="160" text-anchor="middle">1.3 cần tìm</text>
-        <text x="120" y="104" text-anchor="middle" class="nho">dòng trên</text><text x="300" y="44" text-anchor="middle" class="nho">dòng dưới</text>
-        <text x="224" y="80" class="ma">y = ?</text><text x="512" y="132" class="nho">l2/l1</text>
-      </svg>
+      <svg class="sd" viewBox="0 0 360 246" role="img" aria-label="Nội suy: điểm cần tìm nằm trên đoạn thẳng nối hai dòng của bảng"><defs><marker id="sd-noi-suy-m" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" class="dau-noi"/></marker><marker id="sd-noi-suy-n" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" class="dau-noi nhan"/></marker></defs><path d="M44 194H350" class="noi" marker-end="url(#sd-noi-suy-m)"/><path d="M44 194V12" class="noi" marker-end="url(#sd-noi-suy-m)"/><path d="M100 154L280 74" class="noi"/><path d="M280 74L334 60" class="noi dut mo"/><path d="M190 194V122" class="noi nhan dut"/><path d="M182 114H48" class="noi nhan dut" marker-end="url(#sd-noi-suy-n)"/><circle cx="100" cy="154" r="7" class="hop nen"/><circle cx="280" cy="74" r="7" class="hop nen"/><circle cx="190" cy="114" r="8" class="hop nhan"/><text x="54" y="104" class="ma nhan-chu">y = ?</text><text x="112" y="172" class="nho">dòng trên</text><text x="280" y="58" text-anchor="middle" class="nho">dòng dưới</text><text x="100" y="214" text-anchor="middle" class="nho">1.2</text><text x="190" y="214" text-anchor="middle" class="th nhan-chu">1.3 cần tìm</text><text x="280" y="214" text-anchor="middle" class="nho">1.4</text><text x="350" y="238" text-anchor="end" class="nho">l2/l1</text></svg>
       <figcaption>Nội suy tuyến tính: coi đoạn giữa hai dòng bảng là đường thẳng.</figcaption>
     </figure>
 <div class="o-code" data-ngon-ngu="js"><div class="dau-o"><span><svg class="ic" aria-hidden="true"><use href="#i-code-xml"/></svg>JavaScript · sửa được</span><button class="chay" type="button"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg>Chạy</button><button class="lai" type="button">Khôi phục</button><button class="chep" type="button">Chép</button></div><textarea aria-label="Ô code JavaScript">// Bảng hệ số GIẢ ĐỊNH để học nội suy. Khi làm thật, lấy bảng trong giáo trình.
@@ -1647,20 +1618,7 @@ for (const k of ketQua.slice(0, 3)) {
     <h2>Tĩnh tải từ các lớp cấu tạo</h2>
     <p>Bảng các lớp sàn trong thuyết minh chính là một <b>mảng đối tượng</b>: mỗi dòng bảng là một đối tượng, mỗi cột là một thuộc tính.</p>
     <figure class="hinh">
-      <svg viewBox="0 0 560 230" role="img" aria-label="Mặt cắt sàn gồm 4 lớp: gạch ceramic 10 mm, vữa lót 30 mm, bản bê tông cốt thép 100 mm, vữa trát 15 mm, mỗi lớp ứng với một dòng trong mảng">
-        <rect x="20" y="20" width="250" height="12" class="khoi-3"/>
-        <rect x="20" y="32" width="250" height="26" class="khoi-2"/>
-        <rect x="20" y="58" width="250" height="96" class="khoi"/>
-        <rect x="20" y="154" width="250" height="16" class="khoi-2"/>
-        <circle cx="70" cy="125" r="4" class="khoi-4"/><circle cx="120" cy="125" r="4" class="khoi-4"/><circle cx="170" cy="125" r="4" class="khoi-4"/><circle cx="220" cy="125" r="4" class="khoi-4"/>
-        <path class="net" d="M276 26H310M276 45H310M276 106H310M276 162H310"/>
-        <text x="318" y="31" class="ma">{ ten: "Gạch", d: 0.010, …}</text>
-        <text x="318" y="50" class="ma">{ ten: "Vữa lót", d: 0.030, …}</text>
-        <text x="318" y="111" class="ma">{ ten: "Bản BTCT", d: 0.100, …}</text>
-        <text x="318" y="167" class="ma">{ ten: "Vữa trát", d: 0.015, …}</text>
-        <text x="145" y="200" text-anchor="middle" class="nho">Mặt cắt sàn</text>
-        <text x="420" y="200" text-anchor="middle" class="nho">Mỗi lớp là một đối tượng trong mảng</text>
-      </svg>
+      <svg class="sd" viewBox="0 0 360 222" role="img" aria-label="Mặt cắt sàn gồm 4 lớp: gạch ceramic 10 mm, vữa lót 30 mm, bản bê tông cốt thép 100 mm, vữa trát 15 mm, mỗi lớp ứng với một dòng trong mảng"><rect x="8" y="8" width="100" height="16" rx="0" class="hop"/><path d="M108 16H124" class="noi"/><text x="128" y="21" class="ma nho-ma">{ten:"Gạch", d:0.010, …}</text><rect x="8" y="24" width="100" height="34" rx="0" class="hop nen"/><path d="M108 41H124" class="noi"/><text x="128" y="46" class="ma nho-ma">{ten:"Vữa lót", d:0.030, …}</text><rect x="8" y="58" width="100" height="108" rx="0" class="hop be"/><path d="M108 112H124" class="noi"/><text x="128" y="117" class="ma nho-ma">{ten:"Bản BTCT", d:0.100, …}</text><rect x="8" y="166" width="100" height="20" rx="0" class="hop nen"/><path d="M108 176H124" class="noi"/><text x="128" y="181" class="ma nho-ma">{ten:"Vữa trát", d:0.015, …}</text><path d="M14 152H102" class="noi thep"/><circle cx="22" cy="145" r="4.5" class="thep-tron"/><circle cx="46" cy="145" r="4.5" class="thep-tron"/><circle cx="70" cy="145" r="4.5" class="thep-tron"/><circle cx="94" cy="145" r="4.5" class="thep-tron"/><text x="58" y="212" text-anchor="middle" class="nho">Mặt cắt sàn</text><text x="240" y="212" text-anchor="middle" class="nho">Mỗi lớp là một đối tượng</text></svg>
       <figcaption>Bảng cấu tạo sàn và mảng trong code là cùng một thông tin.</figcaption>
     </figure>
 <div class="o-code" data-ngon-ngu="js"><div class="dau-o"><span><svg class="ic" aria-hidden="true"><use href="#i-code-xml"/></svg>JavaScript · sửa được</span><button class="chay" type="button"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg>Chạy</button><button class="lai" type="button">Khôi phục</button><button class="chep" type="button">Chép</button></div><textarea aria-label="Ô code JavaScript">// d: dày (m), gamma: trọng lượng riêng (kN/m³), n: hệ số vượt tải
@@ -1687,19 +1645,7 @@ console.log("Tĩnh tải g =", g.toFixed(3), "| Hoạt tải p =", p, "| q =", (
 
     <h2>Phân loại ô bản</h2>
     <figure class="hinh">
-      <svg viewBox="0 0 560 200" role="img" aria-label="Ô bản l2 trên l1 nhỏ hơn hoặc bằng 2 làm việc hai phương; lớn hơn 2 làm việc một phương như bản dầm">
-        <defs><marker id="mt8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="mui-ten" d="M0 0L10 5L0 10z"/></marker></defs>
-        <rect x="30" y="40" width="170" height="110" rx="4" class="khoi"/>
-        <path class="net" d="M60 95H170" marker-start="url(#mt8)" marker-end="url(#mt8)"/>
-        <path class="net" d="M115 60V130" marker-start="url(#mt8)" marker-end="url(#mt8)"/>
-        <text x="115" y="28" text-anchor="middle">l2/l1 ≤ 2</text>
-        <text x="115" y="178" text-anchor="middle" class="nho">Bản kê 4 cạnh: hai phương</text>
-        <rect x="270" y="65" width="270" height="60" rx="4" class="khoi-3"/>
-        <path class="net" d="M405 72V118" marker-start="url(#mt8)" marker-end="url(#mt8)"/>
-        <path class="net" d="M300 95H380" style="stroke-dasharray:5 5;opacity:.45"/>
-        <text x="405" y="52" text-anchor="middle">l2/l1 &gt; 2</text>
-        <text x="405" y="152" text-anchor="middle" class="nho">Bản dầm: chịu lực theo cạnh ngắn</text>
-      </svg>
+      <svg class="sd" viewBox="0 0 360 212" role="img" aria-label="Ô bản l2 trên l1 nhỏ hơn hoặc bằng 2 làm việc hai phương; lớn hơn 2 làm việc một phương như bản dầm"><defs><marker id="sd-mot-hai-phuong-n" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" class="dau-noi nhan"/></marker></defs><text x="88" y="20" text-anchor="middle" class="th">l2/l1 ≤ 2</text><rect x="30" y="34" width="116" height="96" rx="2" class="hop nen"/><path d="M42 82H134" class="noi nhan" marker-end="url(#sd-mot-hai-phuong-n)" marker-start="url(#sd-mot-hai-phuong-n)"/><path d="M88 44V120" class="noi nhan" marker-end="url(#sd-mot-hai-phuong-n)" marker-start="url(#sd-mot-hai-phuong-n)"/><text x="88" y="148" text-anchor="middle" class="nho">l2</text><text x="16" y="87" text-anchor="middle" class="nho">l1</text><text x="88" y="178" text-anchor="middle" class="th">Bản kê bốn cạnh</text><text x="88" y="198" text-anchor="middle" class="nho">truyền theo hai phương</text><text x="266" y="20" text-anchor="middle" class="th">l2/l1 &gt; 2</text><rect x="182" y="48" width="168" height="68" rx="2" class="hop nen"/><path d="M212 54V110" class="noi nhan" marker-end="url(#sd-mot-hai-phuong-n)" marker-start="url(#sd-mot-hai-phuong-n)"/><path d="M266 54V110" class="noi nhan" marker-end="url(#sd-mot-hai-phuong-n)" marker-start="url(#sd-mot-hai-phuong-n)"/><path d="M320 54V110" class="noi nhan" marker-end="url(#sd-mot-hai-phuong-n)" marker-start="url(#sd-mot-hai-phuong-n)"/><text x="266" y="134" text-anchor="middle" class="nho">l2</text><text x="170" y="87" text-anchor="middle" class="nho">l1</text><text x="266" y="178" text-anchor="middle" class="th">Bản dầm</text><text x="266" y="198" text-anchor="middle" class="nho">truyền theo cạnh ngắn</text></svg>
       <figcaption>Mũi tên chỉ phương truyền lực chính của ô bản.</figcaption>
     </figure>
 <div class="o-code" data-ngon-ngu="js"><div class="dau-o"><span><svg class="ic" aria-hidden="true"><use href="#i-code-xml"/></svg>JavaScript · sửa được</span><button class="chay" type="button"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg>Chạy</button><button class="lai" type="button">Khôi phục</button><button class="chep" type="button">Chép</button></div><textarea aria-label="Ô code JavaScript">function loaiO(l1, l2) {          // l1, l2 tính bằng m
@@ -1752,20 +1698,8 @@ console.log(loaiO(4.2, 5.4));</textarea><div class="ket-qua" role="log" aria-liv
 
     <h2>Moment cho dải bản rộng 1 m</h2>
     <figure class="hinh">
-      <svg viewBox="0 0 560 210" role="img" aria-label="Dải bản rộng 1 m hai đầu ngàm chịu tải phân bố q; biểu đồ moment có giá trị ở gối bằng q l bình phương chia 12, ở nhịp bằng q l bình phương chia 24">
-        <defs><marker id="mt8b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path class="mui-ten" d="M0 0L10 5L0 10z"/></marker></defs>
-        <path class="net" d="M80 30V56M140 30V56M200 30V56M260 30V56M320 30V56M380 30V56M440 30V56" marker-end="url(#mt8b)"/>
-        <path class="net" d="M80 30H440"/>
-        <text x="460" y="40">q</text>
-        <rect x="70" y="60" width="380" height="16" class="khoi"/>
-        <rect x="52" y="48" width="18" height="40" class="khoi-4"/><rect x="450" y="48" width="18" height="40" class="khoi-4"/>
-        <path class="net" d="M70 120H450" style="opacity:.5"/>
-        <path d="M70 150Q260 60 450 150" fill="none" class="net" style="stroke:var(--cam-chu)"/>
-        <text x="40" y="160" class="ma">−ql²/12</text>
-        <text x="260" y="96" text-anchor="middle" class="ma">+ql²/24</text>
-        <text x="260" y="196" text-anchor="middle" class="nho">Dải bản hai đầu ngàm, nhịp l = cạnh ngắn</text>
-      </svg>
-      <figcaption>Ô bản dầm cắt một dải rộng 1 m, tính như một dầm nhỏ.</figcaption>
+      <svg class="sd" viewBox="0 0 360 286" role="img" aria-label="Dải bản rộng 1 m hai đầu ngàm chịu tải phân bố q. Biểu đồ moment vẽ về phía thớ căng: ở gối nằm phía trên trục, bằng q l bình phương chia 12; ở nhịp nằm phía dưới trục, bằng q l bình phương chia 24"><defs><marker id="sd-moment-ngam-m" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" class="dau-noi"/></marker></defs><path d="M40 22H320" class="noi"/><path d="M52 22V56" class="noi" marker-end="url(#sd-moment-ngam-m)"/><path d="M94.67 22V56" class="noi" marker-end="url(#sd-moment-ngam-m)"/><path d="M137.34 22V56" class="noi" marker-end="url(#sd-moment-ngam-m)"/><path d="M180.01 22V56" class="noi" marker-end="url(#sd-moment-ngam-m)"/><path d="M222.68 22V56" class="noi" marker-end="url(#sd-moment-ngam-m)"/><path d="M265.35 22V56" class="noi" marker-end="url(#sd-moment-ngam-m)"/><path d="M308.02 22V56" class="noi" marker-end="url(#sd-moment-ngam-m)"/><text x="338" y="34" text-anchor="middle" class="th">q</text><rect x="40" y="58" width="280" height="14" rx="0" class="hop be"/><path d="M40 38V94" class="noi day"/><path d="M320 38V94" class="noi day"/><path d="M40 46l-9 -8" class="noi manh"/><path d="M40 54l-9 -8" class="noi manh"/><path d="M40 62l-9 -8" class="noi manh"/><path d="M40 70l-9 -8" class="noi manh"/><path d="M40 78l-9 -8" class="noi manh"/><path d="M40 86l-9 -8" class="noi manh"/><path d="M320 46l9 -8" class="noi manh"/><path d="M320 54l9 -8" class="noi manh"/><path d="M320 62l9 -8" class="noi manh"/><path d="M320 70l9 -8" class="noi manh"/><path d="M320 78l9 -8" class="noi manh"/><path d="M320 86l9 -8" class="noi manh"/><path d="M40 186V130Q180 298 320 130V186Z" class="mo-men"/><path d="M40 186H320" class="noi"/><text x="30" y="120" class="ma nhan-chu">−ql²/12</text><text x="330" y="120" text-anchor="end" class="ma nhan-chu">−ql²/12</text><text x="180" y="236" text-anchor="middle" class="ma nhan-chu">+ql²/24</text><text x="180" y="260" text-anchor="middle" class="nho">Vẽ về phía thớ căng:</text><text x="180" y="279" text-anchor="middle" class="nho">ở gối căng thớ trên, ở nhịp căng thớ dưới</text></svg>
+      <figcaption>Ô bản dầm cắt một dải rộng 1 m, nhịp l là cạnh ngắn, tính như một dầm nhỏ hai đầu ngàm.</figcaption>
     </figure>
 <div class="o-code" data-ngon-ngu="js"><div class="dau-o"><span><svg class="ic" aria-hidden="true"><use href="#i-code-xml"/></svg>JavaScript · sửa được</span><button class="chay" type="button"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg>Chạy</button><button class="lai" type="button">Khôi phục</button><button class="chep" type="button">Chép</button></div><textarea aria-label="Ô code JavaScript">// Moment dải bản rộng 1 m, kN·m/m. q: kN/m², l: m
 function momentBanDam(q, l, lienKet) {
@@ -1975,26 +1909,7 @@ kiemTra("As tối thiểu", tinhAsSan(0.5, 100, 15, 11.5, 210), 85)</pre><button
     <h2>Cây thẻ HTML</h2>
     <p>Mỗi trang là một cây: thẻ lớn chứa thẻ nhỏ, như công trình chứa tầng, tầng chứa phòng. Đây là cây của trang tính thép bạn sắp làm.</p>
     <figure class="hinh">
-      <svg viewBox="0 0 480 300" role="img" aria-label="Cây thẻ: html chứa head và body; head chứa style; body chứa h2, hai ô input, nút button, đoạn p hiện kết quả và script">
-        <rect x="190" y="10" width="100" height="36" rx="8" class="khoi"/><text x="240" y="34" text-anchor="middle" class="ma">html</text>
-        <rect x="60" y="80" width="100" height="36" rx="8" class="khoi-2"/><text x="110" y="104" text-anchor="middle" class="ma">head</text>
-        <rect x="320" y="80" width="100" height="36" rx="8" class="khoi-2"/><text x="370" y="104" text-anchor="middle" class="ma">body</text>
-        <path class="net" d="M240 46V64H110V80M240 64H370V80"/>
-        <rect x="60" y="150" width="100" height="36" rx="8" class="khoi-3"/><text x="110" y="174" text-anchor="middle" class="ma">style</text>
-        <path class="net" d="M110 116V150"/>
-        <path class="net" d="M370 116V132H210M370 132H440M210 132V150M265 132V150M320 132V150M375 132V150M440 132V150"/>
-        <rect x="183" y="150" width="54" height="36" rx="8" class="khoi-3"/><text x="210" y="174" text-anchor="middle" class="ma">h2</text>
-        <rect x="241" y="150" width="54" height="36" rx="8" class="khoi-4"/><text x="268" y="174" text-anchor="middle" class="ma">input</text>
-        <rect x="299" y="150" width="42" height="36" rx="8" class="khoi-4"/><text x="320" y="174" text-anchor="middle" class="ma">btn</text>
-        <rect x="351" y="150" width="48" height="36" rx="8" class="khoi-3"/><text x="375" y="174" text-anchor="middle" class="ma">p</text>
-        <rect x="412" y="150" width="56" height="36" rx="8" class="khoi-2"/><text x="440" y="174" text-anchor="middle" class="ma">script</text>
-        <text x="110" y="214" text-anchor="middle" class="nho">CSS: trông thế nào</text>
-        <text x="265" y="214" text-anchor="middle" class="nho">nhập Ø, a</text>
-        <text x="375" y="214" text-anchor="middle" class="nho">hiện As</text>
-        <text x="440" y="236" text-anchor="middle" class="nho">tính</text>
-        <rect x="20" y="252" width="440" height="38" rx="10" class="khoi"/>
-        <text x="240" y="276" text-anchor="middle" class="nho">Mỗi thẻ có id để JavaScript tìm tới: getElementById("kq")</text>
-      </svg>
+      <svg class="sd" viewBox="0 0 360 426" role="img" aria-label="Cây thẻ: html chứa head và body; head chứa style; body chứa h2, hai ô input, nút button, đoạn p hiện kết quả và script"><path d="M24 40V60q0 6 6 6H42" class="noi"/><path d="M58 82V102q0 6 6 6H76" class="noi"/><path d="M24 40V144q0 6 6 6H42" class="noi"/><path d="M58 166V186q0 6 6 6H76" class="noi"/><path d="M58 166V228q0 6 6 6H76" class="noi"/><path d="M58 166V270q0 6 6 6H76" class="noi"/><path d="M58 166V312q0 6 6 6H76" class="noi"/><path d="M58 166V354q0 6 6 6H76" class="noi"/><rect x="8" y="8" width="74" height="32" rx="7" class="hop"/><text x="45" y="29" text-anchor="middle" class="ma">html</text><text x="194" y="29" class="nho">cả trang</text><rect x="42" y="50" width="74" height="32" rx="7" class="hop nen"/><text x="79" y="71" text-anchor="middle" class="ma">head</text><text x="194" y="71" class="nho">phần không hiện ra</text><rect x="76" y="92" width="74" height="32" rx="7" class="hop"/><text x="113" y="113" text-anchor="middle" class="ma">style</text><text x="194" y="113" class="nho">CSS: trông thế nào</text><rect x="42" y="134" width="74" height="32" rx="7" class="hop nen"/><text x="79" y="155" text-anchor="middle" class="ma">body</text><text x="194" y="155" class="nho">phần nhìn thấy</text><rect x="76" y="176" width="74" height="32" rx="7" class="hop"/><text x="113" y="197" text-anchor="middle" class="ma">h2</text><text x="194" y="197" class="nho">tiêu đề</text><rect x="76" y="218" width="74" height="32" rx="7" class="hop"/><text x="113" y="239" text-anchor="middle" class="ma">input</text><text x="194" y="239" class="nho">ô nhập Ø, a</text><rect x="76" y="260" width="74" height="32" rx="7" class="hop"/><text x="113" y="281" text-anchor="middle" class="ma">button</text><text x="194" y="281" class="nho">nút Tính</text><rect x="76" y="302" width="104" height="32" rx="7" class="hop nhan"/><text x="128" y="323" text-anchor="middle" class="ma">p id="kq"</text><text x="194" y="323" class="nho">hiện As</text><rect x="76" y="344" width="74" height="32" rx="7" class="hop"/><text x="113" y="365" text-anchor="middle" class="ma">script</text><text x="194" y="365" class="nho">JavaScript: tính toán</text><text x="180" y="410" text-anchor="middle" class="nho">JavaScript tìm thẻ theo id: getElementById("kq")</text></svg>
       <figcaption>head chứa phần không hiện ra (CSS, tên trang). body chứa mọi thứ bạn nhìn thấy.</figcaption>
     </figure>
 
@@ -2080,36 +1995,7 @@ kiemTra("As tối thiểu", tinhAsSan(0.5, 100, 15, 11.5, 210), 85)</pre><button
     <h2>Hộp đồ nghề F12 của trình duyệt</h2>
     <p>Trên máy tính, mở bất kỳ trang nào rồi bấm <b>F12</b> (hoặc chuột phải, chọn <b>Inspect</b>). Đây là nơi lập trình viên xem trang được dựng ra sao và tìm lỗi.</p>
     <figure class="hinh">
-      <svg viewBox="0 0 480 330" role="img" aria-label="Hình vẽ lại cửa sổ trình duyệt mở công cụ F12. Bên trái là trang tính thép, bên dưới là khung công cụ tối với các thẻ Elements, Console. Trong Console có dòng lỗi màu đỏ">
-        <rect x="4" y="4" width="472" height="322" rx="10" class="mh-khung"/>
-        <rect x="4" y="4" width="472" height="34" rx="10" class="mh-thanh"/>
-        <circle cx="22" cy="21" r="5" class="khoi-4"/><circle cx="38" cy="21" r="5" class="khoi-3"/><circle cx="54" cy="21" r="5" class="khoi"/>
-        <rect x="74" y="11" width="300" height="20" rx="10" class="mh-nut-2"/>
-        <text x="88" y="26" class="nho">ten.github.io/thep-san</text>
-        <text x="22" y="66" class="th">Thép sàn trên 1 m</text>
-        <rect x="22" y="78" width="80" height="26" rx="6" class="mh-nut-2"/><text x="32" y="96" class="nho">8</text>
-        <rect x="112" y="78" width="80" height="26" rx="6" class="mh-nut-2"/><text x="122" y="96" class="nho">150</text>
-        <rect x="202" y="78" width="60" height="26" rx="6" class="mh-nut"/><text x="232" y="96" text-anchor="middle" class="mh-trang">Tính</text>
-        <rect x="20" y="74" width="246" height="34" rx="8" class="mh-sang"/>
-        <rect x="4" y="124" width="472" height="202" class="mh-toi"/>
-        <rect x="4" y="124" width="472" height="30" class="mh-toi-2"/>
-        <text x="20" y="144" class="mh-ma">Elements</text>
-        <text x="110" y="144" class="mh-ma k">Console</text>
-        <text x="190" y="144" class="mh-ma">Sources</text>
-        <text x="270" y="144" class="mh-ma">Network</text>
-        <path d="M104 152H172" stroke="#569cd6" stroke-width="3"/>
-        <text x="20" y="180" class="mh-ma d">✖ ReferenceError: tinhAs</text>
-        <text x="38" y="198" class="mh-ma d">is not defined   dòng 21</text>
-        <text x="20" y="228" class="mh-ma">&gt; Math.PI * 8 * 8 / 4</text>
-        <text x="20" y="248" class="mh-ma s">&lt; 50.26548245743669</text>
-        <text x="20" y="278" class="mh-ma c">// gõ code thử ngay tại đây</text>
-        <rect x="14" y="164" width="250" height="42" rx="6" class="mh-sang"/>
-        <circle cx="430" cy="21" r="12" class="so"/><text x="430" y="26" text-anchor="middle" class="so-chu">1</text>
-        <circle cx="290" cy="90" r="12" class="so"/><text x="290" y="95" text-anchor="middle" class="so-chu">2</text>
-        <circle cx="138" cy="116" r="11" class="so"/><text x="138" y="121" text-anchor="middle" class="so-chu">3</text>
-        <circle cx="282" cy="185" r="12" class="so"/><text x="282" y="190" text-anchor="middle" class="so-chu">4</text>
-        <circle cx="240" cy="238" r="12" class="so"/><text x="240" y="243" text-anchor="middle" class="so-chu">5</text>
-      </svg>
+      <svg class="sd" viewBox="0 0 360 330" role="img" aria-label="Hình vẽ lại cửa sổ trình duyệt mở công cụ F12. Bên trái là trang tính thép, bên dưới là khung công cụ tối với các thẻ Elements, Console. Trong Console có dòng lỗi màu đỏ"><rect x="3" y="3" width="354" height="324" rx="10" class="mh-khung"/><path d="M4 38V13Q4 4 13 4H347Q356 4 356 13V38Z" class="mh-thanh"/><circle cx="20" cy="21" r="4.5" class="hop be"/><circle cx="34" cy="21" r="4.5" class="hop be"/><circle cx="48" cy="21" r="4.5" class="hop be"/><rect x="64" y="10" width="236" height="22" rx="11" class="mh-nut-2"/><text x="76" y="26" class="nho">ten.github.io/thep-san</text><circle cx="328" cy="21" r="10.5" class="so"/><text x="328" y="26" text-anchor="middle" class="so-chu">1</text><text x="16" y="64" class="th">Thép sàn trên 1 m</text><rect x="16" y="76" width="72" height="28" rx="6" class="mh-nut-2"/><text x="26" y="95" class="nho">8</text><rect x="96" y="76" width="72" height="28" rx="6" class="mh-nut-2"/><text x="106" y="95" class="nho">150</text><rect x="176" y="76" width="58" height="28" rx="6" class="mh-nut"/><text x="205" y="95" text-anchor="middle" class="mh-trang">Tính</text><rect x="11" y="71" width="228" height="38" rx="6" class="mh-sang"/><circle cx="258" cy="90" r="10.5" class="so"/><text x="258" y="95" text-anchor="middle" class="so-chu">2</text><path d="M4 122H356V317Q356 326 347 326H13Q4 326 4 317Z" class="mh-toi"/><rect x="4" y="122" width="352" height="32" class="mh-toi-2"/><text x="14" y="143" class="mh-ma">Elements</text><text x="90" y="143" class="mh-ma k">Console</text><path d="M88 152H146" class="gach-xanh"/><circle cx="163" cy="138" r="10.5" class="so"/><text x="163" y="143" text-anchor="middle" class="so-chu">3</text><text x="184" y="143" class="mh-ma">Sources</text><text x="252" y="143" class="mh-ma">Network</text><text x="16" y="184" class="mh-ma d">✖ ReferenceError: tinhAs</text><text x="32" y="203" class="mh-ma d">is not defined dòng 21</text><rect x="10" y="167" width="212" height="46" rx="6" class="mh-sang"/><circle cx="241" cy="190" r="10.5" class="so"/><text x="241" y="195" text-anchor="middle" class="so-chu">4</text><text x="16" y="240" class="mh-ma">&gt; Math.PI * 8 * 8 / 4</text><text x="16" y="260" class="mh-ma s">&lt; 50.26548245743669</text><circle cx="202" cy="250" r="10.5" class="so"/><text x="202" y="255" text-anchor="middle" class="so-chu">5</text><text x="16" y="298" class="mh-ma c">// gõ code thử ngay tại đây</text></svg>
       <figcaption>Hình vẽ lại, các số khớp với chú thích bên dưới.</figcaption>
       <ol class="chu-thich">
         <li>Bấm F12, hoặc chuột phải vào trang rồi chọn Inspect.</li>
@@ -2123,29 +2009,7 @@ kiemTra("As tối thiểu", tinhAsSan(0.5, 100, 15, 11.5, 210), 85)</pre><button
 
     <h2>Trang tĩnh và trang động</h2>
     <figure class="hinh">
-      <svg viewBox="0 0 480 250" role="img" aria-label="So sánh: trang tĩnh, máy chủ chỉ gửi tệp có sẵn, mọi phép tính chạy trên điện thoại. Trang động, máy chủ chạy code và đọc ghi cơ sở dữ liệu trước khi trả trang">
-        <rect x="10" y="10" width="220" height="230" rx="12" class="khoi"/>
-        <text x="120" y="36" text-anchor="middle" class="th">Trang tĩnh</text>
-        <rect x="22" y="54" width="84" height="44" rx="8" class="mh-nut-2"/><text x="64" y="81" text-anchor="middle" class="nho">Máy chủ</text>
-        <rect x="134" y="54" width="84" height="44" rx="8" class="mh-nut-2"/><text x="176" y="81" text-anchor="middle" class="nho">Điện thoại</text>
-        <path class="net" d="M106 76H128"/><path class="mui-ten" d="M134 76l-8-5v10z"/>
-        <text x="120" y="126" text-anchor="middle" class="nho">chỉ gửi tệp có sẵn</text>
-        <text x="120" y="148" text-anchor="middle" class="nho">tính toán trên điện thoại</text>
-        <text x="120" y="182" text-anchor="middle" class="ma">GitHub Pages</text>
-        <text x="120" y="206" text-anchor="middle" class="nho">miễn phí, rất ít lỗ hổng</text>
-        <text x="120" y="226" text-anchor="middle" class="nho">trang học này, máy tính thép</text>
-        <rect x="250" y="10" width="220" height="230" rx="12" class="khoi-2"/>
-        <text x="360" y="36" text-anchor="middle" class="th">Trang động</text>
-        <rect x="256" y="54" width="62" height="44" rx="8" class="mh-nut-2"/><text x="287" y="81" text-anchor="middle" class="nho">CSDL</text>
-        <rect x="329" y="54" width="62" height="44" rx="8" class="mh-nut-2"/><text x="360" y="81" text-anchor="middle" class="nho">Máy chủ</text>
-        <rect x="402" y="54" width="62" height="44" rx="8" class="mh-nut-2"/><text x="433" y="81" text-anchor="middle" class="nho">Đ.thoại</text>
-        <path class="net" d="M318 76H329M391 76H402"/>
-        <text x="360" y="126" text-anchor="middle" class="nho">máy chủ chạy code,</text>
-        <text x="360" y="148" text-anchor="middle" class="nho">đọc ghi dữ liệu, đăng nhập</text>
-        <text x="360" y="182" text-anchor="middle" class="ma">Node, Python, PHP</text>
-        <text x="360" y="206" text-anchor="middle" class="nho">tốn phí, phải giữ an toàn</text>
-        <text x="360" y="226" text-anchor="middle" class="nho">quản lý dự án, cho đăng nhập</text>
-      </svg>
+      <svg class="sd" viewBox="0 0 360 330" role="img" aria-label="So sánh: trang tĩnh, máy chủ chỉ gửi tệp có sẵn, mọi phép tính chạy trên điện thoại. Trang động, máy chủ chạy code và đọc ghi cơ sở dữ liệu trước khi trả trang"><defs><marker id="sd-tinh-dong-m" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" class="dau-noi"/></marker></defs><rect x="4" y="4" width="352" height="152" rx="10" class="vung"/><text x="18" y="27" class="ten-vung">TRANG TĨNH</text><rect x="16" y="38" width="116" height="46" rx="7" class="hop"/><text x="74" y="66" text-anchor="middle" class="th">Máy chủ</text><rect x="228" y="38" width="116" height="46" rx="7" class="hop nhan"/><text x="286" y="66" text-anchor="middle" class="th">Điện thoại</text><path d="M132 61H225" class="noi" marker-end="url(#sd-tinh-dong-m)"/><text x="180" y="53" text-anchor="middle" class="nho">gửi tệp</text><text x="18" y="110" class="nho">Mọi phép tính chạy trên điện thoại.</text><text x="18" y="132" class="nho">GitHub Pages: miễn phí, rất ít lỗ hổng.</text><rect x="4" y="170" width="352" height="156" rx="10" class="vung"/><text x="18" y="193" class="ten-vung">TRANG ĐỘNG</text><rect x="14" y="204" width="92" height="50" rx="7" class="hop"/><text x="60" y="224.5" text-anchor="middle" class="th">Dữ liệu</text><text x="60" y="243.5" text-anchor="middle" class="nho">kho số liệu</text><rect x="134" y="204" width="92" height="50" rx="7" class="hop nhan"/><text x="180" y="224.5" text-anchor="middle" class="th">Máy chủ</text><text x="180" y="243.5" text-anchor="middle" class="nho">chạy code</text><rect x="254" y="204" width="92" height="50" rx="7" class="hop"/><text x="300" y="224.5" text-anchor="middle" class="th">Điện thoại</text><text x="300" y="243.5" text-anchor="middle" class="nho">chỉ hiện</text><path d="M108 229H132" class="noi" marker-end="url(#sd-tinh-dong-m)" marker-start="url(#sd-tinh-dong-m)"/><path d="M228 229H252" class="noi" marker-end="url(#sd-tinh-dong-m)" marker-start="url(#sd-tinh-dong-m)"/><text x="18" y="280" class="nho">Có đăng nhập, lưu dữ liệu nhiều người.</text><text x="18" y="302" class="nho">Node, Python, PHP: tốn phí, phải giữ an toàn.</text></svg>
       <figcaption>Bắt đầu bằng trang tĩnh. Chỉ cần trang động khi phải lưu dữ liệu của nhiều người.</figcaption>
     </figure>
     <p class="ghi-chu">CSDL là cơ sở dữ liệu: nơi lưu số liệu lâu dài, như một bảng Excel rất lớn nằm trên máy chủ.</p>
@@ -2221,20 +2085,7 @@ kq.style.color = dat ? "#00634f" : "#c0392b";
 
     <h2>Biên dịch và thông dịch</h2>
     <figure class="hinh">
-      <svg viewBox="0 0 480 260" role="img" aria-label="Biên dịch: mã nguồn C qua trình biên dịch thành tệp chạy được, rồi máy chạy nhanh. Thông dịch: mã Python hoặc JavaScript được trình thông dịch đọc và chạy từng dòng">
-        <defs><marker id="mt10" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="mui-ten"/></marker></defs>
-        <text x="20" y="28" class="th">Biên dịch: C, C++, Java</text>
-        <rect x="20" y="44" width="110" height="56" rx="10" class="khoi-3"/><text x="75" y="68" text-anchor="middle" class="ma">san.c</text><text x="75" y="88" text-anchor="middle" class="nho">mã nguồn</text>
-        <rect x="185" y="44" width="110" height="56" rx="10" class="khoi-2"/><text x="240" y="68" text-anchor="middle">Trình</text><text x="240" y="88" text-anchor="middle">biên dịch</text>
-        <rect x="350" y="44" width="110" height="56" rx="10" class="khoi"/><text x="405" y="68" text-anchor="middle" class="ma">san.exe</text><text x="405" y="88" text-anchor="middle" class="nho">mã máy</text>
-        <path class="net" d="M130 72H182M295 72H347" marker-end="url(#mt10)"/>
-        <text x="240" y="122" text-anchor="middle" class="nho">dịch một lần ra mã máy, sau đó chạy rất nhanh</text>
-        <text x="20" y="166" class="th">Thông dịch: Python, JavaScript</text>
-        <rect x="20" y="182" width="110" height="56" rx="10" class="khoi-3"/><text x="75" y="206" text-anchor="middle" class="ma">san.py</text><text x="75" y="226" text-anchor="middle" class="nho">mã nguồn</text>
-        <rect x="185" y="182" width="275" height="56" rx="10" class="khoi-2"/><text x="322" y="206" text-anchor="middle">Trình thông dịch đọc và</text><text x="322" y="226" text-anchor="middle">chạy luôn từng dòng</text>
-        <path class="net" d="M130 210H182" marker-end="url(#mt10)"/>
-        <text x="240" y="254" text-anchor="middle" class="nho">sửa xong chạy ngay, hợp để thử và tính toán</text>
-      </svg>
+      <svg class="sd" viewBox="0 0 360 252" role="img" aria-label="Biên dịch: mã nguồn C qua trình biên dịch thành tệp chạy được, rồi máy chạy nhanh. Thông dịch: mã Python hoặc JavaScript được trình thông dịch đọc và chạy từng dòng"><defs><marker id="sd-bien-dich-m" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" class="dau-noi"/></marker></defs><text x="8" y="22" class="th">Biên dịch: C, C++</text><rect x="8" y="36" width="88" height="54" rx="7" class="hop"/><text x="52" y="58.5" text-anchor="middle" class="ma">san.c</text><text x="52" y="77.5" text-anchor="middle" class="nho">mã nguồn</text><rect x="128" y="36" width="104" height="54" rx="7" class="hop nhan"/><text x="180" y="58.5" text-anchor="middle" class="th">Trình</text><text x="180" y="77.5" text-anchor="middle" class="th">biên dịch</text><rect x="264" y="36" width="88" height="54" rx="7" class="hop"/><text x="308" y="58.5" text-anchor="middle" class="ma">san.exe</text><text x="308" y="77.5" text-anchor="middle" class="nho">mã máy</text><path d="M96 63H125" class="noi" marker-end="url(#sd-bien-dich-m)"/><path d="M232 63H261" class="noi" marker-end="url(#sd-bien-dich-m)"/><text x="8" y="112" class="nho">Dịch một lần ra mã máy, sau đó chạy rất nhanh.</text><text x="8" y="158" class="th">Thông dịch: Python, JavaScript</text><rect x="8" y="172" width="88" height="54" rx="7" class="hop"/><text x="52" y="194.5" text-anchor="middle" class="ma">san.py</text><text x="52" y="213.5" text-anchor="middle" class="nho">mã nguồn</text><rect x="128" y="172" width="224" height="54" rx="7" class="hop nhan"/><text x="240" y="194.5" text-anchor="middle" class="th">Trình thông dịch</text><text x="240" y="213.5" text-anchor="middle" class="nho">đọc và chạy luôn từng dòng</text><path d="M96 199H125" class="noi" marker-end="url(#sd-bien-dich-m)"/><text x="8" y="248" class="nho">Sửa xong chạy ngay, hợp để thử và tính toán.</text></svg>
       <figcaption>Ngày nay ranh giới mờ dần: JavaScript trong Chrome được dịch ngầm ra mã máy nên cũng khá nhanh.</figcaption>
     </figure>
 <div class="quiz"><p class="quiz-dau"><svg class="ic" aria-hidden="true"><use href="#i-circle-help"/></svg><b>Câu hỏi nhanh</b></p><p class="quiz-hoi">Bạn sửa một hệ số trong tệp san.py rồi chạy lại. Có cần bước biên dịch ra tệp .exe không?</p><div class="quiz-lc"><button type="button" data-dung="0"><span class="chu-cai">A</span><span>Có, sửa gì cũng phải biên dịch lại</span></button><button type="button" data-dung="1"><span class="chu-cai">B</span><span>Không, trình thông dịch Python đọc và chạy luôn tệp vừa sửa</span></button><button type="button" data-dung="0"><span class="chu-cai">C</span><span>Không, vì Python tự gửi code lên mạng để chạy</span></button></div><p class="quiz-giai" hidden>Python là ngôn ngữ thông dịch: sửa xong chạy ngay. Với C hay C++, sửa xong phải biên dịch lại mới có tệp chạy mới.</p></div>
@@ -2300,34 +2151,8 @@ print(float("4.02") + float("2.4"))   # đổi rõ ràng thì đúng</textarea><
 
     <h2>Ngôn ngữ nào cho việc gì trong ngành</h2>
     <figure class="hinh">
-      <svg viewBox="0 0 480 330" role="img" aria-label="Nối việc với ngôn ngữ: trang web và công cụ tính trên điện thoại dùng JavaScript; tính toán, xử lý Excel, điều khiển phần mềm phân tích qua API dùng Python; viết thêm lệnh cho AutoCAD, Revit dùng C sharp; lõi tính toán phần tử hữu hạn cần tốc độ dùng C++; tự động lệnh trong AutoCAD dùng AutoLISP">
-        <g>
-          <rect x="10" y="14" width="250" height="50" rx="10" class="khoi-3"/><text x="24" y="36">Web, công cụ tính</text><text x="24" y="55" class="nho">mở bằng điện thoại, không cài</text>
-          <rect x="330" y="20" width="140" height="38" rx="19" class="khoi"/><text x="400" y="45" text-anchor="middle" class="ma">JavaScript</text>
-          <path class="net" d="M260 39H330"/>
-        </g>
-        <g>
-          <rect x="10" y="76" width="250" height="50" rx="10" class="khoi-3"/><text x="24" y="98">Tính toán, Excel, đồ thị</text><text x="24" y="117" class="nho">điều khiển phần mềm qua API</text>
-          <rect x="330" y="82" width="140" height="38" rx="19" class="khoi"/><text x="400" y="107" text-anchor="middle" class="ma">Python</text>
-          <path class="net" d="M260 101H330"/>
-        </g>
-        <g>
-          <rect x="10" y="138" width="250" height="50" rx="10" class="khoi-3"/><text x="24" y="160">Plugin Revit, AutoCAD</text><text x="24" y="179" class="nho">plugin chạy bên trong phần mềm</text>
-          <rect x="330" y="144" width="140" height="38" rx="19" class="khoi-2"/><text x="400" y="169" text-anchor="middle" class="ma">C#</text>
-          <path class="net" d="M260 163H330"/>
-        </g>
-        <g>
-          <rect x="10" y="200" width="250" height="50" rx="10" class="khoi-3"/><text x="24" y="222">Lõi tính phần tử hữu hạn</text><text x="24" y="241" class="nho">ma trận lớn, cần thật nhanh</text>
-          <rect x="330" y="206" width="140" height="38" rx="19" class="khoi-2"/><text x="400" y="231" text-anchor="middle" class="ma">C++</text>
-          <path class="net" d="M260 225H330"/>
-        </g>
-        <g>
-          <rect x="10" y="262" width="250" height="50" rx="10" class="khoi-3"/><text x="24" y="284">Tự động lệnh vẽ AutoCAD</text><text x="24" y="303" class="nho">vẽ lưới thép, đánh số ô</text>
-          <rect x="330" y="268" width="140" height="38" rx="19" class="khoi-4"/><text x="400" y="293" text-anchor="middle" class="ma">AutoLISP</text>
-          <path class="net" d="M260 287H330"/>
-        </g>
-      </svg>
-      <figcaption>Màu xanh: nên học trước. Màu tím: học khi có việc cụ thể cần tới.</figcaption>
+      <svg class="sd" viewBox="0 0 360 308" role="img" aria-label="Nối việc với ngôn ngữ: trang web và công cụ tính trên điện thoại dùng JavaScript; tính toán, xử lý Excel, điều khiển phần mềm phân tích qua API dùng Python; viết thêm lệnh cho AutoCAD, Revit dùng C sharp; lõi tính toán phần tử hữu hạn cần tốc độ dùng C++; tự động lệnh trong AutoCAD dùng AutoLISP"><defs><marker id="sd-viec-ngon-ngu-m" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" class="dau-noi"/></marker></defs><rect x="6" y="6" width="218" height="50" rx="7" class="hop"/><text x="18" y="27" class="th">Web, công cụ tính</text><text x="18" y="46" class="nho">mở bằng điện thoại, không cài</text><path d="M224 31H251" class="noi" marker-end="url(#sd-viec-ngon-ngu-m)"/><rect x="254" y="12" width="100" height="38" rx="19" class="hop nhan"/><text x="304" y="36" text-anchor="middle" class="ma">JavaScript</text><rect x="6" y="67" width="218" height="50" rx="7" class="hop"/><text x="18" y="88" class="th">Tính toán, Excel, đồ thị</text><text x="18" y="107" class="nho">điều khiển phần mềm qua API</text><path d="M224 92H251" class="noi" marker-end="url(#sd-viec-ngon-ngu-m)"/><rect x="254" y="73" width="100" height="38" rx="19" class="hop nhan"/><text x="304" y="97" text-anchor="middle" class="ma">Python</text><rect x="6" y="128" width="218" height="50" rx="7" class="hop"/><text x="18" y="149" class="th">Plugin Revit, AutoCAD</text><text x="18" y="168" class="nho">chạy bên trong phần mềm</text><path d="M224 153H251" class="noi" marker-end="url(#sd-viec-ngon-ngu-m)"/><rect x="254" y="134" width="100" height="38" rx="19" class="hop nen"/><text x="304" y="158" text-anchor="middle" class="ma">C#</text><rect x="6" y="189" width="218" height="50" rx="7" class="hop"/><text x="18" y="210" class="th">Lõi tính phần tử hữu hạn</text><text x="18" y="229" class="nho">ma trận lớn, cần thật nhanh</text><path d="M224 214H251" class="noi" marker-end="url(#sd-viec-ngon-ngu-m)"/><rect x="254" y="195" width="100" height="38" rx="19" class="hop nen"/><text x="304" y="219" text-anchor="middle" class="ma">C++</text><rect x="6" y="250" width="218" height="50" rx="7" class="hop"/><text x="18" y="271" class="th">Tự động lệnh vẽ AutoCAD</text><text x="18" y="290" class="nho">vẽ lưới thép, đánh số ô</text><path d="M224 275H251" class="noi" marker-end="url(#sd-viec-ngon-ngu-m)"/><rect x="254" y="256" width="100" height="38" rx="19" class="hop nen"/><text x="304" y="280" text-anchor="middle" class="ma">AutoLISP</text></svg>
+      <figcaption>Hai ngôn ngữ tô nổi: nên học trước. Ba ngôn ngữ còn lại: học khi có việc cụ thể cần tới.</figcaption>
     </figure>
     <div class="ba-o">
       <div><span class="o-icon" style="--mau:#8fe0c4"><svg class="ic" aria-hidden="true"><use href="#i-footprints"/></svg></span><span><b>Bước 1: JavaScript</b><p>Đang học trên trang này, làm được công cụ tính chạy trên điện thoại.</p></span></div>
@@ -2422,20 +2247,8 @@ for d, s, kg in bang:
     <h2>Code đi qua bốn chỗ</h2>
 <div class="phim" data-phim="luu-moc"></div>
     <figure class="hinh">
-      <svg viewBox="0 0 480 250" role="img" aria-label="Bốn chỗ: thư mục làm việc, git add đưa vào vùng chờ, git commit lưu vào kho trên máy, git push đẩy lên GitHub, git pull kéo về">
-        <defs><marker id="mt11" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="mui-ten"/></marker></defs>
-        <rect x="6" y="40" width="100" height="80" rx="10" class="khoi-3"/><text x="56" y="72" text-anchor="middle">Thư mục</text><text x="56" y="94" text-anchor="middle" class="nho">đang sửa</text>
-        <rect x="128" y="40" width="100" height="80" rx="10" class="khoi-4"/><text x="178" y="72" text-anchor="middle">Vùng chờ</text><text x="178" y="94" text-anchor="middle" class="nho">chọn để lưu</text>
-        <rect x="250" y="40" width="100" height="80" rx="10" class="khoi-2"/><text x="300" y="72" text-anchor="middle">Kho máy</text><text x="300" y="94" text-anchor="middle" class="nho">lịch sử</text>
-        <rect x="372" y="40" width="100" height="80" rx="10" class="khoi"/><text x="422" y="72" text-anchor="middle">GitHub</text><text x="422" y="94" text-anchor="middle" class="nho">kho chung</text>
-        <path class="net" d="M106 80H125M228 80H247M350 80H369" marker-end="url(#mt11)"/>
-        <text x="117" y="146" text-anchor="middle" class="ma">add</text>
-        <text x="239" y="146" text-anchor="middle" class="ma">commit</text>
-        <text x="361" y="146" text-anchor="middle" class="ma">push</text>
-        <path class="net" d="M422 120V190H56V124" marker-end="url(#mt11)"/>
-        <text x="240" y="182" text-anchor="middle" class="ma">pull: kéo bản mới của bạn bè về</text>
-        <text x="240" y="220" text-anchor="middle" class="nho">Như đổ bê tông: chọn khối đổ (add),</text><text x="240" y="240" text-anchor="middle" class="nho">đổ và ghi nhật ký (commit), báo về ban chỉ huy (push)</text>
-      </svg>
+      <svg class="sd" viewBox="0 0 360 328" role="img" aria-label="Bốn chỗ: thư mục làm việc, git add đưa vào vùng chờ, git commit lưu vào kho trên máy, git push đẩy lên GitHub, git pull kéo về"><defs><marker id="sd-git-bon-cho-m" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" class="dau-noi"/></marker><marker id="sd-git-bon-cho-n" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" class="dau-noi nhan"/></marker></defs><rect x="4" y="4" width="352" height="206" rx="10" class="vung"/><text x="18" y="27" class="ten-vung">TRÊN MÁY BẠN</text><rect x="16" y="40" width="120" height="60" rx="7" class="hop"/><text x="76" y="65.5" text-anchor="middle" class="th">Thư mục</text><text x="76" y="84.5" text-anchor="middle" class="nho">đang sửa</text><rect x="222" y="40" width="122" height="60" rx="7" class="hop dut"/><text x="283" y="65.5" text-anchor="middle" class="th">Vùng chờ</text><text x="283" y="84.5" text-anchor="middle" class="nho">chọn để lưu</text><rect x="222" y="138" width="122" height="60" rx="7" class="hop nen"/><text x="283" y="163.5" text-anchor="middle" class="th">Kho máy</text><text x="283" y="182.5" text-anchor="middle" class="nho">lịch sử</text><rect x="222" y="260" width="122" height="60" rx="7" class="hop nhan"/><text x="283" y="285.5" text-anchor="middle" class="th">GitHub</text><text x="283" y="304.5" text-anchor="middle" class="nho">kho chung</text><path d="M136 70H219" class="noi" marker-end="url(#sd-git-bon-cho-m)"/><text x="178" y="60" text-anchor="middle" class="ma">git add</text><path d="M283 100V135" class="noi" marker-end="url(#sd-git-bon-cho-m)"/><text x="273" y="123" text-anchor="end" class="ma">git commit</text><path d="M283 198V257" class="noi nhan" marker-end="url(#sd-git-bon-cho-n)"/><text x="273" y="236" text-anchor="end" class="ma nhan-chu">git push</text><path d="M222 290H84Q76 290 76 282V104" class="noi dut" marker-end="url(#sd-git-bon-cho-m)"/><text x="148" y="280" text-anchor="middle" class="ma">git pull</text></svg>
+      <figcaption>Như đổ bê tông: chọn khối đổ (add), đổ và ghi nhật ký (commit), báo về ban chỉ huy (push). Lệnh pull kéo bản mới của bạn bè về.</figcaption>
     </figure>
 <figure class="luong"><ol><li><span class="tron"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg></span><b>git pull</b><small>lấy bản mới nhất trước khi sửa</small></li><li><span class="tron"><svg class="ic" aria-hidden="true"><use href="#i-file-pen-line"/></svg></span><b>Sửa tệp</b><small>trong VS Code</small></li><li><span class="tron"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></span><b>git add</b><small>chọn thay đổi cần lưu</small></li><li><span class="tron"><svg class="ic" aria-hidden="true"><use href="#i-save"/></svg></span><b>git commit -m</b><small>lưu kèm ghi chú</small></li><li><span class="tron"><svg class="ic" aria-hidden="true"><use href="#i-upload"/></svg></span><b>git push</b><small>đẩy lên GitHub</small></li></ol><figcaption>Vòng làm việc hằng ngày với Git</figcaption></figure>
 <div class="xep" data-n="5"><p class="quiz-dau"><svg class="ic" aria-hidden="true"><use href="#i-arrow-down-up"/></svg><b>Xếp lại cho đúng</b></p><p class="quiz-hoi">Xếp lại các lệnh để đưa một thư mục mới lên GitHub lần đầu</p><ol class="xep-dap" aria-label="Thứ tự bạn đã chọn"></ol><p class="xep-goi">Bấm hoặc kéo các dòng lên khung trên theo đúng thứ tự. Kéo dòng ra ngoài, hoặc bấm lại, để bỏ.</p><div class="xep-kho"><button type="button" data-so="0"><code>git init</code></button><button type="button" data-so="1"><code>git add .</code></button><button type="button" data-so="2"><code>git commit -m "Trang tính thép sàn bản đầu"</code></button><button type="button" data-so="3"><code>git remote add origin https://github.com/ten-ban/thep-san.git</code></button><button type="button" data-so="4"><code>git push -u origin main</code></button></div><div class="xep-nut"><button type="button" class="nut vien kiem-tra">Kiểm tra</button><button type="button" class="nut nhat lam-lai">Làm lại</button></div><p class="xep-kq" role="status"></p></div>
@@ -2453,17 +2266,8 @@ for d, s, kg in bang:
 
     <h2>Nhánh: làm thử mà bản chính vẫn an toàn</h2>
     <figure class="hinh">
-      <svg viewBox="0 0 480 220" role="img" aria-label="Nhánh main là đường thẳng các commit. Từ commit thứ hai tách ra nhánh them-bang-thep với hai commit, sau đó gộp trở lại main qua pull request">
-        <path class="net" d="M30 70H450"/>
-        <path d="M150 70C190 70 190 150 230 150H330C370 150 370 70 410 70" fill="none" stroke="#b07cff" stroke-width="3"/>
-        <circle cx="70" cy="70" r="12" class="khoi"/><circle cx="150" cy="70" r="12" class="khoi"/><circle cx="270" cy="70" r="12" class="khoi"/><circle cx="410" cy="70" r="14" class="khoi"/>
-        <circle cx="250" cy="150" r="12" class="khoi-2"/><circle cx="320" cy="150" r="12" class="khoi-2"/>
-        <text x="30" y="22" class="ma">main</text><text x="30" y="40" class="nho">bản chính, luôn chạy được</text>
-        <text x="200" y="190" class="ma">them-bang-thep</text><text x="200" y="208" class="nho">nhánh thử tính năng mới</text>
-        <text x="410" y="112" text-anchor="middle" class="nho">gộp qua PR</text>
-        <text x="290" y="40" text-anchor="middle" class="nho">bạn bè sửa lỗi nhỏ</text>
-      </svg>
-      <figcaption>Nhánh tím hỏng cũng không sao: main vẫn chạy. Chỉ khi đã kiểm tra mới gộp vào.</figcaption>
+      <svg class="sd" viewBox="0 0 360 218" role="img" aria-label="Nhánh main là đường thẳng các commit. Từ commit thứ hai tách ra nhánh them-bang-thep với hai commit, sau đó gộp trở lại main qua pull request"><path d="M12 72H348" class="noi day"/><path d="M88 72C122 72 108 146 146 146H216C254 146 240 72 292 72" class="noi day nhan"/><circle cx="36" cy="72" r="9" class="hop"/><circle cx="88" cy="72" r="9" class="hop"/><circle cx="178" cy="72" r="9" class="hop"/><circle cx="292" cy="72" r="11" class="hop"/><circle cx="152" cy="146" r="9" class="hop nhan"/><circle cx="210" cy="146" r="9" class="hop nhan"/><text x="12" y="22" class="ma">main</text><text x="12" y="42" class="nho">bản chính, luôn chạy được</text><text x="178" y="100" text-anchor="middle" class="nho">bạn bè</text><text x="178" y="118" text-anchor="middle" class="nho">sửa lỗi nhỏ</text><text x="348" y="42" text-anchor="end" class="nho">gộp qua PR</text><text x="181" y="182" text-anchor="middle" class="ma nhan-chu">them-bang-thep</text><text x="181" y="202" text-anchor="middle" class="nho">nhánh thử tính năng mới</text></svg>
+      <figcaption>Nhánh thử hỏng cũng không sao: main vẫn chạy. Chỉ khi đã kiểm tra mới gộp vào.</figcaption>
     </figure>
 <div class="lenh"><pre>git switch -c them-bang-thep     # tạo nhánh mới và chuyển sang
 # ... sửa, add, commit như thường ...
@@ -2472,36 +2276,7 @@ git switch main                   # quay về bản chính bất cứ lúc nào<
 
     <h2>Trang kho trên GitHub</h2>
     <figure class="hinh">
-      <svg viewBox="0 0 480 330" role="img" aria-label="Hình vẽ lại trang kho trên GitHub: tên kho, nút chọn nhánh, nút Code xanh lá, danh sách tệp, số commit, thẻ Pull requests">
-        <rect x="4" y="4" width="472" height="322" rx="10" class="mh-khung"/>
-        <rect x="4" y="4" width="472" height="40" rx="10" class="mh-thanh"/>
-        <text x="20" y="30" class="th">ten-ban / thep-san</text>
-        <text x="320" y="30" class="nho">Public</text>
-        <text x="20" y="68" class="nho">Code</text>
-        <text x="80" y="68" class="nho">Issues</text>
-        <text x="146" y="68" class="nho">Pull requests 1</text>
-        <text x="294" y="68" class="nho">Settings</text>
-        <path d="M18 76H58" stroke="#c2410c" stroke-width="3"/>
-        <rect x="20" y="90" width="120" height="30" rx="6" class="mh-nut-2"/><text x="32" y="110" class="ma">main ▾</text>
-        <rect x="370" y="90" width="90" height="30" rx="6" class="mh-nut"/><text x="415" y="110" text-anchor="middle" class="mh-trang">Code ▾</text>
-        <rect x="20" y="132" width="440" height="34" rx="6" class="mh-thanh"/>
-        <text x="32" y="154" class="nho">Sửa As sàn: đổi đơn vị trước khi chia</text>
-        <text x="372" y="154" class="nho">24 commits</text>
-        <rect x="20" y="166" width="440" height="148" class="mh-nut-2"/>
-        <text x="36" y="192" class="ma">css/</text>
-        <text x="36" y="220" class="ma">js/</text>
-        <text x="36" y="248" class="ma">index.html</text>
-        <text x="36" y="276" class="ma">README.md</text>
-        <text x="36" y="302" class="ma">.gitignore</text>
-        <text x="300" y="248" class="nho">Thêm ô nhập h</text>
-        <rect x="142" y="54" width="118" height="22" rx="6" class="mh-sang"/>
-        <rect x="16" y="86" width="128" height="38" rx="8" class="mh-sang"/>
-        <rect x="364" y="140" width="100" height="22" rx="6" class="mh-sang"/>
-        <circle cx="275" cy="62" r="12" class="so"/><text x="275" y="67" text-anchor="middle" class="so-chu">1</text>
-        <circle cx="160" cy="105" r="12" class="so"/><text x="160" y="110" text-anchor="middle" class="so-chu">2</text>
-        <circle cx="350" cy="105" r="12" class="so"/><text x="350" y="110" text-anchor="middle" class="so-chu">3</text>
-        <circle cx="350" cy="150" r="12" class="so"/><text x="350" y="155" text-anchor="middle" class="so-chu">4</text>
-      </svg>
+      <svg class="sd" viewBox="0 0 360 338" role="img" aria-label="Hình vẽ lại trang kho trên GitHub: tên kho, nút chọn nhánh, nút Code xanh lá, danh sách tệp, số commit, thẻ Pull requests"><rect x="3" y="3" width="354" height="332" rx="10" class="mh-khung"/><path d="M4 44V13Q4 4 13 4H347Q356 4 356 13V44Z" class="mh-thanh"/><text x="16" y="30" class="th">ten-ban / thep-san</text><rect x="286" y="13" width="58" height="22" rx="11" class="mh-nut-2"/><text x="315" y="29" text-anchor="middle" class="nho">Public</text><text x="16" y="72" class="nho">Code</text><text x="62" y="72" class="nho">Issues</text><text x="120" y="72" class="nho">Pull requests 1</text><text x="286" y="72" class="nho">Settings</text><path d="M14 81H50" class="gach-cam"/><rect x="113" y="56" width="112" height="25" rx="6" class="mh-sang"/><circle cx="244" cy="68" r="10.5" class="so"/><text x="244" y="73" text-anchor="middle" class="so-chu">1</text><rect x="16" y="98" width="104" height="32" rx="6" class="mh-nut-2"/><text x="28" y="119" class="ma">main ▾</text><rect x="11" y="93" width="114" height="42" rx="6" class="mh-sang"/><circle cx="144" cy="114" r="10.5" class="so"/><text x="144" y="119" text-anchor="middle" class="so-chu">2</text><circle cx="242" cy="114" r="10.5" class="so"/><text x="242" y="119" text-anchor="middle" class="so-chu">3</text><rect x="262" y="98" width="82" height="32" rx="6" class="mh-nut"/><text x="303" y="119" text-anchor="middle" class="mh-trang">Code ▾</text><rect x="16" y="148" width="328" height="34" rx="6" class="mh-thanh"/><text x="26" y="170" class="nho">Sửa As sàn: đổi đơn vị</text><circle cx="238" cy="165" r="10.5" class="so"/><text x="238" y="170" text-anchor="middle" class="so-chu">4</text><text x="264" y="170" class="nho">24 commits</text><rect x="256" y="152" width="86" height="26" rx="6" class="mh-sang"/><rect x="16" y="182" width="328" height="142" class="mh-nut-2"/><text x="30" y="206" class="ma">css/</text><text x="30" y="232" class="ma">js/</text><text x="30" y="258" class="ma">index.html</text><text x="30" y="284" class="ma">README.md</text><text x="30" y="310" class="ma">.gitignore</text><text x="332" y="258" text-anchor="end" class="nho">Thêm ô nhập h</text></svg>
       <figcaption>Hình vẽ lại, giao diện thật có thể khác đôi chút.</figcaption>
       <ol class="chu-thich">
         <li>Pull requests: các đề nghị gộp đang chờ xem.</li>
@@ -2513,25 +2288,7 @@ git switch main                   # quay về bản chính bất cứ lúc nào<
 
     <h2>Đọc một pull request</h2>
     <figure class="hinh">
-      <svg viewBox="0 0 480 330" role="img" aria-label="Hình vẽ lại trang pull request: tiêu đề, thẻ Files changed, dòng bị xóa nền đỏ có dấu trừ, dòng thêm nền xanh có dấu cộng, kết quả kiểm tra tự động và nút Merge pull request">
-        <rect x="4" y="4" width="472" height="322" rx="10" class="mh-khung"/>
-        <text x="20" y="32" class="th">Sửa đơn vị trong tinhAsSan #7</text>
-        <rect x="20" y="42" width="56" height="22" rx="11" class="mh-nut"/><text x="48" y="58" text-anchor="middle" class="mh-trang">Open</text>
-        <text x="86" y="58" class="nho">phat muốn gộp 1 commit vào main</text>
-        <text x="20" y="92" class="nho">Conversation</text><text x="130" y="92" class="nho">Commits</text><text x="210" y="92" class="nho">Files changed 1</text>
-        <path d="M208 100H318" stroke="#c2410c" stroke-width="3"/>
-        <rect x="20" y="110" width="440" height="26" class="mh-thanh"/><text x="30" y="128" class="ma">js/san.js</text>
-        <rect x="20" y="136" width="440" height="26" fill="#ffebe9"/><text x="30" y="154" class="ma" style="fill:#82071e">- const am = M / (Rb*b*h0*h0);</text>
-        <rect x="20" y="162" width="440" height="26" fill="#dafbe1"/><text x="30" y="180" class="ma" style="fill:#116329">+ const am = M*1e6 / (Rb*b*h0*h0);</text>
-        <rect x="20" y="204" width="440" height="40" rx="8" class="mh-nut-2"/>
-        <text x="36" y="229" class="nho">✔ Kiểm chứng: 12 ví dụ đạt</text>
-        <rect x="20" y="258" width="180" height="40" rx="8" class="mh-nut"/><text x="110" y="283" text-anchor="middle" class="mh-trang">Merge pull request</text>
-        <rect x="14" y="130" width="452" height="64" rx="8" class="mh-sang"/>
-        <circle cx="330" cy="92" r="12" class="so"/><text x="330" y="97" text-anchor="middle" class="so-chu">1</text>
-        <circle cx="452" cy="134" r="12" class="so"/><text x="452" y="139" text-anchor="middle" class="so-chu">2</text>
-        <circle cx="300" cy="224" r="12" class="so"/><text x="300" y="229" text-anchor="middle" class="so-chu">3</text>
-        <circle cx="216" cy="278" r="12" class="so"/><text x="216" y="283" text-anchor="middle" class="so-chu">4</text>
-      </svg>
+      <svg class="sd" viewBox="0 0 360 322" role="img" aria-label="Hình vẽ lại trang pull request: tiêu đề, thẻ Files changed, dòng bị xóa nền đỏ có dấu trừ, dòng thêm nền xanh có dấu cộng, kết quả kiểm tra tự động và nút Merge pull request"><rect x="3" y="3" width="354" height="316" rx="10" class="mh-khung"/><text x="16" y="32" class="th">Sửa đơn vị trong tinhAsSan #7</text><rect x="16" y="44" width="56" height="24" rx="12" class="mh-nut"/><text x="44" y="61" text-anchor="middle" class="mh-trang">Open</text><text x="82" y="61" class="nho">muốn gộp 1 commit vào main</text><text x="16" y="96" class="nho">Conversation</text><text x="112" y="96" class="nho">Commits</text><text x="184" y="96" class="nho">Files changed 1</text><path d="M182 105H284" class="gach-cam"/><circle cx="302" cy="91" r="10.5" class="so"/><text x="302" y="96" text-anchor="middle" class="so-chu">1</text><rect x="16" y="118" width="328" height="28" class="mh-thanh"/><text x="26" y="137" class="ma">js/san.js</text><rect x="16" y="150" width="328" height="28" fill="#ffebe9"/><rect x="16" y="178" width="328" height="28" fill="#dafbe1"/><text x="24" y="169" class="ma nho-ma" style="fill:#82071e">- const am = M / (Rb*b*h0*h0);</text><text x="24" y="197" class="ma nho-ma" style="fill:#116329">+ const am = M*1e6 / (Rb*b*h0*h0);</text><rect x="11" y="146" width="338" height="64" rx="6" class="mh-sang"/><circle cx="330" cy="146" r="10.5" class="so"/><text x="330" y="151" text-anchor="middle" class="so-chu">2</text><rect x="16" y="224" width="328" height="36" rx="8" class="mh-nut-2"/><text x="28" y="247" class="nho">✔ Kiểm chứng: 12 ví dụ đạt</text><circle cx="232" cy="242" r="10.5" class="so"/><text x="232" y="247" text-anchor="middle" class="so-chu">3</text><rect x="16" y="272" width="172" height="36" rx="8" class="mh-nut"/><text x="102" y="295" text-anchor="middle" class="mh-trang">Merge pull request</text><circle cx="208" cy="290" r="10.5" class="so"/><text x="208" y="295" text-anchor="middle" class="so-chu">4</text></svg>
       <figcaption>Hình vẽ lại. Đỏ là dòng bị bỏ, xanh là dòng thêm vào.</figcaption>
       <ol class="chu-thich">
         <li>Files changed: xem đúng những dòng đã đổi, không phải đọc lại cả tệp.</li>
@@ -2643,37 +2400,7 @@ git revert a1b2c3d         # tạo commit mới đảo ngược đúng commit đ
     <h2>Bật GitHub Pages, từng màn hình</h2>
 <figure class="luong"><ol><li><span class="tron"><svg class="ic" aria-hidden="true"><use href="#i-folder-git-2"/></svg></span><b>Kho trên GitHub</b><small>có index.html ở gốc</small></li><li><span class="tron"><svg class="ic" aria-hidden="true"><use href="#i-settings"/></svg></span><b>Settings, Pages</b><small>chọn nhánh main, thư mục gốc</small></li><li><span class="tron"><svg class="ic" aria-hidden="true"><use href="#i-loader"/></svg></span><b>Chờ 1 đến 3 phút</b><small>GitHub dựng trang</small></li><li><span class="tron"><svg class="ic" aria-hidden="true"><use href="#i-globe"/></svg></span><b>Có địa chỉ</b><small>ten-ban.github.io/ten-kho</small></li></ol><figcaption>Đưa một trang tĩnh lên GitHub Pages</figcaption></figure>
     <figure class="hinh">
-      <svg viewBox="0 0 480 340" role="img" aria-label="Hình vẽ lại trang Settings của kho, mục Pages ở cột trái, phần Source chọn Deploy from a branch, phần Branch chọn main và thư mục gốc, nút Save, phía trên hiện địa chỉ trang khi đã xong">
-        <rect x="4" y="4" width="472" height="332" rx="10" class="mh-khung"/>
-        <rect x="4" y="4" width="472" height="36" rx="10" class="mh-thanh"/>
-        <text x="20" y="28" class="nho">Code   Issues   Pull requests</text>
-        <text x="360" y="28" class="ma">Settings</text>
-        <rect x="4" y="40" width="124" height="296" class="mh-thanh"/>
-        <text x="18" y="70" class="nho">General</text>
-        <text x="18" y="98" class="nho">Branches</text>
-        <text x="18" y="126" class="nho">Secrets</text>
-        <rect x="12" y="140" width="108" height="28" rx="6" class="mh-nut-2"/><text x="20" y="159" class="ma">Pages</text>
-        <text x="146" y="70" class="th">GitHub Pages</text>
-        <rect x="146" y="82" width="316" height="34" rx="8" fill="#dafbe1"/>
-        <text x="158" y="104" class="nho" style="fill:#116329">✔ ten-ban.github.io/thep-san</text>
-        <text x="146" y="146" class="nho">Source</text>
-        <rect x="146" y="154" width="220" height="30" rx="6" class="mh-nut-2"/><text x="156" y="174" class="nho">Deploy from a branch ▾</text>
-        <text x="146" y="212" class="nho">Branch</text>
-        <rect x="146" y="220" width="90" height="30" rx="6" class="mh-nut-2"/><text x="156" y="240" class="ma">main ▾</text>
-        <rect x="244" y="220" width="100" height="30" rx="6" class="mh-nut-2"/><text x="252" y="240" class="ma">/ (root) ▾</text>
-        <rect x="352" y="220" width="60" height="30" rx="6" class="mh-nut"/><text x="382" y="240" text-anchor="middle" class="mh-trang">Save</text>
-        <text x="146" y="290" class="nho">Custom domain (không bắt buộc)</text>
-        <rect x="146" y="298" width="220" height="26" rx="6" class="mh-nut-2"/>
-        <rect x="352" y="12" width="100" height="24" rx="6" class="mh-sang"/>
-        <rect x="8" y="136" width="116" height="36" rx="8" class="mh-sang"/>
-        <rect x="140" y="150" width="232" height="38" rx="8" class="mh-sang"/>
-        <rect x="140" y="216" width="278" height="38" rx="8" class="mh-sang"/>
-        <circle cx="462" cy="24" r="11" class="so"/><text x="462" y="29" text-anchor="middle" class="so-chu">1</text>
-        <circle cx="122" cy="186" r="11" class="so"/><text x="122" y="191" text-anchor="middle" class="so-chu">2</text>
-        <circle cx="386" cy="169" r="11" class="so"/><text x="386" y="174" text-anchor="middle" class="so-chu">3</text>
-        <circle cx="436" cy="235" r="11" class="so"/><text x="436" y="240" text-anchor="middle" class="so-chu">4</text>
-        <circle cx="448" cy="99" r="11" class="so"/><text x="448" y="104" text-anchor="middle" class="so-chu">5</text>
-      </svg>
+      <svg class="sd" viewBox="0 0 360 330" role="img" aria-label="Hình vẽ lại trang Settings của kho, mục Pages ở cột trái, phần Source chọn Deploy from a branch, phần Branch chọn main và thư mục gốc, nút Save, phía trên hiện địa chỉ trang khi đã xong"><rect x="3" y="3" width="354" height="324" rx="10" class="mh-khung"/><path d="M4 40V13Q4 4 13 4H347Q356 4 356 13V40Z" class="mh-thanh"/><text x="14" y="28" class="nho">Code</text><text x="58" y="28" class="nho">Issues</text><text x="110" y="28" class="nho">Pull requests</text><text x="262" y="28" class="ma">Settings</text><rect x="255" y="10" width="82" height="26" rx="6" class="mh-sang"/><circle cx="238" cy="23" r="10.5" class="so"/><text x="238" y="28" text-anchor="middle" class="so-chu">1</text><path d="M4 40H100V326H13Q4 326 4 317Z" class="mh-thanh"/><text x="14" y="70" class="nho">General</text><text x="14" y="98" class="nho">Branches</text><text x="14" y="126" class="nho">Secrets</text><rect x="10" y="140" width="82" height="30" rx="6" class="mh-nut-2"/><text x="20" y="160" class="ma">Pages</text><rect x="6" y="136" width="90" height="38" rx="6" class="mh-sang"/><circle cx="51" cy="190" r="10.5" class="so"/><text x="51" y="195" text-anchor="middle" class="so-chu">2</text><text x="114" y="70" class="th">GitHub Pages</text><circle cx="232" cy="65" r="10.5" class="so"/><text x="232" y="70" text-anchor="middle" class="so-chu">5</text><rect x="114" y="82" width="230" height="34" rx="8" fill="#dafbe1"/><text x="124" y="104" class="nho" style="fill:#116329">✔ ten-ban.github.io/thep-san</text><text x="114" y="146" class="nho">Source</text><circle cx="176" cy="141" r="10.5" class="so"/><text x="176" y="146" text-anchor="middle" class="so-chu">3</text><rect x="118" y="160" width="182" height="30" rx="6" class="mh-nut-2"/><text x="128" y="180" class="nho">Deploy from a branch ▾</text><rect x="113" y="155" width="192" height="40" rx="6" class="mh-sang"/><text x="114" y="220" class="nho">Branch</text><circle cx="176" cy="215" r="10.5" class="so"/><text x="176" y="220" text-anchor="middle" class="so-chu">4</text><rect x="118" y="234" width="74" height="30" rx="6" class="mh-nut-2"/><text x="126" y="254" class="ma nho-ma">main ▾</text><rect x="198" y="234" width="88" height="30" rx="6" class="mh-nut-2"/><text x="205" y="254" class="ma nho-ma">/ (root) ▾</text><rect x="292" y="234" width="50" height="30" rx="6" class="mh-nut"/><text x="317" y="254" text-anchor="middle" class="mh-trang">Save</text><rect x="113" y="229" width="234" height="40" rx="6" class="mh-sang"/><text x="114" y="296" class="nho">Custom domain (không bắt buộc)</text><rect x="114" y="302" width="182" height="18" rx="5" class="mh-nut-2"/></svg>
       <figcaption>Hình vẽ lại. Tên các mục có thể đổi nhẹ theo thời gian.</figcaption>
       <ol class="chu-thich">
         <li>Mở kho trên GitHub, bấm Settings (cần quyền quản lý kho).</li>
@@ -2687,20 +2414,8 @@ git revert a1b2c3d         # tạo commit mới đảo ngược đúng commit đ
 
     <h2>Tên miền, DNS và HTTPS</h2>
     <figure class="hinh">
-      <svg viewBox="0 0 480 220" role="img" aria-label="Điện thoại hỏi DNS địa chỉ của tên miền, DNS trả về số IP, điện thoại kết nối tới máy chủ qua đường truyền HTTPS có ổ khóa">
-        <defs><marker id="mt12" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="mui-ten"/></marker></defs>
-        <rect x="10" y="70" width="100" height="80" rx="12" class="khoi-3"/><text x="60" y="106" text-anchor="middle">Điện</text><text x="60" y="126" text-anchor="middle">thoại</text>
-        <rect x="190" y="10" width="110" height="60" rx="12" class="khoi-2"/><text x="245" y="36" text-anchor="middle">DNS</text><text x="245" y="56" text-anchor="middle" class="nho">danh bạ</text>
-        <rect x="370" y="70" width="100" height="80" rx="12" class="khoi"/><text x="420" y="106" text-anchor="middle">Máy</text><text x="420" y="126" text-anchor="middle">chủ</text>
-        <path class="net" d="M110 88L186 48" marker-end="url(#mt12)"/>
-        <text x="10" y="30" class="nho">1. thepsan.vn ở đâu?</text>
-        <path class="net" d="M300 48L370 88" marker-end="url(#mt12)"/>
-        <text x="304" y="44" class="nho">2. ở 185.199.…</text>
-        <path class="net" d="M110 130H366" marker-end="url(#mt12)" stroke-width="5"/>
-        <text x="240" y="160" text-anchor="middle" class="nho">3. kết nối HTTPS: dữ liệu đi trên đường đã mã hóa</text>
-        <rect x="222" y="112" width="36" height="30" rx="6" class="khoi-4"/><path d="M231 112v-6a9 9 0 0 1 18 0v6" fill="none" class="net"/>
-        <text x="240" y="204" text-anchor="middle" class="nho">Tên miền riêng là tùy chọn. Địa chỉ .github.io đã có sẵn HTTPS.</text>
-      </svg>
+      <svg class="sd" viewBox="0 0 360 248" role="img" aria-label="Điện thoại hỏi DNS địa chỉ của tên miền, DNS trả về số IP, điện thoại kết nối tới máy chủ qua đường truyền HTTPS có ổ khóa"><defs><marker id="sd-dns-m" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" class="dau-noi"/></marker><marker id="sd-dns-n" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" class="dau-noi nhan"/></marker></defs><rect x="8" y="94" width="108" height="60" rx="7" class="hop nen"/><text x="62" y="129" text-anchor="middle" class="th">Điện thoại</text><rect x="232" y="8" width="120" height="58" rx="7" class="hop"/><text x="292" y="32.5" text-anchor="middle" class="th">DNS</text><text x="292" y="51.5" text-anchor="middle" class="nho">danh bạ tên miền</text><rect x="232" y="180" width="120" height="58" rx="7" class="hop nhan"/><text x="292" y="204.5" text-anchor="middle" class="th">Máy chủ</text><text x="292" y="223.5" text-anchor="middle" class="nho">185.199.…</text><path d="M42 94V32Q42 24 50 24H229" class="noi" marker-end="url(#sd-dns-m)"/><text x="54" y="16" class="nho">1. thepsan.vn ở đâu?</text><path d="M232 52H90Q82 52 82 60V91" class="noi dut" marker-end="url(#sd-dns-m)"/><text x="94" y="70" class="nho">2. ở 185.199.…</text><path d="M62 154V201Q62 209 70 209H229" class="noi nhan" marker-end="url(#sd-dns-n)"/><text x="76" y="199" class="nho">3. kết nối HTTPS</text><text x="76" y="229" class="nho">đường đã mã hóa</text><path d="M196 190v-6a6.500 6.500 0 0 1 13 0v6" class="noi nhan"/><rect x="192" y="190" width="21" height="14" rx="3" class="hop nhan"/></svg>
+      <figcaption>DNS chỉ trả lời địa chỉ, sau đó điện thoại tự nối thẳng tới máy chủ. Tên miền riêng là tùy chọn, địa chỉ .github.io đã có sẵn HTTPS.</figcaption>
     </figure>
 
     <h2>Sửa rồi mà điện thoại vẫn hiện bản cũ</h2>
@@ -2802,20 +2517,8 @@ git push -u origin main
     <h2>Mật khẩu: chỉ lưu dấu vân tay của nó</h2>
 <div class="phim" data-phim="bam"></div>
     <figure class="hinh">
-      <svg viewBox="0 0 480 250" role="img" aria-label="Đăng ký: mật khẩu cộng muối ngẫu nhiên đi qua hàm băm thành chuỗi băm, chỉ lưu chuỗi băm. Đăng nhập: băm lại mật khẩu vừa gõ, so với chuỗi đã lưu, trùng thì cho vào">
-        <defs><marker id="mt13" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="mui-ten"/></marker></defs>
-        <text x="10" y="24" class="th">Đăng ký</text>
-        <rect x="10" y="36" width="120" height="50" rx="10" class="khoi-3"/><text x="70" y="58" text-anchor="middle" class="ma">matkhau123</text><text x="70" y="76" text-anchor="middle" class="nho">+ chuỗi muối</text>
-        <rect x="170" y="36" width="110" height="50" rx="10" class="khoi-2"/><text x="225" y="58" text-anchor="middle">Hàm băm</text><text x="225" y="76" text-anchor="middle" class="nho">bcrypt, Argon2</text>
-        <rect x="320" y="36" width="150" height="50" rx="10" class="khoi"/><text x="395" y="58" text-anchor="middle" class="ma">$2b$12$Xk9…</text><text x="395" y="76" text-anchor="middle" class="nho">chỉ lưu cái này</text>
-        <path class="net" d="M130 61H166M280 61H316" marker-end="url(#mt13)"/>
-        <text x="10" y="134" class="th">Đăng nhập</text>
-        <rect x="10" y="146" width="120" height="50" rx="10" class="khoi-3"/><text x="70" y="176" text-anchor="middle">Gõ mật khẩu</text>
-        <rect x="170" y="146" width="110" height="50" rx="10" class="khoi-2"/><text x="225" y="176" text-anchor="middle">Băm lại</text>
-        <rect x="320" y="146" width="150" height="50" rx="10" class="khoi-4"/><text x="395" y="168" text-anchor="middle">So với bản lưu</text><text x="395" y="186" text-anchor="middle" class="nho">trùng thì cho vào</text>
-        <path class="net" d="M130 171H166M280 171H316" marker-end="url(#mt13)"/>
-        <text x="240" y="224" text-anchor="middle" class="nho">Lộ cơ sở dữ liệu thì kẻ gian chỉ có chuỗi băm,</text><text x="240" y="244" text-anchor="middle" class="nho">không đảo ngược ra mật khẩu được</text>
-      </svg>
+      <svg class="sd" viewBox="0 0 360 262" role="img" aria-label="Đăng ký: mật khẩu cộng muối ngẫu nhiên đi qua hàm băm thành chuỗi băm, chỉ lưu chuỗi băm. Đăng nhập: băm lại mật khẩu vừa gõ, so với chuỗi đã lưu, trùng thì cho vào"><defs><marker id="sd-bam-mat-khau-m" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" class="dau-noi"/></marker><marker id="sd-bam-mat-khau-n" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" class="dau-noi nhan"/></marker></defs><text x="8" y="22" class="th">Đăng ký</text><rect x="8" y="34" width="106" height="56" rx="7" class="hop"/><text x="61" y="57.5" text-anchor="middle" class="ma nho-ma">matkhau123</text><text x="61" y="76.5" text-anchor="middle" class="nho">+ chuỗi muối</text><rect x="140" y="34" width="86" height="56" rx="7" class="hop nen"/><text x="183" y="57.5" text-anchor="middle" class="th">Hàm băm</text><text x="183" y="76.5" text-anchor="middle" class="nho">bcrypt</text><rect x="252" y="34" width="100" height="56" rx="7" class="hop nhan"/><text x="302" y="57.5" text-anchor="middle" class="ma nho-ma">$2b$12$Xk9…</text><text x="302" y="76.5" text-anchor="middle" class="nho">chỉ lưu cái này</text><path d="M114 62H137" class="noi" marker-end="url(#sd-bam-mat-khau-m)"/><path d="M226 62H249" class="noi" marker-end="url(#sd-bam-mat-khau-m)"/><text x="8" y="172" class="th">Đăng nhập</text><rect x="8" y="184" width="106" height="56" rx="7" class="hop"/><text x="61" y="207.5" text-anchor="middle" class="th">Gõ mật khẩu</text><text x="61" y="226.5" text-anchor="middle" class="nho">+ muối đã lưu</text><rect x="140" y="184" width="86" height="56" rx="7" class="hop nen"/><text x="183" y="207.5" text-anchor="middle" class="th">Băm lại</text><text x="183" y="226.5" text-anchor="middle" class="nho">bcrypt</text><rect x="252" y="184" width="100" height="56" rx="7" class="hop"/><text x="302" y="207.5" text-anchor="middle" class="th">So sánh</text><text x="302" y="226.5" text-anchor="middle" class="nho">trùng: cho vào</text><path d="M114 212H137" class="noi" marker-end="url(#sd-bam-mat-khau-m)"/><path d="M226 212H249" class="noi" marker-end="url(#sd-bam-mat-khau-m)"/><path d="M302 90V181" class="noi nhan" marker-end="url(#sd-bam-mat-khau-n)"/><text x="292" y="140" text-anchor="end" class="nho">bản đã lưu</text></svg>
+      <figcaption>Lộ cơ sở dữ liệu thì kẻ gian chỉ có chuỗi băm, không đọc ngược ra mật khẩu. Mật khẩu quá dễ vẫn bị dò, nên đặt mật khẩu dài.</figcaption>
     </figure>
     <p>Thử hàm băm SHA-256 có sẵn trong trình duyệt. Đổi một ký tự là cả chuỗi đổi hẳn, cùng đầu vào thì luôn ra cùng kết quả.</p>
 <div class="o-code" data-ngon-ngu="js"><div class="dau-o"><span><svg class="ic" aria-hidden="true"><use href="#i-code-xml"/></svg>JavaScript · sửa được</span><button class="chay" type="button"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg>Chạy</button><button class="lai" type="button">Khôi phục</button><button class="chep" type="button">Chép</button></div><textarea aria-label="Ô code JavaScript">async function bam(chu) {
@@ -2878,23 +2581,7 @@ console.log("có muối     →", (await bam("x7Qp" + "matkhau123")).slice(0, 32
 
     <h2>Khóa API: đặt ở đâu</h2>
     <figure class="hinh">
-      <svg viewBox="0 0 480 270" role="img" aria-label="Sai: khóa API viết trong code chạy ở trình duyệt, ai mở F12 cũng thấy. Đúng: trình duyệt gọi máy chủ của bạn, máy chủ giữ khóa trong tệp .env và gọi dịch vụ AI">
-        <defs><marker id="mt13b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="mui-ten"/></marker></defs>
-        <rect x="6" y="6" width="468" height="112" rx="12" class="khoi-4"/>
-        <text x="20" y="30" class="th">Sai</text>
-        <rect x="20" y="42" width="190" height="60" rx="8" class="mh-toi"/>
-        <text x="30" y="66" class="mh-ma k">const KEY =</text><text x="30" y="88" class="mh-ma s">"sk-abc123…"</text>
-        <text x="230" y="64">Code chạy trên điện thoại</text>
-        <text x="230" y="88" class="nho">ai bấm F12 cũng chép được khóa,</text>
-        <text x="230" y="106" class="nho">dùng tiền của bạn</text>
-        <rect x="6" y="132" width="468" height="132" rx="12" class="khoi"/>
-        <text x="20" y="156" class="th">Đúng</text>
-        <rect x="20" y="172" width="110" height="56" rx="8" class="mh-nut-2"/><text x="75" y="198" text-anchor="middle">Trình duyệt</text><text x="75" y="216" text-anchor="middle" class="nho">không có khóa</text>
-        <rect x="185" y="172" width="120" height="56" rx="8" class="mh-nut-2"/><text x="245" y="198" text-anchor="middle">Máy chủ bạn</text><text x="245" y="216" text-anchor="middle" class="ma">.env: KEY</text>
-        <rect x="360" y="172" width="104" height="56" rx="8" class="mh-nut-2"/><text x="412" y="198" text-anchor="middle">Dịch vụ</text><text x="412" y="216" text-anchor="middle" class="nho">AI, bản đồ</text>
-        <path class="net" d="M130 200H181M305 200H356" marker-end="url(#mt13b)"/>
-        <text x="240" y="252" text-anchor="middle" class="nho">Khóa chỉ nằm ở máy chủ, và tệp .env có trong .gitignore</text>
-      </svg>
+      <svg class="sd" viewBox="0 0 360 330" role="img" aria-label="Sai: khóa API viết trong code chạy ở trình duyệt, ai mở F12 cũng thấy. Đúng: trình duyệt gọi máy chủ của bạn, máy chủ giữ khóa trong tệp .env và gọi dịch vụ AI"><defs><marker id="sd-khoa-api-m" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" class="dau-noi"/></marker></defs><rect x="4" y="4" width="352" height="136" rx="10" class="vung"/><text x="18" y="27" class="ten-vung">SAI</text><rect x="16" y="38" width="142" height="88" rx="8" class="mh-toi"/><text x="28" y="66" class="mh-ma k">const KEY =</text><text x="28" y="90" class="mh-ma s">"sk-abc123…"</text><text x="172" y="56" class="th">Khóa nằm trong code</text><text x="172" y="80" class="nho">Code chạy trên điện thoại,</text><text x="172" y="99" class="nho">ai bấm F12 cũng chép</text><text x="172" y="118" class="nho">được, dùng tiền của bạn.</text><rect x="4" y="154" width="352" height="172" rx="10" class="vung"/><text x="18" y="177" class="ten-vung">ĐÚNG</text><rect x="14" y="190" width="110" height="56" rx="7" class="hop"/><text x="69" y="213.5" text-anchor="middle" class="th">Trình duyệt</text><text x="69" y="232.5" text-anchor="middle" class="nho">không có khóa</text><rect x="150" y="190" width="84" height="56" rx="7" class="hop nhan"/><text x="192" y="213.5" text-anchor="middle" class="th">Máy chủ</text><text x="192" y="232.5" text-anchor="middle" class="ma nho-ma">.env: KEY</text><rect x="260" y="190" width="86" height="56" rx="7" class="hop"/><text x="303" y="213.5" text-anchor="middle" class="th">Dịch vụ</text><text x="303" y="232.5" text-anchor="middle" class="nho">AI, bản đồ</text><path d="M124 218H147" class="noi" marker-end="url(#sd-khoa-api-m)"/><path d="M234 218H257" class="noi" marker-end="url(#sd-khoa-api-m)"/><text x="18" y="276" class="nho">Khóa chỉ nằm ở máy chủ của bạn.</text><text x="18" y="298" class="nho">Tệp .env ghi trong .gitignore để không lên GitHub.</text></svg>
     </figure>
     <p>Trang tĩnh như GitHub Pages không có máy chủ riêng, nên không đặt được khóa nào vào đó. Cần gọi dịch vụ có khóa thì phải có thêm một máy chủ nhỏ đứng giữa.</p>
 
@@ -3005,39 +2692,7 @@ console.log(kiemTraMatKhau("ga con tim ve tren mai nha"));</textarea><div class=
 
     <h2>Màn hình VS Code</h2>
     <figure class="hinh">
-      <svg viewBox="0 0 480 340" role="img" aria-label="Hình vẽ lại VS Code: thanh biểu tượng bên trái, khung danh sách tệp, khung soạn code tối có một dòng gạch chân đỏ, khung Terminal bên dưới, thanh trạng thái">
-        <rect x="4" y="4" width="472" height="332" rx="10" class="mh-toi"/>
-        <rect x="4" y="4" width="40" height="310" class="mh-toi-2"/>
-        <rect x="14" y="20" width="20" height="18" rx="3" fill="#d4d4d4"/><rect x="14" y="54" width="20" height="18" rx="3" fill="#858585"/><rect x="14" y="88" width="20" height="18" rx="3" fill="#858585"/><rect x="14" y="122" width="20" height="18" rx="3" fill="#858585"/>
-        <rect x="44" y="4" width="116" height="310" fill="#1b1b1c"/>
-        <text x="54" y="26" class="mh-ma">THEP-SAN</text>
-        <text x="62" y="50" class="mh-ma">▸ css</text>
-        <text x="62" y="70" class="mh-ma">▾ js</text>
-        <rect x="56" y="78" width="100" height="20" fill="#37373d"/><text x="74" y="93" class="mh-ma">san.js</text>
-        <text x="62" y="114" class="mh-ma">index.html</text>
-        <text x="174" y="26" class="mh-ma">san.js</text>
-        <text x="174" y="54" class="mh-ma c">1</text><text x="194" y="54" class="mh-ma k">function</text><text x="266" y="54" class="mh-ma">asSan(M, h0) {</text>
-        <text x="174" y="74" class="mh-ma c">2</text><text x="206" y="74" class="mh-ma k">const</text><text x="254" y="74" class="mh-ma">am = M*1e6 /</text>
-        <text x="174" y="94" class="mh-ma c">3</text><text x="206" y="94" class="mh-ma k">return</text><text x="262" y="94" class="mh-ma">xi * Rb;</text>
-        <path d="M262 99q4 4 8 0t8 0t8 0t8 0t8 0" fill="none" stroke="#f14c4c" stroke-width="2"/>
-        <text x="174" y="114" class="mh-ma c">4</text><text x="194" y="114" class="mh-ma">}</text>
-        <rect x="160" y="196" width="316" height="118" fill="#181818"/>
-        <text x="172" y="216" class="mh-ma">PROBLEMS</text><text x="262" y="216" class="mh-ma k">TERMINAL</text>
-        <text x="172" y="242" class="mh-ma">&gt; node js/san.js</text>
-        <text x="172" y="262" class="mh-ma d">ReferenceError: xi is not</text>
-        <text x="172" y="280" class="mh-ma d">defined (san.js:3:10)</text>
-        <rect x="4" y="314" width="472" height="22" fill="#007acc"/>
-        <text x="14" y="330" class="mh-trang">main</text><text x="70" y="330" class="mh-trang">⊗ 1</text>
-        <rect x="8" y="14" width="32" height="132" rx="6" class="mh-sang"/>
-        <rect x="48" y="38" width="108" height="86" rx="6" class="mh-sang"/>
-        <rect x="256" y="80" width="60" height="26" rx="6" class="mh-sang"/>
-        <rect x="164" y="226" width="236" height="60" rx="6" class="mh-sang"/>
-        <circle cx="30" cy="166" r="12" class="so"/><text x="30" y="171" text-anchor="middle" class="so-chu">1</text>
-        <circle cx="100" cy="146" r="12" class="so"/><text x="100" y="151" text-anchor="middle" class="so-chu">2</text>
-        <circle cx="340" cy="94" r="12" class="so"/><text x="340" y="99" text-anchor="middle" class="so-chu">3</text>
-        <circle cx="420" cy="256" r="12" class="so"/><text x="420" y="261" text-anchor="middle" class="so-chu">4</text>
-        <circle cx="120" cy="325" r="10" class="so"/><text x="120" y="330" text-anchor="middle" class="so-chu">5</text>
-      </svg>
+      <svg class="sd" viewBox="0 0 360 344" role="img" aria-label="Hình vẽ lại VS Code: thanh biểu tượng bên trái, khung danh sách tệp, khung soạn code tối có một dòng gạch chân đỏ, khung Terminal bên dưới, thanh trạng thái"><rect x="3" y="3" width="354" height="338" rx="10" class="mh-toi"/><rect x="4" y="14" width="34" height="302" class="mh-toi-2"/><rect x="12" y="24" width="18" height="17" rx="3" fill="#d4d4d4"/><rect x="12" y="56" width="18" height="17" rx="3" fill="#858585"/><rect x="12" y="88" width="18" height="17" rx="3" fill="#858585"/><rect x="12" y="120" width="18" height="17" rx="3" fill="#858585"/><rect x="7" y="18" width="28" height="125" rx="6" class="mh-sang"/><circle cx="21" cy="160" r="10.5" class="so"/><text x="21" y="165" text-anchor="middle" class="so-chu">1</text><rect x="38" y="4" width="98" height="312" fill="#1b1b1c"/><text x="46" y="26" class="mh-ma">THEP-SAN</text><text x="48" y="54" class="mh-ma">▸ css</text><text x="48" y="76" class="mh-ma">▾ js</text><rect x="44" y="84" width="88" height="21" fill="#37373d"/><text x="62" y="99" class="mh-ma">san.js</text><text x="48" y="122" class="mh-ma">index.html</text><rect x="42" y="38" width="91" height="93" rx="6" class="mh-sang"/><circle cx="87" cy="148" r="10.5" class="so"/><text x="87" y="153" text-anchor="middle" class="so-chu">2</text><text x="148" y="26" class="mh-ma">san.js</text><text x="146" y="56" class="mh-ma c">1</text><text x="160" y="56" class="mh-ma k">function</text><text x="230" y="56" class="mh-ma">asSan(M, h0){</text><text x="146" y="78" class="mh-ma c">2</text><text x="170" y="78" class="mh-ma k">const</text><text x="217" y="78" class="mh-ma">am = M / h0;</text><text x="146" y="100" class="mh-ma c">3</text><text x="170" y="100" class="mh-ma k">return</text><text x="225" y="100" class="mh-ma">xi * Rb;</text><path d="M225 105q2 4 4 0t4 0t4 0t4 0" fill="none" stroke="#f14c4c" stroke-width="2"/><rect x="219" y="86" width="74" height="25" rx="6" class="mh-sang"/><circle cx="311" cy="98" r="10.5" class="so"/><text x="311" y="103" text-anchor="middle" class="so-chu">3</text><text x="146" y="122" class="mh-ma c">4</text><text x="160" y="122" class="mh-ma">}</text><rect x="136" y="196" width="220" height="120" class="mh-toi-2"/><text x="146" y="218" class="mh-ma">PROBLEMS</text><text x="222" y="218" class="mh-ma k">TERMINAL</text><text x="146" y="246" class="mh-ma">&gt; node js/san.js</text><text x="146" y="267" class="mh-ma d">ReferenceError: xi is not</text><text x="146" y="287" class="mh-ma d">defined (san.js:3:10)</text><rect x="140" y="230" width="210" height="66" rx="6" class="mh-sang"/><circle cx="332" cy="230" r="10.5" class="so"/><text x="332" y="235" text-anchor="middle" class="so-chu">4</text><path d="M4 316H356V331Q356 340 347 340H13Q4 340 4 331Z" fill="#0068ad"/><text x="16" y="333" class="mh-trang">main</text><text x="62" y="333" class="mh-trang">⊗ 1</text><circle cx="108" cy="328" r="10.5" class="so"/><text x="108" y="333" text-anchor="middle" class="so-chu">5</text></svg>
       <figcaption>Hình vẽ lại VS Code với giao diện tối mặc định.</figcaption>
       <ol class="chu-thich">
         <li>Thanh biểu tượng: tệp, tìm kiếm, Git, tiện ích mở rộng.</li>
@@ -3068,19 +2723,8 @@ console.log(kiemTraMatKhau("ga con tim ve tren mai nha"));</textarea><div class=
 
     <h2>Đọc một thông báo lỗi</h2>
     <figure class="hinh">
-      <svg viewBox="0 0 480 240" role="img" aria-label="Thông báo lỗi TypeError Cannot read properties of undefined reading As at tinhO san.js dòng 12 cột 18 được tách thành ba phần: loại lỗi, nội dung, vị trí">
-        <rect x="6" y="6" width="468" height="104" rx="10" class="mh-toi"/>
-        <text x="20" y="34" class="mh-ma d">TypeError:</text>
-        <text x="20" y="62" class="mh-ma d">Cannot read properties of undefined (reading 'As')</text>
-        <text x="50" y="90" class="mh-ma d">at tinhO (san.js:12:18)</text>
-        <rect x="14" y="16" width="98" height="26" rx="6" class="mh-sang"/>
-        <rect x="14" y="44" width="452" height="26" rx="6" class="mh-sang" style="stroke:#b07cff"/>
-        <rect x="42" y="72" width="214" height="26" rx="6" class="mh-sang" style="stroke:#2ea043"/>
-        <rect x="6" y="130" width="146" height="100" rx="10" class="khoi-4" style="stroke:#ff6a2b"/><text x="79" y="156" text-anchor="middle">Loại lỗi</text><text x="79" y="180" text-anchor="middle" class="nho">TypeError: dùng sai</text><text x="79" y="198" text-anchor="middle" class="nho">kiểu dữ liệu</text>
-        <rect x="167" y="130" width="146" height="100" rx="10" class="khoi-2" style="stroke:#b07cff"/><text x="240" y="156" text-anchor="middle">Nội dung</text><text x="240" y="180" text-anchor="middle" class="nho">lấy .As từ một thứ</text><text x="240" y="198" text-anchor="middle" class="nho">đang rỗng</text>
-        <rect x="328" y="130" width="146" height="100" rx="10" class="khoi" style="stroke:#2ea043"/><text x="401" y="156" text-anchor="middle">Vị trí</text><text x="401" y="180" text-anchor="middle" class="nho">hàm tinhO, san.js</text><text x="401" y="198" text-anchor="middle" class="nho">dòng 12, cột 18</text>
-      </svg>
-      <figcaption>Khung viền cùng màu với ô giải thích. Đi tới đúng dòng trước, rồi mới nghĩ xem vì sao.</figcaption>
+      <svg class="sd" viewBox="0 0 360 318" role="img" aria-label="Thông báo lỗi TypeError Cannot read properties of undefined reading As at tinhO san.js dòng 12 cột 18 được tách thành ba phần: loại lỗi, nội dung, vị trí"><rect x="4" y="4" width="352" height="122" rx="10" class="mh-toi"/><circle cx="24" cy="28" r="10.5" class="so"/><text x="24" y="33" text-anchor="middle" class="so-chu">1</text><text x="44" y="33" class="mh-ma d">TypeError:</text><circle cx="24" cy="58" r="10.5" class="so"/><text x="24" y="63" text-anchor="middle" class="so-chu">2</text><text x="44" y="63" class="mh-ma d">Cannot read properties of</text><text x="44" y="83" class="mh-ma d">undefined (reading 'As')</text><circle cx="24" cy="108" r="10.5" class="so"/><text x="24" y="113" text-anchor="middle" class="so-chu">3</text><text x="44" y="113" class="mh-ma d">at tinhO (san.js:12:18)</text><rect x="4" y="142" width="352" height="50" rx="7" class="hop"/><circle cx="28" cy="167" r="10.5" class="so"/><text x="28" y="172" text-anchor="middle" class="so-chu">1</text><text x="50" y="163" class="th">Loại lỗi</text><text x="50" y="182" class="nho">TypeError: dùng sai kiểu dữ liệu</text><rect x="4" y="201" width="352" height="50" rx="7" class="hop"/><circle cx="28" cy="226" r="10.5" class="so"/><text x="28" y="231" text-anchor="middle" class="so-chu">2</text><text x="50" y="222" class="th">Nội dung</text><text x="50" y="241" class="nho">lấy .As từ một thứ đang rỗng</text><rect x="4" y="260" width="352" height="50" rx="7" class="hop nhan"/><circle cx="28" cy="285" r="10.5" class="so"/><text x="28" y="290" text-anchor="middle" class="so-chu">3</text><text x="50" y="281" class="th">Vị trí</text><text x="50" y="300" class="nho">hàm tinhO, tệp san.js, dòng 12, cột 18</text></svg>
+      <figcaption>Số trong thông báo khớp với ô giải thích. Đi tới đúng dòng trước, rồi mới nghĩ xem vì sao.</figcaption>
     </figure>
     <div class="scroll">
       <table class="stack">
@@ -3126,22 +2770,7 @@ if (loai = "hai") {
     <h2>Chia đôi để tìm chỗ sai</h2>
     <p>Chương trình dài cho kết quả sai mà không báo lỗi? Đừng đọc từ đầu tới cuối. In giá trị ở <b>giữa</b>, so với số tính tay, rồi bỏ đi một nửa.</p>
     <figure class="hinh">
-      <svg viewBox="0 0 480 220" role="img" aria-label="Sáu bước tính nối tiếp: tải, loại ô, moment, alpha m, As, chọn thép. In ở giữa sau bước moment thấy đúng, nên lỗi ở nửa sau. In tiếp sau alpha m thấy sai, nên lỗi ở bước alpha m">
-        <g>
-          <rect x="6" y="30" width="72" height="44" rx="8" class="khoi"/><text x="42" y="57" text-anchor="middle" class="nho">tải q</text>
-          <rect x="86" y="30" width="72" height="44" rx="8" class="khoi"/><text x="122" y="57" text-anchor="middle" class="nho">loại ô</text>
-          <rect x="166" y="30" width="72" height="44" rx="8" class="khoi"/><text x="202" y="57" text-anchor="middle" class="nho">moment</text>
-          <rect x="246" y="30" width="72" height="44" rx="8" class="khoi-4"/><text x="282" y="57" text-anchor="middle" class="nho">αm</text>
-          <rect x="326" y="30" width="72" height="44" rx="8" class="khoi-3"/><text x="362" y="57" text-anchor="middle" class="nho">As</text>
-          <rect x="406" y="30" width="68" height="44" rx="8" class="khoi-3"/><text x="440" y="57" text-anchor="middle" class="nho">chọn Ø</text>
-        </g>
-        <path d="M242 20V160" stroke="#2ea043" stroke-width="3" stroke-dasharray="6 4"/>
-        <text x="242" y="180" text-anchor="middle">lần 1: in M = 3.083 ✔</text>
-        <text x="242" y="198" text-anchor="middle" class="nho">nửa đầu đúng, lỗi ở nửa sau</text>
-        <path d="M322 20V120" stroke="#c0392b" stroke-width="3" stroke-dasharray="6 4"/>
-        <text x="330" y="112">lần 2: αm sai ✖</text>
-        <text x="282" y="96" text-anchor="middle" class="nho">lỗi ở đây</text>
-      </svg>
+      <svg class="sd" viewBox="0 0 360 308" role="img" aria-label="Sáu bước tính nối tiếp: tải, loại ô, moment, alpha m, As, chọn thép. In ở giữa sau bước moment thấy đúng, nên lỗi ở nửa sau. In tiếp sau alpha m thấy sai, nên lỗi ở bước alpha m"><defs><marker id="sd-chia-doi-m" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" class="dau-noi"/></marker></defs><rect x="8" y="6" width="112" height="34" rx="7" class="hop dung"/><text x="64" y="28" text-anchor="middle" class="th">tải q</text><rect x="8" y="58" width="112" height="34" rx="7" class="hop dung"/><text x="64" y="80" text-anchor="middle" class="th">loại ô</text><rect x="8" y="110" width="112" height="34" rx="7" class="hop dung"/><text x="64" y="132" text-anchor="middle" class="th">moment</text><rect x="8" y="162" width="112" height="34" rx="7" class="hop nhan"/><text x="64" y="184" text-anchor="middle" class="th">αm</text><rect x="8" y="214" width="112" height="34" rx="7" class="hop"/><text x="64" y="236" text-anchor="middle" class="th">As</text><rect x="8" y="266" width="112" height="34" rx="7" class="hop"/><text x="64" y="288" text-anchor="middle" class="th">chọn Ø</text><path d="M64 40V55" class="noi" marker-end="url(#sd-chia-doi-m)"/><path d="M64 92V107" class="noi" marker-end="url(#sd-chia-doi-m)"/><path d="M64 144V159" class="noi" marker-end="url(#sd-chia-doi-m)"/><path d="M64 196V211" class="noi" marker-end="url(#sd-chia-doi-m)"/><path d="M64 248V263" class="noi" marker-end="url(#sd-chia-doi-m)"/><path d="M72 153H146" class="noi dut"/><path d="M72 205H146" class="noi dut nhan"/><text x="154" y="144" class="th">Lần 1: in M = 3.083 ✔</text><text x="154" y="164" class="nho">nửa đầu đúng, lỗi ở nửa sau</text><text x="154" y="204" class="th nhan-chu">Lần 2: in αm, sai ✖</text><text x="154" y="224" class="nho">lỗi nằm ở đúng bước này</text></svg>
       <figcaption>6 bước chỉ cần in 2 lần. 64 bước cũng chỉ cần khoảng 6 lần, giống phép chia đôi ở bài 7.</figcaption>
     </figure>
 
@@ -3271,16 +2900,8 @@ tong += o.dt * o.kgm2;           // lỗi 2: kgM2 sai chữ hoa, nên ra undefin
 
     <h2>Trí nhớ của AI có giới hạn</h2>
     <figure class="hinh">
-      <svg viewBox="0 0 480 250" role="img" aria-label="Cửa sổ ngữ cảnh như mặt bàn làm việc: chứa lời nhắc, tệp đặc tả, vài tệp code liên quan. Cuộc trò chuyện quá dài thì phần đầu bị đẩy khỏi bàn hoặc bị tóm tắt lại">
-        <rect x="80" y="20" width="320" height="150" rx="14" class="khoi-3"/>
-        <text x="240" y="44" text-anchor="middle" class="th">Mặt bàn của AI (ngữ cảnh)</text>
-        <rect x="100" y="60" width="86" height="90" rx="8" class="mh-nut-2"/><text x="143" y="98" text-anchor="middle" class="nho">đặc tả</text><text x="143" y="116" text-anchor="middle" class="ma">.md</text>
-        <rect x="197" y="60" width="86" height="90" rx="8" class="mh-nut-2"/><text x="240" y="98" text-anchor="middle" class="nho">tệp code</text><text x="240" y="116" text-anchor="middle" class="nho">liên quan</text>
-        <rect x="294" y="60" width="86" height="90" rx="8" class="mh-nut-2"/><text x="337" y="98" text-anchor="middle" class="nho">lời nhắc</text><text x="337" y="116" text-anchor="middle" class="nho">hiện tại</text>
-        <rect x="8" y="80" width="60" height="70" rx="8" class="khoi-4" transform="rotate(-12 38 115)"/><text x="38" y="120" text-anchor="middle" class="nho" transform="rotate(-12 38 115)">chat cũ</text>
-        <text x="240" y="200" text-anchor="middle" class="nho">Bàn có hạn: trò chuyện quá dài thì phần đầu bị bỏ.</text>
-        <text x="240" y="224" text-anchor="middle" class="nho">Mỗi việc một cuộc trò chuyện mới, chỉ đưa tệp cần.</text>
-      </svg>
+      <svg class="sd" viewBox="0 0 360 228" role="img" aria-label="Cửa sổ ngữ cảnh như mặt bàn làm việc: chứa lời nhắc, tệp đặc tả, vài tệp code liên quan. Cuộc trò chuyện quá dài thì phần đầu bị đẩy khỏi bàn hoặc bị tóm tắt lại"><defs><marker id="sd-ngu-canh-m" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" class="dau-noi"/></marker></defs><rect x="4" y="4" width="352" height="126" rx="10" class="vung"/><text x="18" y="27" class="ten-vung">MẶT BÀN CỦA AI (NGỮ CẢNH)</text><rect x="14" y="40" width="102" height="76" rx="7" class="hop"/><text x="65" y="73.5" text-anchor="middle" class="th">Đặc tả</text><text x="65" y="92.5" text-anchor="middle" class="ma nho-ma">.md</text><rect x="129" y="40" width="102" height="76" rx="7" class="hop"/><text x="180" y="73.5" text-anchor="middle" class="th">Tệp code</text><text x="180" y="92.5" text-anchor="middle" class="nho">liên quan</text><rect x="244" y="40" width="102" height="76" rx="7" class="hop nhan"/><text x="295" y="73.5" text-anchor="middle" class="th">Lời nhắc</text><text x="295" y="92.5" text-anchor="middle" class="nho">hiện tại</text><path d="M65 130V167" class="noi dut" marker-end="url(#sd-ngu-canh-m)"/><rect x="14" y="170" width="102" height="50" rx="7" class="hop dut"/><text x="65" y="190.5" text-anchor="middle" class="th">Chat cũ</text><text x="65" y="209.5" text-anchor="middle" class="nho">rơi khỏi bàn</text><text x="134" y="178" class="nho">Bàn có hạn. Trò chuyện quá</text><text x="134" y="197" class="nho">dài thì phần đầu bị bỏ</text><text x="134" y="216" class="nho">hoặc bị tóm tắt lại.</text></svg>
+      <figcaption>Mỗi việc một cuộc trò chuyện mới, chỉ đưa tệp cần.</figcaption>
     </figure>
 
     <h2>Viết đặc tả có tiêu chí nghiệm thu</h2>
@@ -3341,30 +2962,7 @@ catch (e) { console.log("✔ Báo lỗi đúng:", e.message); }</textarea><div c
 
     <h2>Giao cho Claude Code: lập kế hoạch trước</h2>
     <figure class="hinh">
-      <svg viewBox="0 0 480 330" role="img" aria-label="Hình vẽ lại cửa sổ dòng lệnh chạy Claude Code: lời nhắc yêu cầu đọc tệp đặc tả và lập kế hoạch, Claude trả kế hoạch ba bước, rồi hỏi có cho sửa tệp san.js không với các lựa chọn Yes và No">
-        <rect x="4" y="4" width="472" height="322" rx="10" class="mh-toi"/>
-        <rect x="4" y="4" width="472" height="28" rx="10" class="mh-toi-2"/>
-        <text x="16" y="23" class="mh-ma">Terminal · thep-san</text>
-        <text x="16" y="56" class="mh-ma k">&gt; Đọc docs/giao-viec/bang-thong-ke.md,</text>
-        <text x="30" y="74" class="mh-ma k">lập kế hoạch, chưa sửa code.</text>
-        <text x="16" y="104" class="mh-ma">● Kế hoạch:</text>
-        <text x="30" y="124" class="mh-ma">1. Thêm kiemtra/thong-ke.test.js</text>
-        <text x="30" y="142" class="mh-ma">2. Viết thongKeThep() trong san.js</text>
-        <text x="30" y="160" class="mh-ma">3. Chạy kiểm thử, báo kết quả</text>
-        <text x="16" y="194" class="mh-ma">Sửa js/san.js?</text>
-        <text x="30" y="214" class="mh-ma s">+ function thongKeThep(cacO) {</text>
-        <text x="30" y="244" class="mh-ma">❯ 1. Yes</text>
-        <text x="30" y="264" class="mh-ma">  2. Yes, không hỏi lại</text>
-        <text x="30" y="284" class="mh-ma">  3. No, bảo Claude làm khác</text>
-        <rect x="10" y="40" width="340" height="42" rx="6" class="mh-sang"/>
-        <rect x="10" y="90" width="330" height="78" rx="6" class="mh-sang"/>
-        <rect x="10" y="180" width="330" height="44" rx="6" class="mh-sang"/>
-        <rect x="24" y="230" width="240" height="64" rx="6" class="mh-sang"/>
-        <circle cx="366" cy="60" r="12" class="so"/><text x="366" y="65" text-anchor="middle" class="so-chu">1</text>
-        <circle cx="358" cy="128" r="12" class="so"/><text x="358" y="133" text-anchor="middle" class="so-chu">2</text>
-        <circle cx="358" cy="202" r="12" class="so"/><text x="358" y="207" text-anchor="middle" class="so-chu">3</text>
-        <circle cx="280" cy="262" r="12" class="so"/><text x="280" y="267" text-anchor="middle" class="so-chu">4</text>
-      </svg>
+      <svg class="sd" viewBox="0 0 360 342" role="img" aria-label="Hình vẽ lại cửa sổ dòng lệnh chạy Claude Code: lời nhắc yêu cầu đọc tệp đặc tả và lập kế hoạch, Claude trả kế hoạch ba bước, rồi hỏi có cho sửa tệp san.js không với các lựa chọn Yes và No"><rect x="3" y="3" width="354" height="336" rx="10" class="mh-toi"/><path d="M4 34V13Q4 4 13 4H347Q356 4 356 13V34Z" class="mh-toi-2"/><text x="16" y="24" class="mh-ma">Terminal · thep-san</text><text x="16" y="62" class="mh-ma k">&gt; Đọc docs/giao-viec/</text><text x="32" y="82" class="mh-ma k">bang-thong-ke.md, lập kế</text><text x="32" y="102" class="mh-ma k">hoạch, chưa sửa code.</text><rect x="9" y="44" width="300" height="68" rx="6" class="mh-sang"/><circle cx="330" cy="78" r="10.5" class="so"/><text x="330" y="83" text-anchor="middle" class="so-chu">1</text><text x="16" y="138" class="mh-ma">● Kế hoạch:</text><text x="28" y="158" class="mh-ma">1. Thêm thong-ke.test.js</text><text x="28" y="178" class="mh-ma">2. Viết thongKeThep()</text><text x="28" y="198" class="mh-ma">3. Chạy kiểm thử, báo kết quả</text><rect x="9" y="121" width="300" height="86" rx="6" class="mh-sang"/><circle cx="330" cy="164" r="10.5" class="so"/><text x="330" y="169" text-anchor="middle" class="so-chu">2</text><text x="16" y="234" class="mh-ma">Sửa js/san.js?</text><text x="28" y="254" class="mh-ma s">+ function thongKeThep(cacO){</text><rect x="9" y="217" width="300" height="46" rx="6" class="mh-sang"/><circle cx="330" cy="240" r="10.5" class="so"/><text x="330" y="245" text-anchor="middle" class="so-chu">3</text><text x="16" y="288" class="mh-ma">❯ 1. Yes</text><text x="32" y="307" class="mh-ma">2. Yes, không hỏi lại</text><text x="32" y="326" class="mh-ma">3. No, bảo Claude làm khác</text><rect x="9" y="272" width="300" height="61" rx="6" class="mh-sang"/><circle cx="330" cy="302" r="10.5" class="so"/><text x="330" y="307" text-anchor="middle" class="so-chu">4</text></svg>
       <figcaption>Hình vẽ lại, chữ thật trên màn hình có thể khác.</figcaption>
       <ol class="chu-thich">
         <li>Chỉ đường tới tệp đặc tả, dặn rõ lập kế hoạch trước, chưa sửa.</li>
@@ -3469,54 +3067,15 @@ kiemThu("As 2000", chonThep(2000), "không có phương án");</pre><button type
 
     <h2>Một bảng, bốn dạng</h2>
     <figure class="hinh">
-      <svg viewBox="0 0 480 300" role="img" aria-label="Cùng dữ liệu hai ô sàn S1 S2 thể hiện bốn dạng: bảng Excel, mảng đối tượng trong code, chuỗi JSON để lưu, chuỗi CSV để trao đổi với Excel">
-        <rect x="6" y="6" width="228" height="138" rx="10" class="khoi"/>
-        <text x="20" y="30" class="th">Excel</text>
-        <rect x="20" y="42" width="200" height="88" class="mh-nut-2"/>
-        <path d="M20 70H220M20 100H220M80 42V130M150 42V130" class="net" style="stroke-width:1.5"/>
-        <text x="30" y="62" class="nho">ô</text><text x="90" y="62" class="nho">l1</text><text x="160" y="62" class="nho">l2</text>
-        <text x="30" y="91" class="ma">S1</text><text x="90" y="91" class="ma">2.4</text><text x="160" y="91" class="ma">6.0</text>
-        <text x="30" y="121" class="ma">S2</text><text x="90" y="121" class="ma">4.2</text><text x="160" y="121" class="ma">5.4</text>
-        <rect x="246" y="6" width="228" height="138" rx="10" class="khoi-2"/>
-        <text x="260" y="30" class="th">Mảng trong code</text>
-        <text x="260" y="60" class="ma">[</text>
-        <text x="262" y="82" class="ma" style="font-size:13px">{ten:"S1",l1:2.4,l2:6},</text>
-        <text x="262" y="104" class="ma" style="font-size:13px">{ten:"S2",l1:4.2,l2:5.4}</text>
-        <text x="260" y="126" class="ma">]</text>
-        <rect x="6" y="156" width="228" height="138" rx="10" class="khoi-3"/>
-        <text x="20" y="180" class="th">JSON: lưu dự án</text>
-        <text x="20" y="208" class="ma">[{"ten":"S1","l1":2.4,</text>
-        <text x="20" y="228" class="ma">"l2":6},{"ten":"S2",…}]</text>
-        <text x="20" y="262" class="nho">giống hệt code, tên phải</text>
-        <text x="20" y="280" class="nho">trong ngoặc kép</text>
-        <rect x="246" y="156" width="228" height="138" rx="10" class="khoi-4"/>
-        <text x="260" y="180" class="th">CSV: trao đổi Excel</text>
-        <text x="260" y="208" class="ma">ten,l1,l2</text>
-        <text x="260" y="228" class="ma">S1,2.4,6.0</text>
-        <text x="260" y="248" class="ma">S2,4.2,5.4</text>
-        <text x="260" y="278" class="nho">mỗi dòng một hàng</text>
-      </svg>
-      <figcaption>Mỗi hàng Excel là một đối tượng, mỗi cột là một thuộc tính.</figcaption>
+      <svg class="sd" viewBox="0 0 360 392" role="img" aria-label="Cùng dữ liệu hai ô sàn S1 S2 thể hiện bốn dạng: bảng Excel, mảng đối tượng trong code, chuỗi JSON để lưu, chuỗi CSV để trao đổi với Excel"><rect x="4" y="4" width="352" height="96" rx="7" class="hop"/><text x="16" y="50" class="th">Excel</text><text x="16" y="69" class="nho">bảng tính</text><rect x="4" y="108" width="352" height="88" rx="7" class="hop nen"/><text x="16" y="150" class="th">Mảng</text><text x="16" y="169" class="nho">trong code</text><rect x="4" y="204" width="352" height="88" rx="7" class="hop"/><text x="16" y="246" class="th">JSON</text><text x="16" y="265" class="nho">lưu dự án</text><rect x="4" y="300" width="352" height="88" rx="7" class="hop"/><text x="16" y="342" class="th">CSV</text><text x="16" y="361" class="nho">trao đổi Excel</text><rect x="118" y="14" width="224" height="76" class="ke"/><path d="M118 39H342" class="noi manh"/><path d="M118 64H342" class="noi manh"/><path d="M186 14V90" class="noi manh"/><path d="M264 14V90" class="noi manh"/><text x="152" y="32" text-anchor="middle" class="nho">ô</text><text x="225" y="32" text-anchor="middle" class="nho">l1</text><text x="303" y="32" text-anchor="middle" class="nho">l2</text><text x="152" y="57" text-anchor="middle" class="ma nho-ma">S1</text><text x="225" y="57" text-anchor="middle" class="ma nho-ma">2.4</text><text x="303" y="57" text-anchor="middle" class="ma nho-ma">6.0</text><text x="152" y="82" text-anchor="middle" class="ma nho-ma">S2</text><text x="225" y="82" text-anchor="middle" class="ma nho-ma">4.2</text><text x="303" y="82" text-anchor="middle" class="ma nho-ma">5.4</text><text x="116" y="146" class="ma nho-ma">[{ten:"S1", l1:2.4, l2:6},</text><text x="116" y="167" class="ma nho-ma"> {ten:"S2", l1:4.2, l2:5.4}]</text><text x="116" y="242" class="ma nho-ma">[{"ten":"S1","l1":2.4,…},</text><text x="116" y="263" class="ma nho-ma"> {"ten":"S2","l1":4.2,…}]</text><text x="116" y="328" class="ma nho-ma">ten,l1,l2</text><text x="116" y="349" class="ma nho-ma">S1,2.4,6.0</text><text x="116" y="370" class="ma nho-ma">S2,4.2,5.4</text></svg>
+      <figcaption>Mỗi hàng Excel là một đối tượng, mỗi cột là một thuộc tính. JSON giống hệt mảng trong code, chỉ khác tên phải nằm trong ngoặc kép.</figcaption>
     </figure>
 
     <h2>map, filter, reduce: ba máy trên dây chuyền</h2>
 <div class="phim" data-phim="day-chuyen"></div>
     <figure class="hinh">
-      <svg viewBox="0 0 480 220" role="img" aria-label="Dây chuyền: mảng ô sàn đi qua map tính thêm tỉ số l2 trên l1, qua filter chỉ giữ ô hai phương, qua reduce cộng diện tích thành một số">
-        <defs><marker id="mt16" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="mui-ten"/></marker></defs>
-        <g><rect x="6" y="60" width="18" height="18" class="khoi"/><rect x="6" y="84" width="18" height="18" class="khoi"/><rect x="6" y="108" width="18" height="18" class="khoi"/><rect x="6" y="132" width="18" height="18" class="khoi"/></g>
-        <text x="15" y="174" text-anchor="middle" class="nho">4 ô</text>
-        <rect x="56" y="70" width="104" height="70" rx="10" class="khoi-2"/><text x="108" y="100" text-anchor="middle" class="ma">map</text><text x="108" y="122" text-anchor="middle" class="nho">thêm l2/l1</text>
-        <g><rect x="182" y="60" width="18" height="18" class="khoi-2"/><rect x="182" y="84" width="18" height="18" class="khoi-2"/><rect x="182" y="108" width="18" height="18" class="khoi-2"/><rect x="182" y="132" width="18" height="18" class="khoi-2"/></g>
-        <rect x="216" y="70" width="104" height="70" rx="10" class="khoi-3"/><text x="268" y="100" text-anchor="middle" class="ma">filter</text><text x="268" y="122" text-anchor="middle" class="nho">giữ ô 2 phương</text>
-        <g><rect x="342" y="84" width="18" height="18" class="khoi-3"/><rect x="342" y="108" width="18" height="18" class="khoi-3"/></g>
-        <rect x="372" y="70" width="102" height="70" rx="10" class="khoi-4"/><text x="423" y="100" text-anchor="middle" class="ma">reduce</text><text x="423" y="122" text-anchor="middle" class="nho">cộng diện tích</text>
-        <path class="net" d="M28 105H52M160 105H178M204 105H212M320 105H338M362 105H368" marker-end="url(#mt16)"/>
-        <text x="108" y="174" text-anchor="middle" class="nho">4 vào, 4 ra</text>
-        <text x="268" y="174" text-anchor="middle" class="nho">4 vào, 2 ra</text>
-        <text x="423" y="174" text-anchor="middle" class="nho">2 vào, 1 số ra</text>
-        <text x="240" y="208" text-anchor="middle" class="ma">cacO.map(…).filter(…).reduce(…)</text>
-      </svg>
+      <svg class="sd" viewBox="0 0 360 394" role="img" aria-label="Dây chuyền: mảng ô sàn đi qua map tính thêm tỉ số l2 trên l1, qua filter chỉ giữ ô hai phương, qua reduce cộng diện tích thành một số"><defs><marker id="sd-map-filter-m" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" class="dau-noi"/></marker></defs><rect x="80" y="4" width="24" height="24" rx="3" class="hop nen"/><rect x="110" y="4" width="24" height="24" rx="3" class="hop nen"/><rect x="140" y="4" width="24" height="24" rx="3" class="hop nen"/><rect x="170" y="4" width="24" height="24" rx="3" class="hop nen"/><text x="240" y="21" class="nho">4 ô sàn</text><path d="M140 30V49" class="noi" marker-end="url(#sd-map-filter-m)"/><rect x="52" y="52" width="176" height="46" rx="7" class="hop"/><text x="140" y="70.5" text-anchor="middle" class="ma">map</text><text x="140" y="89.5" text-anchor="middle" class="nho">thêm tỉ số l2/l1</text><path d="M140 98V117" class="noi" marker-end="url(#sd-map-filter-m)"/><rect x="80" y="120" width="24" height="24" rx="3" class="hop nen"/><rect x="110" y="120" width="24" height="24" rx="3" class="hop nen"/><rect x="140" y="120" width="24" height="24" rx="3" class="hop nen"/><rect x="170" y="120" width="24" height="24" rx="3" class="hop nen"/><text x="240" y="137" class="nho">4 vào, 4 ra</text><path d="M140 146V165" class="noi" marker-end="url(#sd-map-filter-m)"/><rect x="52" y="168" width="176" height="46" rx="7" class="hop"/><text x="140" y="186.5" text-anchor="middle" class="ma">filter</text><text x="140" y="205.5" text-anchor="middle" class="nho">giữ ô hai phương</text><path d="M140 214V233" class="noi" marker-end="url(#sd-map-filter-m)"/><rect x="110" y="236" width="24" height="24" rx="3" class="hop nen"/><rect x="140" y="236" width="24" height="24" rx="3" class="hop nen"/><text x="240" y="253" class="nho">4 vào, 2 ra</text><path d="M140 262V281" class="noi" marker-end="url(#sd-map-filter-m)"/><rect x="52" y="284" width="176" height="46" rx="7" class="hop nhan"/><text x="140" y="302.5" text-anchor="middle" class="ma">reduce</text><text x="140" y="321.5" text-anchor="middle" class="nho">cộng diện tích</text><path d="M140 330V349" class="noi" marker-end="url(#sd-map-filter-m)"/><text x="140" y="371" text-anchor="middle" class="th">1 con số</text><text x="240" y="371" class="nho">2 vào, 1 số ra</text></svg>
+      <figcaption>Viết liền một dòng: cacO.map(…).filter(…).reduce(…)</figcaption>
     </figure>
 <div class="o-code" data-ngon-ngu="js"><div class="dau-o"><span><svg class="ic" aria-hidden="true"><use href="#i-code-xml"/></svg>JavaScript · sửa được</span><button class="chay" type="button"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg>Chạy</button><button class="lai" type="button">Khôi phục</button><button class="chep" type="button">Chép</button></div><textarea aria-label="Ô code JavaScript">const cacO = [
   { ten: "S1", l1: 2.4, l2: 6.0 },
@@ -3691,38 +3250,8 @@ console.log(ra.join("\n"));   // d,kg · 8,82.6 · 10,55.5</pre><button type="bu
     <h2>Bản đồ dự án</h2>
     <p>Mỗi ô là một hàm. Số liệu đi từ trái sang phải, rồi xuống hàng dưới.</p>
     <figure class="hinh">
-      <svg viewBox="0 0 480 300" role="img" aria-label="Dây chuyền của máy tính sàn: dữ liệu dự án, kiểm tra đầu vào, tính tải và phân loại ô, chia tải và moment, tính As và chọn thép, rồi bảng kết quả, thống kê thép và xuất CSV">
-        <defs><marker id="mt17" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="mui-ten" d="M0 0L10 5L0 10z"/></marker></defs>
-        <rect x="8" y="20" width="140" height="92" rx="12" class="khoi"/>
-        <text x="78" y="46" text-anchor="middle" class="th">1. Dữ liệu</text>
-        <text x="78" y="70" text-anchor="middle" class="ma">duAn</text>
-        <text x="78" y="94" text-anchor="middle" class="nho">lớp, tải, ô sàn</text>
-        <rect x="170" y="20" width="140" height="92" rx="12" class="khoi-2"/>
-        <text x="240" y="46" text-anchor="middle" class="th">2. Kiểm tra</text>
-        <text x="240" y="70" text-anchor="middle" class="ma">kiemTra()</text>
-        <text x="240" y="94" text-anchor="middle" class="nho">số âm, ô trống</text>
-        <rect x="332" y="20" width="140" height="92" rx="12" class="khoi-3"/>
-        <text x="402" y="46" text-anchor="middle" class="th">3. Tải, loại ô</text>
-        <text x="402" y="70" text-anchor="middle" class="ma">taiQ()</text>
-        <text x="402" y="94" text-anchor="middle" class="ma">phanLoai()</text>
-        <path class="net" d="M148 66H166M310 66H328" marker-end="url(#mt17)"/>
-        <path class="net" d="M402 112V136H78V156" marker-end="url(#mt17)"/>
-        <rect x="8" y="160" width="140" height="92" rx="12" class="khoi-4"/>
-        <text x="78" y="186" text-anchor="middle" class="th">4. Moment</text>
-        <text x="78" y="210" text-anchor="middle" class="ma">chiaTai()</text>
-        <text x="78" y="234" text-anchor="middle" class="ma">mNgam()</text>
-        <rect x="170" y="160" width="140" height="92" rx="12" class="khoi-2"/>
-        <text x="240" y="186" text-anchor="middle" class="th">5. Thép</text>
-        <text x="240" y="210" text-anchor="middle" class="ma">tinhAsSan()</text>
-        <text x="240" y="234" text-anchor="middle" class="ma">chonThep()</text>
-        <rect x="332" y="160" width="140" height="92" rx="12" class="khoi"/>
-        <text x="402" y="186" text-anchor="middle" class="th">6. Kết quả</text>
-        <text x="402" y="210" text-anchor="middle" class="nho">bảng, thống kê</text>
-        <text x="402" y="234" text-anchor="middle" class="nho">tệp CSV</text>
-        <path class="net" d="M148 206H166M310 206H328" marker-end="url(#mt17)"/>
-        <text x="240" y="284" text-anchor="middle" class="nho">Sửa một hàm chỉ ảnh hưởng một ô, dễ tìm lỗi</text>
-      </svg>
-      <figcaption>Dây chuyền 6 bước. Hàm ở bước 3 và 5 lấy lại từ bài 8.</figcaption>
+      <svg class="sd" viewBox="0 0 360 350" role="img" aria-label="Dây chuyền của máy tính sàn: dữ liệu dự án, kiểm tra đầu vào, tính tải và phân loại ô, chia tải và moment, tính As và chọn thép, rồi bảng kết quả, thống kê thép và xuất CSV"><defs><marker id="sd-day-chuyen-san-m" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" class="dau-noi"/></marker></defs><rect x="4" y="4" width="352" height="42" rx="7" class="hop"/><text x="16" y="31" class="th">1. Dữ liệu</text><text x="138" y="30" class="ma nho-ma">duAn</text><text x="254" y="30" class="nho">lớp, tải, ô sàn</text><path d="M60 46V59" class="noi" marker-end="url(#sd-day-chuyen-san-m)"/><rect x="4" y="62" width="352" height="42" rx="7" class="hop nen"/><text x="16" y="89" class="th">2. Kiểm tra</text><text x="138" y="88" class="ma nho-ma">kiemTra()</text><text x="254" y="88" class="nho">số âm, ô trống</text><path d="M60 104V117" class="noi" marker-end="url(#sd-day-chuyen-san-m)"/><rect x="4" y="120" width="352" height="42" rx="7" class="hop"/><text x="16" y="147" class="th">3. Tải, loại ô</text><text x="138" y="146" class="ma nho-ma">taiQ()</text><text x="254" y="146" class="ma nho-ma">phanLoai()</text><path d="M60 162V175" class="noi" marker-end="url(#sd-day-chuyen-san-m)"/><rect x="4" y="178" width="352" height="42" rx="7" class="hop nen"/><text x="16" y="205" class="th">4. Moment</text><text x="138" y="204" class="ma nho-ma">chiaTai()</text><text x="254" y="204" class="ma nho-ma">mNgam()</text><path d="M60 220V233" class="noi" marker-end="url(#sd-day-chuyen-san-m)"/><rect x="4" y="236" width="352" height="42" rx="7" class="hop"/><text x="16" y="263" class="th">5. Thép</text><text x="138" y="262" class="ma nho-ma">tinhAsSan()</text><text x="254" y="262" class="ma nho-ma">chonThep()</text><path d="M60 278V291" class="noi" marker-end="url(#sd-day-chuyen-san-m)"/><rect x="4" y="294" width="352" height="42" rx="7" class="hop nhan"/><text x="16" y="321" class="th">6. Kết quả</text><text x="138" y="320" class="nho">bảng, thống kê</text><text x="254" y="320" class="nho">tệp CSV</text></svg>
+      <figcaption>Dây chuyền 6 bước. Sửa một hàm chỉ ảnh hưởng một ô, dễ tìm lỗi. Hàm ở bước 3 và 5 lấy lại từ bài 8.</figcaption>
     </figure>
 <figure class="luong"><ol><li><span class="tron"><svg class="ic" aria-hidden="true"><use href="#i-clipboard-list"/></svg></span><b>Đặc tả</b><small>biết làm gì, số nào là đúng</small></li><li><span class="tron"><svg class="ic" aria-hidden="true"><use href="#i-code"/></svg></span><b>Viết một hàm</b><small>chạy thử ngay</small></li><li><span class="tron"><svg class="ic" aria-hidden="true"><use href="#i-badge-check"/></svg></span><b>So với số giải tay</b><small>lệch quá 0,5% thì sửa</small></li><li><span class="tron"><svg class="ic" aria-hidden="true"><use href="#i-git-commit-horizontal"/></svg></span><b>Commit</b><small>rồi mới sang hàm tiếp</small></li></ol><figcaption>Cách làm từng bước</figcaption></figure>
 
@@ -3808,27 +3337,7 @@ for (const o of [{ ten: "S1", l1: 2.4, l2: 6.0 }, { ten: "S2", l1: 4.2, l2: 5.4 
 
     <h2>Bước 3: chia tải và moment</h2>
     <figure class="hinh">
-      <svg viewBox="0 0 480 270" role="img" aria-label="Ô sàn hai phương: tải q chia thành q1 theo phương cạnh ngắn và q2 theo phương cạnh dài. Phương ngắn cứng hơn nên nhận phần lớn tải. Với ô 4.2 nhân 5.4, q1 bằng 73 phần trăm q">
-        <defs><marker id="mt17b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="mui-ten" d="M0 0L10 5L0 10z"/></marker></defs>
-        <rect x="20" y="30" width="200" height="156" rx="4" class="khoi"/>
-        <rect x="20" y="96" width="200" height="24" class="khoi-3" style="opacity:.85"/>
-        <rect x="108" y="30" width="24" height="156" class="khoi-2" style="opacity:.85"/>
-        <text x="120" y="20" text-anchor="middle" class="nho">l2 = 5.4 m (dài)</text>
-        <text x="236" y="112" class="nho" transform="rotate(90 236 112)" text-anchor="middle">l1 = 4.2</text>
-        <text x="40" y="113" class="ma" style="font-size:12px">dải q2</text>
-        <text x="120" y="176" text-anchor="middle" class="ma" style="font-size:12px">q1</text>
-        <rect x="262" y="40" width="200" height="28" rx="6" class="khoi-2"/>
-        <text x="272" y="60" class="ma">q1 = q · k</text>
-        <rect x="262" y="78" width="200" height="28" rx="6" class="khoi-3"/>
-        <text x="272" y="98" class="ma">q2 = q · (1 − k)</text>
-        <text x="272" y="134" class="ma">k = l2⁴ / (l1⁴ + l2⁴)</text>
-        <text x="272" y="166" class="nho">S2: k = 0.73</text>
-        <rect x="272" y="176" width="146" height="14" rx="4" class="khoi-2"/>
-        <rect x="418" y="176" width="54" height="14" rx="4" class="khoi-3"/>
-        <text x="345" y="208" text-anchor="middle" class="nho">q1: 73 %</text>
-        <text x="445" y="208" text-anchor="middle" class="nho">q2</text>
-        <text x="240" y="246" text-anchor="middle" class="nho">Dải ngắn cứng hơn nên nhận phần lớn tải.</text>
-      </svg>
+      <svg class="sd" viewBox="0 0 360 300" role="img" aria-label="Ô sàn hai phương: tải q chia thành q1 theo phương cạnh ngắn và q2 theo phương cạnh dài. Phương ngắn cứng hơn nên nhận phần lớn tải. Với ô 4.2 nhân 5.4, q1 bằng 73 phần trăm q"><text x="106" y="18" text-anchor="middle" class="nho">l2 = 5.4 m</text><rect x="8" y="28" width="196" height="152" rx="2" class="hop"/><rect x="8" y="90" width="196" height="28" rx="0" class="hop nen"/><rect x="92" y="28" width="28" height="152" rx="0" class="hop nhan"/><text x="18" y="109" class="ma nho-ma">dải q2</text><text x="106" y="48" text-anchor="middle" class="ma nho-ma">q1</text><text x="214" y="108" class="nho">l1 = 4.2 m</text><text x="214" y="44" class="ma nhan-chu">q1 = q · k</text><text x="214" y="156" class="ma nho-ma">q2 = q · (1 − k)</text><text x="8" y="214" class="ma">k = l2⁴ / (l1⁴ + l2⁴) = 0.73</text><rect x="8" y="230" width="251" height="26" rx="3" class="hop nhan"/><rect x="259" y="230" width="93" height="26" rx="3" class="hop nen"/><text x="133" y="248" text-anchor="middle" class="nho">q1: 73 %</text><text x="305" y="248" text-anchor="middle" class="nho">q2: 27 %</text><text x="180" y="284" text-anchor="middle" class="nho">Dải ngắn cứng hơn nên nhận phần lớn tải.</text></svg>
       <figcaption>Mỗi dải rộng 1 m tính như dầm hai đầu ngàm: gối ql²/12, nhịp ql²/24.</figcaption>
     </figure>
 <div class="o-code" data-ngon-ngu="js"><div class="dau-o"><span><svg class="ic" aria-hidden="true"><use href="#i-code-xml"/></svg>JavaScript · sửa được</span><button class="chay" type="button"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg>Chạy</button><button class="lai" type="button">Khôi phục</button><button class="chep" type="button">Chép</button></div><textarea aria-label="Ô code JavaScript">function chiaTai(q, pl) {
@@ -4103,27 +3612,8 @@ Ràng buộc:
     <h2>Máy tính là một công trường</h2>
     <p>Mỗi bộ phận trong máy có một vai, giống một công trường đang thi công:</p>
     <figure class="hinh">
-      <svg viewBox="0 0 480 330" role="img" aria-label="Sơ đồ máy tính như công trường: CPU là đội thợ, RAM là bãi tập kết vật liệu cạnh công trình, ổ đĩa là kho xa; dữ liệu đi từ ổ đĩa lên RAM, rồi qua lại giữa RAM và CPU">
-        <defs><marker id="mt18a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="mui-ten" d="M0 0L10 5L0 10z"/></marker></defs>
-        <rect x="160" y="16" width="160" height="104" rx="14" class="khoi-4"/>
-        <text x="240" y="46" text-anchor="middle" class="th">CPU</text>
-        <text x="240" y="70" text-anchor="middle">Đội thợ</text>
-        <text x="240" y="94" text-anchor="middle" class="nho">tính, so sánh, rẽ nhánh</text>
-        <rect x="8" y="170" width="200" height="104" rx="14" class="khoi-3"/>
-        <text x="108" y="200" text-anchor="middle" class="th">RAM</text>
-        <text x="108" y="224" text-anchor="middle">Bãi vật liệu cạnh nhà</text>
-        <text x="108" y="248" text-anchor="middle" class="nho">nhanh, mất khi tắt máy</text>
-        <rect x="272" y="170" width="200" height="104" rx="14" class="khoi"/>
-        <text x="372" y="200" text-anchor="middle" class="th">Ổ đĩa SSD</text>
-        <text x="372" y="224" text-anchor="middle">Kho xa</text>
-        <text x="372" y="248" text-anchor="middle" class="nho">chậm hơn, giữ khi tắt máy</text>
-        <path class="net" d="M266 222H214" marker-end="url(#mt18a)" marker-start="url(#mt18a)"/>
-        <path class="net" d="M108 164V88Q108 68 128 68H154" marker-end="url(#mt18a)" marker-start="url(#mt18a)"/>
-        <text x="240" y="210" text-anchor="middle" class="nho">mở, lưu</text>
-        <text x="240" y="300" text-anchor="middle" class="nho">Mở tệp: kho xa chở lên bãi (RAM), đội thợ (CPU) lấy từ bãi để làm.</text>
-        <text x="240" y="320" text-anchor="middle" class="nho">Bấm Lưu: chở kết quả về kho (ổ đĩa) để tắt máy không mất.</text>
-      </svg>
-      <figcaption>Máy “chậm” thường là bãi RAM đầy, phải chạy ra kho xa liên tục.</figcaption>
+      <svg class="sd" viewBox="0 0 360 316" role="img" aria-label="Sơ đồ máy tính như công trường: CPU là đội thợ, RAM là bãi tập kết vật liệu cạnh công trình, ổ đĩa là kho xa; dữ liệu đi từ ổ đĩa lên RAM, rồi qua lại giữa RAM và CPU"><defs><marker id="sd-may-tinh-m" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" class="dau-noi"/></marker></defs><rect x="50" y="4" width="260" height="72" rx="7" class="hop nhan"/><text x="180" y="25" text-anchor="middle" class="th">CPU</text><text x="180" y="45" text-anchor="middle">Đội thợ</text><text x="180" y="64" text-anchor="middle" class="nho">tính, so sánh, rẽ nhánh</text><path d="M180 78V120" class="noi" marker-end="url(#sd-may-tinh-m)" marker-start="url(#sd-may-tinh-m)"/><text x="192" y="104" class="nho">lấy và trả vật liệu</text><rect x="50" y="122" width="260" height="72" rx="7" class="hop nen"/><text x="180" y="143" text-anchor="middle" class="th">RAM</text><text x="180" y="163" text-anchor="middle">Bãi vật liệu cạnh nhà</text><text x="180" y="182" text-anchor="middle" class="nho">nhanh, mất khi tắt máy</text><path d="M180 196V238" class="noi" marker-end="url(#sd-may-tinh-m)" marker-start="url(#sd-may-tinh-m)"/><text x="192" y="222" class="nho">mở tệp, lưu tệp</text><rect x="50" y="240" width="260" height="72" rx="7" class="hop"/><text x="180" y="261" text-anchor="middle" class="th">Ổ đĩa SSD</text><text x="180" y="281" text-anchor="middle">Kho xa</text><text x="180" y="300" text-anchor="middle" class="nho">chậm hơn, giữ khi tắt máy</text></svg>
+      <figcaption>Mở tệp: kho xa chở lên bãi (RAM), đội thợ (CPU) lấy từ bãi để làm. Bấm Lưu: chở kết quả về kho. Máy “chậm” thường là bãi RAM đầy, phải chạy ra kho xa liên tục.</figcaption>
     </figure>
     <div class="scroll">
     <table class="stack">
@@ -4188,13 +3678,7 @@ console.log("Bản vẽ 3.5 MB =", 3.5 * mb, "byte =", 3.5 * mb * 8, "bit");</te
     <h2>Tốc độ: gần thì nhanh, xa thì chậm</h2>
     <p>Lấy một số từ thanh ghi mất chưa tới 1 phần tỉ giây (1 ns). Nghe nhỏ quá nên khó hình dung. Thử giả sử 1 ns dài bằng 1 giây:</p>
     <figure class="hinh">
-      <svg viewBox="0 0 480 250" role="img" aria-label="Biểu đồ thời gian lấy dữ liệu nếu 1 nano giây bằng 1 giây: thanh ghi 1 giây, RAM khoảng 2 phút, SSD khoảng 1 ngày, ổ cứng HDD khoảng 4 tháng, tải qua mạng sang nước khác khoảng 5 năm">
-        <text x="8" y="40">Thanh ghi</text><rect x="120" y="26" width="6" height="20" rx="3" class="khoi-4"/><text x="134" y="41" class="nho">1 giây</text>
-        <text x="8" y="86">RAM</text><rect x="120" y="72" width="60" height="20" rx="3" class="khoi-3"/><text x="188" y="87" class="nho">khoảng 2 phút</text>
-        <text x="8" y="132">SSD</text><rect x="120" y="118" width="130" height="20" rx="3" class="khoi"/><text x="258" y="133" class="nho">khoảng 1 ngày</text>
-        <text x="8" y="178">HDD</text><rect x="120" y="164" width="190" height="20" rx="3" class="khoi-2"/><text x="318" y="179" class="nho">khoảng 4 tháng</text>
-        <text x="8" y="224">Qua mạng</text><rect x="120" y="210" width="250" height="20" rx="3" class="khoi-4"/><text x="378" y="225" class="nho">5 năm</text>
-      </svg>
+      <svg class="sd" viewBox="0 0 360 232" role="img" aria-label="Biểu đồ thời gian lấy dữ liệu nếu 1 nano giây bằng 1 giây: thanh ghi 1 giây, RAM khoảng 2 phút, SSD khoảng 1 ngày, ổ cứng HDD khoảng 4 tháng, tải qua mạng sang nước khác khoảng 5 năm"><text x="8" y="28" class="th">Thanh ghi</text><rect x="96" y="9" width="8" height="26" rx="3" class="hop nen"/><text x="112" y="27" class="nho">1 giây</text><text x="8" y="74" class="th">RAM</text><rect x="96" y="55" width="46" height="26" rx="3" class="hop nen"/><text x="150" y="73" class="nho">khoảng 2 phút</text><text x="8" y="120" class="th">SSD</text><rect x="96" y="101" width="92" height="26" rx="3" class="hop nen"/><text x="196" y="119" class="nho">khoảng 1 ngày</text><text x="8" y="166" class="th">HDD</text><rect x="96" y="147" width="134" height="26" rx="3" class="hop nen"/><text x="238" y="165" class="nho">khoảng 4 tháng</text><text x="8" y="212" class="th">Qua mạng</text><rect x="96" y="193" width="178" height="26" rx="3" class="hop nhan"/><text x="282" y="211" class="nho">5 năm</text></svg>
       <figcaption>Thanh dài theo thang lũy thừa để vừa hình. Số thật chênh nhau hàng triệu lần.</figcaption>
     </figure>
     <p>Vì vậy code nhanh là code ít phải “đi kho”: đọc tệp Excel một lần vào RAM rồi tính, không đọc lại tệp cho từng ô sàn.</p>
@@ -4265,26 +3749,7 @@ console.log(As, "→", As.toFixed(1), "mm²/m");</textarea><div class="ket-qua" 
     <h2>Nhân, tiến trình, luồng là gì</h2>
     <p>Ba từ này hay gặp khi đọc cấu hình máy và khi máy bị treo:</p>
     <figure class="hinh">
-      <svg viewBox="0 0 480 300" role="img" aria-label="So sánh với công trường: mỗi nhân CPU là một tổ thợ; mỗi tiến trình là một công trình riêng có kho riêng, ví dụ Chrome, Excel, AutoCAD; mỗi luồng là một việc trong công trình, ví dụ trong Excel có luồng tính bảng và luồng vẽ biểu đồ">
-        <rect x="8" y="12" width="464" height="64" rx="12" class="khoi-4"/>
-        <text x="24" y="40" class="th">Nhân CPU (core)</text>
-        <text x="24" y="62" class="nho">Một tổ thợ. Máy 8 nhân là 8 tổ làm cùng lúc thật sự.</text>
-        <rect x="8" y="92" width="226" height="196" rx="12" class="khoi"/>
-        <text x="24" y="118" class="th">Tiến trình</text>
-        <text x="24" y="140" class="nho">Một công trình, kho riêng.</text>
-        <text x="24" y="160" class="nho">Excel hỏng không kéo Chrome</text>
-        <text x="24" y="180" class="nho">hỏng theo.</text>
-        <rect x="24" y="200" width="92" height="30" rx="8" class="khoi-3"/><text x="70" y="220" text-anchor="middle" class="nho">Chrome</text>
-        <rect x="124" y="200" width="92" height="30" rx="8" class="khoi-3"/><text x="170" y="220" text-anchor="middle" class="nho">Excel</text>
-        <rect x="24" y="240" width="192" height="30" rx="8" class="khoi-3"/><text x="120" y="260" text-anchor="middle" class="nho">AutoCAD</text>
-        <rect x="246" y="92" width="226" height="196" rx="12" class="khoi-2"/>
-        <text x="262" y="118" class="th">Luồng (thread)</text>
-        <text x="262" y="140" class="nho">Một việc trong công trình,</text>
-        <text x="262" y="160" class="nho">dùng chung kho của nó.</text>
-        <rect x="262" y="180" width="194" height="28" rx="8" class="khoi"/><text x="359" y="199" text-anchor="middle" class="nho">Excel: tính công thức</text>
-        <rect x="262" y="214" width="194" height="28" rx="8" class="khoi"/><text x="359" y="233" text-anchor="middle" class="nho">Excel: vẽ biểu đồ</text>
-        <rect x="262" y="248" width="194" height="28" rx="8" class="khoi"/><text x="359" y="267" text-anchor="middle" class="nho">Excel: tự lưu</text>
-      </svg>
+      <svg class="sd" viewBox="0 0 360 326" role="img" aria-label="So sánh với công trường: mỗi nhân CPU là một tổ thợ; mỗi tiến trình là một công trình riêng có kho riêng, ví dụ Chrome, Excel, AutoCAD; mỗi luồng là một việc trong công trình, ví dụ trong Excel có luồng tính bảng và luồng vẽ biểu đồ"><defs><marker id="sd-tien-trinh-n" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" class="dau-noi nhan"/></marker></defs><rect x="4" y="4" width="352" height="62" rx="10" class="vung"/><text x="16" y="28" class="th">Nhân CPU (core)</text><text x="16" y="50" class="nho">Một tổ thợ. Máy 8 nhân là 8 tổ làm cùng lúc.</text><rect x="4" y="78" width="352" height="122" rx="10" class="vung"/><text x="16" y="102" class="th">Tiến trình</text><text x="16" y="122" class="nho">Một công trình, có kho riêng. Excel hỏng</text><text x="16" y="140" class="nho">không kéo Chrome hỏng theo.</text><rect x="16" y="152" width="104" height="36" rx="7" class="hop"/><text x="68" y="175" text-anchor="middle" class="th">Chrome</text><rect x="128" y="152" width="104" height="36" rx="7" class="hop nhan"/><text x="180" y="175" text-anchor="middle" class="th">Excel</text><rect x="240" y="152" width="104" height="36" rx="7" class="hop"/><text x="292" y="175" text-anchor="middle" class="th">AutoCAD</text><path d="M180 188V221" class="noi nhan" marker-end="url(#sd-tien-trinh-n)"/><rect x="4" y="224" width="352" height="98" rx="10" class="vung"/><text x="16" y="248" class="th">Luồng (thread)</text><text x="16" y="268" class="nho">Các việc trong Excel, dùng chung kho của nó.</text><rect x="16" y="278" width="104" height="34" rx="7" class="hop"/><text x="68" y="300" text-anchor="middle" class="nho">tính công thức</text><rect x="128" y="278" width="104" height="34" rx="7" class="hop"/><text x="180" y="300" text-anchor="middle" class="nho">vẽ biểu đồ</text><rect x="240" y="278" width="104" height="34" rx="7" class="hop"/><text x="292" y="300" text-anchor="middle" class="nho">tự lưu</text></svg>
       <figcaption>Máy có 8 nhân nhưng chạy hàng trăm luồng: hệ điều hành chia giờ, mỗi luồng làm vài phần nghìn giây rồi nhường.</figcaption>
     </figure>
     <p>Chia giờ nhanh tới mức bạn thấy mọi thứ chạy cùng lúc, dù một nhân thật ra chỉ làm một việc tại mỗi thời điểm. Trang học này cũng dùng luồng: ô code của bạn chạy trong một luồng riêng (Web Worker), nên lặp vô hạn cũng không làm treo trang.</p>
@@ -4354,19 +3819,7 @@ console.log("Máy bạn có", navigator.hardwareConcurrency || "?", "luồng CPU
     <h2>Đọc Task Manager khi máy chậm</h2>
     <p>Bấm <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>Esc</kbd> trên Windows để mở Task Manager. Màn hình Processes (tiến trình) trông như sau:</p>
     <figure class="hinh">
-      <svg viewBox="0 0 480 270" role="img" aria-label="Màn hình Task Manager mô phỏng với các cột tên, CPU, Memory; AutoCAD dùng 78 phần trăm CPU và 3.1 GB bộ nhớ, được khoanh đỏ">
-        <rect x="4" y="4" width="472" height="262" rx="10" class="mh-khung"/>
-        <rect x="4" y="4" width="472" height="34" rx="10" class="mh-thanh"/>
-        <text x="20" y="26" class="th">Task Manager</text>
-        <text x="20" y="64" class="nho">Name</text><text x="300" y="64" class="nho">CPU</text><text x="380" y="64" class="nho">Memory</text>
-        <text x="20" y="96">AutoCAD</text><text x="300" y="96" class="ma">78%</text><text x="380" y="96" class="ma">3.1 GB</text>
-        <rect x="12" y="76" width="456" height="30" rx="6" class="mh-sang"/>
-        <text x="20" y="130">Google Chrome (24)</text><text x="300" y="130" class="ma">6%</text><text x="380" y="130" class="ma">2.4 GB</text>
-        <text x="20" y="162">Microsoft Excel</text><text x="300" y="162" class="ma">2%</text><text x="380" y="162" class="ma">410 MB</text>
-        <text x="20" y="194">Zalo</text><text x="300" y="194" class="ma">1%</text><text x="380" y="194" class="ma">350 MB</text>
-        <text x="20" y="232" class="nho">Bấm vào tên cột CPU để xếp, cái ngốn nhất lên đầu.</text>
-        <text x="20" y="254" class="nho">Chuột phải, End task để tắt chương trình bị treo.</text>
-      </svg>
+      <svg class="sd" viewBox="0 0 360 282" role="img" aria-label="Màn hình Task Manager mô phỏng với các cột tên, CPU, Memory; AutoCAD dùng 78 phần trăm CPU và 3.1 GB bộ nhớ, được khoanh đỏ"><rect x="3" y="3" width="354" height="276" rx="10" class="mh-khung"/><path d="M4 40V13Q4 4 13 4H347Q356 4 356 13V40Z" class="mh-thanh"/><text x="16" y="28" class="th">Task Manager</text><text x="16" y="66" class="nho">Name</text><text x="236" y="66" text-anchor="end" class="nho">CPU</text><text x="340" y="66" text-anchor="end" class="nho">Memory</text><text x="16" y="98" class="th">AutoCAD</text><text x="236" y="98" text-anchor="end" class="ma">78%</text><text x="340" y="98" text-anchor="end" class="ma">3.1 GB</text><text x="16" y="132" class="th">Google Chrome (24)</text><text x="236" y="132" text-anchor="end" class="ma">6%</text><text x="340" y="132" text-anchor="end" class="ma">2.4 GB</text><text x="16" y="166" class="th">Microsoft Excel</text><text x="236" y="166" text-anchor="end" class="ma">2%</text><text x="340" y="166" text-anchor="end" class="ma">410 MB</text><text x="16" y="200" class="th">Zalo</text><text x="236" y="200" text-anchor="end" class="ma">1%</text><text x="340" y="200" text-anchor="end" class="ma">350 MB</text><rect x="9" y="77" width="342" height="31" rx="6" class="mh-sang"/><text x="16" y="236" class="nho">Bấm tên cột CPU để xếp, cái ngốn nhất lên đầu.</text><text x="16" y="258" class="nho">Chuột phải, End task để tắt chương trình bị treo.</text></svg>
       <figcaption>Số trong ngoặc, ví dụ Chrome (24), là số tiến trình con: mỗi tab thường là một tiến trình riêng.</figcaption>
     </figure>
     <ul>
@@ -4422,17 +3875,7 @@ console.log("Máy bạn có", navigator.hardwareConcurrency || "?", "luồng CPU
     <h2>Một câu lệnh gồm những gì</h2>
     <p>Câu lệnh giống câu ra lệnh cho thợ: động từ trước, rồi đối tượng, rồi yêu cầu thêm.</p>
     <figure class="hinh">
-      <svg viewBox="0 0 480 162" role="img" aria-label="Phân tích câu lệnh: cat là tên lệnh, có nghĩa là đọc; o-san.csv là đối tượng, tên tệp; dấu gạch ngang n là tùy chọn, đánh số dòng">
-        <rect x="8" y="20" width="464" height="56" rx="10" class="mh-toi"/>
-        <text x="28" y="55" class="mh-ma d">$</text>
-        <text x="52" y="55" class="mh-ma k">cat</text>
-        <text x="100" y="55" class="mh-ma c">-n</text>
-        <text x="136" y="55" class="mh-ma s">du-lieu/o-san.csv</text>
-        <path class="net" d="M66 80L63 118"/><path class="net" d="M110 80L198 118"/><path class="net" d="M210 80L375 118"/>
-        <rect x="8" y="120" width="110" height="32" rx="8" class="khoi-4"/><text x="63" y="141" text-anchor="middle" class="nho">lệnh: đọc</text>
-        <rect x="128" y="120" width="140" height="32" rx="8" class="khoi"/><text x="198" y="141" text-anchor="middle" class="nho">tùy chọn: số dòng</text>
-        <rect x="278" y="120" width="194" height="32" rx="8" class="khoi-3"/><text x="375" y="141" text-anchor="middle" class="nho">đối tượng: tệp ở đâu</text>
-      </svg>
+      <svg class="sd" viewBox="0 0 360 204" role="img" aria-label="Phân tích câu lệnh: cat là tên lệnh, có nghĩa là đọc; o-san.csv là đối tượng, tên tệp; dấu gạch ngang n là tùy chọn, đánh số dòng"><defs><marker id="sd-cau-lenh-m" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" class="dau-noi"/></marker></defs><rect x="4" y="4" width="352" height="46" rx="8" class="mh-toi"/><text x="18" y="32" class="mh-ma s">$</text><text x="38" y="32" class="mh-ma k">cat</text><text x="76" y="32" class="mh-ma c">-n</text><text x="106" y="32" class="mh-ma s">du-lieu/o-san.csv</text><path d="M180 52V73Q180 81 185 81H189" class="noi" marker-end="url(#sd-cau-lenh-m)"/><path d="M84 52V121Q84 129 92 129H99" class="noi" marker-end="url(#sd-cau-lenh-m)"/><path d="M50 52V169Q50 177 58 177H65" class="noi" marker-end="url(#sd-cau-lenh-m)"/><rect x="192" y="62" width="160" height="38" rx="7" class="hop nhan"/><text x="272" y="86" text-anchor="middle" class="nho">đối tượng: tệp ở đâu</text><rect x="102" y="110" width="172" height="38" rx="7" class="hop"/><text x="188" y="134" text-anchor="middle" class="nho">tùy chọn: hiện số dòng</text><rect x="68" y="158" width="154" height="38" rx="7" class="hop nen"/><text x="145" y="182" text-anchor="middle" class="nho">lệnh: đọc tệp</text></svg>
       <figcaption>Dấu $ là “dấu nhắc”: máy đang chờ bạn gõ. Không gõ dấu này.</figcaption>
     </figure>
 
@@ -4626,21 +4069,8 @@ console.log("Ô 2.4 x 6.0 là", noron(2.4, 6.0, w));</textarea><div class="ket-q
     <h2>Cửa sổ ngữ cảnh: trí nhớ ngắn của AI</h2>
     <p>AI không nhớ như người. Mỗi lần trả lời, nó đọc lại toàn bộ cuộc trò chuyện từ đầu, nhưng chỉ đọc được tới một số token tối đa gọi là <b>cửa sổ ngữ cảnh</b>.</p>
     <figure class="hinh">
-      <svg viewBox="0 0 480 200" role="img" aria-label="Cuộc trò chuyện dài như một dải tin nhắn; cửa sổ ngữ cảnh là khung chỉ chứa được phần gần nhất, các tin nhắn đầu tiên nằm ngoài khung nên AI không còn thấy">
-        <rect x="8" y="60" width="58" height="44" rx="8" class="khoi-4" style="opacity:.55"/><text x="37" y="87" text-anchor="middle" class="nho">tin 1</text>
-        <rect x="74" y="60" width="58" height="44" rx="8" class="khoi-4" style="opacity:.55"/><text x="103" y="87" text-anchor="middle" class="nho">tin 2</text>
-        <rect x="150" y="60" width="58" height="44" rx="8" class="khoi"/><text x="179" y="87" text-anchor="middle" class="nho">tin 3</text>
-        <rect x="216" y="60" width="58" height="44" rx="8" class="khoi"/><text x="245" y="87" text-anchor="middle" class="nho">tin 4</text>
-        <rect x="282" y="60" width="58" height="44" rx="8" class="khoi"/><text x="311" y="87" text-anchor="middle" class="nho">tin 5</text>
-        <rect x="348" y="60" width="58" height="44" rx="8" class="khoi"/><text x="377" y="87" text-anchor="middle" class="nho">tin 6</text>
-        <rect x="414" y="60" width="58" height="44" rx="8" class="khoi-3"/><text x="443" y="87" text-anchor="middle" class="nho">câu hỏi</text>
-        <rect x="142" y="48" width="336" height="68" rx="12" class="mh-sang"/>
-        <text x="310" y="38" text-anchor="middle" class="th">Cửa sổ ngữ cảnh</text>
-        <text x="70" y="140" text-anchor="middle" class="nho">AI không còn thấy</text>
-        <text x="310" y="140" text-anchor="middle" class="nho">AI đọc lại phần này mỗi lần trả lời</text>
-        <text x="240" y="180" text-anchor="middle" class="nho">Thông số sàn bạn đưa ở tin 1 có thể đã nằm ngoài khung.</text>
-      </svg>
-      <figcaption>Cửa sổ của AI ngày nay rất lớn, cả trăm nghìn token, nhưng một dự án dài vẫn có thể vượt quá.</figcaption>
+      <svg class="sd" viewBox="0 0 360 150" role="img" aria-label="Cuộc trò chuyện dài như một dải tin nhắn; cửa sổ ngữ cảnh là khung chỉ chứa được phần gần nhất, các tin nhắn đầu tiên nằm ngoài khung nên AI không còn thấy"><text x="230" y="20" text-anchor="middle" class="th nhan-chu">Cửa sổ ngữ cảnh</text><rect x="100" y="32" width="256" height="60" rx="8" class="vung nhan"/><rect x="6" y="40" width="42" height="44" rx="7" class="hop dut mo"/><text x="27" y="67" text-anchor="middle" class="nho">tin 1</text><rect x="54" y="40" width="42" height="44" rx="7" class="hop dut mo"/><text x="75" y="67" text-anchor="middle" class="nho">tin 2</text><rect x="106" y="40" width="42" height="44" rx="7" class="hop"/><text x="127" y="67" text-anchor="middle" class="nho">tin 3</text><rect x="154" y="40" width="42" height="44" rx="7" class="hop"/><text x="175" y="67" text-anchor="middle" class="nho">tin 4</text><rect x="202" y="40" width="42" height="44" rx="7" class="hop"/><text x="223" y="67" text-anchor="middle" class="nho">tin 5</text><rect x="250" y="40" width="42" height="44" rx="7" class="hop"/><text x="271" y="67" text-anchor="middle" class="nho">tin 6</text><rect x="298" y="40" width="56" height="44" rx="7" class="hop nhan"/><text x="326" y="67" text-anchor="middle" class="nho">câu hỏi</text><text x="50" y="116" text-anchor="middle" class="nho">AI không</text><text x="50" y="135" text-anchor="middle" class="nho">còn thấy</text><text x="230" y="116" text-anchor="middle" class="nho">AI đọc lại toàn bộ phần này</text><text x="230" y="135" text-anchor="middle" class="nho">mỗi lần trả lời</text></svg>
+      <figcaption>Thông số sàn bạn đưa ở tin 1 có thể đã nằm ngoài khung. Cửa sổ của AI ngày nay rất lớn, nhưng một dự án dài vẫn có thể vượt quá.</figcaption>
     </figure>
     <ul>
       <li>Việc mới thì mở cuộc trò chuyện mới, dán lại đặc tả ngắn gọn.</li>
@@ -4922,7 +4352,7 @@ console.log("x =", xTot, "M =", mTot);</textarea><div class="ket-qua" role="log"
     <p>Trên màn hình, điểm (0, 0) nằm ở <b>góc trên bên trái</b>, trục y đi <b>xuống</b>, vì màn hình được quét từ dòng trên xuống dòng dưới. Trong AutoCAD và trong sách kết cấu, (0, 0) ở <b>góc dưới</b>, trục y đi <b>lên</b>. Vẽ bản vẽ kỹ thuật lên web là phải lật trục y.</p>
     <figure class="hinh td">
       <svg viewBox="0 0 360 214" role="img" aria-label="Hai khung tọa độ. Màn hình: gốc ở góc trên trái, trục y hướng xuống. CAD: gốc ở góc dưới trái, trục y hướng lên">
-        <defs><marker id="td-mui" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="td-dau" d="M0 0L10 5L0 10z"/></marker></defs>
+        <defs><marker id="td-mui" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path class="td-dau" d="M0 0L10 5L0 10z"/></marker></defs>
         <text class="td-tde" x="90" y="20" text-anchor="middle">Màn hình</text>
         <rect class="td-khung" x="15" y="32" width="150" height="150" rx="4"/>
         <path class="td-truc" d="M15 32H156" marker-end="url(#td-mui)"/>
@@ -5485,24 +4915,7 @@ console.log("Đọc 8 giờ mỗi ngày, không nghỉ ngày nào, cần khoản
     <h2>Chuỗi AI: từ con chip tới ứng dụng</h2>
     <p>Giống ngành xây dựng có nhà máy thép, nhà thầu, đơn vị thiết kế và chủ đầu tư, ngành AI cũng chia tầng. Mỗi tầng có những công ty riêng, và một tập đoàn lớn có thể đứng ở nhiều tầng.</p>
     <figure class="hinh">
-      <svg viewBox="0 0 320 340" id="chuoi-ai" role="img" aria-label="Bốn tầng của ngành AI, từ dưới lên: chip, trung tâm dữ liệu và đám mây, phòng làm mô hình, ứng dụng người dùng">
-        <rect x="6" y="6" width="308" height="76" rx="12" class="khoi"/>
-        <text x="18" y="31" class="th">4. Ứng dụng</text>
-        <text x="18" y="53" class="nho">Claude, ChatGPT, Gemini,</text>
-        <text x="18" y="72" class="nho">Copilot, Cursor, Claude Code</text>
-        <rect x="6" y="90" width="308" height="76" rx="12" class="khoi-2"/>
-        <text x="18" y="115" class="th">3. Phòng làm mô hình</text>
-        <text x="18" y="137" class="nho">Anthropic, OpenAI, Google,</text>
-        <text x="18" y="156" class="nho">Meta, xAI, Mistral, DeepSeek...</text>
-        <rect x="6" y="174" width="308" height="76" rx="12" class="khoi-3"/>
-        <text x="18" y="199" class="th">2. Trung tâm dữ liệu</text>
-        <text x="18" y="221" class="nho">Amazon, Microsoft, Google cho</text>
-        <text x="18" y="240" class="nho">thuê máy chủ GPU qua đám mây</text>
-        <rect x="6" y="258" width="308" height="76" rx="12" class="khoi-4"/>
-        <text x="18" y="283" class="th">1. Chip</text>
-        <text x="18" y="305" class="nho">Nvidia, AMD, chip riêng của</text>
-        <text x="18" y="324" class="nho">Google; TSMC sản xuất chip</text>
-      </svg>
+      <svg class="sd" id="chuoi-ai" viewBox="0 0 360 330" role="img" aria-label="Bốn tầng của ngành AI, từ dưới lên: chip, trung tâm dữ liệu và đám mây, phòng làm mô hình, ứng dụng người dùng"><rect x="20" y="4" width="320" height="74" rx="7" class="hop nhan"/><text x="36" y="27" class="th">4. Ứng dụng</text><text x="36" y="48" class="nho">Claude, ChatGPT, Gemini,</text><text x="36" y="66" class="nho">Copilot, Cursor, Claude Code</text><rect x="20" y="86" width="320" height="74" rx="7" class="hop"/><text x="36" y="109" class="th">3. Phòng làm mô hình</text><text x="36" y="130" class="nho">Anthropic, OpenAI, Google,</text><text x="36" y="148" class="nho">Meta, xAI, Mistral, DeepSeek…</text><rect x="20" y="168" width="320" height="74" rx="7" class="hop"/><text x="36" y="191" class="th">2. Trung tâm dữ liệu</text><text x="36" y="212" class="nho">Amazon, Microsoft, Google cho</text><text x="36" y="230" class="nho">thuê máy chủ GPU qua đám mây</text><rect x="20" y="250" width="320" height="74" rx="7" class="hop nen"/><text x="36" y="273" class="th">1. Chip</text><text x="36" y="294" class="nho">Nvidia, AMD, chip riêng của Google;</text><text x="36" y="312" class="nho">TSMC sản xuất chip</text></svg>
       <figcaption>Tầng dưới đỡ tầng trên. Một câu hỏi bạn gõ vào Claude đi xuống tận tầng chip trong một trung tâm dữ liệu.</figcaption>
     </figure>
 
@@ -6309,7 +5722,7 @@ Sửa xong, giải thích từng thay đổi bằng tiếng Việt cho người 
 <div class="bao-moi" id="bao-moi" role="status" aria-live="polite" hidden></div>
 
 <!-- Phần "điện nước" của trang: chạy code, lộ trình, câu hỏi, sáng tối -->
-<script src="js/chay-code.js?v=16"></script>
+<script src="js/chay-code.js?v=17"></script>
 <!-- Phim tự làm và sáu bài tập của lộ trình Quản lý AI -->
 <script src="js/phim.js?v=4"></script>
 <script src="js/quan-ly.js?v=1"></script>

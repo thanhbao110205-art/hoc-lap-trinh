@@ -2843,7 +2843,7 @@
   // ---------- 24b. Hình tĩnh trên điện thoại: giữ chữ đủ đọc, hình rộng hơn màn thì vuốt ngang ----------
   // Tính sẵn bề rộng để chữ nhỏ nhất trong hình còn khoảng 11 điểm ảnh; CSS chỉ dùng số này trên màn hẹp.
   for (const svg of document.querySelectorAll('.hinh svg:not(.ic), .man-hinh svg:not(.ic)')) {
-    if (svg.closest('.kp, .phim') || !svg.viewBox.baseVal.width) continue;
+    if (svg.closest('.kp, .phim') || svg.classList.contains('sd') || !svg.viewBox.baseVal.width) continue;  // hình sd đã vẽ vừa màn
     const co = [...svg.querySelectorAll('text')].map(t => parseFloat(getComputedStyle(t).fontSize)).filter(Boolean);
     if (!co.length) continue;
     const rong = Math.min(640, Math.round(11.2 / Math.min(...co) * svg.viewBox.baseVal.width));
