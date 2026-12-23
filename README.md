@@ -9,7 +9,9 @@ Phần đọc thêm: 27 bài chia 10 chặng, từ máy tính và dòng lệnh t
 - `index.html`: nội dung các bài (phần khung).
 - `css/giao-dien.css`: màu, chữ, bố cục (phần hoàn thiện).
 - `js/chay-code.js`: chuyển bài, ghi nhớ bài đã học, chạy code thử, các bài tương tác (phần điện nước).
-- `js/phim.js`: bộ phát phim và nội dung các phim (vẽ bằng SVG, đầu tệp có cách thêm phim mới).
+- `phim/`: 14 phim có giọng giảng (mp4) và ảnh bìa. Nguồn dựng phim ở `cong-cu/phim/`.
+- `js/phim-video.js`: độ dài, mốc cảnh và lời của từng phim, do bộ dựng phim ghi ra.
+- `js/phim.js`: bộ phát phim. Có thêm bản vẽ bằng SVG của mỗi phim, dùng khi mất mạng hoặc không tải được video.
 - `js/quan-ly.js`: sáu bài tập của lộ trình Quản lý AI.
 - `cong-cu/so-do.mjs`: vẽ các sơ đồ tĩnh trong bài. Sửa hình thì sửa ở tệp này rồi chạy `node cong-cu/so-do.mjs`, không sửa tay phần `<svg class="sd">` trong `index.html`.
 
@@ -17,4 +19,4 @@ Phần đọc thêm: 27 bài chia 10 chặng, từ máy tính và dòng lệnh t
 
 Mở thẳng tệp `index.html` bằng trình duyệt là đọc được. Ô chạy Python cần có mạng để tải Python lần đầu. Trên trang GitHub Pages, sau lần mở đầu tiên có mạng, trang học được cả khi không có mạng (nhờ tệp `sw.js`).
 
-Icon lấy từ bộ Lucide (giấy phép ISC). Các ví dụ kỹ thuật dùng để học lập trình; khi làm đồ án, đối chiếu TCVN và giáo trình.
+Icon lấy từ bộ Lucide (giấy phép ISC). Phim dựng bằng Lemo-Opuscar (MIT), giọng giảng là giọng máy VieNeu-TTS (Apache-2.0). Các ví dụ kỹ thuật dùng để học lập trình; khi làm đồ án, đối chiếu TCVN và giáo trình.

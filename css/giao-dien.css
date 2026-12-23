@@ -1176,6 +1176,15 @@ a.vong-nho{text-decoration:none}
 .phim-canh{display:flex;gap:8px;padding:0 12px 12px;overflow-x:auto}
 .phim-canh button{flex:1 0 auto;min-height:44px;padding:6px 14px;border-radius:10px;border:2px solid var(--vien-nut);background:var(--mat);color:var(--chu);font:600 15px Inter,sans-serif;cursor:pointer}
 .phim-canh button[aria-current=true]{background:var(--mat-2);border-color:var(--xanh-chu)}
+.phim-video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#1f1812}
+.phim-canh small{font-size:13.5px;font-weight:500;color:var(--chu-phu);font-variant-numeric:tabular-nums}
+.phim-video~.phim-canh{padding-top:12px;flex-wrap:wrap}
+.phim-chu{margin:0;padding:0 16px 8px}
+.phim-chu summary{display:flex;align-items:center;min-height:44px;font-weight:600;color:var(--xanh-chu);cursor:pointer}
+.phim-chu summary::before{content:"";width:8px;height:8px;margin:0 12px 0 4px;border:solid;border-width:0 2.5px 2.5px 0;transform:rotate(-45deg);transition:transform .15s}
+.phim-chu[open] summary::before{transform:rotate(45deg)}
+.phim-chu p{margin:0 0 10px;font-size:16.5px;line-height:1.6}
+.phim-bao{margin:0;padding:0 16px 14px;font-size:15px;color:var(--chu-phu)}
 .phim:fullscreen{display:flex;flex-direction:column;border:0;border-radius:0;margin:0}
 .phim:fullscreen .phim-man{flex:1;min-height:0}
 .phim:fullscreen .phim-loi{min-height:0}
@@ -1183,6 +1192,9 @@ a.vong-nho{text-decoration:none}
 .ds-phim{list-style:none;margin:0 0 36px;padding:0;display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
 .ds-phim a{display:flex;align-items:center;gap:14px;height:100%;padding:12px 14px;border-radius:var(--r);border:1px solid var(--vien-nut);background:var(--mat);color:var(--chu);text-decoration:none}
 .ds-phim a:hover{border-color:var(--xanh-chu)}
+.ds-phim .phim-bia{position:relative;flex:none;width:128px;border-radius:10px;overflow:hidden}
+.phim-bia img{display:block;width:100%;height:auto}
+.phim-bia .phim-ic{position:absolute;inset:auto 5px 5px auto;width:30px;height:30px;box-shadow:0 2px 8px #0005}.phim-bia .ic{width:16px;height:16px}
 .ds-phim b,.ds-phim small{display:block}.ds-phim small{color:var(--chu-phu);font-size:14px}
 .phim-ic{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--xanh);color:#fff}
 

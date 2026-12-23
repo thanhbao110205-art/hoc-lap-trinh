@@ -1,7 +1,10 @@
 /* =========================================================
    phim.js — Bộ phát phim tự làm của trang
-   Phim không phải tệp video: mỗi cảnh là hình vẽ bằng code (SVG), nên nhẹ,
-   nét ở mọi cỡ màn hình, đổi theo màu sáng tối và xem được khi mất mạng.
+   Mỗi phim có hai bản:
+   - Bản video có lời giảng: phim/<mã>.mp4, ảnh bìa phim/<mã>.jpg, mốc cảnh và lời trong
+     js/phim-video.js (tệp này do bộ dựng phim ghi ra, đừng sửa tay).
+   - Bản hình vẽ bằng code (SVG) ở dưới đây, rất nhẹ. Khi video không tải được
+     (mất mạng, tệp hỏng) thì trang tự chuyển sang bản này.
 
    Muốn thêm phim mới:
    1. Thêm một mục vào PHIM: { ten, bai, canh: [ { ten, dai, loi, hinh } ] }
@@ -299,17 +302,51 @@
     cauCu = '';
   };
   const veLaiGiong = [];
+
+  // Bản video: trình phát có sẵn của trình duyệt, thêm nút theo cảnh và lời phim
+  const dungVideo = (cho, P, ma, V) => {
+    const tep = `phim/${ma}`;
+    cho.innerHTML = `<video class="phim-video" controls playsinline preload="none" width="1280" height="720" poster="${tep}.jpg" src="${tep}.mp4" aria-label="Phim: ${P.ten}"></video>
+      <button type="button" class="phim-lon" aria-label="Phát phim: ${P.ten}, ${phut(V.giay)}"><span>${ic('play')}</span></button>
+      <div class="phim-canh">${V.chuong.map(([t, ten]) => `<button type="button" aria-label="Xem từ cảnh ${ten}, phút ${phut(t)}">${ten} <small>${phut(t)}</small></button>`).join('')}</div>
+      <details class="phim-chu"><summary>Đọc lời phim</summary>${V.chuong.map(([t, ten], i) => `<p><b>${ten}.</b> ${V.loi.filter(([g]) => g >= t - .05 && !(g >= V.chuong[i + 1]?.[0] - .05)).map(l => l[1]).join(' ')}</p>`).join('')}</details>`;
+    const video = cho.querySelector('video'), nutLon = cho.querySelector('.phim-lon'), nutCanh = [...cho.querySelector('.phim-canh').children];
+    const dung = () => video.pause();
+    const phat = () => { nutLon.hidden = true; const p = video.play(); p?.catch(() => { if (!video.error && video.currentTime === 0) nutLon.hidden = false; }); };   // máy chặn tự phát thì hiện lại nút to
+    tatCa.push(dung);
+    cho.phatPhim = phat;
+    nutLon.addEventListener('click', phat);
+    video.addEventListener('play', () => { nutLon.hidden = true; for (const d of tatCa) if (d !== dung) d(); });
+    video.addEventListener('timeupdate', () => {
+      const k = cuoiCung(V.chuong, c => video.currentTime >= c[0] - .05);
+      nutCanh.forEach((b, i) => b.setAttribute('aria-current', i === k));
+    });
+    nutCanh.forEach((b, i) => b.addEventListener('click', () => { video.currentTime = V.chuong[i][0]; phat(); }));
+    // Sang bài khác hoặc bước khác thì dừng, khỏi còn tiếng khi hình đã khuất
+    if (window.IntersectionObserver) new IntersectionObserver(() => { if (!cho.offsetParent && !document.fullscreenElement) dung(); }).observe(cho);
+    // Không tải được video: dùng bản hình vẽ
+    video.addEventListener('error', () => {
+      const dangXem = nutLon.hidden;
+      tatCa.splice(tatCa.indexOf(dung), 1);
+      dungPhim(cho, P);
+      cho.insertAdjacentHTML('beforeend', '<p class="phim-bao">Chưa tải được bản video, đây là bản hình vẽ xem khi mất mạng.</p>');
+      if (dangXem) cho.phatPhim();
+    }, { once: true });
+  };
   noi?.addEventListener?.('voiceschanged', () => { for (const f of veLaiGiong) f(); });
   document.addEventListener('visibilitychange', () => { if (document.hidden) for (const d of tatCa) d(); });
 
-  for (const cho of document.querySelectorAll('.phim[data-phim]')) if (PHIM[cho.dataset.phim]) dungPhim(cho, PHIM[cho.dataset.phim]);
+  for (const cho of document.querySelectorAll('.phim[data-phim]')) {
+    const ma = cho.dataset.phim, P = PHIM[ma], V = window.PHIM_VIDEO?.[ma];
+    if (P) V ? dungVideo(cho, P, ma, V) : dungPhim(cho, P);
+  }
 
   // ---------- 4. Danh sách phim ở trang Video ----------
   const ds = document.getElementById('ds-phim');
   if (ds) ds.innerHTML = Object.entries(PHIM).map(([ma, P]) => {
     const cho = document.querySelector(`.phim[data-phim="${ma}"]`), buoc = cho?.closest('.buoc');
-    const giay = P.canh.reduce((s, c) => s + c.dai, 0);
-    return `<li><a data-ma="${ma}" href="#bai-${P.bai}${buoc ? '/' + buoc.dataset.so : ''}"><span class="phim-ic">${ic('play')}</span><span><b>${P.ten}</b><small>${window.tenBai ? window.tenBai(P.bai) : 'Bài ' + P.bai} · ${phut(giay)}</small></span></a></li>`;
+    const V = window.PHIM_VIDEO?.[ma], giay = V ? V.giay : P.canh.reduce((s, c) => s + c.dai, 0);
+    return `<li><a data-ma="${ma}" href="#bai-${P.bai}${buoc ? '/' + buoc.dataset.so : ''}">${V ? `<span class="phim-bia"><img loading="lazy" src="phim/${ma}.jpg" width="960" height="540" alt=""><span class="phim-ic">${ic('play')}</span></span>` : `<span class="phim-ic">${ic('play')}</span>`}<span><b>${P.ten}</b><small>${window.tenBai ? window.tenBai(P.bai) : 'Bài ' + P.bai} · ${phut(giay)}</small></span></a></li>`;
   }).join('');
   // Bấm một phim trong danh sách: sang đúng bước học rồi phát luôn, khỏi bấm lần nữa
   ds?.addEventListener('click', (e) => {
