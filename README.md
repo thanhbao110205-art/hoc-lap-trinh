@@ -11,6 +11,7 @@ Phần đọc thêm: 27 bài chia 10 chặng, từ máy tính và dòng lệnh t
 - `js/chay-code.js`: chuyển bài, ghi nhớ bài đã học, chạy code thử, các bài tương tác (phần điện nước).
 - `js/phim.js`: bộ phát phim và nội dung các phim (vẽ bằng SVG, đầu tệp có cách thêm phim mới).
 - `js/quan-ly.js`: sáu bài tập của lộ trình Quản lý AI.
+- `cong-cu/so-do.mjs`: vẽ các sơ đồ tĩnh trong bài. Sửa hình thì sửa ở tệp này rồi chạy `node cong-cu/so-do.mjs`, không sửa tay phần `<svg class="sd">` trong `index.html`.
 
 ## Mở trên máy
 
