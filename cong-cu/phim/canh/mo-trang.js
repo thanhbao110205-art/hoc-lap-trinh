@@ -1,0 +1,25 @@
+import { PAL, C, T, S, m, P, K, nen, ks, rb, cg, mung, chi, chu, the, to, bong, dau, xong, hong, cham, soTron, net, cong, may, manHinh, dienThoai, khoLuu, tepTin, mayChu, tram, thanhDai, vanTay, shape, ink, rect, rrect, ellipse, spline, star, sparkle, clamp, lerp, seg, eo, eio, twos, TAU, sang, noiLuc } from '../khung.js';
+export const VE = [
+  [[2, () => {
+    nen(PAL.blueL); dienThoai(400, 470, 1.15, () => { shape(C, rrect(-146, -270, 292, 84, 20), { fill: PAL.paperD, line: 4, seed: 170 }); const s = 'tinh-san.vn', n = Math.floor(clamp(seg(T, m(0, 0), m(0, .4))) * s.length); chu(s.slice(0, n), -124, -214, 41, { canh: 'left' }); if (T > m(1, .8)) { chu('185.199.…', 0, 20, 52, { mau: PAL.tealDD }); xong(m(1, .82), 0, 120, 44); } else if (T > m(0, .5)) chu('?', 0, 90, 260, { slab: true, mau: PAL.coralD }); });
+    if (T > m(0, .55)) P(m(0, .55)); const b = P(m(1, .02)); if (b > 0) { C.save(); C.translate(1480, 440); C.scale(b, b); shape(C, rrect(-250, -300, 500, 600, 24), { fill: PAL.coralD, line: 7, seed: 171 }); ink(C, [[-196, -296], [-196, 296]], 8, { seed: 172 }); shape(C, rrect(-150, -190, 350, 250, 16), { fill: PAL.white, line: 5, seed: 173 }); chu('Danh bạ', 25, -80, 66, { slab: true }); chu('DNS', 25, 20, 92, { slab: true, mau: PAL.coralD }); C.restore(); }
+    net([[650, 330], [1190, 330]], K(m(1, .12), .5, 'giay')); chu('ở đâu?', 910, 290, 76, { a: seg(T, m(1, .2), m(1, .25)) }); net([[1190, 590], [650, 590]], K(m(1, .62), .5, 'giay'), { mau: PAL.tealD, dut: true }); if (T > m(1, .72)) { chu('địa chỉ bằng số', 910, 680, 72, { mau: PAL.tealDD }); }
+  }]],
+  [[1, () => {
+    nen(PAL.avocadoL); dienThoai(330, 470, 1.15, () => {}); mayChu(1560, 450, 1.25); net([[590, 200], [1290, 200]], K(m(0, .15), .7, 'giay')); chu('xin gửi trang', 940, 160, 72, { a: seg(T, m(0, .3), m(0, .36)) });
+    ['HTML', 'CSS', 'JS'].forEach((s, i) => { const q = m(0, .62 + i * .1), k = eio(seg(T, q, q + 1.1)); if (T > q) { P(q, 'giay'); tepTin(lerp(1250, 720 + i * 250, k), 540, 1.25, [PAL.mustard, PAL.coralL, PAL.teal][i], s, P(q)); } });
+  }], [1, () => {
+    nen(PAL.tealL); const a = m(0, .05), b = m(0, .4), d = m(0, .72), son = K(b, .7), den = T > d + .3; if (T > a) P(a, 'but'); if (T > b) P(b, 'giay'); if (T > d) P(d + .3, 'khoa');
+    const tuong = rect(-280, -120, 560, 420), mai = [[-340, -110], [0, -370], [340, -110]]; C.save(); C.translate(590, 480); C.globalAlpha *= seg(T, S.t0, S.t0 + .3);
+    if (son > 0) { C.save(); C.beginPath(); C.rect(-400, 320 - 720 * son, 800, 720 * son); C.clip(); shape(C, tuong, { fill: PAL.mustardL, line: 0, seed: 180 }); shape(C, mai, { fill: PAL.coralD, line: 0, seed: 181 }); shape(C, rect(-70, 110, 140, 190), { fill: PAL.brown, line: 0, seed: 182 }); C.restore(); }
+    const kk = K(a, .9); [tuong, mai, rect(-70, 110, 140, 190), rect(-230, -40, 120, 110), rect(110, -40, 120, 110)].forEach((p, i) => { if (i > 2 && den) shape(C, p, { fill: '#FFE58A', line: 0, seed: 183 }); ink(C, [...p, p[0]], 11, { upto: kk, seed: 184 + i, taper: false }); }); if (den) for (const x of [-170, 170]) for (let i = 0; i < 6; i++) { const g = i / 6 * TAU + T * .4; ink(C, [[x + Math.cos(g) * 88, 15 + Math.sin(g) * 88], [x + Math.cos(g) * 116, 15 + Math.sin(g) * 116]], 8, { color: PAL.mustardD, seed: 190 + i }); } C.restore();
+    [['HTML', 'khung nhà', a, PAL.mustard], ['CSS', 'lớp sơn', b, PAL.coralL], ['JavaScript', 'điện nước', d, PAL.teal]].forEach(([s, n, q, f], i) => { const y = 180 + i * 236, k = P(q, 'pop', i); if (k > 0) { the(1390, y, 860, 190, '', { k, nen: f, seed: 192 + i }); if (k > .9) { chu(s, 1000, y + 28, 74, { canh: 'left', slab: true }); chu(n, 1785, y + 26, 68, { canh: 'right' }); } } });
+  }]],
+  [[3, () => {
+    nen(PAL.pink); const css = m(1, .1), js = m(2, .5), d = T > css, bam = m(2, .72); [['HTML: khung', 0, 0], ['CSS: màu, khoảng cách', 1, .02], ['JavaScript: nút chạy', 2, .15]].forEach(([s, i, f]) => the(520, 200 + i * 210, 880, 160, s, { k: P(m(i, f + (i ? 0 : .25)), 'pop', i), nen: [PAL.mustard, PAL.coralL, PAL.teal][i], px: 78, seed: 200 + i }));
+    dienThoai(1360, 470, 1.22, () => { const k1 = P(m(0, .4)), k2 = P(m(0, .55)); if (d) { shape(C, rect(-156, -298, 312, 96), { fill: PAL.tealD, line: 0, seed: 203, off: [0, 0] }); P(css, 'chuong'); } chu('Tính sàn', d ? 0 : -140, -234, d ? 56 : 46, { canh: d ? 'center' : 'left', mau: d ? PAL.white : PAL.ink, k: k1 });
+      [['Nhịp 2,4', -130], ['Tải 6,5', -26]].forEach(([s, y]) => { if (d) the(0, y, 272, 84, s, { nen: PAL.paper, px: 50, seed: 204 }); else chu(s, -140, y + 10, 46, { canh: 'left', k: k2 }); });
+      const n = T > bam && T < bam + .25 ? .93 : 1; if (d) the(0, 84, 272, 92, 'Tính', { nen: PAL.coralD, mau: PAL.white, px: 56, k: n }); else chu('[Tính]', -140, 100, 46, { canh: 'left', k: k2 }); if (T > bam) { P(bam, 'khoa'); the(0, 206, 272, 96, '4,68', { nen: PAL.mustardL, px: 64, k: P(bam + .25, 'chuong') }); } });
+    cg({ x: 1730, dir: -1, s: 1.05, face: 'vui', look: [.7, 0], ...(T > js ? { armF: [.12, .06], handF: 'point' } : {}) });
+  }]],
+];

@@ -1,0 +1,11 @@
+import { textures } from './engine/toon.js';
+import * as F from './khung.js';
+const g = document.getElementById('c').getContext('2d'), ma = new URLSearchParams(location.search).get('ma');
+await Promise.all(['80px Slab', '80px Lob', '600 40px Be', '700 40px Be'].map(f => document.fonts.load(f, 'Phiếu')));
+textures();
+const [phim, dur] = await Promise.all(['phim.json', 'dur.json'].map(async u => (await fetch(`du-lieu/${ma}/${u}`)).json()));
+const { VE } = await import(`./canh/${ma}.js`);
+F.dungPhim(phim, dur, VE);
+window.EV = F.ghiTieng(g); window.DUR = F.DUR(); window.SRT = F.phuDe(); window.CHUONG = F.chuong(); window.CAU = F.mocCau();
+window.render = async t => { g.setTransform(1, 0, 0, 1, 0, 0); F.vePhim(g, t); };
+window.READY = true;

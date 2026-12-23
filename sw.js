@@ -1,8 +1,8 @@
 /* sw.js — "service worker": chạy ngầm, lưu trang vào máy để mất mạng vẫn mở được.
    Tệp của trang: lấy bản mới trên mạng trước, mất mạng thì dùng bản đã lưu.
    Phông chữ và bộ chạy Python: dùng bản đã lưu trước cho nhanh. */
-const KHO = 'hoc-lap-trinh-v17';
-const TEP = ['./', 'index.html', 'css/giao-dien.css', 'js/chay-code.js', 'js/phim.js', 'js/quan-ly.js', 'manifest.webmanifest', 'icon.svg', 'icon-192.png'];
+const KHO = 'hoc-lap-trinh-v18';
+const TEP = ['./', 'index.html', 'css/giao-dien.css', 'js/chay-code.js', 'js/phim-video.js', 'js/phim.js', 'js/quan-ly.js', 'manifest.webmanifest', 'icon.svg', 'icon-192.png'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(KHO).then((c) => c.addAll(TEP)).then(() => self.skipWaiting()));
@@ -18,6 +18,7 @@ self.addEventListener('fetch', (e) => {
   const req = e.request;
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
+  if (url.pathname.endsWith('.mp4')) return;           // phim nặng và tải theo từng đoạn: để trình duyệt tự lo, không lưu
   const cungTrang = url.origin === location.origin;
   const luuLau = /fonts\.(googleapis|gstatic)\.com$/.test(url.hostname) ||
     (url.hostname === 'cdn.jsdelivr.net' && url.pathname.startsWith('/pyodide/'));

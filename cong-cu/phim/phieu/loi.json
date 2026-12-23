@@ -1,0 +1,57 @@
+[
+[
+"v1",
+"Ta bắt đầu từ một chuyện quen thuộc. Bạn bảo trợ lý: làm giúp mình bảng thép.",
+"Ta bắt đầu từ một chuyện quen thuộc. Bạn bảo trợ lý: làm giúp mình bảng thép."
+],
+[
+"v2",
+"Câu hỏi đặt ra là: thép nào? Sửa ở đâu? Và thế nào là đúng?",
+"Câu hỏi đặt ra là: thép nào? Sửa ở đâu? Và thế nào là đúng?"
+],
+[
+"v3",
+"Không có câu trả lời, trợ lý buộc phải đoán. Đoán sai, bạn làm lại từ đầu.",
+"Không có câu trả lời, trợ lý buộc phải đoán. Đoán sai, bạn làm lại từ đầu."
+],
+[
+"v4",
+"Vì vậy, hãy nhớ nguyên tắc này: giao việc phải có phiếu. Phiếu chỉ cần năm dòng.",
+"Vì vậy, hãy nhớ nguyên tắc này: giao việc phải có phiếu. Phiếu chỉ cần năm dòng."
+],
+[
+"v5",
+"Thứ nhất, mục tiêu. Bạn muốn nhận được thứ gì?",
+"Thứ nhất, mục tiêu. Bạn muốn nhận được thứ gì?"
+],
+[
+"v6",
+"Thứ hai, phạm vi. Trợ lý được sửa ở chỗ nào?",
+"Thứ hai, phạm vi. Trợ lý được sửa ở chỗ nào?"
+],
+[
+"v7",
+"Thứ ba, không đụng. Phần nào phải giữ nguyên?",
+"Thứ ba, không đụng. Phần nào phải giữ nguyên?"
+],
+[
+"v8",
+"Thứ tư, và quan trọng nhất: nghiệm thu. Hãy đưa ra một con số chính bạn đã tính tay, để đối chiếu với kết quả.",
+"Thứ tư, và quan trọng nhất: nghiệm thu. Hãy đưa ra một con số chính bạn đã tính tay, để đối chiếu với kết quả."
+],
+[
+"v9",
+"Thứ năm, dừng hỏi. Khi nào trợ lý phải hỏi lại bạn?",
+"Thứ năm, dừng hỏi. Khi nào trợ lý phải hỏi lại bạn?"
+],
+[
+"v10",
+"Bây giờ, ta giao lại việc. Số khớp với tính tay, lúc đó bạn mới nhận.",
+"Bây giờ, ta giao lại việc. Số khớp với tính tay, lúc đó bạn mới nhận."
+],
+[
+"v11",
+"Các bạn hãy ghi nhớ: năm phút viết phiếu, đỡ cả buổi sửa đi sửa lại.",
+"Các bạn hãy ghi nhớ: năm phút viết phiếu, đỡ cả buổi sửa đi sửa lại."
+]
+]

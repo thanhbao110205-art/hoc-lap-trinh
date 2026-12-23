@@ -1,0 +1,10 @@
+import { textures } from './engine/toon.js';
+const g = document.getElementById('c').getContext('2d');
+await Promise.all(['80px Slab', '80px Lob', '600 40px Be', '700 40px Be'].map(f => document.fonts.load(f, 'Phiếu')));
+textures();
+const [loi, dur] = await Promise.all(['loi.json', 'voices/dur.json'].map(async u => (await fetch(u)).json()));
+const film = await import('./film.js');
+film.setup(loi, dur);
+window.DUR = film.DUR(); window.EV = film.events(); window.SRT = film.cues();
+window.render = async t => { g.setTransform(1, 0, 0, 1, 0, 0); film.renderFilm(g, t); };
+window.READY = true;
