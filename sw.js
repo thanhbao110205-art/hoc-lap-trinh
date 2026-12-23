@@ -1,8 +1,8 @@
 /* sw.js — "service worker": chạy ngầm, lưu trang vào máy để mất mạng vẫn mở được.
    Tệp của trang: lấy bản mới trên mạng trước, mất mạng thì dùng bản đã lưu.
    Phông chữ và bộ chạy Python: dùng bản đã lưu trước cho nhanh. */
-const KHO = 'hoc-lap-trinh-v18';
-const TEP = ['./', 'index.html', 'css/giao-dien.css', 'js/chay-code.js', 'js/phim-video.js', 'js/phim.js', 'js/quan-ly.js', 'manifest.webmanifest', 'icon.svg', 'icon-192.png'];
+const KHO = 'hoc-lap-trinh-v19';
+const TEP = ['./', 'index.html', 'css/giao-dien.css', 'js/chay-code.js', 'js/phim-video.js', 'js/phim.js', 'js/quan-ly.js', 'vat-ly.html', 'css/vat-ly.css', 'js/phim-vat-ly.js', 'js/vat-ly.js', 'manifest.webmanifest', 'icon.svg', 'icon-192.png'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(KHO).then((c) => c.addAll(TEP)).then(() => self.skipWaiting()));
@@ -27,7 +27,7 @@ self.addEventListener('fetch', (e) => {
     e.respondWith(fetch(req, { cache: 'no-cache' }).then((res) => {   // hỏi lại máy chủ, không dùng bản cũ trình duyệt giữ 10 phút
       if (res.ok) { const ban = res.clone(); caches.open(KHO).then((c) => c.put(req, ban)); }
       return res;
-    }).catch(() => caches.match(req, { ignoreSearch: true }).then((r) => r || caches.match('index.html'))));
+    }).catch(() => caches.match(req, { ignoreSearch: true }).then((r) => r || caches.match(url.pathname.endsWith('vat-ly.html') ? 'vat-ly.html' : 'index.html'))));
   } else if (luuLau) {
     // Bản lưu trước: phông chữ và Python không đổi, khỏi tải lại
     e.respondWith(caches.match(req).then((r) => r || fetch(req).then((res) => {

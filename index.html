@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap">
 <!-- Tệp giao diện của trang (CSS) -->
-<link rel="stylesheet" href="css/giao-dien.css?v=20">
+<link rel="stylesheet" href="css/giao-dien.css?v=21">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -66,6 +66,7 @@
         <div class="hero-them">
           <a href="#tien-do"><svg class="ic" aria-hidden="true"><use href="#i-chart-bar"/></svg>Tiến độ, câu cần ôn</a>
           <a href="#tra-nhanh" data-mo-the><svg class="ic" aria-hidden="true"><use href="#i-layers-2"/></svg>Ôn thẻ từ</a>
+          <a href="vat-ly.html"><svg class="ic" aria-hidden="true"><use href="#i-orbit"/></svg>Vật lý trực quan</a>
         </div>
       </div>
       <!-- Hình minh họa vẽ bằng SVG: một ô code và mặt cắt dầm -->
@@ -95,6 +96,10 @@
       </svg>
     </div>
   </div>
+
+  <div class="band dan-vl"><div class="rong">
+    <a class="sang-vl" href="vat-ly.html"><span class="nut-tron" style="--mau:#a8d8ff"><svg class="ic" aria-hidden="true"><use href="#i-orbit"/></svg></span><span><small>Hướng mới</small><b>Vật lý trực quan</b><span>Vì sao trời xanh? Vì sao nhà này sập, nhà kia vẫn đứng? Sáu phim ngắn, công thức và thử thách nhỏ.</span></span><svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+  </div></div>
 
   <div class="band">
     <div class="rong">
@@ -5592,6 +5597,7 @@ Sửa xong, giải thích từng thay đổi bằng tiếng Việt cho người 
     <p>Mỗi phim dài khoảng nửa phút tới một phút, có giọng giảng và phụ đề. Bấm là phát ngay. Mất mạng thì trang tự chuyển sang bản hình vẽ.</p>
     <ul class="ds-phim" id="ds-phim"></ul>
     <p class="nguon-phim"><small>Giọng giảng là giọng máy, đọc bằng <a href="https://github.com/pnnbao97/VieNeu-TTS" target="_blank" rel="noopener">VieNeu-TTS</a> (Apache-2.0). Hình dựng bằng <a href="https://github.com/lemomo-ai/lemo-opuscar" target="_blank" rel="noopener">Lemo-Opuscar</a> (MIT).</small></p>
+    <p><a class="nut nhat" href="vat-ly.html#phim"><svg class="ic" aria-hidden="true"><use href="#i-orbit"/></svg> Xem thêm sáu phim Vật lý</a></p>
     <h2><svg class="ic" aria-hidden="true"><use href="#i-code-xml"/></svg> Nền tảng: JavaScript, Python</h2>
     <div class="luoi-video">
 <div class="video" data-id="0SJE9dYdpps"><a class="video-xem" href="https://www.youtube.com/watch?v=0SJE9dYdpps" target="_blank" rel="noopener" aria-label="Phát video JavaScript có thể làm được gì? (bài mở đầu khóa JS cơ bản)"><img loading="lazy" src="https://i.ytimg.com/vi/0SJE9dYdpps/hqdefault.jpg" alt=""><svg class="ic nut-phat" aria-hidden="true"><use href="#i-play"/></svg><span class="dai">7:53</span></a><div class="video-chu"><b>JavaScript có thể làm được gì? (bài mở đầu khóa JS cơ bản)</b><small>F8 Official · tiếng Việt</small><p>Xem cùng bài 1, 2. Khóa này có cả loạt bài tiếp theo trên kênh.</p><a href="https://www.youtube.com/watch?v=0SJE9dYdpps" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg>Mở trên YouTube</a></div></div>
@@ -5726,7 +5732,7 @@ Sửa xong, giải thích từng thay đổi bằng tiếng Việt cho người 
 <script src="js/chay-code.js?v=17"></script>
 <!-- Phim tự làm và sáu bài tập của lộ trình Quản lý AI -->
 <script src="js/phim-video.js?v=1"></script>
-<script src="js/phim.js?v=5"></script>
+<script src="js/phim.js?v=6"></script>
 <script src="js/quan-ly.js?v=1"></script>
 </body>
 </html>

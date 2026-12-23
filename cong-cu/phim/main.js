@@ -1,7 +1,7 @@
 import { textures } from './engine/toon.js';
 import * as F from './khung.js';
 const g = document.getElementById('c').getContext('2d'), ma = new URLSearchParams(location.search).get('ma');
-await Promise.all(['80px Slab', '80px Lob', '600 40px Be', '700 40px Be'].map(f => document.fonts.load(f, 'Phiếu')));
+await Promise.all(['80px Slab', '80px Lob', '600 40px Be', '700 40px Be', '700 40px So'].map(f => document.fonts.load(f, 'Phiếu λπ')));
 textures();
 const [phim, dur] = await Promise.all(['phim.json', 'dur.json'].map(async u => (await fetch(`du-lieu/${ma}/${u}`)).json()));
 const { VE } = await import(`./canh/${ma}.js`);
