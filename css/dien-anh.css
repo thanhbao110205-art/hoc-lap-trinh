@@ -19,9 +19,8 @@
   text-shadow:0 1px 3px #000a}
 .km-rec::before{content:"";width:10px;height:10px;border-radius:50%;background:#ff4d4d;animation:km-nhay 1.2s infinite}
 @keyframes km-nhay{50%{opacity:.25}}
-.km-ten{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);max-width:calc(100% - 70px);padding:5px 12px;border-radius:99px;
-  background:#000a;color:#fff;font:600 14px/1.25 Inter,sans-serif;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.khung-may[data-tl="916"] .km-ten{white-space:normal;bottom:10px}
+.km-ten{display:table;margin:-4px auto 10px;padding:5px 14px;border-radius:99px;background:var(--mat-2);color:var(--chu);
+  font:700 14.5px/1.3 Inter,sans-serif;text-align:center}
 .kp.mp .kp-chon{margin:10px 0}
 .kp.mp .kp-chon span{min-width:76px}
 @media(prefers-reduced-motion:reduce){.km-rec::before{animation:none}.khung-may{transition:none}}
