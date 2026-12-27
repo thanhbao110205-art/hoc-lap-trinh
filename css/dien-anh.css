@@ -1,0 +1,43 @@
+/* =========================================================
+   dien-anh.css — Riêng trang Điện ảnh: máy quay ảo, trò xếp cảnh, danh sách phim nên xem.
+   Dùng chung khung của giao-dien.css, vat-ly.css, kinh-te.css.
+   ========================================================= */
+
+/* Máy quay ảo: khung hình có góc ngắm và chữ REC như màn hình máy quay */
+.khung-may{position:relative;margin:4px auto 14px;width:100%;aspect-ratio:16/9;border-radius:12px;overflow:hidden;
+  background:#1b1410;box-shadow:0 0 0 3px #1b1410,0 8px 24px #0002;transition:aspect-ratio .25s,width .25s}
+.khung-may[data-tl="916"]{aspect-ratio:9/16;width:min(100%,250px)}
+.khung-may[data-tl="239"]{aspect-ratio:2.39/1}
+.km-hinh,.km-hinh svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.kp.mp .khung-may svg text{font:inherit}
+.km-goc{position:absolute;width:18px;height:18px;border:3px solid #fffd;pointer-events:none}
+.km-goc.tl{top:10px;left:10px;border-right:0;border-bottom:0}
+.km-goc.tr{top:10px;right:10px;border-left:0;border-bottom:0}
+.km-goc.bl{bottom:10px;left:10px;border-right:0;border-top:0}
+.km-goc.br{bottom:10px;right:10px;border-left:0;border-top:0}
+.km-rec{position:absolute;top:12px;left:36px;display:flex;align-items:center;gap:6px;color:#fff;font:700 13px Inter,sans-serif;
+  text-shadow:0 1px 3px #000a}
+.km-rec::before{content:"";width:10px;height:10px;border-radius:50%;background:#ff4d4d;animation:km-nhay 1.2s infinite}
+@keyframes km-nhay{50%{opacity:.25}}
+.km-ten{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);max-width:calc(100% - 70px);padding:5px 12px;border-radius:99px;
+  background:#000a;color:#fff;font:600 14px/1.25 Inter,sans-serif;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.khung-may[data-tl="916"] .km-ten{white-space:normal;bottom:10px}
+.kp.mp .kp-chon{margin:10px 0}
+.kp.mp .kp-chon span{min-width:76px}
+@media(prefers-reduced-motion:reduce){.km-rec::before{animation:none}.khung-may{transition:none}}
+
+/* Trò xếp cảnh */
+.xep{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.xep button{position:relative;display:grid;gap:6px;padding:8px;border-radius:14px;border:2px solid var(--vien);background:var(--mat);
+  color:var(--chu);font:600 14.5px/1.35 Inter,sans-serif;text-align:left;cursor:pointer}
+.xep button[aria-pressed=true]{border-color:var(--xanh);background:var(--mat-2)}
+.xep-hinh{display:block;aspect-ratio:16/9;border-radius:8px;overflow:hidden;position:relative}
+.xep-hinh svg{position:absolute;inset:0;width:100%;height:100%}
+.xep-so{position:absolute;top:2px;left:2px;width:34px;height:34px;border-radius:50%;background:var(--xanh);color:#fff;
+  display:grid;place-items:center;font:700 17px Inter,sans-serif;box-shadow:0 2px 8px #0004}
+.nut-hang{display:flex;gap:10px;margin:12px 0 4px}
+.xep-kq{min-height:1.4em;font-weight:600;margin:6px 0}
+
+/* Phim nên xem */
+.phim-nen{padding-left:1.2em}
+.phim-nen li{margin:6px 0}

@@ -12,10 +12,12 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap">
 <!-- Tệp giao diện của trang (CSS) -->
 <link rel="stylesheet" href="css/giao-dien.css?v=21">
+<link rel="stylesheet" href="css/mon-hoc.css?v=1">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-192.png">
 <script>/* đặt sáng/tối đã chọn trước khi vẽ trang */try{var m=localStorage.getItem("hlt-mau");if(m)document.documentElement.dataset.theme=m}catch(e){}</script>
+<script>/* trang mới trượt vào đúng phía khi đổi môn */addEventListener("pagereveal",function(e){try{var h=sessionStorage.getItem("mh-huong");if(h){sessionStorage.removeItem("mh-huong");if(e.viewTransition){var g=document.documentElement;g.dataset.mhHuong=h;e.viewTransition.finished.finally(function(){delete g.dataset.mhHuong})}}}catch(x){}})</script>
 </head>
 <body>
 <!-- Bộ icon Lucide (giấy phép ISC, lucide.dev), chỉ lấy những icon trang dùng -->
@@ -68,6 +70,7 @@
           <a href="#tra-nhanh" data-mo-the><svg class="ic" aria-hidden="true"><use href="#i-layers-2"/></svg>Ôn thẻ từ</a>
           <a href="vat-ly.html"><svg class="ic" aria-hidden="true"><use href="#i-orbit"/></svg>Vật lý trực quan</a>
           <a href="kinh-te.html"><svg class="ic" aria-hidden="true"><use href="#i-coins"/></svg>Kinh tế dễ hiểu</a>
+          <a href="dien-anh.html"><svg class="ic" aria-hidden="true"><use href="#i-clapperboard"/></svg>Điện ảnh</a>
         </div>
       </div>
       <!-- Hình minh họa vẽ bằng SVG: một ô code và mặt cắt dầm -->
@@ -101,6 +104,7 @@
   <div class="band dan-vl"><div class="rong">
     <a class="sang-vl" href="vat-ly.html"><span class="nut-tron" style="--mau:#a8d8ff"><svg class="ic" aria-hidden="true"><use href="#i-orbit"/></svg></span><span><small>Hướng mới</small><b>Vật lý trực quan</b><span>Vì sao trời xanh? Vì sao nhà này sập, nhà kia vẫn đứng? Sáu phim ngắn, công thức và thử thách nhỏ.</span></span><svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
     <a class="sang-vl" href="kinh-te.html"><span class="nut-tron" style="--mau:#ffd38a"><svg class="ic" aria-hidden="true"><use href="#i-coins"/></svg></span><span><small>Hướng mới</small><b>Kinh tế dễ hiểu</b><span>Vì sao giá sầu riêng lên xuống? Vì sao công ty AI lỗ mà vẫn được rót tiền? 12 bài có tranh vui, mô phỏng và số liệu ghi nguồn.</span></span><svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+    <a class="sang-vl" href="dien-anh.html"><span class="nut-tron" style="--mau:#ffd7df"><svg class="ic" aria-hidden="true"><use href="#i-clapperboard"/></svg></span><span><small>Hướng mới</small><b>Điện ảnh</b><span>Vì sao quay từ dưới lên thì nhân vật trông oai? Cầm máy quay ảo, xếp cảnh như người dựng phim, rồi tự quay video bằng điện thoại.</span></span><svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
   </div></div>
 
   <div class="band">
@@ -5736,5 +5740,6 @@ Sửa xong, giải thích từng thay đổi bằng tiếng Việt cho người 
 <script src="js/phim-video.js?v=1"></script>
 <script src="js/phim.js?v=6"></script>
 <script src="js/quan-ly.js?v=1"></script>
+<script src="js/mon-hoc.js?v=1"></script>
 </body>
 </html>

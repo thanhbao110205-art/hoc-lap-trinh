@@ -12,10 +12,12 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700&family=Inter:wght@400;500;600;700&family=Tinos&display=swap">
 <link rel="stylesheet" href="css/giao-dien.css?v=21">
 <link rel="stylesheet" href="css/vat-ly.css?v=1">
+<link rel="stylesheet" href="css/mon-hoc.css?v=1">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-192.png">
 <script>/* đặt sáng/tối đã chọn trước khi vẽ trang */try{var m=localStorage.getItem("hlt-mau");if(m)document.documentElement.dataset.theme=m}catch(e){}</script>
+<script>/* trang mới trượt vào đúng phía khi đổi môn */addEventListener("pagereveal",function(e){try{var h=sessionStorage.getItem("mh-huong");if(h){sessionStorage.removeItem("mh-huong");if(e.viewTransition){var g=document.documentElement;g.dataset.mhHuong=h;e.viewTransition.finished.finally(function(){delete g.dataset.mhHuong})}}}catch(x){}})</script>
 </head>
 <body>
 <!-- Bộ icon Lucide (giấy phép ISC, lucide.dev), chỉ lấy những icon trang dùng -->
@@ -139,5 +141,6 @@
 <script src="js/phim-vat-ly.js?v=1"></script>
 <script src="js/phim.js?v=6"></script>
 <script src="js/vat-ly.js?v=1"></script>
+<script src="js/mon-hoc.js?v=1"></script>
 </body>
 </html>

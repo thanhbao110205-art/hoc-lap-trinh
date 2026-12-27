@@ -8,6 +8,10 @@ Phần đọc thêm: 27 bài chia 10 chặng, từ máy tính và dòng lệnh t
 
 **Hướng Kinh tế** ở trang riêng `kinh-te.html`: 12 bài theo 3 chặng (tiền trong đời sống, doanh nghiệp vận hành, công nghệ và thế giới), mỗi bài một câu hỏi đời thường, có tranh vui, mô phỏng bấm thử, câu hỏi nhanh và số liệu ghi ngày, nguồn. Có từ điển kinh tế.
 
+**Hướng Điện ảnh** ở trang riêng `dien-anh.html`: dàn ý 12 bài (ngôn ngữ khung hình, dựng phim và âm thanh, tự quay video). Bài 1 có máy quay ảo (cỡ cảnh, góc máy, tỷ lệ khung) và trò xếp cảnh; các bài còn lại đang soạn.
+
+**Chuyển môn**: mọi trang có bảng chọn môn (bấm tên trang hoặc nút Môn học), vuốt ngang trong bài để sang bài trước hoặc sau, ở lộ trình thì vuốt để đổi môn.
+
 ## Cấu trúc
 
 - `index.html`: nội dung các bài (phần khung).
@@ -19,6 +23,8 @@ Phần đọc thêm: 27 bài chia 10 chặng, từ máy tính và dòng lệnh t
 - `js/quan-ly.js`: sáu bài tập của lộ trình Quản lý AI.
 - `vat-ly.html`, `css/vat-ly.css`, `js/vat-ly.js`: trang Vật lý. Công thức viết bằng mã TeX trong thẻ có lớp `ct`; sáu mô phỏng nằm trong `js/vat-ly.js`, công thức tính ghi ở đầu mỗi khối.
 - `kinh-te.html`, `css/kinh-te.css`, `js/kinh-te.js`: trang Kinh tế. Phần chung (chuyển bài, câu hỏi, biểu đồ) chép từ `js/vat-ly.js`; mỗi mô phỏng là một khối, công thức tính ghi ở đầu khối.
+- `dien-anh.html`, `css/dien-anh.css`, `js/dien-anh.js`: trang Điện ảnh, dùng chung khung với trang Kinh tế.
+- `css/mon-hoc.css`, `js/mon-hoc.js`: phần dùng chung cho mọi môn: bảng chọn môn, vuốt ngang, chuyển trang mượt, nhớ bài đang học. Thêm môn mới: thêm một dòng vào danh sách `MON`.
 - `js/phim-vat-ly.js`: độ dài, mốc cảnh và lời của 6 phim Vật lý, do bộ dựng phim ghi ra.
 - `cong-cu/so-do.mjs`: vẽ các sơ đồ tĩnh trong bài. Sửa hình thì sửa ở tệp này rồi chạy `node cong-cu/so-do.mjs`, không sửa tay phần `<svg class="sd">` trong `index.html`.
 

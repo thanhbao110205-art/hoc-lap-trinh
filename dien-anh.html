@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f6eee3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#221b15" media="(prefers-color-scheme: dark)">
+<title>Điện ảnh</title>
+<meta name="claude:search" content="Trang tự học điện ảnh bằng tiếng Việt: cỡ cảnh, góc máy, tỷ lệ khung, dựng phim, âm thanh và tự quay video bằng điện thoại. Có máy quay ảo bấm thử, trò xếp cảnh, câu hỏi nhanh và ví dụ từ phim nổi tiếng.">
+<meta name="description" content="Tự học điện ảnh bằng tiếng Việt: hiểu ngôn ngữ của khung hình để xem phim tinh hơn và tự quay video hay hơn. Có máy quay ảo bấm thử và ví dụ từ phim nổi tiếng.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="css/giao-dien.css?v=21">
+<link rel="stylesheet" href="css/vat-ly.css?v=1">
+<link rel="stylesheet" href="css/kinh-te.css?v=1">
+<link rel="stylesheet" href="css/dien-anh.css?v=1">
+<link rel="stylesheet" href="css/mon-hoc.css?v=1">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<script>/* đặt sáng/tối đã chọn trước khi vẽ trang */try{var m=localStorage.getItem("hlt-mau");if(m)document.documentElement.dataset.theme=m}catch(e){}</script>
+<script>/* trang mới trượt vào đúng phía khi đổi môn */addEventListener("pagereveal",function(e){try{var h=sessionStorage.getItem("mh-huong");if(h){sessionStorage.removeItem("mh-huong");if(e.viewTransition){var g=document.documentElement;g.dataset.mhHuong=h;e.viewTransition.finished.finally(function(){delete g.dataset.mhHuong})}}}catch(x){}})</script>
+</head>
+<body>
+<!-- Bộ icon Lucide (giấy phép ISC, lucide.dev), chỉ lấy những icon trang dùng -->
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><symbol id="i-arrow-left-right" viewBox="0 0 24 24"><path d="M8 3 4 7l4 4" /> <path d="M4 7h16" /> <path d="m16 21 4-4-4-4" /> <path d="M20 17H4" /></symbol><symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></symbol><symbol id="i-audio-lines" viewBox="0 0 24 24"><path d="M2 10v3" /> <path d="M6 6v11" /> <path d="M10 3v18" /> <path d="M14 8v7" /> <path d="M18 5v13" /> <path d="M22 10v3" /></symbol><symbol id="i-book-open" viewBox="0 0 24 24"><path d="M12 5v16" /> <path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" /></symbol><symbol id="i-bookmark-check" viewBox="0 0 24 24"><path d="M17 3a2 2 0 0 1 2 2v15a1 1 0 0 1-1.496.868l-4.512-2.578a2 2 0 0 0-1.984 0l-4.512 2.578A1 1 0 0 1 5 20V5a2 2 0 0 1 2-2z" /> <path d="m9 10 2 2 4-4" /></symbol><symbol id="i-camera" viewBox="0 0 24 24"><path d="M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z" /> <circle cx="12" cy="13" r="3" /></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" /></symbol><symbol id="i-circle-check-big" viewBox="0 0 24 24"><path d="M21.801 10A10 10 0 1 1 17 3.335" /> <path d="m9 11 3 3L22 4" /></symbol><symbol id="i-circle-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /> <path d="M9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5" /> <path d="M12 17h.01" /></symbol><symbol id="i-clapperboard" viewBox="0 0 24 24"><path d="m12.296 3.464 3.02 3.956" /> <path d="M20.2 6 3 11l-.9-2.4c-.3-1.1.3-2.2 1.3-2.5l13.5-4c1.1-.3 2.2.3 2.5 1.3z" /> <path d="M3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /> <path d="m6.18 5.276 3.1 3.899" /></symbol><symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /> <path d="M12 6v6l4 2" /></symbol><symbol id="i-code-xml" viewBox="0 0 24 24"><path d="m18 16 4-4-4-4" /> <path d="m6 8-4 4 4 4" /> <path d="m14.5 4-5 16" /></symbol><symbol id="i-coffee" viewBox="0 0 24 24"><path d="M10 2v2" /> <path d="M14 2v2" /> <path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1" /> <path d="M6 2v2" /></symbol><symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0" /> <circle cx="12" cy="12" r="3" /></symbol><symbol id="i-flag" viewBox="0 0 24 24"><path d="M4 22V4a1 1 0 0 1 .4-.8A6 6 0 0 1 8 2c3 0 5 2 7.333 2q2 0 3.067-.8A1 1 0 0 1 20 4v10a1 1 0 0 1-.4.8A6 6 0 0 1 16 16c-3 0-5-2-8-2a6 6 0 0 0-4 1.528" /></symbol><symbol id="i-gauge" viewBox="0 0 24 24"><path d="m12 14 4-4" /> <path d="M3.34 19a10 10 0 1 1 17.32 0" /></symbol><symbol id="i-grid-3x3" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2" /> <path d="M3 9h18" /> <path d="M3 15h18" /> <path d="M9 3v18" /> <path d="M15 3v18" /></symbol><symbol id="i-hard-hat" viewBox="0 0 24 24"><path d="M10 10V5a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v5" /> <path d="M14 6a6 6 0 0 1 6 6v3" /> <path d="M4 15v-3a6 6 0 0 1 6-6" /> <rect x="2" y="15" width="20" height="4" rx="1" /></symbol><symbol id="i-lamp" viewBox="0 0 24 24"><path d="M12 12v6" /> <path d="M4.077 10.615A1 1 0 0 0 5 12h14a1 1 0 0 0 .923-1.385l-3.077-7.384A2 2 0 0 0 15 2H9a2 2 0 0 0-1.846 1.23Z" /> <path d="M8 20a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v1a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1z" /></symbol><symbol id="i-layout-panel-left" viewBox="0 0 24 24"><rect width="7" height="18" x="3" y="3" rx="1" /> <rect width="7" height="7" x="14" y="3" rx="1" /> <rect width="7" height="7" x="14" y="14" rx="1" /></symbol><symbol id="i-lightbulb" viewBox="0 0 24 24"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5" /> <path d="M9 18h6" /> <path d="M10 22h4" /></symbol><symbol id="i-map" viewBox="0 0 24 24"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z" /> <path d="M15 5.764v15" /> <path d="M9 3.236v15" /></symbol><symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" /></symbol><symbol id="i-move" viewBox="0 0 24 24"><path d="M12 2v20" /> <path d="m15 19-3 3-3-3" /> <path d="m19 9 3 3-3 3" /> <path d="M2 12h20" /> <path d="m5 9-3 3 3 3" /> <path d="m9 5 3-3 3 3" /></symbol><symbol id="i-orbit" viewBox="0 0 24 24"><path d="M20.341 6.484A10 10 0 0 1 10.266 21.85" /> <path d="M3.659 17.516A10 10 0 0 1 13.74 2.152" /> <circle cx="12" cy="12" r="3" /> <circle cx="19" cy="5" r="2" /> <circle cx="5" cy="19" r="2" /></symbol><symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z" /> <circle cx="13.5" cy="6.5" r=".5" fill="currentColor" /> <circle cx="17.5" cy="10.5" r=".5" fill="currentColor" /> <circle cx="6.5" cy="12.5" r=".5" fill="currentColor" /> <circle cx="8.5" cy="7.5" r=".5" fill="currentColor" /></symbol><symbol id="i-popcorn" viewBox="0 0 24 24"><path d="M18 8a2 2 0 0 0 0-4 2 2 0 0 0-4 0 2 2 0 0 0-4 0 2 2 0 0 0-4 0 2 2 0 0 0 0 4" /> <path d="M10 22 9 8" /> <path d="m14 22 1-14" /> <path d="M20 8c.5 0 .9.4.8 1l-2.6 12c-.1.5-.7 1-1.2 1H7c-.6 0-1.1-.4-1.2-1L3.2 9c-.1-.6.3-1 .8-1Z" /></symbol><symbol id="i-ratio" viewBox="0 0 24 24"><rect width="12" height="20" x="6" y="2" rx="2" /> <rect width="20" height="12" x="2" y="6" rx="2" /></symbol><symbol id="i-rotate-ccw" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" /> <path d="M3 3v5h5" /></symbol><symbol id="i-scan" viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2" /> <path d="M17 3h2a2 2 0 0 1 2 2v2" /> <path d="M21 17v2a2 2 0 0 1-2 2h-2" /> <path d="M7 21H5a2 2 0 0 1-2-2v-2" /></symbol><symbol id="i-scissors" viewBox="0 0 24 24"><circle cx="6" cy="6" r="3" /> <path d="M8.12 8.12 12 12" /> <path d="M20 4 8.12 15.88" /> <circle cx="6" cy="18" r="3" /> <path d="M14.8 14.8 20 20" /></symbol><symbol id="i-sliders-horizontal" viewBox="0 0 24 24"><path d="M10 5H3" /> <path d="M12 19H3" /> <path d="M14 3v4" /> <path d="M16 17v4" /> <path d="M21 12h-9" /> <path d="M21 19h-5" /> <path d="M21 5h-7" /> <path d="M8 10v4" /> <path d="M8 12H3" /></symbol><symbol id="i-smartphone" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2" ry="2" /> <path d="M12 18h.01" /></symbol><symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z" /> <path d="M20 2v4" /> <path d="M22 4h-4" /> <circle cx="4" cy="20" r="2" /></symbol><symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" /> <path d="M12 2v2" /> <path d="M12 20v2" /> <path d="m4.93 4.93 1.41 1.41" /> <path d="m17.66 17.66 1.41 1.41" /> <path d="M2 12h2" /> <path d="M20 12h2" /> <path d="m6.34 17.66-1.41 1.41" /> <path d="m19.07 4.93-1.41 1.41" /></symbol><symbol id="i-sun-moon" viewBox="0 0 24 24"><path d="M12 2v2" /> <path d="M14.837 16.385a6 6 0 1 1-7.223-7.222c.624-.147.97.66.715 1.248a4 4 0 0 0 5.26 5.259c.589-.255 1.396.09 1.248.715" /> <path d="M16 12a4 4 0 0 0-4-4" /> <path d="m19 5-1.256 1.256" /> <path d="M20 12h2" /></symbol><symbol id="i-ticket" viewBox="0 0 24 24"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z" /> <path d="M13 5v2" /> <path d="M13 17v2" /> <path d="M13 11v2" /></symbol><symbol id="i-trophy" viewBox="0 0 24 24"><path d="M10 14.66V17a1 1 0 0 1-1 1 2 2 0 0 0-2 2v2" /> <path d="M14 14.66V17a1 1 0 0 0 1 1 2 2 0 0 1 2 2v2" /> <path d="M17.916 10H19.5A2.5 2.5 0 0 0 22 7.5V5a1 1 0 0 0-1-1h-3" /> <path d="M4 22h16" /> <path d="M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z" /> <path d="M6.084 10H4.5A2.5 2.5 0 0 1 2 7.5V5a1 1 0 0 1 1-1h3" /></symbol></svg>
+<div class="thanh-doc" id="thanh-doc" aria-hidden="true"></div>
+<header class="thanh">
+  <a class="ten" href="#lo-trinh"><span class="logo"><svg class="ic" aria-hidden="true"><use href="#i-clapperboard"/></svg></span><span>Điện ảnh<span class="ten-dai"> dễ hiểu</span></span></a>
+  <nav aria-label="Các trang chính"><a href="#lo-trinh" data-trang="lo-trinh"><svg class="ic" aria-hidden="true"><use href="#i-map"/></svg>Lộ trình</a><a href="#tu-dien" data-trang="tu-dien"><svg class="ic" aria-hidden="true"><use href="#i-book-open"/></svg>Từ điển</a><a href="vat-ly.html"><svg class="ic" aria-hidden="true"><use href="#i-orbit"/></svg>Vật lý</a><a href="index.html"><svg class="ic" aria-hidden="true"><use href="#i-code-xml"/></svg>Lập trình</a></nav>
+  <button class="nut-mau" id="nut-mau" type="button" aria-label="Đổi giao diện sáng tối"></button>
+</header>
+<main>
+<!-- ===== LỘ TRÌNH ===== -->
+<section class="bai" id="lo-trinh">
+  <div class="hero band"><div class="rong luoi"><div>
+    <h1>Điện ảnh: xem phim tinh hơn, tự quay video hay hơn</h1>
+    <p>Vì sao cùng một cảnh mà quay gần thì thấy thương, quay từ dưới lên thì thấy sợ? Vì sao ghép hai cảnh với nhau là nghĩa đổi hẳn? Mỗi bài mở một bí mật của người làm phim, có hình vẽ bấm thử và ví dụ từ những bộ phim nổi tiếng. Học xong, bạn quay video bằng điện thoại cũng khác.</p>
+    <ul class="so-lieu"><li><svg class="ic" aria-hidden="true"><use href="#i-map"/></svg>12 bài, 3 chặng</li><li><svg class="ic" aria-hidden="true"><use href="#i-sliders-horizontal"/></svg>Máy quay ảo bấm thử</li><li><svg class="ic" aria-hidden="true"><use href="#i-popcorn"/></svg>Phim nên xem kèm mỗi bài</li><li><svg class="ic" aria-hidden="true"><use href="#i-smartphone"/></svg>Quay bằng điện thoại</li></ul>
+    <a class="the-tiep" id="da-tiep" href="#bai-1"><span class="nut-tron" style="--mau:#ffd7df"><svg class="ic" aria-hidden="true"><use href="#i-flag"/></svg></span><span><small>Bắt đầu từ đây</small><b></b></span><svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+  </div></div></div>
+  <div class="band"><div class="than">
+    <p id="da-dem"></p>
+    <h2>Chặng 1 · Ngôn ngữ của khung hình</h2>
+    <ol class="duong">
+      <li data-bai="1"><a href="#bai-1"><span class="nut-tron" style="--mau:#ffd7df"><svg class="ic" aria-hidden="true"><use href="#i-scan"/></svg></span><span class="nd-chu"><small>Bài 1 · Khung hình</small><b>Cùng một cảnh, vì sao cảm giác khác hẳn?</b><span class="nd-co">Cỡ cảnh, góc máy, tỷ lệ khung</span></span><span class="nd-dau"><svg class="ic" aria-hidden="true"><use href="#i-circle-check-big"/></svg></span></a></li>
+      <li class="soan"><a><span class="nut-tron" style="--mau:#d6e8ff"><svg class="ic" aria-hidden="true"><use href="#i-grid-3x3"/></svg></span><span class="nd-chu"><small>Bài 2 · Đang soạn</small><b>Đặt nhân vật ở đâu trong khung?</b><span class="nd-co">Bố cục, quy tắc một phần ba, khoảng thở</span></span></a></li>
+      <li class="soan"><a><span class="nut-tron" style="--mau:#b9e6c9"><svg class="ic" aria-hidden="true"><use href="#i-move"/></svg></span><span class="nd-chu"><small>Bài 3 · Đang soạn</small><b>Máy quay đứng yên hay chạy theo?</b><span class="nd-co">Lia máy, đẩy máy, quay cầm tay</span></span></a></li>
+      <li class="soan"><a><span class="nut-tron" style="--mau:#ffe6b3"><svg class="ic" aria-hidden="true"><use href="#i-lamp"/></svg></span><span class="nd-chu"><small>Bài 4 · Đang soạn</small><b>Ánh sáng kể chuyện thế nào?</b><span class="nd-co">Ánh sáng ba điểm, sáng tối tương phản</span></span></a></li>
+      <li class="soan"><a><span class="nut-tron" style="--mau:#c9b8ff"><svg class="ic" aria-hidden="true"><use href="#i-palette"/></svg></span><span class="nd-chu"><small>Bài 5 · Đang soạn</small><b>Vì sao phim kinh dị hay ngả xanh?</b><span class="nd-co">Màu sắc, bảng màu, chỉnh màu</span></span></a></li>
+    </ol>
+    <h2>Chặng 2 · Dựng phim và âm thanh</h2>
+    <ol class="duong">
+      <li class="soan"><a><span class="nut-tron" style="--mau:#ffb3a6"><svg class="ic" aria-hidden="true"><use href="#i-scissors"/></svg></span><span class="nd-chu"><small>Bài 6 · Đang soạn</small><b>Ghép hai cảnh, nghĩa đổi hẳn</b><span class="nd-co">Dựng phim, hiệu ứng Kuleshov</span></span></a></li>
+      <li class="soan"><a><span class="nut-tron" style="--mau:#a9d6e8"><svg class="ic" aria-hidden="true"><use href="#i-arrow-left-right"/></svg></span><span class="nd-chu"><small>Bài 7 · Đang soạn</small><b>Vì sao nhân vật không nhảy sang phía bên kia?</b><span class="nd-co">Quy tắc 180 độ, cắt theo hành động</span></span></a></li>
+      <li class="soan"><a><span class="nut-tron" style="--mau:#ffd38a"><svg class="ic" aria-hidden="true"><use href="#i-audio-lines"/></svg></span><span class="nd-chu"><small>Bài 8 · Đang soạn</small><b>Tắt tiếng đi, phim còn đáng sợ không?</b><span class="nd-co">Âm thanh, nhạc phim, khoảng lặng</span></span></a></li>
+    </ol>
+    <h2>Chặng 3 · Tự làm video và ngành phim</h2>
+    <ol class="duong">
+      <li class="soan"><a><span class="nut-tron" style="--mau:#b9e6c9"><svg class="ic" aria-hidden="true"><use href="#i-gauge"/></svg></span><span class="nd-chu"><small>Bài 9 · Đang soạn</small><b>Quay 24, 30 hay 60 hình một giây?</b><span class="nd-co">Tốc độ khung hình, màn trập, quay chậm</span></span></a></li>
+      <li class="soan"><a><span class="nut-tron" style="--mau:#ffd7df"><svg class="ic" aria-hidden="true"><use href="#i-layout-panel-left"/></svg></span><span class="nd-chu"><small>Bài 10 · Đang soạn</small><b>Kịch bản phân cảnh cho video 60 giây</b><span class="nd-co">Phân cảnh, danh sách cảnh quay</span></span></a></li>
+      <li class="soan"><a><span class="nut-tron" style="--mau:#d6e8ff"><svg class="ic" aria-hidden="true"><use href="#i-smartphone"/></svg></span><span class="nd-chu"><small>Bài 11 · Đang soạn</small><b>Dựng video ngang hay dọc?</b><span class="nd-co">Nhịp cắt, chữ, nhạc, khung 16:9 và 9:16</span></span></a></li>
+      <li class="soan"><a><span class="nut-tron" style="--mau:#ffe6b3"><svg class="ic" aria-hidden="true"><use href="#i-ticket"/></svg></span><span class="nd-chu"><small>Bài 12 · Đang soạn</small><b>Một bộ phim kiếm tiền thế nào?</b><span class="nd-co">Kinh phí, phòng vé, chia doanh thu</span></span></a></li>
+    </ol>
+    <h2>Cách học</h2>
+    <p>Mỗi bài khoảng 15 phút: đoán trước, đọc ba khái niệm, cầm máy quay ảo bấm thử, xem ví dụ từ phim thật rồi trả lời vài câu hỏi nhanh. Cuối bài có vài phim nên xem, kèm điều nên để ý khi xem.</p>
+    <p class="luu-y">Trang chỉ kể và vẽ lại bằng tranh tự vẽ, không dùng hình ảnh hay đoạn phim của các hãng phim.</p>
+  </div></div>
+</section>
+
+<!-- ===== BÀI 1 ===== -->
+<section class="bai" id="bai-1" data-ten="Cùng một cảnh, vì sao cảm giác khác hẳn?">
+<div class="bai-dau band"><div class="hep"><span class="o-icon" style="--mau:#ffd7df"><svg class="ic" aria-hidden="true"><use href="#i-scan"/></svg></span><p class="chang-ten">Bài 1 · Ngôn ngữ của khung hình</p><h1>Cùng một cảnh, vì sao cảm giác khác hẳn?</h1>
+<ul class="meta"><li><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg>Khoảng 15 phút</li><li><svg class="ic" aria-hidden="true"><use href="#i-sliders-horizontal"/></svg>1 máy quay ảo</li><li><svg class="ic" aria-hidden="true"><use href="#i-trophy"/></svg>2 thử thách</li></ul></div></div>
+<div class="band"><div class="than">
+<figure class="hinh-vui">
+<svg viewBox="0 0 360 220" role="img" aria-label="Tranh vui: cô đạo diễn nằm sát đất giơ điện thoại quay ngược lên, anh thợ đội mũ bảo hộ đứng trên giàn giáo trông rất oai">
+  <path d="M10 206H350" stroke="#c9a27c" stroke-width="3" stroke-linecap="round"/>
+  <!-- giàn giáo -->
+  <g stroke="#7a6a58" stroke-width="2.4" stroke-linecap="round" fill="none"><path d="M196 206V96M300 206V96M196 96H300M196 140H300M196 176H300M196 140L300 176M300 96L196 140"/></g>
+  <path d="M190 96H306" stroke="#3a2b20" stroke-width="4" stroke-linecap="round"/>
+  <!-- anh thợ trên giàn giáo, nhìn từ dưới lên nên cao lớn -->
+  <g stroke="#3a2b20" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M238 94V80M258 94V80" fill="none"/>
+    <ellipse cx="248" cy="52" rx="22" ry="32" fill="#ffd38a"/>
+    <path d="M226 62q22 14 44 0v14q-22 10-44 0z" fill="#ff9f43"/>
+    <path d="M228 30q20-26 40 0z" fill="#ffd23f"/><path d="M222 30h52"/>
+    <path d="M227 54l-16-14M269 54l14-16" fill="none"/>
+  </g>
+  <g fill="#3a2b20"><circle cx="241" cy="42" r="2.2"/><circle cx="255" cy="42" r="2.2"/></g>
+  <path d="M241 52q7 5 14 0" fill="none" stroke="#3a2b20" stroke-width="1.8" stroke-linecap="round"/>
+  <!-- cô đạo diễn nằm sát đất -->
+  <g stroke="#3a2b20" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <ellipse cx="78" cy="188" rx="40" ry="15" fill="#c9b8ff"/>
+    <circle cx="128" cy="180" r="15" fill="#ffd7df"/>
+    <path d="M122 168q8-10 18 0" fill="none"/>
+    <rect x="140" y="150" width="16" height="26" rx="4" fill="#3a2b20" transform="rotate(-25 148 163)"/>
+  </g>
+  <g fill="#3a2b20"><circle cx="126" cy="178" r="1.8"/><circle cx="133" cy="177" r="1.8"/></g>
+  <path d="M152 146L196 92M152 146L230 120" stroke="#ffb3a6" stroke-width="2" stroke-dasharray="5 4"/>
+  <!-- bong bóng lời -->
+  <g stroke="#3a2b20" stroke-width="2.2"><rect x="18" y="104" width="120" height="40" rx="12" fill="#fffaf3"/><path d="M96 144l8 12 6-12" fill="#fffaf3" stroke-linejoin="round"/></g>
+  <text x="78" y="129" text-anchor="middle" font-family="Inter,sans-serif" font-weight="700" font-size="13" fill="#3a2b20">Góc thấp nhé!</text>
+  <g stroke="#3a2b20" stroke-width="2.2"><rect x="296" y="14" width="56" height="30" rx="10" fill="#fffaf3"/></g>
+  <text x="324" y="34" text-anchor="middle" font-family="Inter,sans-serif" font-weight="700" font-size="12.5" fill="#3a2b20">Oai!</text>
+</svg>
+<figcaption>Cùng anh thợ ấy, cô đạo diễn chỉ hạ máy xuống sát đất là anh trông cao lớn hẳn. Bài này cho bạn cầm máy quay ảo để tự thấy.</figcaption>
+</figure>
+<div class="doan"><b><svg class="ic" aria-hidden="true"><use href="#i-lightbulb"/></svg> Đoán trước đã</b><p>Bạn muốn người xem thấy anh thợ nhỏ bé, cô đơn giữa một công trường mênh mông. Bạn quay thế nào?</p><div class="lc"><button type="button" aria-pressed="false" data-dap="0">Đặc tả đôi mắt, máy ngang tầm mắt</button><button type="button" aria-pressed="false" data-dap="1">Toàn cảnh, máy đặt cao nhìn xuống</button><button type="button" aria-pressed="false" data-dap="0">Cận mặt, máy đặt thấp nhìn lên</button></div><p class="kq" role="status" data-dung="Đúng. Toàn cảnh cho thấy công trường rộng, anh thợ chỉ chiếm một góc nhỏ. Máy đặt cao nhìn xuống làm anh trông nhỏ và yếu thế hơn nữa." data-sai="Chưa đúng. Muốn thấy nhỏ bé thì cần thấy cả khoảng rộng quanh nhân vật, và nhìn từ trên xuống. Bấm thử máy quay ảo bên dưới để thấy tận mắt."></p></div>
+<h2>Ba khái niệm</h2>
+<div class="ba-cot">
+  <div class="the"><h3 style="margin-top:0"><svg class="ic" aria-hidden="true"><use href="#i-scan"/></svg> Cỡ cảnh</h3><p style="margin:0">Nhân vật lọt vào khung bao nhiêu: cả người, nửa người, hay chỉ khuôn mặt. Máy càng gần, khán giả càng thấy rõ cảm xúc.</p></div>
+  <div class="the"><h3 style="margin-top:0"><svg class="ic" aria-hidden="true"><use href="#i-camera"/></svg> Góc máy</h3><p style="margin:0">Máy đặt cao hơn, ngang bằng hay thấp hơn mắt nhân vật. Chỉ đổi độ cao mà nhân vật trông mạnh hay yếu hẳn đi.</p></div>
+  <div class="the"><h3 style="margin-top:0"><svg class="ic" aria-hidden="true"><use href="#i-ratio"/></svg> Tỷ lệ khung</h3><p style="margin:0">Chiều ngang chia chiều cao của khung hình. Phim rạp thường rất rộng, video điện thoại thì đứng dọc.</p></div>
+</div>
+<h2>Năm cỡ cảnh, ba góc máy</h2>
+<p>Người làm phim chia khoảng cách thành năm bậc. <b>Toàn cảnh</b> thấy cả bối cảnh, nhân vật chỉ là một chấm nhỏ. <b>Toàn</b> thấy trọn người từ đầu tới chân. <b>Trung cảnh</b> thấy từ thắt lưng trở lên, giống khi ta đứng nói chuyện với ai đó. <b>Cận cảnh</b> chỉ còn khuôn mặt. <b>Đặc tả</b> chỉ một chi tiết, ví dụ đôi mắt.</p>
+<p>Góc máy cũng có ba kiểu hay gặp. Máy đặt <b>cao nhìn xuống</b> làm nhân vật nhỏ lại, yếu thế. Máy <b>ngang tầm mắt</b> cho cảm giác bình thường, như đứng đối diện. Máy đặt <b>thấp nhìn lên</b> làm nhân vật cao lớn, mạnh mẽ, có khi đáng sợ.</p>
+<div class="kp mp" id="mp-1"><h3>Máy quay trong tay bạn</h3>
+<div class="khung-may" data-tl="169"><div class="km-hinh" aria-hidden="true"></div><span class="km-goc tl"></span><span class="km-goc tr"></span><span class="km-goc bl"></span><span class="km-goc br"></span><span class="km-rec">REC</span><span class="km-ten" data-so="ten"></span></div>
+<div class="hang">
+<div><label for="d1c">Cỡ cảnh <output data-ra="c"></output></label><input type="range" id="d1c" name="c" min="0" max="4" step="1" value="0"></div>
+</div>
+<div class="kp-chon" data-ten="goc" role="group" aria-label="Chọn góc máy"><span>Góc máy</span><button type="button" data-gt="cao" aria-pressed="false">Cao</button><button type="button" data-gt="ngang" aria-pressed="true">Ngang</button><button type="button" data-gt="thap" aria-pressed="false">Thấp</button></div>
+<div class="kp-chon" data-ten="tl" role="group" aria-label="Chọn tỷ lệ khung"><span>Khung</span><button type="button" data-gt="169" aria-pressed="true">16:9</button><button type="button" data-gt="916" aria-pressed="false">9:16</button><button type="button" data-gt="239" aria-pressed="false">2,39:1</button></div>
+<div class="so" aria-live="polite"><div><small>Khán giả thấy</small><b data-so="thay"></b></div><div><small>Khán giả cảm thấy</small><b data-so="cam"></b></div></div>
+<div class="thu-thach" role="status" data-dat="Đạt! Máy thấp cộng cỡ toàn hoặc trung làm anh thợ nổi bật trên nền trời, trông vững chãi. Phim anh hùng dùng cách này rất nhiều."><b><svg class="ic" aria-hidden="true"><use href="#i-trophy"/></svg> Thử thách nhỏ.</b> Làm cho anh thợ trông oai và vững chãi nhất: vẫn thấy được dáng người, và khán giả phải ngước lên nhìn anh.<b class="kq"></b></div>
+<p class="kp-loi">Tranh tự vẽ để minh họa. Máy quay thật còn đổi cả ống kính, nhưng ý chính giống vậy.</p></div>
+<h2>Xếp cảnh mở đầu</h2>
+<p>Nhiều phim mở một cảnh mới theo lối quen thuộc: đi từ xa tới gần. Cảnh đầu cho khán giả biết đang ở đâu, các cảnh sau dẫn họ lại gần nhân vật dần, tới khuôn mặt thì cảm xúc lên cao nhất.</p>
+<div class="kp mp" id="mp-2"><h3>Bấm bốn cảnh theo thứ tự bạn sẽ dựng</h3>
+<div class="xep"></div>
+<div class="nut-hang"><button type="button" class="nut nhat xep-lai"><svg class="ic" aria-hidden="true"><use href="#i-rotate-ccw"/></svg> Xếp lại</button></div>
+<p class="xep-kq" role="status"></p>
+<div class="thu-thach" role="status" data-dat="Đạt! Toàn cảnh, toàn, trung, cận: lối mở cảnh từ xa tới gần mà bạn sẽ gặp trong rất nhiều phim."><b><svg class="ic" aria-hidden="true"><use href="#i-trophy"/></svg> Thử thách nhỏ.</b> Xếp bốn cảnh thành một đoạn mở đầu dẫn khán giả từ xa tới gần nhân vật.<b class="kq"></b></div>
+</div>
+<h2>Phim thật đã làm thế này</h2>
+<div class="so-that">
+  <article class="the"><p class="nhan-nhom"><svg class="ic" aria-hidden="true"><use href="#i-camera"/></svg> Góc thấp</p><h3>Công dân Kane (Mỹ, 1941)</h3><ul><li>Đạo diễn Orson Welles và nhà quay phim Gregg Toland đặt máy rất thấp ở nhiều cảnh, nên bối cảnh phải dựng cả trần nhà, thứ trường quay thời đó thường bỏ.</li><li>Có cảnh đoàn phim còn khoét sàn để hạ máy thấp hơn nữa. Kane hiện lên to lớn, quyền lực.</li></ul></article>
+  <article class="the"><p class="nhan-nhom"><svg class="ic" aria-hidden="true"><use href="#i-scan"/></svg> Cận cảnh</p><h3>Nỗi khổ của Jeanne d'Arc (Pháp, 1928)</h3><ul><li>Đạo diễn Carl Theodor Dreyer quay phần lớn phim bằng cận mặt. Khuôn mặt nữ diễn viên Renée Falconetti lấp gần hết khung.</li><li>Gần như không thấy phòng xử án ở đâu, khán giả bị dồn sát vào nỗi sợ của nhân vật.</li></ul></article>
+  <article class="the"><p class="nhan-nhom"><svg class="ic" aria-hidden="true"><use href="#i-eye"/></svg> Đặc tả</p><h3>Phim cao bồi của Sergio Leone (Ý, thập niên 1960)</h3><ul><li>Trong các cảnh đấu súng, phim xen kẽ toàn cảnh sa mạc rộng với đặc tả đôi mắt từng người.</li><li>Nhịp cắt mỗi lúc một nhanh, cỡ cảnh mỗi lúc một gần, nên căng thẳng cứ tăng dần trước khi có tiếng súng.</li></ul></article>
+</div>
+<div class="hop"><svg class="ic" aria-hidden="true"><use href="#i-hard-hat"/></svg><div><b>Ở công trường</b><p>Video giới thiệu một công trình thường mở bằng toàn cảnh quay từ trên cao để thấy quy mô, rồi tới cận cảnh mối nối thép hay mặt bê tông để thấy chất lượng. Ảnh kiến trúc hay đặt máy thấp cho tòa nhà trông bề thế, nhưng người chụp dùng ống kính chỉnh nghiêng để các cột vẫn đứng thẳng, không bị chụm vào nhau.</p></div></div>
+<div class="hop"><svg class="ic" aria-hidden="true"><use href="#i-sparkles"/></svg><div><b>Có thể bạn chưa biết</b><p>Phim chiếu rạp hay dùng khung 1,85:1 hoặc 2,39:1, rộng hơn màn hình tivi 16:9. Video quay dọc 9:16 hợp tay cầm điện thoại, nhưng khung hẹp nên toàn cảnh rộng khó đặt vừa. Vì vậy video dọc dùng trung cảnh và cận cảnh là chính.</p></div></div>
+<div class="quiz"><p class="quiz-dau"><svg class="ic" aria-hidden="true"><use href="#i-circle-help"/></svg><b>Câu hỏi nhanh</b></p><p class="quiz-hoi">Nhân vật đọc một tin nhắn báo tin buồn. Muốn khán giả thấy rõ cảm xúc, nên dùng cỡ cảnh nào?</p><div class="quiz-lc"><button type="button" data-dung="0"><span class="chu-cai">A</span><span>Toàn cảnh</span></button><button type="button" data-dung="1"><span class="chu-cai">B</span><span>Cận cảnh</span></button><button type="button" data-dung="0"><span class="chu-cai">C</span><span>Toàn</span></button></div><p class="quiz-giai" hidden>Cận cảnh để khuôn mặt chiếm gần hết khung, khán giả đọc được cả thay đổi nhỏ nhất trên mặt.</p></div>
+<div class="quiz"><p class="quiz-dau"><svg class="ic" aria-hidden="true"><use href="#i-circle-help"/></svg><b>Câu hỏi nhanh</b></p><p class="quiz-hoi">Máy đặt thấp nhìn lên thường làm nhân vật trông thế nào?</p><div class="quiz-lc"><button type="button" data-dung="0"><span class="chu-cai">A</span><span>Nhỏ bé, yếu thế</span></button><button type="button" data-dung="1"><span class="chu-cai">B</span><span>Cao lớn, mạnh mẽ</span></button><button type="button" data-dung="0"><span class="chu-cai">C</span><span>Không khác gì góc ngang</span></button></div><p class="quiz-giai" hidden>Khán giả phải ngước lên nhìn nhân vật, giống như nhìn một người cao hơn mình.</p></div>
+<div class="quiz"><p class="quiz-dau"><svg class="ic" aria-hidden="true"><use href="#i-circle-help"/></svg><b>Câu hỏi nhanh</b></p><p class="quiz-hoi">Vì sao cảnh đầu tiên của một đoạn phim hay là toàn cảnh?</p><div class="quiz-lc"><button type="button" data-dung="1"><span class="chu-cai">A</span><span>Để khán giả biết câu chuyện đang ở đâu</span></button><button type="button" data-dung="0"><span class="chu-cai">B</span><span>Vì quay toàn cảnh rẻ hơn</span></button><button type="button" data-dung="0"><span class="chu-cai">C</span><span>Để giấu mặt diễn viên</span></button></div><p class="quiz-giai" hidden>Người làm phim gọi đó là cảnh giới thiệu bối cảnh. Biết mình đang ở đâu rồi, khán giả mới theo kịp các cảnh gần.</p></div>
+<div class="tom-tat"><h2><svg class="ic" aria-hidden="true"><use href="#i-bookmark-check"/></svg> Nhớ ba ý</h2><ul><li>Máy càng gần, khán giả càng thấy rõ cảm xúc. Máy càng xa, khán giả càng thấy bối cảnh.</li><li>Máy thấp làm nhân vật mạnh lên, máy cao làm nhân vật nhỏ lại.</li><li>Đi từ toàn cảnh tới cận cảnh là lối mở cảnh quen thuộc, dẫn khán giả lại gần nhân vật từng bước.</li></ul></div>
+<h2>Phim nên xem để luyện mắt</h2>
+<ul class="phim-nen">
+  <li><b>Công dân Kane (1941).</b> Đếm xem Kane được quay từ dưới lên bao nhiêu lần, và lúc nào thì máy chuyển lên cao.</li>
+  <li><b>Nỗi khổ của Jeanne d'Arc (1928).</b> Phim câm, xem chừng mười phút là đủ thấy sức nặng của cận mặt.</li>
+  <li><b>Thiện, Ác, Tà (1966).</b> Xem đoạn đấu súng cuối, để ý cỡ cảnh gần dần và nhịp cắt nhanh dần.</li>
+</ul>
+<h2>Nguồn đối chiếu</h2>
+<ul class="nguon"><li>David Bordwell, Kristin Thompson: Film Art: An Introduction, chương về quay phim (cỡ cảnh, góc máy, tỷ lệ khung).</li><li>Turner Classic Movies: Behind the Camera on Citizen Kane (trần nhà và sàn khoét để đặt máy thấp).</li><li>Viện Phim Anh (BFI): 20 inspired visual moments in Citizen Kane.</li><li>Viện Phim Anh (BFI): 4 hard-and-fast rules of filmmaking, and how The Passion of Joan of Arc breaks them (lối dùng cận mặt của Dreyer).</li></ul>
+<div class="cuoi-bai"><button type="button" class="nut nhat xong-bai" data-bai="1"></button><a class="nut dam" href="#lo-trinh">Về lộ trình <svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></div>
+</div></div></section>
+
+<!-- ===== TỪ ĐIỂN ===== -->
+<section class="bai" id="tu-dien" data-ten="Từ điển điện ảnh"><div class="bai-dau band"><div class="hep"><span class="o-icon" style="--mau:#ffd7df"><svg class="ic" aria-hidden="true"><use href="#i-book-open"/></svg></span><p class="chang-ten">Tra nhanh</p><h1>Từ điển điện ảnh</h1></div></div><div class="band"><div class="than">
+<p>Từ nào gặp trong bài thì có ở đây, giải thích một hai câu, kèm số bài để đọc kỹ hơn.</p>
+<dl class="tu-dien">
+<dt>Cỡ cảnh</dt><dd>Nhân vật lọt vào khung bao nhiêu: cả bối cảnh, cả người, nửa người, khuôn mặt hay một chi tiết (bài 1).</dd><dt>Toàn cảnh</dt><dd>Thấy cả bối cảnh rộng, nhân vật rất nhỏ. Hay dùng để mở cảnh (bài 1).</dd><dt>Toàn</dt><dd>Thấy trọn người từ đầu tới chân (bài 1).</dd><dt>Trung cảnh</dt><dd>Thấy từ thắt lưng trở lên. Hợp cảnh nói chuyện (bài 1).</dd><dt>Cận cảnh</dt><dd>Khuôn mặt chiếm gần hết khung, thấy rõ cảm xúc (bài 1).</dd><dt>Đặc tả</dt><dd>Chỉ một chi tiết nhỏ như đôi mắt, bàn tay, cái đồng hồ (bài 1).</dd><dt>Góc máy</dt><dd>Máy đặt cao, ngang hay thấp so với mắt nhân vật (bài 1).</dd><dt>Góc cao</dt><dd>Máy cao hơn, nhìn xuống. Nhân vật trông nhỏ, yếu thế (bài 1).</dd><dt>Góc thấp</dt><dd>Máy thấp hơn, nhìn lên. Nhân vật trông cao lớn, mạnh mẽ (bài 1).</dd><dt>Tỷ lệ khung</dt><dd>Chiều ngang chia chiều cao của khung hình, ví dụ 16:9, 9:16, 2,39:1 (bài 1).</dd><dt>Cảnh giới thiệu bối cảnh</dt><dd>Cảnh rộng đặt ở đầu một đoạn phim để khán giả biết đang ở đâu (bài 1).</dd>
+</dl>
+</div></div></section>
+</main>
+<nav class="thanh-duoi" aria-label="Các trang chính"><a href="#lo-trinh" data-trang="lo-trinh"><svg class="ic" aria-hidden="true"><use href="#i-map"/></svg>Lộ trình</a><a href="#tu-dien" data-trang="tu-dien"><svg class="ic" aria-hidden="true"><use href="#i-book-open"/></svg>Từ điển</a><a href="vat-ly.html"><svg class="ic" aria-hidden="true"><use href="#i-orbit"/></svg>Vật lý</a><a href="index.html"><svg class="ic" aria-hidden="true"><use href="#i-code-xml"/></svg>Lập trình</a></nav>
+<script src="js/dien-anh.js?v=1"></script>
+<script src="js/mon-hoc.js?v=1"></script>
+</body>
+</html>
