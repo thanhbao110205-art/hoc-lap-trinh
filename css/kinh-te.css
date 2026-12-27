@@ -1,0 +1,88 @@
+/* =========================================================
+   kinh-te.css — Phần riêng của trang Kinh tế dễ hiểu (kinh-te.html).
+   Màu, thẻ, nút, câu hỏi, biểu đồ dùng chung css/giao-dien.css và css/vat-ly.css.
+   ========================================================= */
+
+/* Tranh vui đầu bài: nền sáng cố định để màu tranh giữ nguyên ở mọi giao diện */
+.hinh-vui{margin:0 0 20px;padding:12px 12px 10px;border-radius:var(--r);background:#f6eee3;border:1px solid var(--vien)}
+.hinh-vui svg{display:block;width:100%;max-width:560px;height:auto;margin-inline:auto}
+.hinh-vui figcaption{margin-top:6px;font-size:15px;line-height:1.5;color:#5e4835;text-align:center}
+
+/* Ghi chú bản xem trước */
+.hop-ban-thu{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:12px;background:var(--tim-nen);border:1px solid var(--tim-vien)}
+.hop-ban-thu .ic{flex:none;width:22px;height:22px;margin-top:2px;color:var(--tim-chu)}
+
+/* Lộ trình: bài đang soạn không bấm được */
+.duong li.soan a{cursor:default}
+.duong li.soan .nd-chu b{color:var(--chu-phu)}
+
+/* Số thật: ba nhóm công ty */
+.so-that{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));margin:12px 0 18px}
+.so-that .the{max-width:none}
+.so-that h3{margin:2px 0 6px}
+.so-that p,.so-that ul{margin:6px 0}
+.so-that ul{padding-left:20px}
+.so-that li{margin:4px 0}
+.nhan-nhom{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:600;color:var(--xanh-chu);margin:0!important}
+.nhan-nhom .ic{width:17px;height:17px}
+
+/* Cột so sánh doanh thu và lỗ hoạt động */
+.cot-so{display:grid;gap:10px;margin:10px 0 4px}
+.cot-so>div{display:grid;grid-template-columns:62px 1fr auto;align-items:center;gap:4px 8px;font-variant-numeric:tabular-nums}
+.cot-so span{grid-row:span 2;font-size:14px;font-weight:600;color:var(--chu-phu)}
+.cot-so i{display:block;height:12px;width:max(4px,var(--w));border-radius:6px}
+.cot-so b{font-size:14.5px;text-align:right}
+.thu{background:var(--dl1)}
+.lo{background:var(--dl2)}
+.cg-nho{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;color:var(--chu-phu)}
+.cg-nho span{display:inline-flex;align-items:center;gap:6px}
+.cg-nho i{display:inline-block;width:14px;height:10px;border-radius:4px}
+
+/* Dòng tiền vào, ra */
+.dong-tien{display:grid;gap:12px;margin:12px 0 22px}
+.dt-nhom{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+.dt-tieu{grid-column:1/-1;display:flex;align-items:center;gap:6px;margin:0;font-weight:700}
+.dt-tieu .ic{width:18px;height:18px;color:var(--xanh-chu)}
+.dt-o{display:grid;grid-template-columns:40px 1fr;gap:2px 10px;align-items:start;padding:12px;border-radius:12px;background:var(--mat);border:1px solid var(--vien)}
+.dt-o b{line-height:1.35}
+.dt-o small{grid-column:2;font-size:14.5px;line-height:1.5;color:var(--chu-phu)}
+.dt-ic{grid-row:span 2;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--mau);color:#3a2b20}
+.dt-ic .ic{width:21px;height:21px}
+.dt-giua{display:flex;align-items:center;justify-content:center;gap:10px;padding:12px;border-radius:999px;background:var(--mat-2);border:2px dashed var(--xanh-chu);font-size:17px}
+.dt-giua .ic{width:24px;height:24px;color:var(--xanh-chu)}
+.dt-giua::before,.dt-giua::after{content:"↓";font-size:20px;font-weight:700;color:var(--xanh-chu)}
+
+/* Cái cân giá AI */
+.can-chon{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+.can-chon>div{display:grid;gap:8px;align-content:start}
+.can-tieu{display:flex;align-items:center;gap:6px;margin:0;font-weight:700}
+.can-tieu .ic{width:18px;height:18px}
+.can-tieu.xuong .ic{color:var(--dl3)}
+.can-tieu.len .ic{color:var(--dl2)}
+.can-chon button{min-height:48px;padding:8px 12px 8px 38px;border-radius:12px;border:2px solid var(--vien-nut);background:var(--mat);color:var(--chu-phu);font:500 15.5px/1.4 Inter,sans-serif;text-align:left;cursor:pointer;position:relative}
+.can-chon button::before{content:"";position:absolute;left:12px;top:50%;width:16px;height:16px;margin-top:-8px;border-radius:5px;border:2px solid var(--vien-nut);background:var(--mat)}
+.can-chon button[aria-pressed=true]{color:var(--chu);border-color:var(--xanh-chu)}
+.can-chon button[aria-pressed=true]::before{background:var(--xanh-chu);border-color:var(--xanh-chu)}
+.can-giai{margin:0;padding:10px 12px;border-radius:10px;background:var(--mat-2);font-size:15.5px;line-height:1.55}
+.can-giai b{font-size:16.5px}
+#mp-9c .canh{color:var(--chu)}
+#mp-9b .canh{color:var(--chu)}
+
+/* Từ điển */
+.tu-dien{margin:0}
+.tu-dien dt{margin-top:14px;font-weight:700;color:var(--xanh-chu)}
+.tu-dien dd{margin:2px 0 0}
+
+/* Bài 2: cột lạm phát từng năm */
+.cot-nam>div{grid-template-columns:44px minmax(0,1fr) 62px}
+.cot-nam span{grid-row:auto}
+
+/* Bài 5: các việc trong tháng */
+.viec-chon{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
+.viec-chon button{display:grid;grid-template-columns:24px 1fr auto;align-items:center;gap:10px;min-height:52px;padding:8px 12px;border-radius:12px;border:2px solid var(--vien-nut);background:var(--mat);color:var(--chu);font:500 15.5px/1.4 Inter,sans-serif;text-align:left;cursor:pointer}
+.viec-chon button:hover{border-color:var(--xanh-chu)}
+.viec-chon button:active{transform:scale(.98)}
+.viec-chon .ic{width:22px;height:22px;color:var(--xanh-chu)}
+.viec-chon b{min-width:26px;height:26px;display:grid;place-items:center;border-radius:13px;background:var(--xanh-chu);color:var(--nen);font-size:14px}
+.viec-chon b:empty{visibility:hidden}
+#mp-3a .canh,#mp-5 .canh,#mp-7 .canh,#mp-10 .canh{color:var(--chu)}

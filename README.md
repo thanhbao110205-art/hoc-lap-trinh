@@ -6,6 +6,8 @@ Phần đọc thêm: 27 bài chia 10 chặng, từ máy tính và dòng lệnh t
 
 **Hướng Vật lý** ở trang riêng `vat-ly.html`: mỗi bài một câu hỏi đời thường, có phim ngắn, công thức giải từng bước (chép được sang Word để đổi bằng MathType), mô phỏng, biểu đồ bấm thử và một thử thách nhỏ. Đợt đầu 6 bài: rơi tự do, ba định luật Newton, năng lượng, con lắc và cộng hưởng, vì sao trời xanh, thời gian chậm lại. Công thức và số liệu ghi nguồn ở cuối mỗi bài.
 
+**Hướng Kinh tế** ở trang riêng `kinh-te.html`: 12 bài theo 3 chặng (tiền trong đời sống, doanh nghiệp vận hành, công nghệ và thế giới), mỗi bài một câu hỏi đời thường, có tranh vui, mô phỏng bấm thử, câu hỏi nhanh và số liệu ghi ngày, nguồn. Có từ điển kinh tế.
+
 ## Cấu trúc
 
 - `index.html`: nội dung các bài (phần khung).
@@ -16,6 +18,7 @@ Phần đọc thêm: 27 bài chia 10 chặng, từ máy tính và dòng lệnh t
 - `js/phim.js`: bộ phát phim. Có thêm bản vẽ bằng SVG của mỗi phim, dùng khi mất mạng hoặc không tải được video.
 - `js/quan-ly.js`: sáu bài tập của lộ trình Quản lý AI.
 - `vat-ly.html`, `css/vat-ly.css`, `js/vat-ly.js`: trang Vật lý. Công thức viết bằng mã TeX trong thẻ có lớp `ct`; sáu mô phỏng nằm trong `js/vat-ly.js`, công thức tính ghi ở đầu mỗi khối.
+- `kinh-te.html`, `css/kinh-te.css`, `js/kinh-te.js`: trang Kinh tế. Phần chung (chuyển bài, câu hỏi, biểu đồ) chép từ `js/vat-ly.js`; mỗi mô phỏng là một khối, công thức tính ghi ở đầu khối.
 - `js/phim-vat-ly.js`: độ dài, mốc cảnh và lời của 6 phim Vật lý, do bộ dựng phim ghi ra.
 - `cong-cu/so-do.mjs`: vẽ các sơ đồ tĩnh trong bài. Sửa hình thì sửa ở tệp này rồi chạy `node cong-cu/so-do.mjs`, không sửa tay phần `<svg class="sd">` trong `index.html`.
 

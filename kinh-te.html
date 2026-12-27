@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f6eee3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#221b15" media="(prefers-color-scheme: dark)">
+<title>Kinh tế dễ hiểu</title>
+<meta name="claude:search" content="Trang tự học kinh tế bằng tiếng Việt, mỗi bài trả lời một câu hỏi đời thường. Có tranh vẽ vui, mô phỏng bấm thử như đường chữ J của dự án BOT, sổ kế toán tiệm bánh mì, cái cân giá AI, câu hỏi nhanh và số liệu ghi nguồn. Giống một khóa học kinh tế phổ thông cho người mới.">
+<meta name="description" content="Tự học kinh tế bằng tiếng Việt qua những câu hỏi đời thường: giá cả, lạm phát, ngân hàng, doanh nghiệp, cổ phần, dự án BOT, và vì sao công ty AI lỗ mà vẫn được rót tiền. Có hình vẽ, mô phỏng bấm thử và số liệu ghi nguồn.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="css/giao-dien.css?v=21">
+<link rel="stylesheet" href="css/vat-ly.css?v=1">
+<link rel="stylesheet" href="css/kinh-te.css?v=1">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<script>/* đặt sáng/tối đã chọn trước khi vẽ trang */try{var m=localStorage.getItem("hlt-mau");if(m)document.documentElement.dataset.theme=m}catch(e){}</script>
+</head>
+<body>
+<!-- Bộ icon Lucide (giấy phép ISC, lucide.dev), chỉ lấy những icon trang dùng -->
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><symbol id="i-arrow-down-up" viewBox="0 0 24 24"><path d="m3 16 4 4 4-4" /> <path d="M7 20V4" /> <path d="m21 8-4-4-4 4" /> <path d="M17 4v16" /></symbol><symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7" /> <path d="M19 12H5" /></symbol><symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></symbol><symbol id="i-banknote" viewBox="0 0 24 24"><rect width="20" height="12" x="2" y="6" rx="2" /> <circle cx="12" cy="12" r="2" /> <path d="M6 12h.01M18 12h.01" /></symbol><symbol id="i-book-open" viewBox="0 0 24 24"><path d="M12 5v16" /> <path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" /></symbol><symbol id="i-bookmark-check" viewBox="0 0 24 24"><path d="M17 3a2 2 0 0 1 2 2v15a1 1 0 0 1-1.496.868l-4.512-2.578a2 2 0 0 0-1.984 0l-4.512 2.578A1 1 0 0 1 5 20V5a2 2 0 0 1 2-2z" /> <path d="m9 10 2 2 4-4" /></symbol><symbol id="i-bot" viewBox="0 0 24 24"><path d="M12 8V4H8" /> <rect width="16" height="12" x="4" y="8" rx="2" /> <path d="M2 14h2" /> <path d="M20 14h2" /> <path d="M15 13v2" /> <path d="M9 13v2" /></symbol><symbol id="i-brick-wall" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2" /> <path d="M12 9v6" /> <path d="M16 15v6" /> <path d="M16 3v6" /> <path d="M3 15h18" /> <path d="M3 9h18" /> <path d="M8 15v6" /> <path d="M8 3v6" /></symbol><symbol id="i-building-2" viewBox="0 0 24 24"><path d="M10 12h4" /> <path d="M10 8h4" /> <path d="M14 21v-3a2 2 0 0 0-4 0v3" /> <path d="M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2" /> <path d="M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16" /></symbol><symbol id="i-calculator" viewBox="0 0 24 24"><rect width="16" height="20" x="4" y="2" rx="2" /> <line x1="8" x2="16" y1="6" y2="6" /> <line x1="16" x2="16" y1="14" y2="18" /> <path d="M16 10h.01" /> <path d="M12 10h.01" /> <path d="M8 10h.01" /> <path d="M12 14h.01" /> <path d="M8 14h.01" /> <path d="M12 18h.01" /> <path d="M8 18h.01" /></symbol><symbol id="i-calendar-check" viewBox="0 0 24 24"><path d="M8 2v3" /> <path d="M16 2v3" /> <rect x="3" y="3" width="18" height="18" rx="2" /> <path d="M3 9h18" /> <path d="m9 15 2 2 4-4" /></symbol><symbol id="i-chart-pie" viewBox="0 0 24 24"><path d="M21 12c.552 0 1.005-.449.95-.998a10 10 0 0 0-8.953-8.951c-.55-.055-.998.398-.998.95v8a1 1 0 0 0 1 1z" /> <path d="M21.21 15.89A10 10 0 1 1 8 2.83" /></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" /></symbol><symbol id="i-circle-check-big" viewBox="0 0 24 24"><path d="M21.801 10A10 10 0 1 1 17 3.335" /> <path d="m9 11 3 3L22 4" /></symbol><symbol id="i-circle-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /> <path d="M9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5" /> <path d="M12 17h.01" /></symbol><symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /> <path d="M12 6v6l4 2" /></symbol><symbol id="i-code-xml" viewBox="0 0 24 24"><path d="m18 16 4-4-4-4" /> <path d="m6 8-4 4 4 4" /> <path d="m14.5 4-5 16" /></symbol><symbol id="i-coffee" viewBox="0 0 24 24"><path d="M10 2v2" /> <path d="M14 2v2" /> <path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1" /> <path d="M6 2v2" /></symbol><symbol id="i-coins" viewBox="0 0 24 24"><path d="M13.744 17.736a6 6 0 1 1-7.48-7.48" /> <path d="M15 6h1v4" /> <path d="m6.134 14.768.866-.5 2 3.464" /> <circle cx="16" cy="8" r="6" /></symbol><symbol id="i-cpu" viewBox="0 0 24 24"><path d="M12 20v2" /> <path d="M12 2v2" /> <path d="M17 20v2" /> <path d="M17 2v2" /> <path d="M2 12h2" /> <path d="M2 17h2" /> <path d="M2 7h2" /> <path d="M20 12h2" /> <path d="M20 17h2" /> <path d="M20 7h2" /> <path d="M7 20v2" /> <path d="M7 2v2" /> <rect x="4" y="4" width="16" height="16" rx="2" /> <rect x="8" y="8" width="8" height="8" rx="1" /></symbol><symbol id="i-crown" viewBox="0 0 24 24"><path d="M11.562 3.266a.5.5 0 0 1 .876 0L15.39 8.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.734H5.81a1 1 0 0 1-.957-.734L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 3.664a1 1 0 0 0 1.516-.294z" /> <path d="M5 21h14" /></symbol><symbol id="i-dices" viewBox="0 0 24 24"><rect width="12" height="12" x="2" y="10" rx="2" ry="2" /> <path d="m17.92 14 3.5-3.5a2.24 2.24 0 0 0 0-3l-5-4.92a2.24 2.24 0 0 0-3 0L10 6" /> <path d="M6 18h.01" /> <path d="M10 14h.01" /> <path d="M15 6h.01" /> <path d="M18 9h.01" /></symbol><symbol id="i-factory" viewBox="0 0 24 24"><path d="M12 16h.01" /> <path d="M16 16h.01" /> <path d="M3 19a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V8.5a.5.5 0 0 0-.769-.422l-4.462 2.844A.5.5 0 0 1 15 10.5v-2a.5.5 0 0 0-.769-.422L9.77 10.922A.5.5 0 0 1 9 10.5V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2z" /> <path d="M8 16h.01" /></symbol><symbol id="i-flag" viewBox="0 0 24 24"><path d="M4 22V4a1 1 0 0 1 .4-.8A6 6 0 0 1 8 2c3 0 5 2 7.333 2q2 0 3.067-.8A1 1 0 0 1 20 4v10a1 1 0 0 1-.4.8A6 6 0 0 1 16 16c-3 0-5-2-8-2a6 6 0 0 0-4 1.528" /></symbol><symbol id="i-flower" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" /> <path d="M12 16.5A4.5 4.5 0 1 1 7.5 12 4.5 4.5 0 1 1 12 7.5a4.5 4.5 0 1 1 4.5 4.5 4.5 4.5 0 1 1-4.5 4.5" /> <path d="M12 7.5V9" /> <path d="M7.5 12H9" /> <path d="M16.5 12H15" /> <path d="M12 16.5V15" /> <path d="m8 8 1.88 1.88" /> <path d="M14.12 9.88 16 8" /> <path d="m8 16 1.88-1.88" /> <path d="M14.12 14.12 16 16" /></symbol><symbol id="i-gem" viewBox="0 0 24 24"><path d="M10.5 3 8 9l4 13 4-13-2.5-6" /> <path d="M17 3a2 2 0 0 1 1.6.8l3 4a2 2 0 0 1 .013 2.382l-7.99 10.986a2 2 0 0 1-3.247 0l-7.99-10.986A2 2 0 0 1 2.4 7.8l2.998-3.997A2 2 0 0 1 7 3z" /> <path d="M2 9h20" /></symbol><symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /> <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" /> <path d="M2 12h20" /></symbol><symbol id="i-hand-coins" viewBox="0 0 24 24"><path d="M11 15h2a2 2 0 1 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 17" /> <path d="m7 21 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a2 2 0 0 0-2.75-2.91l-4.2 3.9" /> <path d="m2 16 6 6" /> <circle cx="16" cy="9" r="2.9" /> <circle cx="6" cy="5" r="3" /></symbol><symbol id="i-hard-hat" viewBox="0 0 24 24"><path d="M10 10V5a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v5" /> <path d="M14 6a6 6 0 0 1 6 6v3" /> <path d="M4 15v-3a6 6 0 0 1 6-6" /> <rect x="2" y="15" width="20" height="4" rx="1" /></symbol><symbol id="i-hourglass" viewBox="0 0 24 24"><path d="M5 22h14" /> <path d="M5 2h14" /> <path d="M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22" /> <path d="M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2" /></symbol><symbol id="i-landmark" viewBox="0 0 24 24"><path d="M10 18v-7" /> <path d="M11.119 2.205a2 2 0 0 1 1.762 0l7.84 3.846A.5.5 0 0 1 20.5 7h-17a.5.5 0 0 1-.22-.949z" /> <path d="M14 18v-7" /> <path d="M18 18v-7" /> <path d="M3 22h18" /> <path d="M6 18v-7" /></symbol><symbol id="i-layers" viewBox="0 0 24 24"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z" /> <path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12" /> <path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17" /></symbol><symbol id="i-layers-2" viewBox="0 0 24 24"><path d="M13 13.74a2 2 0 0 1-2 0L2.5 8.87a1 1 0 0 1 0-1.74L11 2.26a2 2 0 0 1 2 0l8.5 4.87a1 1 0 0 1 0 1.74z" /> <path d="m20 14.285 1.5.845a1 1 0 0 1 0 1.74L13 21.74a2 2 0 0 1-2 0l-8.5-4.87a1 1 0 0 1 0-1.74l1.5-.845" /></symbol><symbol id="i-lightbulb" viewBox="0 0 24 24"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5" /> <path d="M9 18h6" /> <path d="M10 22h4" /></symbol><symbol id="i-lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2" ry="2" /> <path d="M7 11V7a5 5 0 0 1 10 0v4" /></symbol><symbol id="i-map" viewBox="0 0 24 24"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z" /> <path d="M15 5.764v15" /> <path d="M9 3.236v15" /></symbol><symbol id="i-milestone" viewBox="0 0 24 24"><path d="M12 13v8" /> <path d="M12 3v3" /> <path d="M18.172 6a2 2 0 0 1 1.414.586l2.06 2.06a1.207 1.207 0 0 1 0 1.708l-2.06 2.06a2 2 0 0 1-1.414.586H4a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1z" /></symbol><symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" /></symbol><symbol id="i-orbit" viewBox="0 0 24 24"><path d="M20.341 6.484A10 10 0 0 1 10.266 21.85" /> <path d="M3.659 17.516A10 10 0 0 1 13.74 2.152" /> <circle cx="12" cy="12" r="3" /> <circle cx="19" cy="5" r="2" /> <circle cx="5" cy="19" r="2" /></symbol><symbol id="i-package" viewBox="0 0 24 24"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z" /> <path d="M12 22V12" /> <polyline points="3.29 7 12 12 20.71 7" /> <path d="m7.5 4.27 9 5.15" /></symbol><symbol id="i-percent" viewBox="0 0 24 24"><line x1="19" x2="5" y1="5" y2="19" /> <circle cx="6.5" cy="6.5" r="2.5" /> <circle cx="17.5" cy="17.5" r="2.5" /></symbol><symbol id="i-receipt" viewBox="0 0 24 24"><path d="M12 17V7" /> <path d="M16 8h-6a2 2 0 0 0 0 4h4a2 2 0 0 1 0 4H8" /> <path d="M4 3a1 1 0 0 1 1-1 1.3 1.3 0 0 1 .7.2l.933.6a1.3 1.3 0 0 0 1.4 0l.934-.6a1.3 1.3 0 0 1 1.4 0l.933.6a1.3 1.3 0 0 0 1.4 0l.933-.6a1.3 1.3 0 0 1 1.4 0l.934.6a1.3 1.3 0 0 0 1.4 0l.933-.6A1.3 1.3 0 0 1 19 2a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1 1.3 1.3 0 0 1-.7-.2l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.934.6a1.3 1.3 0 0 1-1.4 0l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-1.4 0l-.934-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-.7.2 1 1 0 0 1-1-1z" /></symbol><symbol id="i-repeat" viewBox="0 0 24 24"><path d="m17 2 4 4-4 4" /> <path d="M3 11v-1a4 4 0 0 1 4-4h14" /> <path d="m7 22-4-4 4-4" /> <path d="M21 13v1a4 4 0 0 1-4 4H3" /></symbol><symbol id="i-rotate-ccw" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" /> <path d="M3 3v5h5" /></symbol><symbol id="i-route" viewBox="0 0 24 24"><path d="M9 5h8.5a1 1 0 0 1 0 7h-11a1 1 0 0 0 0 7H15" /> <circle cx="18" cy="19" r="3" /> <circle cx="6" cy="5" r="3" /></symbol><symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 3v18" /> <path d="m19 8 3 8a5 5 0 0 1-6 0zV7" /> <path d="M3 7h1a17 17 0 0 0 8-2 17 17 0 0 0 8 2h1" /> <path d="m5 8 3 8a5 5 0 0 1-6 0zV7" /> <path d="M7 21h10" /></symbol><symbol id="i-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34" /> <circle cx="11" cy="11" r="8" /></symbol><symbol id="i-shield-check" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /> <path d="m9 12 2 2 4-4" /></symbol><symbol id="i-sliders-horizontal" viewBox="0 0 24 24"><path d="M10 5H3" /> <path d="M12 19H3" /> <path d="M14 3v4" /> <path d="M16 17v4" /> <path d="M21 12h-9" /> <path d="M21 19h-5" /> <path d="M21 5h-7" /> <path d="M8 10v4" /> <path d="M8 12H3" /></symbol><symbol id="i-smartphone" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2" ry="2" /> <path d="M12 18h.01" /></symbol><symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z" /> <path d="M20 2v4" /> <path d="M22 4h-4" /> <circle cx="4" cy="20" r="2" /></symbol><symbol id="i-store" viewBox="0 0 24 24"><path d="M15 21v-5a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v5" /> <path d="M17.774 10.31a1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.451 0 1.12 1.12 0 0 0-1.548 0 2.5 2.5 0 0 1-3.452 0 1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.77-3.248l2.889-4.184A2 2 0 0 1 7 2h10a2 2 0 0 1 1.653.873l2.895 4.192a2.5 2.5 0 0 1-3.774 3.244" /> <path d="M4 10.95V19a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8.05" /></symbol><symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" /> <path d="M12 2v2" /> <path d="M12 20v2" /> <path d="m4.93 4.93 1.41 1.41" /> <path d="m17.66 17.66 1.41 1.41" /> <path d="M2 12h2" /> <path d="M20 12h2" /> <path d="m6.34 17.66-1.41 1.41" /> <path d="m19.07 4.93-1.41 1.41" /></symbol><symbol id="i-sun-moon" viewBox="0 0 24 24"><path d="M12 2v2" /> <path d="M14.837 16.385a6 6 0 1 1-7.223-7.222c.624-.147.97.66.715 1.248a4 4 0 0 0 5.26 5.259c.589-.255 1.396.09 1.248.715" /> <path d="M16 12a4 4 0 0 0-4-4" /> <path d="m19 5-1.256 1.256" /> <path d="M20 12h2" /></symbol><symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /> <circle cx="12" cy="12" r="6" /> <circle cx="12" cy="12" r="2" /></symbol><symbol id="i-trash-2" viewBox="0 0 24 24"><path d="M10 11v6" /> <path d="M14 11v6" /> <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" /> <path d="M3 6h18" /> <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" /></symbol><symbol id="i-trending-down" viewBox="0 0 24 24"><path d="M16 17h6v-6" /> <path d="m22 17-8.5-8.5-5 5L2 7" /></symbol><symbol id="i-trending-up" viewBox="0 0 24 24"><path d="M16 7h6v6" /> <path d="m22 7-8.5 8.5-5-5L2 17" /></symbol><symbol id="i-triangle-alert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" /> <path d="M12 9v4" /> <path d="M12 17h.01" /></symbol><symbol id="i-trophy" viewBox="0 0 24 24"><path d="M10 14.66V17a1 1 0 0 1-1 1 2 2 0 0 0-2 2v2" /> <path d="M14 14.66V17a1 1 0 0 0 1 1 2 2 0 0 1 2 2v2" /> <path d="M17.916 10H19.5A2.5 2.5 0 0 0 22 7.5V5a1 1 0 0 0-1-1h-3" /> <path d="M4 22h16" /> <path d="M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z" /> <path d="M6.084 10H4.5A2.5 2.5 0 0 1 2 7.5V5a1 1 0 0 1 1-1h3" /></symbol><symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /> <path d="M16 3.128a4 4 0 0 1 0 7.744" /> <path d="M22 21v-2a4 4 0 0 0-3-3.87" /> <circle cx="9" cy="7" r="4" /></symbol><symbol id="i-wallet" viewBox="0 0 24 24"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1" /> <path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4" /></symbol><symbol id="i-waypoints" viewBox="0 0 24 24"><path d="m10.586 5.414-5.172 5.172" /> <path d="m18.586 13.414-5.172 5.172" /> <path d="M6 12h12" /> <circle cx="12" cy="20" r="2" /> <circle cx="12" cy="4" r="2" /> <circle cx="20" cy="12" r="2" /> <circle cx="4" cy="12" r="2" /></symbol><symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.106-3.105c.32-.322.863-.22.983.218a6 6 0 0 1-8.259 7.057l-7.91 7.91a1 1 0 0 1-2.999-3l7.91-7.91a6 6 0 0 1 7.057-8.259c.438.12.54.662.219.984z" /></symbol><symbol id="i-zap" viewBox="0 0 24 24"><path d="M15.914 4a1.5 1.5 0 0 0-2.474-1.561l-9 9A1.5 1.5 0 0 0 5.5 14h4.002a.5.5 0 0 1 .471.666L8.086 20a1.5 1.5 0 0 0 2.475 1.56l9-9A1.5 1.5 0 0 0 18.5 10h-3.997a.5.5 0 0 1-.472-.667z" /></symbol></svg>
+<div class="thanh-doc" id="thanh-doc" aria-hidden="true"></div>
+<header class="thanh">
+  <a class="ten" href="#lo-trinh"><span class="logo"><svg class="ic" aria-hidden="true"><use href="#i-coins"/></svg></span><span>Kinh tế<span class="ten-dai"> dễ hiểu</span></span></a>
+  <nav aria-label="Các trang chính"><a href="#lo-trinh" data-trang="lo-trinh"><svg class="ic" aria-hidden="true"><use href="#i-map"/></svg>Lộ trình</a><a href="#tu-dien" data-trang="tu-dien"><svg class="ic" aria-hidden="true"><use href="#i-book-open"/></svg>Từ điển</a><a href="vat-ly.html"><svg class="ic" aria-hidden="true"><use href="#i-orbit"/></svg>Vật lý</a><a href="index.html"><svg class="ic" aria-hidden="true"><use href="#i-code-xml"/></svg>Lập trình</a></nav>
+  <button class="nut-mau" id="nut-mau" type="button" aria-label="Đổi giao diện sáng tối"></button>
+</header>
+<main>
+<!-- ===== LỘ TRÌNH ===== -->
+<section class="bai" id="lo-trinh">
+  <div class="hero band"><div class="rong luoi"><div>
+    <h1>Kinh tế qua những câu hỏi đời thường</h1>
+    <p>Vì sao giá sầu riêng lên xuống thất thường? Vì sao quán đông khách vẫn đóng cửa? Vì sao công ty AI lỗ mà người ta vẫn tranh nhau rót tiền? Mỗi bài trả lời một câu như vậy, có hình vẽ, bấm thử và số liệu thật ghi nguồn.</p>
+    <ul class="so-lieu"><li><svg class="ic" aria-hidden="true"><use href="#i-map"/></svg>12 bài, 3 chặng</li><li><svg class="ic" aria-hidden="true"><use href="#i-sliders-horizontal"/></svg>Mô phỏng bấm thử</li><li><svg class="ic" aria-hidden="true"><use href="#i-receipt"/></svg>Số liệu ghi ngày và nguồn</li><li><svg class="ic" aria-hidden="true"><use href="#i-hard-hat"/></svg>Ví dụ từ công trường</li></ul>
+    <a class="the-tiep" id="kt-tiep" href="#bai-1"><span class="nut-tron" style="--mau:#ffd38a"><svg class="ic" aria-hidden="true"><use href="#i-flag"/></svg></span><span><small>Bắt đầu từ đây</small><b></b></span><svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+  </div></div></div>
+  <div class="band"><div class="than">
+    <p id="kt-dem"></p>
+    <h2>Chặng 1 · Tiền trong đời sống</h2>
+    <ol class="duong">
+      <li data-bai="1"><a href="#bai-1"><span class="nut-tron" style="--mau:#ffd38a"><svg class="ic" aria-hidden="true"><use href="#i-scale"/></svg></span><span class="nd-chu"><small>Bài 1 · Tiền trong đời sống</small><b>Vì sao giá sầu riêng lúc rẻ như cho, lúc đắt như vàng?</b><span class="nd-co">Cung, cầu, giá thị trường</span></span><span class="nd-dau"><svg class="ic" aria-hidden="true"><use href="#i-circle-check-big"/></svg></span></a></li>
+      <li data-bai="2"><a href="#bai-2"><span class="nut-tron" style="--mau:#ffb3a6"><svg class="ic" aria-hidden="true"><use href="#i-banknote"/></svg></span><span class="nd-chu"><small>Bài 2 · Tiền trong đời sống</small><b>Tờ 100 nghìn của năm 2015 giờ mua được gì?</b><span class="nd-co">Lạm phát, lãi suất, lãi kép</span></span><span class="nd-dau"><svg class="ic" aria-hidden="true"><use href="#i-circle-check-big"/></svg></span></a></li>
+      <li data-bai="3"><a href="#bai-3"><span class="nut-tron" style="--mau:#a9d6e8"><svg class="ic" aria-hidden="true"><use href="#i-landmark"/></svg></span><span class="nd-chu"><small>Bài 3 · Tiền trong đời sống</small><b>Ngân hàng lấy tiền đâu cho bạn vay?</b><span class="nd-co">Ngân hàng, tín dụng, trả góp mua nhà</span></span><span class="nd-dau"><svg class="ic" aria-hidden="true"><use href="#i-circle-check-big"/></svg></span></a></li>
+      <li data-bai="4"><a href="#bai-4"><span class="nut-tron" style="--mau:#b9e6c9"><svg class="ic" aria-hidden="true"><use href="#i-route"/></svg></span><span class="nd-chu"><small>Bài 4 · Tiền trong đời sống</small><b>Học tiếp hay đi làm ngay?</b><span class="nd-co">Chi phí cơ hội, cách ra quyết định</span></span><span class="nd-dau"><svg class="ic" aria-hidden="true"><use href="#i-circle-check-big"/></svg></span></a></li>
+    </ol>
+    <h2>Chặng 2 · Doanh nghiệp vận hành</h2>
+    <ol class="duong">
+      <li data-bai="5"><a href="#bai-5"><span class="nut-tron" style="--mau:#ffd38a"><svg class="ic" aria-hidden="true"><use href="#i-coffee"/></svg></span><span class="nd-chu"><small>Bài 5 · Doanh nghiệp</small><b>Quán cà phê đông khách mà vẫn đóng cửa?</b><span class="nd-co">Doanh thu, lợi nhuận, dòng tiền</span></span><span class="nd-dau"><svg class="ic" aria-hidden="true"><use href="#i-circle-check-big"/></svg></span></a></li>
+      <li data-bai="6"><a href="#bai-6"><span class="nut-tron" style="--mau:#ffb3a6"><svg class="ic" aria-hidden="true"><use href="#i-brick-wall"/></svg></span><span class="nd-chu"><small>Bài 6 · Doanh nghiệp</small><b>Bán bao nhiêu viên gạch thì hòa vốn?</b><span class="nd-co">Chi phí cố định, chi phí biến đổi, điểm hòa vốn</span></span><span class="nd-dau"><svg class="ic" aria-hidden="true"><use href="#i-circle-check-big"/></svg></span></a></li>
+      <li data-bai="7"><a href="#bai-7"><span class="nut-tron" style="--mau:#c9b8ff"><svg class="ic" aria-hidden="true"><use href="#i-chart-pie"/></svg></span><span class="nd-chu"><small>Bài 7 · Doanh nghiệp</small><b>Chia chiếc bánh cho nhà đầu tư</b><span class="nd-co">Cổ phần, định giá, gọi vốn, lên sàn</span></span><span class="nd-dau"><svg class="ic" aria-hidden="true"><use href="#i-circle-check-big"/></svg></span></a></li>
+      <li data-bai="8"><a href="#bai-8"><span class="nut-tron" style="--mau:#a9d6e8"><svg class="ic" aria-hidden="true"><use href="#i-milestone"/></svg></span><span class="nd-chu"><small>Bài 8 · Doanh nghiệp</small><b>Cầu thu phí bao lâu thì hoàn vốn?</b><span class="nd-co">Dự án BOT, giá trị của tiền theo thời gian</span></span><span class="nd-dau"><svg class="ic" aria-hidden="true"><use href="#i-circle-check-big"/></svg></span></a></li>
+    </ol>
+    <h2>Chặng 3 · Công nghệ và thế giới</h2>
+    <ol class="duong">
+      <li data-bai="9"><a href="#bai-9"><span class="nut-tron" style="--mau:#c9b8ff"><svg class="ic" aria-hidden="true"><use href="#i-bot"/></svg></span><span class="nd-chu"><small>Bài 9 · Công nghệ</small><b>Công ty AI lỗ mà vẫn được rót tiền?</b><span class="nd-co">Đầu tư, lỗ trên giấy, giá AI sau này</span></span><span class="nd-dau"><svg class="ic" aria-hidden="true"><use href="#i-circle-check-big"/></svg></span></a></li>
+      <li data-bai="10"><a href="#bai-10"><span class="nut-tron" style="--mau:#b9e6c9"><svg class="ic" aria-hidden="true"><use href="#i-smartphone"/></svg></span><span class="nd-chu"><small>Bài 10 · Công nghệ</small><b>Ứng dụng miễn phí, công ty vẫn giàu?</b><span class="nd-co">Quảng cáo, hiệu ứng mạng, nền tảng</span></span><span class="nd-dau"><svg class="ic" aria-hidden="true"><use href="#i-circle-check-big"/></svg></span></a></li>
+      <li data-bai="11"><a href="#bai-11"><span class="nut-tron" style="--mau:#ffd38a"><svg class="ic" aria-hidden="true"><use href="#i-trending-down"/></svg></span><span class="nd-chu"><small>Bài 11 · Công nghệ</small><b>Bong bóng là gì, AI có phải bong bóng?</b><span class="nd-co">Hoa tulip, dot-com 2000, nhà đất 2008</span></span><span class="nd-dau"><svg class="ic" aria-hidden="true"><use href="#i-circle-check-big"/></svg></span></a></li>
+      <li data-bai="12"><a href="#bai-12"><span class="nut-tron" style="--mau:#ffb3a6"><svg class="ic" aria-hidden="true"><use href="#i-globe"/></svg></span><span class="nd-chu"><small>Bài 12 · Công nghệ</small><b>Thuế và tỷ giá làm giá thép ở ta đổi thế nào?</b><span class="nd-co">Tỷ giá, xuất nhập khẩu, thuế quan</span></span><span class="nd-dau"><svg class="ic" aria-hidden="true"><use href="#i-circle-check-big"/></svg></span></a></li>
+    </ol>
+    <h2>Cách học</h2>
+    <p>Mỗi bài khoảng 15 phút: đoán trước, đọc ba khái niệm, bấm thử mô phỏng, xem số thật rồi trả lời vài câu hỏi nhanh. Số liệu luôn ghi ngày và nguồn, vì kinh tế đổi nhanh. Chỗ nào là dự đoán thì ghi rõ là dự đoán.</p>
+    <p class="luu-y">Trang này dạy cách hiểu kinh tế, không khuyên mua bán cổ phiếu hay tài sản nào.</p>
+  </div></div>
+</section>
+
+<!-- ===== BÀI 1 ===== -->
+<section class="bai" id="bai-1" data-ten="Vì sao giá sầu riêng lúc rẻ như cho, lúc đắt như vàng?">
+<div class="bai-dau band"><div class="hep"><span class="o-icon" style="--mau:#ffd38a"><svg class="ic" aria-hidden="true"><use href="#i-scale"/></svg></span><p class="chang-ten">Bài 1 · Tiền trong đời sống</p><h1>Vì sao giá sầu riêng lúc rẻ như cho, lúc đắt như vàng?</h1>
+<ul class="meta"><li><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg>Khoảng 15 phút</li><li><svg class="ic" aria-hidden="true"><use href="#i-sliders-horizontal"/></svg>1 mô phỏng</li><li><svg class="ic" aria-hidden="true"><use href="#i-trophy"/></svg>1 thử thách</li></ul></div></div>
+<div class="band"><div class="than">
+<figure class="hinh-vui">
+<svg viewBox="0 0 360 220" role="img" aria-label="Tranh vui: một bên cân chất đầy sầu riêng, bên kia vài người mua, cân nghiêng về phía sầu riêng nên giá rơi xuống">
+  <path d="M10 204H350" stroke="#c9a27c" stroke-width="3" stroke-linecap="round"/>
+  <g stroke="#3a2b20" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <path d="M180 80V200M150 200h60"/><path d="M64 51L296 109"/>
+    <path d="M64 51L34 92M64 51L94 92M296 109L266 150M296 109L326 150" stroke-width="1.6"/>
+  </g>
+  <g stroke="#3a2b20" stroke-width="2.5" stroke-linejoin="round"><path d="M28 92q36 26 72 0z" fill="#fbf6ee"/><path d="M260 150q36 26 72 0z" fill="#fbf6ee"/><circle cx="180" cy="80" r="6" fill="#ffd38a"/></g>
+  <!-- đĩa trái: ít người mua -->
+  <g stroke="#3a2b20" stroke-width="2.2"><ellipse cx="52" cy="78" rx="11" ry="14" fill="#a8d8ff"/><ellipse cx="77" cy="78" rx="11" ry="14" fill="#b9e6c9"/></g>
+  <g fill="#3a2b20"><circle cx="48" cy="75" r="1.8"/><circle cx="56" cy="75" r="1.8"/><circle cx="73" cy="75" r="1.8"/><circle cx="81" cy="75" r="1.8"/></g>
+  <g fill="none" stroke="#3a2b20" stroke-width="1.6" stroke-linecap="round"><path d="M48 82q4 3 8 0"/><path d="M73 82q4 3 8 0"/></g>
+  <!-- đĩa phải: chất đầy sầu riêng -->
+  <g stroke="#3a2b20" stroke-width="2" fill="#b7c96b">
+    <ellipse cx="276" cy="138" rx="12" ry="14"/><ellipse cx="296" cy="138" rx="12" ry="14"/><ellipse cx="316" cy="138" rx="12" ry="14"/>
+    <ellipse cx="286" cy="118" rx="12" ry="14"/><ellipse cx="306" cy="118" rx="12" ry="14"/><ellipse cx="296" cy="99" rx="12" ry="14"/>
+  </g>
+  <g fill="#8a9a3e"><circle cx="273" cy="134" r="1.8"/><circle cx="279" cy="142" r="1.8"/><circle cx="293" cy="134" r="1.8"/><circle cx="299" cy="142" r="1.8"/><circle cx="313" cy="134" r="1.8"/><circle cx="319" cy="142" r="1.8"/><circle cx="283" cy="114" r="1.8"/><circle cx="289" cy="122" r="1.8"/><circle cx="303" cy="114" r="1.8"/><circle cx="309" cy="122" r="1.8"/><circle cx="293" cy="95" r="1.8"/><circle cx="299" cy="103" r="1.8"/></g>
+  <!-- bảng giá rơi -->
+  <g stroke="#3a2b20" stroke-width="2.2"><rect x="128" y="8" width="104" height="44" rx="10" fill="#fffaf3"/></g>
+  <text x="180" y="27" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" fill="#5e4835">Giá tại vườn</text>
+  <text x="180" y="44" text-anchor="middle" font-family="Inter Tight,Inter,sans-serif" font-weight="700" font-size="15" fill="#b3402e">↓ rớt mạnh</text>
+  <text x="64" y="130" text-anchor="middle" font-family="Inter,sans-serif" font-size="12.5" font-weight="600" fill="#5e4835">ít người mua</text>
+  <text x="296" y="190" text-anchor="middle" font-family="Inter,sans-serif" font-size="12.5" font-weight="600" fill="#5e4835">trái chín rộ</text>
+</svg>
+<figcaption>Hàng nhiều mà người mua ít thì giá phải hạ. Ngược lại thì giá lên. Bài này vẽ chuyện đó thành hai đường.</figcaption>
+</figure>
+<div class="doan"><b><svg class="ic" aria-hidden="true"><use href="#i-lightbulb"/></svg> Đoán trước đã</b><p>Bảy tháng đầu năm 2026, tiền Việt Nam thu về từ xuất khẩu sầu riêng tăng gần 30 % so với cùng kỳ. Giá mỗi ký tại vườn thì sao?</p><div class="lc"><button type="button" aria-pressed="false" data-dap="0">Tăng, vì cả nước thu được nhiều tiền hơn</button><button type="button" aria-pressed="false" data-dap="1">Giảm, dù cả nước thu được nhiều tiền hơn</button><button type="button" aria-pressed="false" data-dap="0">Đứng yên</button></div><p class="kq" role="status" data-dung="Đúng. Đầu tháng 8/2026, sầu riêng Ri6 ở Đông Nam Bộ chỉ còn 25 đến 60 nghìn đồng một ký. Tổng tiền tăng là nhờ lượng trái bán ra tăng rất mạnh, còn mỗi ký thì rẻ đi." data-sai="Thực tế giá mỗi ký giảm: đầu tháng 8/2026, Ri6 ở Đông Nam Bộ chỉ còn 25 đến 60 nghìn đồng. Tổng tiền tăng là nhờ lượng trái tăng rất mạnh. Đọc tiếp để biết vì sao."></p></div>
+<h2>Ba khái niệm</h2>
+<div class="ba-cot">
+  <div class="the"><h3 style="margin-top:0"><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg> Cầu</h3><p style="margin:0">Ở mỗi mức giá, người mua muốn mua bao nhiêu. Giá càng rẻ thì người ta càng mua nhiều.</p></div>
+  <div class="the"><h3 style="margin-top:0"><svg class="ic" aria-hidden="true"><use href="#i-store"/></svg> Cung</h3><p style="margin:0">Ở mỗi mức giá, người bán muốn bán bao nhiêu. Giá càng cao thì người ta càng muốn bán, càng muốn trồng thêm.</p></div>
+  <div class="the"><h3 style="margin-top:0"><svg class="ic" aria-hidden="true"><use href="#i-scale"/></svg> Giá cân bằng</h3><p style="margin:0">Mức giá mà lượng người mua muốn mua đúng bằng lượng người bán muốn bán. Chợ tự tìm về mức này.</p></div>
+</div>
+<h2>Hai đường cắt nhau</h2>
+<p>Vẽ cầu và cung lên cùng một hình: trục ngang là lượng hàng, trục đứng là giá. Đường cầu dốc xuống, đường cung dốc lên. Chỗ hai đường cắt nhau là giá và lượng bán thật trên chợ.</p>
+<p>Giá thay đổi khi một trong hai đường dịch đi. Vườn mới cho trái thì đường cung dịch sang phải, giá rơi. Có thêm nước mua, hoặc người mua chịu trả hơn, thì đường cầu dịch lên, giá tăng. Khi cả hai cùng dịch, bên nào dịch mạnh hơn sẽ thắng.</p>
+<div class="kp mp" id="mp-1"><h3>Chợ sầu riêng</h3>
+<div class="hang">
+<div><label for="k1c">Người mua <output data-ra="c"></output></label><input type="range" id="k1c" name="c" min="100" max="200" step="2" value="140"></div>
+<div><label for="k1v">Vườn mới cho trái <output data-ra="v"></output></label><input type="range" id="k1v" name="v" min="0" max="100" step="2" value="20"></div>
+</div>
+<div class="so" aria-live="polite"><div><small>Giá cân bằng</small><b data-so="p"></b></div><div><small>Lượng bán</small><b data-so="q"></b></div><div><small>Tiền nhà vườn thu</small><b data-so="tien"></b></div></div>
+<div class="thu-thach" role="status" data-dat="Đạt! Khi trái chín rộ, chỉ có thêm nhiều người mua (thị trường mới, sản phẩm chế biến) mới giữ được giá."><b><svg class="ic" aria-hidden="true"><use href="#i-trophy"/></svg> Thử thách nhỏ.</b> Kéo vườn mới cho trái lên tối đa. Tìm mức người mua để giá vẫn giữ quanh 70 nghìn đồng một ký.<b class="kq"></b></div>
+<figure class="bd"><figcaption>Đường cung và đường cầu<small>Chấm xanh là chỗ hai đường gặp nhau. Rê chuột hoặc chạm vào hình để đọc số.</small></figcaption><div class="ve"></div><details><summary>Xem bảng số liệu</summary><div class="bang scroll"></div></details></figure>
+<p class="kp-loi">Số trong mô phỏng là số minh họa để thấy hình dạng, không phải số thật của thị trường.</p></div>
+<h2>Số thật: năm sầu riêng nhiều mà mỗi ký rẻ</h2>
+<div class="so-that">
+  <article class="the"><p class="nhan-nhom"><svg class="ic" aria-hidden="true"><use href="#i-trending-up"/></svg> Cung tăng rất nhanh</p><h3>Diện tích gần gấp đôi</h3><ul><li>Diện tích trồng khoảng 110 nghìn ha năm 2022, lên 198,6 nghìn ha cuối tháng 6/2026.</li><li>Sản lượng năm 2025 hơn 1 triệu tấn, năm 2026 có thể vượt 2 triệu tấn.</li></ul></article>
+  <article class="the"><p class="nhan-nhom"><svg class="ic" aria-hidden="true"><use href="#i-trending-down"/></svg> Cầu không theo kịp</p><h3>Người mua khó tính hơn</h3><ul><li>Trung Quốc mua khoảng 91 % lượng xuất khẩu, và từ đầu 2025 kiểm tra kỹ hơn chất cadimi và chất vàng O, hàng chờ ở cửa khẩu lâu hơn.</li><li>Thái Lan, Malaysia, Campuchia, Lào cũng bán thêm vào Trung Quốc.</li></ul></article>
+  <article class="the"><p class="nhan-nhom"><svg class="ic" aria-hidden="true"><use href="#i-receipt"/></svg> Kết quả</p><h3>Tổng tiền tăng, giá mỗi ký giảm</h3><ul><li>Tiền xuất khẩu 7 tháng đầu 2026 khoảng 1,8 tỷ USD, tăng gần 30 % so với cùng kỳ.</li><li>Giá Ri6 ngày 3/8/2026 ở Đông Nam Bộ 25 đến 60 nghìn đồng/kg, trong khi năm trước thương lái đặt mua hàng đẹp 70 nghìn.</li></ul></article>
+</div>
+<div class="hop"><svg class="ic" aria-hidden="true"><use href="#i-hard-hat"/></svg><div><b>Ở công trường</b><p>Giá thép, xi măng, cát cũng đi theo cung và cầu. Mùa xây dựng cao điểm cuối năm, nhiều công trình cùng mua, giá dễ lên. Một mỏ cát bị dừng khai thác làm đường cung dịch sang trái, giá cát vọt. Vì vậy dự toán thường có khoản dự phòng trượt giá.</p></div></div>
+<div class="hop"><svg class="ic" aria-hidden="true"><use href="#i-sparkles"/></svg><div><b>Có thể bạn chưa biết</b><p>Khi giá cao, nhiều nhà vườn cùng chặt cây khác để trồng sầu riêng. Vài năm sau cây cùng cho trái một lúc, cung tăng vọt và giá rớt. Nhà kinh tế gọi hiện tượng trồng theo giá năm trước này là chu kỳ mạng nhện.</p></div></div>
+<div class="quiz"><p class="quiz-dau"><svg class="ic" aria-hidden="true"><use href="#i-circle-help"/></svg><b>Câu hỏi nhanh</b></p><p class="quiz-hoi">Một cơn bão làm mất nửa vụ sầu riêng, còn người mua không đổi. Giá sẽ thế nào?</p><div class="quiz-lc"><button type="button" data-dung="1"><span class="chu-cai">A</span><span>Tăng, vì đường cung dịch sang trái</span></button><button type="button" data-dung="0"><span class="chu-cai">B</span><span>Giảm, vì ít hàng để bán</span></button><button type="button" data-dung="0"><span class="chu-cai">C</span><span>Không đổi</span></button></div><p class="quiz-giai" hidden>Hàng ít đi mà người mua vẫn vậy, họ phải trả giá cao hơn để mua được.</p></div>
+<div class="quiz"><p class="quiz-dau"><svg class="ic" aria-hidden="true"><use href="#i-circle-help"/></svg><b>Câu hỏi nhanh</b></p><p class="quiz-hoi">Cùng lúc vườn mới cho trái và có thêm nước mua. Giá chắc chắn tăng không?</p><div class="quiz-lc"><button type="button" data-dung="0"><span class="chu-cai">A</span><span>Chắc chắn tăng</span></button><button type="button" data-dung="0"><span class="chu-cai">B</span><span>Chắc chắn giảm</span></button><button type="button" data-dung="1"><span class="chu-cai">C</span><span>Tùy bên nào tăng mạnh hơn</span></button></div><p class="quiz-giai" hidden>Lượng bán chắc chắn tăng, còn giá phụ thuộc cung hay cầu dịch mạnh hơn. Năm 2026 cung thắng.</p></div>
+<div class="tom-tat"><h2><svg class="ic" aria-hidden="true"><use href="#i-bookmark-check"/></svg> Nhớ ba ý</h2><ul><li>Giá nằm ở chỗ đường cung cắt đường cầu.</li><li>Hàng nhiều lên thì giá giảm, người mua nhiều lên thì giá tăng.</li><li>Cả nước thu được nhiều tiền hơn vẫn có thể đi cùng giá mỗi ký rẻ đi, nếu lượng bán tăng nhanh hơn giá giảm. Người trồng nhỏ thì chịu phần giá giảm.</li></ul></div>
+<h2>Nguồn đối chiếu</h2>
+<ul class="nguon"><li>VietNamNet, 05/08/2026: xuất khẩu sầu riêng tăng mạnh, vì sao giá ngày càng rẻ (diện tích, sản lượng, kim ngạch, giá ngày 3/8/2026).</li><li>VnExpress, 18/04/2025: giá sầu riêng lao dốc khi Trung Quốc kiểm tra cadimi và chất vàng O.</li></ul>
+<div class="cuoi-bai"><button type="button" class="nut nhat xong-bai" data-bai="1"></button><a class="nut dam" href="#bai-2">Bài 2 <svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></div>
+</div></div></section>
+
+<!-- ===== BÀI 2 ===== -->
+<section class="bai" id="bai-2" data-ten="Tờ 100 nghìn của năm 2015 giờ mua được gì?">
+<div class="bai-dau band"><div class="hep"><span class="o-icon" style="--mau:#ffb3a6"><svg class="ic" aria-hidden="true"><use href="#i-banknote"/></svg></span><p class="chang-ten">Bài 2 · Tiền trong đời sống</p><h1>Tờ 100 nghìn của năm 2015 giờ mua được gì?</h1>
+<ul class="meta"><li><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg>Khoảng 15 phút</li><li><svg class="ic" aria-hidden="true"><use href="#i-sliders-horizontal"/></svg>1 mô phỏng</li><li><svg class="ic" aria-hidden="true"><use href="#i-trophy"/></svg>1 thử thách</li></ul></div></div>
+<div class="band"><div class="than">
+<figure class="hinh-vui">
+<svg viewBox="0 0 360 210" role="img" aria-label="Tranh vui: một tờ tiền mỗi năm co nhỏ lại, bên cạnh là ổ bánh mì vẫn to như cũ">
+  <path d="M10 196H350" stroke="#c9a27c" stroke-width="3" stroke-linecap="round"/>
+  <g stroke="#3a2b20" stroke-width="2.2">
+    <rect x="16" y="70" width="110" height="60" rx="8" fill="#b9e6c9"/><rect x="146" y="80" width="86" height="47" rx="7" fill="#b9e6c9"/><rect x="250" y="90" width="64" height="35" rx="6" fill="#b9e6c9"/>
+  </g>
+  <g font-family="Inter Tight,Inter,sans-serif" font-weight="700" fill="#2f5d45" text-anchor="middle"><text x="71" y="106" font-size="20">100.000</text><text x="189" y="109" font-size="15">100.000</text><text x="282" y="112" font-size="11">100.000</text></g>
+  <g fill="#3a2b20"><circle cx="54" cy="148" r="2.4"/><circle cx="88" cy="148" r="2.4"/><circle cx="174" cy="144" r="2.2"/><circle cx="204" cy="144" r="2.2"/><circle cx="270" cy="139" r="2"/><circle cx="294" cy="139" r="2"/></g>
+  <g fill="none" stroke="#3a2b20" stroke-width="2" stroke-linecap="round"><path d="M62 158q9 6 18 0"/><path d="M180 152q9 0 18 0"/><path d="M274 150q8-5 16 0"/></g>
+  <g font-family="Inter,sans-serif" font-size="13" font-weight="600" fill="#5e4835" text-anchor="middle"><text x="71" y="186">2015</text><text x="189" y="186">2020</text><text x="282" y="186">2025</text></g>
+  <g stroke="#3a2b20" stroke-width="2.2"><path d="M290 40q30-22 60 0q-4 16-30 16q-26 0-30-16z" fill="#f0c36d"/></g>
+  <path d="M302 38l6-6M314 36l6-6M326 36l6-6" stroke="#b07d1f" stroke-width="2" stroke-linecap="round"/>
+  <text x="250" y="30" text-anchor="end" font-family="Inter,sans-serif" font-size="12.5" font-weight="600" fill="#5e4835">ổ bánh mì vẫn vậy, giá thì lên</text>
+</svg>
+<figcaption>Tờ tiền không co lại thật, nhưng mỗi năm mua được ít hơn một chút. Đó là lạm phát.</figcaption>
+</figure>
+<div class="doan"><b><svg class="ic" aria-hidden="true"><use href="#i-lightbulb"/></svg> Đoán trước đã</b><p>Năm 2015 bạn cất 100 nghìn đồng vào ống heo. Năm 2025 đem ra mua sắm thì sức mua còn khoảng bao nhiêu so với lúc cất?</p><div class="lc"><button type="button" aria-pressed="false" data-dap="0">Vẫn đủ 100 nghìn</button><button type="button" aria-pressed="false" data-dap="1">Khoảng 74 nghìn</button><button type="button" aria-pressed="false" data-dap="0">Khoảng 40 nghìn</button></div><p class="kq" role="status" data-dung="Đúng. Mặt bằng giá bình quân năm 2025 cao hơn bình quân năm 2015 khoảng 35 %, nên 100 nghìn chỉ còn mua được lượng hàng bằng khoảng 74 nghìn của năm 2015." data-sai="Gần đúng là khoảng 74 nghìn. Mặt bằng giá bình quân năm 2025 cao hơn bình quân năm 2015 khoảng 35 %."></p></div>
+<h2>Ba khái niệm</h2>
+<div class="ba-cot">
+  <div class="the"><h3 style="margin-top:0"><svg class="ic" aria-hidden="true"><use href="#i-trending-up"/></svg> Lạm phát</h3><p style="margin:0">Mặt bằng giá cả tăng lên theo thời gian. Ở Việt Nam đo bằng chỉ số giá tiêu dùng (CPI) của Cục Thống kê.</p></div>
+  <div class="the"><h3 style="margin-top:0"><svg class="ic" aria-hidden="true"><use href="#i-landmark"/></svg> Lãi suất</h3><p style="margin:0">Tiền công cho việc cho mượn tiền, tính theo phần trăm mỗi năm. Gửi tiết kiệm là bạn cho ngân hàng mượn.</p></div>
+  <div class="the"><h3 style="margin-top:0"><svg class="ic" aria-hidden="true"><use href="#i-repeat"/></svg> Lãi kép</h3><p style="margin:0">Tiền lãi năm nay được tính lãi tiếp ở năm sau. Thời gian càng dài, lãi đẻ ra lãi càng nhiều.</p></div>
+</div>
+<h2>Lãi suất thật bằng lãi trừ lạm phát</h2>
+<p>Gửi tiết kiệm lãi 5 % một năm, còn giá cả tăng 3,5 %, thì sức mua của bạn chỉ thật sự tăng khoảng 1,5 %. Nếu lãi thấp hơn lạm phát, con số trong sổ vẫn tăng nhưng mua được ít hơn. Nhà kinh tế gọi phần chênh này là lãi suất thực.</p>
+<div class="kp mp" id="mp-2"><h3>Sổ tiết kiệm và ống heo</h3>
+<div class="hang">
+<div><label for="k2p">Tiền gửi ban đầu <output data-ra="p"></output></label><input type="range" id="k2p" name="p" min="10" max="500" step="10" value="100"></div>
+<div><label for="k2i">Lãi suất gửi <output data-ra="ls"></output></label><input type="range" id="k2i" name="ls" min="0" max="10" step="0.1" value="5"></div>
+<div><label for="k2l">Lạm phát mỗi năm <output data-ra="l"></output></label><input type="range" id="k2l" name="l" min="0" max="10" step="0.1" value="3.5"></div>
+<div><label for="k2n">Số năm <output data-ra="n"></output></label><input type="range" id="k2n" name="n" min="1" max="30" step="1" value="10"></div>
+</div>
+<div class="so" aria-live="polite"><div><small>Số trong sổ</small><b data-so="so"></b></div><div><small>Sức mua của sổ, tính theo giá hôm nay</small><b data-so="thuc"></b></div><div><small>Để dưới gối thì sức mua còn</small><b data-so="goi"></b></div></div>
+<div class="thu-thach" role="status" data-dat="Đạt! Lãi suất phải ít nhất bằng lạm phát, ở đây 3,5 %, thì sức mua sau 10 năm mới giữ nguyên."><b><svg class="ic" aria-hidden="true"><use href="#i-trophy"/></svg> Thử thách nhỏ.</b> Để lạm phát 3,5 %, 10 năm. Tìm lãi suất thấp nhất mà sức mua của sổ không bị hụt.<b class="kq"></b></div>
+<figure class="bd"><figcaption>Tiền và sức mua theo năm<small>Rê chuột hoặc chạm vào hình để đọc số.</small></figcaption><div class="ve"></div><details><summary>Xem bảng số liệu</summary><div class="bang scroll"></div></details></figure>
+<p class="kp-loi">Coi như lãi suất và lạm phát năm nào cũng như nhau, và chưa tính thuế.</p></div>
+<h2>Số thật: giá cả Việt Nam mười năm qua</h2>
+<div class="cot-so cot-nam" role="img" aria-label="CPI bình quân tăng 2,66 % năm 2016, 3,53 % năm 2017, 3,54 % năm 2018, 2,79 % năm 2019, 3,23 % năm 2020, 1,84 % năm 2021, 3,15 % năm 2022, 3,25 % năm 2023, 3,63 % năm 2024, 3,31 % năm 2025">
+  <div><span>2016</span><i class="lo" style="--w:59%"></i><b>2,66 %</b></div><div><span>2017</span><i class="lo" style="--w:78%"></i><b>3,53 %</b></div><div><span>2018</span><i class="lo" style="--w:78%"></i><b>3,54 %</b></div><div><span>2019</span><i class="lo" style="--w:62%"></i><b>2,79 %</b></div><div><span>2020</span><i class="lo" style="--w:71%"></i><b>3,23 %</b></div><div><span>2021</span><i class="lo" style="--w:41%"></i><b>1,84 %</b></div><div><span>2022</span><i class="lo" style="--w:70%"></i><b>3,15 %</b></div><div><span>2023</span><i class="lo" style="--w:72%"></i><b>3,25 %</b></div><div><span>2024</span><i class="lo" style="--w:80%"></i><b>3,63 %</b></div><div><span>2025</span><i class="lo" style="--w:73%"></i><b>3,31 %</b></div>
+</div>
+<p>Mỗi năm chỉ khoảng 2 đến 4 %, nhìn thì nhỏ. Nhưng nhân dồn mười năm, mặt bằng giá bình quân năm 2025 cao hơn bình quân năm 2015 khoảng 35 %. Riêng 11 tháng đầu năm 2026, CPI bình quân tăng 4,44 % so với cùng kỳ, cao hơn mấy năm trước.</p>
+<div class="hop"><svg class="ic" aria-hidden="true"><use href="#i-hard-hat"/></svg><div><b>Ở công trường</b><p>Một hợp đồng thi công kéo dài 3 năm mà giá cố định thì nhà thầu gánh hết phần giá vật liệu tăng. Vì vậy hợp đồng lâu năm thường có điều khoản điều chỉnh giá theo chỉ số giá xây dựng do Bộ Xây dựng và các tỉnh công bố.</p></div></div>
+<div class="hop"><svg class="ic" aria-hidden="true"><use href="#i-sparkles"/></svg><div><b>Có thể bạn chưa biết</b><p>Quy tắc 72: lấy 72 chia cho lãi suất là ra số năm để tiền gấp đôi. Lãi 6 % thì khoảng 12 năm. Lạm phát 3,6 % thì khoảng 20 năm giá cả gấp đôi.</p></div></div>
+<div class="quiz"><p class="quiz-dau"><svg class="ic" aria-hidden="true"><use href="#i-circle-help"/></svg><b>Câu hỏi nhanh</b></p><p class="quiz-hoi">Gửi tiết kiệm lãi 4 %, lạm phát 4,4 %. Sau một năm bạn thế nào?</p><div class="quiz-lc"><button type="button" data-dung="0"><span class="chu-cai">A</span><span>Giàu hơn, vì sổ có thêm 4 %</span></button><button type="button" data-dung="1"><span class="chu-cai">B</span><span>Mua được ít hơn một chút so với năm trước</span></button><button type="button" data-dung="0"><span class="chu-cai">C</span><span>Không đổi</span></button></div><p class="quiz-giai" hidden>Lãi suất thực khoảng 4 − 4,4 = −0,4 %. Con số trong sổ tăng nhưng sức mua giảm nhẹ.</p></div>
+<div class="quiz"><p class="quiz-dau"><svg class="ic" aria-hidden="true"><use href="#i-circle-help"/></svg><b>Câu hỏi nhanh</b></p><p class="quiz-hoi">Theo quy tắc 72, gửi lãi 8 % thì bao lâu tiền gấp đôi?</p><div class="quiz-lc"><button type="button" data-dung="0"><span class="chu-cai">A</span><span>Khoảng 12,5 năm</span></button><button type="button" data-dung="1"><span class="chu-cai">B</span><span>Khoảng 9 năm</span></button><button type="button" data-dung="0"><span class="chu-cai">C</span><span>Khoảng 5 năm</span></button></div><p class="quiz-giai" hidden>72 chia 8 bằng 9. Tính đúng bằng lãi kép thì ra khoảng 9,01 năm.</p></div>
+<div class="tom-tat"><h2><svg class="ic" aria-hidden="true"><use href="#i-bookmark-check"/></svg> Nhớ ba ý</h2><ul><li>Lạm phát làm cùng một số tiền mua được ít hơn theo thời gian.</li><li>Lãi suất thực bằng lãi suất trừ lạm phát.</li><li>Lãi kép mạnh nhất khi để lâu, nên bắt đầu sớm có lợi.</li></ul></div>
+<h2>Nguồn đối chiếu</h2>
+<ul class="nguon"><li>Cục Thống kê (Bộ Tài chính), thông cáo báo chí về giá các năm 2016 đến 2025: CPI bình quân năm; năm 2025 tăng 3,31 % (01/2026).</li><li>Thời báo Tài chính Việt Nam và Thị trường Tài chính Tiền tệ, 12/2026: CPI bình quân 11 tháng năm 2026 tăng 4,44 %.</li></ul>
+<div class="cuoi-bai"><button type="button" class="nut nhat xong-bai" data-bai="2"></button><a class="nut nhat" href="#bai-1"><svg class="ic" aria-hidden="true"><use href="#i-arrow-left"/></svg> Bài 1</a><a class="nut dam" href="#bai-3">Bài 3 <svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></div>
+</div></div></section>
+
+<!-- ===== BÀI 3 ===== -->
+<section class="bai" id="bai-3" data-ten="Ngân hàng lấy tiền đâu cho bạn vay?">
+<div class="bai-dau band"><div class="hep"><span class="o-icon" style="--mau:#a9d6e8"><svg class="ic" aria-hidden="true"><use href="#i-landmark"/></svg></span><p class="chang-ten">Bài 3 · Tiền trong đời sống</p><h1>Ngân hàng lấy tiền đâu cho bạn vay?</h1>
+<ul class="meta"><li><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg>Khoảng 20 phút</li><li><svg class="ic" aria-hidden="true"><use href="#i-sliders-horizontal"/></svg>2 mô phỏng</li><li><svg class="ic" aria-hidden="true"><use href="#i-trophy"/></svg>1 thử thách</li></ul></div></div>
+<div class="band"><div class="than">
+<figure class="hinh-vui">
+<svg viewBox="0 0 360 232" role="img" aria-label="Tranh vui: tiền gửi chảy vào ngân hàng, ngân hàng giữ lại một ít trong két rồi cho người khác vay, tiền vay lại chảy về ngân hàng">
+  <path d="M10 196H350" stroke="#c9a27c" stroke-width="3" stroke-linecap="round"/>
+  <g stroke="#3a2b20" stroke-width="2.5" stroke-linejoin="round">
+    <path d="M120 70L180 36L240 70z" fill="#a8d8ff"/><rect x="126" y="70" width="108" height="112" rx="6" fill="#f8f1e7"/>
+    <rect x="138" y="84" width="14" height="60" fill="#ebdfcf"/><rect x="173" y="84" width="14" height="60" fill="#ebdfcf"/><rect x="208" y="84" width="14" height="60" fill="#ebdfcf"/>
+    <rect x="160" y="150" width="40" height="32" rx="4" fill="#ffd38a"/>
+  </g>
+  <text x="180" y="170" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" font-weight="700" fill="#3a2b20">két</text>
+  <text x="180" y="62" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" font-weight="700" fill="#3a2b20">Ngân hàng</text>
+  <!-- người gửi -->
+  <g stroke="#3a2b20" stroke-width="2.2"><ellipse cx="48" cy="150" rx="20" ry="25" fill="#b9e6c9"/></g>
+  <g fill="#3a2b20"><circle cx="42" cy="146" r="2.4"/><circle cx="54" cy="146" r="2.4"/></g><path d="M42 156q6 5 12 0" fill="none" stroke="#3a2b20" stroke-width="2" stroke-linecap="round"/>
+  <!-- người vay -->
+  <g stroke="#3a2b20" stroke-width="2.2"><ellipse cx="312" cy="150" rx="20" ry="25" fill="#ffd38a"/></g>
+  <g fill="#3a2b20"><circle cx="306" cy="146" r="2.4"/><circle cx="318" cy="146" r="2.4"/></g><path d="M306 156q6 5 12 0" fill="none" stroke="#3a2b20" stroke-width="2" stroke-linecap="round"/>
+  <g fill="none" stroke="#2b86d9" stroke-width="3" stroke-linecap="round"><path d="M72 128q30-30 54-30"/><path d="M234 98q30 0 54 30"/><path d="M296 178q-116 40-232 0" stroke-dasharray="6 6"/></g>
+  <g fill="#2b86d9"><path d="M126 98l-10-7v14z"/><path d="M288 128l-2-12-10 6z"/><path d="M64 178l12-4-4 10z"/></g>
+  <g font-family="Inter,sans-serif" font-size="12" font-weight="600" fill="#5e4835"><text x="40" y="96">gửi tiền</text><text x="250" y="88">cho vay</text><text x="180" y="226" text-anchor="middle">tiền vay được tiêu, lại gửi vào ngân hàng</text></g>
+</svg>
+<figcaption>Ngân hàng không giữ nguyên tiền bạn gửi trong két. Phần lớn được cho người khác vay, và vòng quay đó làm lượng tiền trong nền kinh tế lớn lên.</figcaption>
+</figure>
+<div class="doan"><b><svg class="ic" aria-hidden="true"><use href="#i-lightbulb"/></svg> Đoán trước đã</b><p>Bạn gửi 100 triệu đồng kỳ hạn 6 tháng. Ngân hàng phải giữ lại tối thiểu bao nhiêu, không được cho vay?</p><div class="lc"><button type="button" aria-pressed="false" data-dap="0">Cả 100 triệu</button><button type="button" aria-pressed="false" data-dap="0">50 triệu</button><button type="button" aria-pressed="false" data-dap="1">Khoảng 3 triệu</button></div><p class="kq" role="status" data-dung="Đúng. Với tiền gửi đồng Việt Nam kỳ hạn dưới 12 tháng, mức dự trữ bắt buộc phổ biến là 3 %. Phần còn lại ngân hàng được đem cho vay." data-sai="Chỉ khoảng 3 triệu. Với tiền gửi đồng Việt Nam kỳ hạn dưới 12 tháng, mức dự trữ bắt buộc phổ biến là 3 %."></p></div>
+<h2>Ba khái niệm</h2>
+<div class="ba-cot">
+  <div class="the"><h3 style="margin-top:0"><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg> Dự trữ bắt buộc</h3><p style="margin:0">Phần tiền gửi ngân hàng phải giữ lại theo quy định của Ngân hàng Nhà nước, không được cho vay.</p></div>
+  <div class="the"><h3 style="margin-top:0"><svg class="ic" aria-hidden="true"><use href="#i-hand-coins"/></svg> Tín dụng</h3><p style="margin:0">Tiền ngân hàng cho vay. Ngân hàng lời nhờ lãi cho vay cao hơn lãi trả người gửi.</p></div>
+  <div class="the"><h3 style="margin-top:0"><svg class="ic" aria-hidden="true"><use href="#i-calendar-check"/></svg> Trả góp</h3><p style="margin:0">Trả nợ thành nhiều kỳ bằng nhau, mỗi kỳ gồm một phần gốc và một phần lãi.</p></div>
+</div>
+<h2>Một đồng gửi vào, nhiều đồng sinh ra</h2>
+<p>Bạn gửi 100, ngân hàng giữ 3 rồi cho anh A vay 97. Anh A trả tiền mua thép cho chị B, chị B gửi 97 vào ngân hàng khác. Ngân hàng này giữ lại một ít rồi lại cho vay tiếp. Cứ thế, tổng tiền gửi trong cả hệ thống lớn hơn rất nhiều so với 100 ban đầu. Trên lý thuyết, tối đa bằng 100 chia cho tỷ lệ dự trữ.</p>
+<div class="kp mp" id="mp-3a"><h3>Vòng quay của 100 triệu</h3>
+<div class="canh"></div>
+<div><label for="k3r">Tỷ lệ dự trữ <output data-ra="r"></output></label><input type="range" id="k3r" name="r" min="3" max="50" step="1" value="10"></div>
+<div class="so" aria-live="polite"><div><small>Cộng 8 vòng đầu</small><b data-so="v8"></b></div><div><small>Tối đa trên lý thuyết</small><b data-so="max"></b></div><div><small>Số nhân tiền</small><b data-so="boi"></b></div></div>
+<p class="kp-loi">Thực tế nhỏ hơn nhiều, vì người ta giữ tiền mặt, ngân hàng giữ thêm cho an toàn, và không phải ai cũng muốn vay.</p></div>
+<h2>Vay mua nhà: trả mỗi tháng bao nhiêu?</h2>
+<p>Với khoản vay trả góp đều, tiền trả mỗi tháng phụ thuộc ba thứ: số tiền vay, thời gian vay và lãi suất. Lãi suất chỉ nhích vài phần trăm mà tổng tiền lãi suốt 20 năm có thể chênh hàng trăm triệu.</p>
+<div class="kp mp" id="mp-3b"><h3>Máy tính trả góp</h3>
+<div class="hang">
+<div><label for="k3v">Số tiền vay <output data-ra="v"></output></label><input type="range" id="k3v" name="v" min="200" max="5000" step="100" value="1500"></div>
+<div><label for="k3n">Thời gian vay <output data-ra="n"></output></label><input type="range" id="k3n" name="n" min="5" max="30" step="1" value="20"></div>
+<div><label for="k3l">Lãi suất <output data-ra="l"></output></label><input type="range" id="k3l" name="l" min="4" max="14" step="0.1" value="9"></div>
+</div>
+<div class="so" aria-live="polite"><div><small>Trả mỗi tháng</small><b data-so="a"></b></div><div><small>Tổng phải trả</small><b data-so="tong"></b></div><div><small>Trong đó tiền lãi</small><b data-so="lai"></b></div></div>
+<div class="thu-thach" role="status" data-dat="Đạt! Khoảng 10,5 %/năm là mức cao nhất để vay 1 tỷ trong 20 năm mà vẫn trả dưới 10 triệu mỗi tháng."><b><svg class="ic" aria-hidden="true"><use href="#i-trophy"/></svg> Thử thách nhỏ.</b> Vay 1 tỷ trong 20 năm. Tìm lãi suất cao nhất mà tiền trả mỗi tháng vẫn dưới 10 triệu.<b class="kq"></b></div>
+<figure class="bd"><figcaption>Tiền trả mỗi tháng theo lãi suất<small>Rê chuột hoặc chạm vào hình để đọc số.</small></figcaption><div class="ve"></div><details><summary>Xem bảng số liệu</summary><div class="bang scroll"></div></details></figure>
+<p class="kp-loi">Tính theo cách trả đều cả gốc lẫn lãi, lãi suất không đổi suốt thời gian vay. Thực tế nhiều gói chỉ cố định vài năm đầu rồi thả nổi.</p></div>
+<div class="hop"><svg class="ic" aria-hidden="true"><use href="#i-receipt"/></svg><div><b>Số thật tháng 12/2026</b><p>Theo CafeF (02/12/2026), lãi vay mua nhà ưu đãi cố định ngắn hạn dao động khoảng 5,8 % đến hơn 10 %/năm tùy ngân hàng và thời gian cố định. Hết ưu đãi, lãi thường tính bằng lãi suất cơ sở cộng thêm một biên độ, nên tiền trả hàng tháng có thể tăng đáng kể.</p></div></div>
+<div class="hop"><svg class="ic" aria-hidden="true"><use href="#i-hard-hat"/></svg><div><b>Ở công trường</b><p>Chủ đầu tư dự án nhà ở thường vay ngân hàng để xây, rồi người mua nhà lại vay ngân hàng để trả cho chủ đầu tư. Khi lãi suất tăng, cả hai bên cùng khó: dự án chậm, người mua ngại xuống tiền.</p></div></div>
+<div class="quiz"><p class="quiz-dau"><svg class="ic" aria-hidden="true"><use href="#i-circle-help"/></svg><b>Câu hỏi nhanh</b></p><p class="quiz-hoi">Ngân hàng Nhà nước tăng tỷ lệ dự trữ bắt buộc. Lượng tiền ngân hàng cho vay được sẽ thế nào?</p><div class="quiz-lc"><button type="button" data-dung="1"><span class="chu-cai">A</span><span>Giảm</span></button><button type="button" data-dung="0"><span class="chu-cai">B</span><span>Tăng</span></button><button type="button" data-dung="0"><span class="chu-cai">C</span><span>Không đổi</span></button></div><p class="quiz-giai" hidden>Phải giữ lại nhiều hơn thì cho vay được ít hơn, số nhân tiền cũng nhỏ đi.</p></div>
+<div class="quiz"><p class="quiz-dau"><svg class="ic" aria-hidden="true"><use href="#i-circle-help"/></svg><b>Câu hỏi nhanh</b></p><p class="quiz-hoi">Cùng khoản vay, kéo dài thời gian từ 15 lên 25 năm thì sao?</p><div class="quiz-lc"><button type="button" data-dung="0"><span class="chu-cai">A</span><span>Trả mỗi tháng nhiều hơn, tổng lãi ít hơn</span></button><button type="button" data-dung="1"><span class="chu-cai">B</span><span>Trả mỗi tháng ít hơn, tổng lãi nhiều hơn</span></button><button type="button" data-dung="0"><span class="chu-cai">C</span><span>Không khác gì</span></button></div><p class="quiz-giai" hidden>Chia ra nhiều tháng hơn nên mỗi tháng nhẹ hơn, nhưng mượn lâu hơn nên trả lãi lâu hơn. Thử ngay trên máy tính trả góp.</p></div>
+<div class="tom-tat"><h2><svg class="ic" aria-hidden="true"><use href="#i-bookmark-check"/></svg> Nhớ ba ý</h2><ul><li>Ngân hàng chỉ giữ một phần nhỏ tiền gửi, phần lớn đem cho vay.</li><li>Vòng gửi, vay, gửi làm tổng tiền gửi trong nền kinh tế lớn hơn số tiền ban đầu.</li><li>Lãi suất nhích ít mà tổng lãi vay mua nhà chênh nhiều, nhất là khi vay lâu.</li></ul></div>
+<h2>Nguồn đối chiếu</h2>
+<ul class="nguon"><li>Ngân hàng Nhà nước Việt Nam: quy định tỷ lệ dự trữ bắt buộc đối với tiền gửi đồng Việt Nam kỳ hạn dưới 12 tháng (mức phổ biến 3 %).</li><li>CafeF, 02/12/2026: lãi suất cho vay mua nhà cuối năm của các ngân hàng.</li></ul>
+<div class="cuoi-bai"><button type="button" class="nut nhat xong-bai" data-bai="3"></button><a class="nut nhat" href="#bai-2"><svg class="ic" aria-hidden="true"><use href="#i-arrow-left"/></svg> Bài 2</a><a class="nut dam" href="#bai-4">Bài 4 <svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></div>
+</div></div></section>
+
+<!-- ===== BÀI 4 ===== -->
+<section class="bai" id="bai-4" data-ten="Học tiếp hay đi làm ngay?">
+<div class="bai-dau band"><div class="hep"><span class="o-icon" style="--mau:#b9e6c9"><svg class="ic" aria-hidden="true"><use href="#i-route"/></svg></span><p class="chang-ten">Bài 4 · Tiền trong đời sống</p><h1>Học tiếp hay đi làm ngay?</h1>
+<ul class="meta"><li><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg>Khoảng 15 phút</li><li><svg class="ic" aria-hidden="true"><use href="#i-sliders-horizontal"/></svg>1 mô phỏng</li><li><svg class="ic" aria-hidden="true"><use href="#i-trophy"/></svg>1 thử thách</li></ul></div></div>
+<div class="band"><div class="than">
+<figure class="hinh-vui">
+<svg viewBox="0 0 360 210" role="img" aria-label="Tranh vui: một bạn đứng ở ngã ba, một đường có biển công trường, đường kia có biển trường học">
+  <path d="M10 196H350" stroke="#c9a27c" stroke-width="3" stroke-linecap="round"/>
+  <path d="M180 196V120L70 40M180 120L290 40" fill="none" stroke="#e0cfb9" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M180 196V120L70 40M180 120L290 40" fill="none" stroke="#fffaf3" stroke-width="3" stroke-dasharray="8 8"/>
+  <g stroke="#3a2b20" stroke-width="2.2"><rect x="30" y="58" width="86" height="34" rx="8" fill="#ffd38a"/><rect x="244" y="58" width="86" height="34" rx="8" fill="#a8d8ff"/><path d="M73 92v30M287 92v30"/></g>
+  <g font-family="Inter,sans-serif" font-size="12.5" font-weight="700" fill="#3a2b20" text-anchor="middle"><text x="73" y="80">Đi làm ngay</text><text x="287" y="80">Học tiếp</text></g>
+  <g stroke="#3a2b20" stroke-width="2.4"><ellipse cx="180" cy="164" rx="20" ry="25" fill="#ffb3a6"/></g>
+  <g fill="#3a2b20"><circle cx="174" cy="160" r="2.4"/><circle cx="186" cy="160" r="2.4"/></g>
+  <path d="M174 172q6 -3 12 0" fill="none" stroke="#3a2b20" stroke-width="2" stroke-linecap="round"/>
+  <g stroke="#3a2b20" stroke-width="2" fill="#fffaf3"><circle cx="204" cy="152" r="3.5"/><circle cx="214" cy="146" r="5"/><path d="M226 128h88a10 10 0 0 1 10 10v8a10 10 0 0 1-10 10h-88a10 10 0 0 1-10-10v-8a10 10 0 0 1 10-10z"/></g>
+  <text x="270" y="147" text-anchor="middle" font-family="Inter,sans-serif" font-size="12.5" font-weight="600" fill="#3a2b20">Đi đường nào?</text>
+</svg>
+<figcaption>Chọn đường này thì bỏ lỡ đường kia. Cái bỏ lỡ đó có giá, gọi là chi phí cơ hội.</figcaption>
+</figure>
+<div class="doan"><b><svg class="ic" aria-hidden="true"><use href="#i-lightbulb"/></svg> Đoán trước đã</b><p>Học thạc sĩ 2 năm, học phí mỗi năm 40 triệu. Cái giá thật của 2 năm đó là bao nhiêu?</p><div class="lc"><button type="button" aria-pressed="false" data-dap="0">80 triệu học phí</button><button type="button" aria-pressed="false" data-dap="1">80 triệu học phí cộng với tiền lương 2 năm không đi làm</button><button type="button" aria-pressed="false" data-dap="0">Không tốn gì, vì học là đầu tư</button></div><p class="kq" role="status" data-dung="Đúng. Tiền lương bỏ lỡ cũng là chi phí, dù không ai đòi bạn trả. Thường nó còn lớn hơn học phí." data-sai="Cái giá thật còn gồm tiền lương 2 năm bạn không kiếm được. Thường khoản này còn lớn hơn học phí."></p></div>
+<h2>Ba khái niệm</h2>
+<div class="ba-cot">
+  <div class="the"><h3 style="margin-top:0"><svg class="ic" aria-hidden="true"><use href="#i-route"/></svg> Chi phí cơ hội</h3><p style="margin:0">Giá trị của lựa chọn tốt nhất mà bạn bỏ qua khi chọn một việc.</p></div>
+  <div class="the"><h3 style="margin-top:0"><svg class="ic" aria-hidden="true"><use href="#i-trash-2"/></svg> Chi phí chìm</h3><p style="margin:0">Tiền và công đã bỏ ra, dù làm gì cũng không lấy lại được. Không nên để nó quyết định việc tiếp theo.</p></div>
+  <div class="the"><h3 style="margin-top:0"><svg class="ic" aria-hidden="true"><use href="#i-scale"/></svg> Cân nhắc phần thêm</h3><p style="margin:0">So cái được thêm với cái mất thêm của bước tiếp theo, thay vì nhìn tổng từ đầu.</p></div>
+</div>
+<h2>Đặt hai con đường lên một hình</h2>
+<p>Đi làm ngay thì có lương từ năm đầu. Học tiếp thì hai năm đầu tốn học phí, không có lương, nhưng sau đó có thể được trả cao hơn. Đường học tiếp bắt đầu bằng một cái hố, giống đường chữ J ở bài 9. Câu hỏi là bao nhiêu năm thì đuổi kịp, và có đuổi kịp không.</p>
+<div class="kp mp" id="mp-4"><h3>Hai con đường trong 15 năm</h3>
+<div class="hang">
+<div><label for="k4a">Lương nếu đi làm ngay <output data-ra="a"></output></label><input type="range" id="k4a" name="a" min="6" max="30" step="1" value="12"></div>
+<div><label for="k4b">Lương sau khi học xong <output data-ra="b"></output></label><input type="range" id="k4b" name="b" min="6" max="40" step="1" value="15"></div>
+<div><label for="k4h">Học phí <output data-ra="h"></output></label><input type="range" id="k4h" name="h" min="0" max="200" step="10" value="40"></div>
+<div><label for="k4g">Lương tăng mỗi năm <output data-ra="g"></output></label><input type="range" id="k4g" name="g" min="0" max="15" step="1" value="6"></div>
+</div>
+<div class="so" aria-live="polite"><div><small>Hụt sau 2 năm học</small><b data-so="mat"></b></div><div><small>Đuổi kịp vào</small><b data-so="kip"></b></div><div><small>Sau 15 năm hơn kém</small><b data-so="hon"></b></div></div>
+<div class="thu-thach" role="status" data-dat="Đạt! Học tiếp chỉ có lợi về tiền khi lương sau đó cao hơn hẳn. Nếu chỉ hơn chút ít, có khi 15 năm vẫn chưa đuổi kịp."><b><svg class="ic" aria-hidden="true"><use href="#i-trophy"/></svg> Thử thách nhỏ.</b> Giữ lương đi làm ngay 12 triệu, học phí 40 triệu. Tìm lương sau khi học xong để đuổi kịp trong 8 năm.<b class="kq"></b></div>
+<figure class="bd"><figcaption>Tiền kiếm được cộng dồn<small>Rê chuột hoặc chạm vào hình để đọc số.</small></figcaption><div class="ve"></div><details><summary>Xem bảng số liệu</summary><div class="bang scroll"></div></details></figure>
+<p class="kp-loi">Số minh họa, chưa tính chi tiêu và thuế. Mô hình bỏ qua cái được không đo bằng tiền: kiến thức, bạn bè, cơ hội nghiên cứu.</p></div>
+<div class="hop"><svg class="ic" aria-hidden="true"><use href="#i-hard-hat"/></svg><div><b>Ở công trường</b><p>Một máy xúc đang đứng chờ cũng có chi phí cơ hội: nếu đem cho công trình khác thuê thì có tiền. Vì vậy người lập tiến độ cố xếp để máy không phải đứng không, và kỹ sư dự toán tính cả ca máy chờ.</p></div></div>
+<div class="hop"><svg class="ic" aria-hidden="true"><use href="#i-sparkles"/></svg><div><b>Có thể bạn chưa biết</b><p>Đã trả trước 500 nghìn vé xem phim mà phim dở, ở lại hay về? Tiền vé là chi phí chìm, ở hay về cũng mất. Chỉ nên hỏi: hai tiếng còn lại dùng vào đâu thì đáng hơn.</p></div></div>
+<div class="quiz"><p class="quiz-dau"><svg class="ic" aria-hidden="true"><use href="#i-circle-help"/></svg><b>Câu hỏi nhanh</b></p><p class="quiz-hoi">Bạn bỏ một buổi làm thêm được 300 nghìn để đi học một khóa miễn phí. Chi phí cơ hội của buổi học là gì?</p><div class="quiz-lc"><button type="button" data-dung="0"><span class="chu-cai">A</span><span>Không có, vì khóa học miễn phí</span></button><button type="button" data-dung="1"><span class="chu-cai">B</span><span>300 nghìn bạn không kiếm được</span></button><button type="button" data-dung="0"><span class="chu-cai">C</span><span>Tiền xăng đi học</span></button></div><p class="quiz-giai" hidden>Tiền xăng là chi phí bỏ ra thêm. Chi phí cơ hội là thứ tốt nhất bạn đã bỏ qua: buổi làm 300 nghìn.</p></div>
+<div class="quiz"><p class="quiz-dau"><svg class="ic" aria-hidden="true"><use href="#i-circle-help"/></svg><b>Câu hỏi nhanh</b></p><p class="quiz-hoi">Một dự án đã tốn 2 tỷ, làm tiếp cần 1 tỷ nữa và khi xong chỉ bán được 0,8 tỷ. Nên làm sao?</p><div class="quiz-lc"><button type="button" data-dung="0"><span class="chu-cai">A</span><span>Làm tiếp, kẻo phí 2 tỷ đã bỏ</span></button><button type="button" data-dung="1"><span class="chu-cai">B</span><span>Dừng, vì bỏ thêm 1 tỷ chỉ thu về 0,8 tỷ</span></button><button type="button" data-dung="0"><span class="chu-cai">C</span><span>Không đủ thông tin gì để nghĩ</span></button></div><p class="quiz-giai" hidden>2 tỷ đã mất dù làm hay dừng. So phần thêm: bỏ thêm 1 tỷ để thu 0,8 tỷ là lỗ thêm 0,2 tỷ.</p></div>
+<div class="tom-tat"><h2><svg class="ic" aria-hidden="true"><use href="#i-bookmark-check"/></svg> Nhớ ba ý</h2><ul><li>Mỗi lựa chọn có giá là thứ tốt nhất bạn bỏ qua.</li><li>Tiền đã mất không lấy lại được thì đừng để nó kéo bạn đi tiếp.</li><li>Quyết định bằng cách so phần được thêm với phần mất thêm.</li></ul></div>
+<p class="luu-y">Bài này dùng số minh họa, không có số liệu thị trường cần ghi nguồn.</p>
+<div class="cuoi-bai"><button type="button" class="nut nhat xong-bai" data-bai="4"></button><a class="nut nhat" href="#bai-3"><svg class="ic" aria-hidden="true"><use href="#i-arrow-left"/></svg> Bài 3</a><a class="nut dam" href="#bai-5">Bài 5 <svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></div>
+</div></div></section>
+
+<!-- ===== BÀI 5 ===== -->
+<section class="bai" id="bai-5" data-ten="Quán cà phê đông khách mà vẫn đóng cửa?">
+<div class="bai-dau band"><div class="hep"><span class="o-icon" style="--mau:#ffd38a"><svg class="ic" aria-hidden="true"><use href="#i-coffee"/></svg></span><p class="chang-ten">Bài 5 · Doanh nghiệp vận hành</p><h1>Quán cà phê đông khách mà vẫn đóng cửa?</h1>
+<ul class="meta"><li><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg>Khoảng 15 phút</li><li><svg class="ic" aria-hidden="true"><use href="#i-sliders-horizontal"/></svg>1 mô phỏng</li><li><svg class="ic" aria-hidden="true"><use href="#i-trophy"/></svg>1 thử thách</li></ul></div></div>
+<div class="band"><div class="than">
+<figure class="hinh-vui">
+<svg viewBox="0 0 360 210" role="img" aria-label="Tranh vui: quán cà phê đông khách, nhưng chủ quán mở két ra thì két trống, chỉ có con nhện giăng tơ">
+  <path d="M10 196H350" stroke="#c9a27c" stroke-width="3" stroke-linecap="round"/>
+  <g stroke="#3a2b20" stroke-width="2.4" stroke-linejoin="round">
+    <path d="M14 58h196l-12-28H26z" fill="#b9e6c9"/><rect x="22" y="58" width="180" height="128" rx="6" fill="#f8f1e7"/>
+    <ellipse cx="60" cy="150" rx="16" ry="20" fill="#ffd38a"/><ellipse cx="104" cy="152" rx="16" ry="20" fill="#a8d8ff"/><ellipse cx="150" cy="150" rx="16" ry="20" fill="#ffb3a6"/>
+    <path d="M44 172h132" />
+  </g>
+  <g fill="#3a2b20"><circle cx="55" cy="146" r="2"/><circle cx="65" cy="146" r="2"/><circle cx="99" cy="148" r="2"/><circle cx="109" cy="148" r="2"/><circle cx="145" cy="146" r="2"/><circle cx="155" cy="146" r="2"/></g>
+  <g fill="none" stroke="#3a2b20" stroke-width="1.8" stroke-linecap="round"><path d="M55 155q5 4 10 0"/><path d="M99 157q5 4 10 0"/><path d="M145 155q5 4 10 0"/></g>
+  <text x="112" y="50" text-anchor="middle" font-family="Inter Tight,Inter,sans-serif" font-weight="700" font-size="15" fill="#2f5d45">Cà phê</text>
+  <text x="112" y="96" text-anchor="middle" font-family="Inter,sans-serif" font-weight="600" font-size="12.5" fill="#5e4835">hết bàn!</text>
+  <!-- két trống -->
+  <g stroke="#3a2b20" stroke-width="2.4"><rect x="240" y="104" width="96" height="82" rx="8" fill="#b8a693"/><path d="M240 104l-12-28h96l12 28" fill="#e0cfb9"/></g>
+  <path d="M262 112v26M262 138l-6 6M262 138l6 6" stroke="#3a2b20" stroke-width="1.5" fill="none"/><circle cx="262" cy="148" r="5" fill="#3a2b20"/>
+  <text x="300" y="150" text-anchor="middle" font-family="Inter,sans-serif" font-weight="700" font-size="13" fill="#3a2b20">0 đồng</text>
+  <g stroke="#3a2b20" stroke-width="2.2"><ellipse cx="300" cy="46" rx="15" ry="18" fill="#c9b8ff"/></g>
+  <g fill="#3a2b20"><circle cx="295" cy="43" r="2"/><circle cx="305" cy="43" r="2"/></g><path d="M294 54q6-4 12 0" fill="none" stroke="#3a2b20" stroke-width="1.8" stroke-linecap="round"/>
+  <text x="300" y="20" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" font-weight="600" fill="#5e4835">chủ quán</text>
+</svg>
+<figcaption>Quán có lãi trên sổ chưa chắc két còn tiền. Hết tiền mặt để trả lương, trả tiền thuê là phải đóng cửa.</figcaption>
+</figure>
+<div class="doan"><b><svg class="ic" aria-hidden="true"><use href="#i-lightbulb"/></svg> Đoán trước đã</b><p>Quán bán 1.000 ly cho một công ty, hẹn tháng sau mới trả tiền. Tháng này quán có lãi không, két có thêm tiền không?</p><div class="lc"><button type="button" aria-pressed="false" data-dap="0">Có lãi, két có thêm tiền</button><button type="button" aria-pressed="false" data-dap="1">Có lãi trên sổ, nhưng két chưa có thêm đồng nào</button><button type="button" aria-pressed="false" data-dap="0">Chưa có lãi gì cả</button></div><p class="kq" role="status" data-dung="Đúng. Kế toán ghi doanh thu khi đã bán, dù chưa thu tiền. Két thì chỉ có tiền khi khách trả thật." data-sai="Thực ra quán có lãi trên sổ, vì kế toán ghi doanh thu khi đã bán, nhưng két chưa có đồng nào cho tới khi khách trả."></p></div>
+<h2>Ba khái niệm</h2>
+<div class="ba-cot">
+  <div class="the"><h3 style="margin-top:0"><svg class="ic" aria-hidden="true"><use href="#i-receipt"/></svg> Báo cáo lãi lỗ</h3><p style="margin:0">Trong kỳ bán được bao nhiêu, tốn bao nhiêu, còn lời bao nhiêu. Ghi theo lúc phát sinh, không theo lúc trả tiền.</p></div>
+  <div class="the"><h3 style="margin-top:0"><svg class="ic" aria-hidden="true"><use href="#i-wallet"/></svg> Báo cáo dòng tiền</h3><p style="margin:0">Tiền mặt thật sự vào và ra khỏi két trong kỳ.</p></div>
+  <div class="the"><h3 style="margin-top:0"><svg class="ic" aria-hidden="true"><use href="#i-layers"/></svg> Khấu hao</h3><p style="margin:0">Món đồ dùng nhiều năm, như máy pha, được chia nhỏ chi phí ra từng tháng trên sổ, dù tiền đã trả hết một lần.</p></div>
+</div>
+<h2>Sáu việc, hai con số</h2>
+<p>Bấm từng việc chủ quán làm trong tháng. Quán bắt đầu với 50 triệu trong két. Xem sổ lãi lỗ và két tiền đi theo hai hướng khác nhau thế nào.</p>
+<div class="kp mp" id="mp-5"><h3>Một tháng của quán cà phê</h3>
+<div class="canh"></div>
+<div class="viec-chon">
+  <button type="button" data-viec="ban"><svg class="ic" aria-hidden="true"><use href="#i-coffee"/></svg><span>Bán 1.000 ly, thu tiền ngay</span><b></b></button>
+  <button type="button" data-viec="chiu"><svg class="ic" aria-hidden="true"><use href="#i-receipt"/></svg><span>Bán 1.000 ly cho công ty, tháng sau mới trả</span><b></b></button>
+  <button type="button" data-viec="may"><svg class="ic" aria-hidden="true"><use href="#i-wrench"/></svg><span>Mua máy pha 60 triệu, dùng 5 năm</span><b></b></button>
+  <button type="button" data-viec="thue"><svg class="ic" aria-hidden="true"><use href="#i-calendar-check"/></svg><span>Trả trước tiền thuê 6 tháng</span><b></b></button>
+  <button type="button" data-viec="hang"><svg class="ic" aria-hidden="true"><use href="#i-package"/></svg><span>Nhập hạt cà phê dùng 3 tháng</span><b></b></button>
+  <button type="button" data-viec="vay"><svg class="ic" aria-hidden="true"><use href="#i-landmark"/></svg><span>Vay ngân hàng 100 triệu</span><b></b></button>
+</div>
+<div class="so" aria-live="polite"><div><small>Lãi lỗ trong tháng</small><b data-so="lai"></b></div><div><small>Tiền trong két</small><b data-so="tien"></b></div></div>
+<div class="kp-nut"><button type="button" class="nut nhat lam-lai"><svg class="ic" aria-hidden="true"><use href="#i-rotate-ccw"/></svg> Làm lại từ đầu</button></div>
+<div class="thu-thach" role="status" data-dat="Đạt! Quán có lãi trên sổ mà két âm tiền: chính là cách nhiều quán đông khách vẫn phải đóng cửa."><b><svg class="ic" aria-hidden="true"><use href="#i-trophy"/></svg> Thử thách nhỏ.</b> Bấm các việc sao cho sổ báo có lãi mà két lại âm tiền.<b class="kq"></b></div>
+<p class="kp-loi">Số minh họa: mỗi ly lời 25 nghìn, thuê 10 triệu một tháng. Lãi lỗ chưa tính lương và các chi phí khác.</p></div>
+<div class="hop"><svg class="ic" aria-hidden="true"><use href="#i-hard-hat"/></svg><div><b>Ở công trường</b><p>Nhà thầu xây xong phần móng, chủ đầu tư nghiệm thu nhưng 60 ngày sau mới trả. Trên sổ nhà thầu đã có doanh thu, nhưng tiền thì chưa về, trong khi lương thợ và tiền thép phải trả ngay. Nhiều công ty xây dựng giữ một khoản vay hạn mức ngân hàng chỉ để lấp những khoảng chờ như vậy.</p></div></div>
+<div class="hop"><svg class="ic" aria-hidden="true"><use href="#i-sparkles"/></svg><div><b>Có thể bạn chưa biết</b><p>Mua hàng về chất kho cũng làm két vơi đi mà sổ lãi lỗ chưa trừ đồng nào, vì hàng chưa bán. Quán nhập quá nhiều hạt cà phê một lúc có thể kẹt tiền dù đang lời.</p></div></div>
+<div class="quiz"><p class="quiz-dau"><svg class="ic" aria-hidden="true"><use href="#i-circle-help"/></svg><b>Câu hỏi nhanh</b></p><p class="quiz-hoi">Vay ngân hàng 100 triệu có làm quán lãi thêm không?</p><div class="quiz-lc"><button type="button" data-dung="0"><span class="chu-cai">A</span><span>Có, lãi thêm 100 triệu</span></button><button type="button" data-dung="1"><span class="chu-cai">B</span><span>Không, két có thêm tiền nhưng đó là nợ phải trả</span></button></div><p class="quiz-giai" hidden>Tiền vay vào két nhưng không phải doanh thu. Trên sổ, quán còn phải trả thêm tiền lãi vay.</p></div>
+<div class="quiz"><p class="quiz-dau"><svg class="ic" aria-hidden="true"><use href="#i-circle-help"/></svg><b>Câu hỏi nhanh</b></p><p class="quiz-hoi">Máy pha 60 triệu dùng 5 năm. Mỗi tháng sổ lãi lỗ trừ bao nhiêu cho máy?</p><div class="quiz-lc"><button type="button" data-dung="0"><span class="chu-cai">A</span><span>60 triệu ngay tháng mua</span></button><button type="button" data-dung="1"><span class="chu-cai">B</span><span>1 triệu mỗi tháng</span></button><button type="button" data-dung="0"><span class="chu-cai">C</span><span>Không trừ gì</span></button></div><p class="quiz-giai" hidden>60 triệu chia cho 60 tháng là 1 triệu mỗi tháng. Còn tiền mặt thì ra hết ngay hôm mua.</p></div>
+<div class="tom-tat"><h2><svg class="ic" aria-hidden="true"><use href="#i-bookmark-check"/></svg> Nhớ ba ý</h2><ul><li>Lãi trên sổ và tiền trong két là hai chuyện khác nhau.</li><li>Bán chịu, mua máy, trả trước, chất kho đều làm két vơi mà sổ chưa thấy.</li><li>Doanh nghiệp chết vì hết tiền mặt nhiều hơn vì lỗ trên sổ.</li></ul></div>
+<p class="luu-y">Bài này dùng số minh họa, không có số liệu thị trường cần ghi nguồn.</p>
+<div class="cuoi-bai"><button type="button" class="nut nhat xong-bai" data-bai="5"></button><a class="nut nhat" href="#bai-4"><svg class="ic" aria-hidden="true"><use href="#i-arrow-left"/></svg> Bài 4</a><a class="nut dam" href="#bai-6">Bài 6 <svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></div>
+</div></div></section>
+
+<!-- ===== BÀI 6 ===== -->
+<section class="bai" id="bai-6" data-ten="Bán bao nhiêu viên gạch thì hòa vốn?">
+<div class="bai-dau band"><div class="hep"><span class="o-icon" style="--mau:#ffb3a6"><svg class="ic" aria-hidden="true"><use href="#i-brick-wall"/></svg></span><p class="chang-ten">Bài 6 · Doanh nghiệp vận hành</p><h1>Bán bao nhiêu viên gạch thì hòa vốn?</h1>
+<ul class="meta"><li><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg>Khoảng 15 phút</li><li><svg class="ic" aria-hidden="true"><use href="#i-sliders-horizontal"/></svg>1 mô phỏng</li><li><svg class="ic" aria-hidden="true"><use href="#i-trophy"/></svg>1 thử thách</li></ul></div></div>
+<div class="band"><div class="than">
+<figure class="hinh-vui">
+<svg viewBox="0 0 360 210" role="img" aria-label="Tranh vui: xưởng gạch với ống khói, chồng gạch mỗi lúc một cao, chạm tới vạch hòa vốn">
+  <path d="M10 196H350" stroke="#c9a27c" stroke-width="3" stroke-linecap="round"/>
+  <g stroke="#3a2b20" stroke-width="2.4" stroke-linejoin="round">
+    <rect x="30" y="40" width="22" height="70" fill="#b8a693"/><path d="M18 110l60-34l60 34v84H18z" fill="#ffb3a6"/><rect x="56" y="140" width="40" height="54" rx="4" fill="#f8f1e7"/>
+  </g>
+  <g fill="#f8f1e7" stroke="#b8a693" stroke-width="2"><circle cx="44" cy="28" r="9"/><circle cx="58" cy="16" r="7"/></g>
+  <text x="78" y="128" text-anchor="middle" font-family="Inter,sans-serif" font-weight="700" font-size="13" fill="#3a2b20">Xưởng gạch</text>
+  <g stroke="#3a2b20" stroke-width="2" fill="#e0892b">
+    <rect x="196" y="176" width="40" height="18" rx="2"/><rect x="240" y="176" width="40" height="18" rx="2"/><rect x="284" y="176" width="40" height="18" rx="2"/>
+    <rect x="218" y="158" width="40" height="18" rx="2"/><rect x="262" y="158" width="40" height="18" rx="2"/>
+    <rect x="218" y="140" width="40" height="18" rx="2"/><rect x="262" y="140" width="40" height="18" rx="2"/>
+    <rect x="240" y="122" width="40" height="18" rx="2"/><rect x="240" y="104" width="40" height="18" rx="2"/>
+  </g>
+  <path d="M180 92H344" stroke="#2b86d9" stroke-width="3" stroke-dasharray="8 6"/>
+  <text x="344" y="84" text-anchor="end" font-family="Inter,sans-serif" font-weight="700" font-size="13" fill="#2b86d9">vạch hòa vốn</text>
+  <g stroke="#3a2b20" stroke-width="2.2"><ellipse cx="150" cy="168" rx="16" ry="20" fill="#ffd38a"/></g>
+  <g fill="#3a2b20"><circle cx="145" cy="164" r="2"/><circle cx="155" cy="164" r="2"/></g><path d="M145 173q5 4 10 0" fill="none" stroke="#3a2b20" stroke-width="1.8" stroke-linecap="round"/>
+  <path d="M138 140h24l-4-10h-16z" fill="#ffd38a" stroke="#3a2b20" stroke-width="2"/>
+</svg>
+<figcaption>Lò nung, máy ép, tiền thuê đất phải trả dù bán được bao nhiêu. Phải bán đủ nhiều thì mới bù được.</figcaption>
+</figure>
+<div class="doan"><b><svg class="ic" aria-hidden="true"><use href="#i-lightbulb"/></svg> Đoán trước đã</b><p>Xưởng tốn 300 triệu mỗi tháng cho lò, máy, mặt bằng. Mỗi viên gạch tốn 900 đồng đất, than, công, bán được 1.400 đồng. Mỗi tháng phải bán bao nhiêu viên mới hòa vốn?</p><div class="lc"><button type="button" aria-pressed="false" data-dap="0">Khoảng 214 nghìn viên</button><button type="button" aria-pressed="false" data-dap="1">600 nghìn viên</button><button type="button" aria-pressed="false" data-dap="0">333 nghìn viên</button></div><p class="kq" role="status" data-dung="Đúng. Mỗi viên chỉ góp 500 đồng để trả 300 triệu chi phí cố định, nên cần 600 nghìn viên." data-sai="Là 600 nghìn viên. Mỗi viên chỉ góp 1.400 − 900 = 500 đồng để trả 300 triệu chi phí cố định."></p></div>
+<h2>Ba khái niệm</h2>
+<div class="ba-cot">
+  <div class="the"><h3 style="margin-top:0"><svg class="ic" aria-hidden="true"><use href="#i-factory"/></svg> Chi phí cố định</h3><p style="margin:0">Không đổi theo số hàng làm ra: tiền thuê, khấu hao lò, lương quản lý.</p></div>
+  <div class="the"><h3 style="margin-top:0"><svg class="ic" aria-hidden="true"><use href="#i-brick-wall"/></svg> Chi phí biến đổi</h3><p style="margin:0">Tăng theo từng sản phẩm: đất, than, điện chạy máy, công nhân làm theo sản phẩm.</p></div>
+  <div class="the"><h3 style="margin-top:0"><svg class="ic" aria-hidden="true"><use href="#i-target"/></svg> Điểm hòa vốn</h3><p style="margin:0">Số lượng bán mà doanh thu vừa bằng tổng chi phí. Bằng chi phí cố định chia phần lời trên mỗi sản phẩm.</p></div>
+</div>
+<h2>Đường doanh thu đuổi theo đường chi phí</h2>
+<p>Doanh thu bắt đầu từ 0 và dốc theo giá bán. Tổng chi phí bắt đầu từ mức chi phí cố định và dốc theo chi phí biến đổi. Vì giá bán cao hơn chi phí biến đổi, đường doanh thu dốc hơn và sẽ đuổi kịp. Chỗ gặp nhau là điểm hòa vốn, bên phải là vùng có lời.</p>
+<div class="kp mp" id="mp-6"><h3>Xưởng gạch của bạn</h3>
+<div class="hang">
+<div><label for="k6f">Chi phí cố định <output data-ra="f"></output></label><input type="range" id="k6f" name="f" min="100" max="600" step="10" value="300"></div>
+<div><label for="k6p">Giá bán <output data-ra="p"></output></label><input type="range" id="k6p" name="p" min="1000" max="2500" step="50" value="1400"></div>
+<div><label for="k6v">Chi phí biến đổi <output data-ra="v"></output></label><input type="range" id="k6v" name="v" min="500" max="1500" step="50" value="900"></div>
+</div>
+<div class="so" aria-live="polite"><div><small>Hòa vốn khi bán</small><b data-so="q"></b></div><div><small>Mỗi viên góp</small><b data-so="moi"></b></div><div><small>Lãi nếu bán 600 nghìn viên</small><b data-so="lai"></b></div></div>
+<div class="thu-thach" role="status" data-dat="Đạt! Giá bán phải từ 1.650 đồng trở lên, tức mỗi viên góp ít nhất 750 đồng."><b><svg class="ic" aria-hidden="true"><use href="#i-trophy"/></svg> Thử thách nhỏ.</b> Giữ chi phí cố định 300 triệu và chi phí biến đổi 900 đồng. Tìm giá bán để hòa vốn khi bán không quá 400 nghìn viên.<b class="kq"></b></div>
+<figure class="bd"><figcaption>Doanh thu và chi phí theo số viên bán<small>Rê chuột hoặc chạm vào hình để đọc số.</small></figcaption><div class="ve"></div><details><summary>Xem bảng số liệu</summary><div class="bang scroll"></div></details></figure>
+<p class="kp-loi">Số minh họa, không phải giá gạch thật. Thực tế khi bán quá nhiều, xưởng phải làm thêm ca, chi phí lại tăng.</p></div>
+<div class="hop"><svg class="ic" aria-hidden="true"><use href="#i-hard-hat"/></svg><div><b>Ở công trường</b><p>Thuê một trạm trộn bê tông tại chỗ hay mua bê tông thương phẩm? Trạm trộn có chi phí cố định lớn (lắp đặt, thuê máy), nhưng mỗi khối rẻ hơn. Công trình đổ ít bê tông thì mua thương phẩm có lợi, đổ rất nhiều thì trạm tại chỗ có lợi. Chỗ chuyển là một điểm hòa vốn.</p></div></div>
+<div class="hop"><svg class="ic" aria-hidden="true"><use href="#i-sparkles"/></svg><div><b>Có thể bạn chưa biết</b><p>Công ty AI ở bài 9 cũng như xưởng gạch, chỉ là chi phí cố định cực lớn: huấn luyện một mô hình là một lò nung khổng lồ. Muốn hòa vốn thì phải có rất nhiều người dùng.</p></div></div>
+<div class="quiz"><p class="quiz-dau"><svg class="ic" aria-hidden="true"><use href="#i-circle-help"/></svg><b>Câu hỏi nhanh</b></p><p class="quiz-hoi">Tiền thuê mặt bằng tăng gấp đôi, giá bán và chi phí mỗi viên giữ nguyên. Số viên cần bán để hòa vốn thế nào?</p><div class="quiz-lc"><button type="button" data-dung="1"><span class="chu-cai">A</span><span>Tăng lên, vì chi phí cố định lớn hơn</span></button><button type="button" data-dung="0"><span class="chu-cai">B</span><span>Giảm đi</span></button><button type="button" data-dung="0"><span class="chu-cai">C</span><span>Không đổi</span></button></div><p class="quiz-giai" hidden>Số viên hòa vốn bằng chi phí cố định chia phần lời mỗi viên. Tử số lớn lên thì kết quả lớn lên.</p></div>
+<div class="quiz"><p class="quiz-dau"><svg class="ic" aria-hidden="true"><use href="#i-circle-help"/></svg><b>Câu hỏi nhanh</b></p><p class="quiz-hoi">Nếu giá bán thấp hơn chi phí biến đổi mỗi viên thì sao?</p><div class="quiz-lc"><button type="button" data-dung="0"><span class="chu-cai">A</span><span>Bán nhiều sẽ bù được</span></button><button type="button" data-dung="1"><span class="chu-cai">B</span><span>Bán càng nhiều càng lỗ, không bao giờ hòa vốn</span></button></div><p class="quiz-giai" hidden>Mỗi viên bán ra lại lỗ thêm, nên hai đường không bao giờ gặp nhau.</p></div>
+<div class="tom-tat"><h2><svg class="ic" aria-hidden="true"><use href="#i-bookmark-check"/></svg> Nhớ ba ý</h2><ul><li>Chi phí cố định phải trả dù bán ít hay nhiều.</li><li>Số lượng hòa vốn bằng chi phí cố định chia phần lời trên mỗi sản phẩm.</li><li>Chi phí cố định càng lớn thì càng cần bán nhiều, nhưng qua điểm hòa vốn thì lời càng nhanh.</li></ul></div>
+<p class="luu-y">Bài này dùng số minh họa, không có số liệu thị trường cần ghi nguồn.</p>
+<div class="cuoi-bai"><button type="button" class="nut nhat xong-bai" data-bai="6"></button><a class="nut nhat" href="#bai-5"><svg class="ic" aria-hidden="true"><use href="#i-arrow-left"/></svg> Bài 5</a><a class="nut dam" href="#bai-7">Bài 7 <svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></div>
+</div></div></section>
+
+<!-- ===== BÀI 7 ===== -->
+<section class="bai" id="bai-7" data-ten="Chia chiếc bánh cho nhà đầu tư">
+<div class="bai-dau band"><div class="hep"><span class="o-icon" style="--mau:#c9b8ff"><svg class="ic" aria-hidden="true"><use href="#i-chart-pie"/></svg></span><p class="chang-ten">Bài 7 · Doanh nghiệp vận hành</p><h1>Chia chiếc bánh cho nhà đầu tư</h1>
+<ul class="meta"><li><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg>Khoảng 15 phút</li><li><svg class="ic" aria-hidden="true"><use href="#i-sliders-horizontal"/></svg>1 mô phỏng</li><li><svg class="ic" aria-hidden="true"><use href="#i-trophy"/></svg>1 thử thách</li></ul></div></div>
+<div class="band"><div class="than">
+<figure class="hinh-vui">
+<svg viewBox="0 0 360 210" role="img" aria-label="Tranh vui: một chiếc bánh tròn bị cắt thành nhiều miếng, nhà sáng lập giữ miếng lớn, mấy nhà đầu tư cầm dĩa chờ">
+  <path d="M10 196H350" stroke="#c9a27c" stroke-width="3" stroke-linecap="round"/>
+  <ellipse cx="180" cy="150" rx="120" ry="22" fill="#e0cfb9" stroke="#3a2b20" stroke-width="2.2"/>
+  <g stroke="#3a2b20" stroke-width="2.4" stroke-linejoin="round">
+    <path d="M180 120L180 64A70 56 0 0 1 248 112z" fill="#ffb3a6"/><path d="M180 120L248 112A70 56 0 0 1 200 174z" fill="#b9e6c9"/>
+    <path d="M180 120L200 174A70 56 0 0 1 112 136z" fill="#a8d8ff"/><path d="M180 120L112 136A70 56 0 0 1 180 64z" fill="#ffd38a"/>
+  </g>
+  <g font-family="Inter,sans-serif" font-weight="700" font-size="12" fill="#3a2b20" text-anchor="middle"><text x="146" y="104">sáng lập</text><text x="212" y="98">quỹ</text></g>
+  <g stroke="#3a2b20" stroke-width="2.2"><ellipse cx="42" cy="150" rx="18" ry="22" fill="#c9b8ff"/><ellipse cx="318" cy="150" rx="18" ry="22" fill="#b9e6c9"/></g>
+  <g fill="#3a2b20"><circle cx="37" cy="146" r="2.2"/><circle cx="47" cy="146" r="2.2"/><circle cx="313" cy="146" r="2.2"/><circle cx="323" cy="146" r="2.2"/></g>
+  <g fill="none" stroke="#3a2b20" stroke-width="1.8" stroke-linecap="round"><path d="M37 156q5 4 10 0"/><path d="M313 156q5 4 10 0"/><path d="M62 124l14-24M298 124l-14-24"/></g>
+  <g stroke="#3a2b20" stroke-width="1.8" fill="none"><path d="M74 100l6-10M70 98l6-10M78 102l6-10"/></g>
+  <text x="180" y="28" text-anchor="middle" font-family="Inter,sans-serif" font-weight="600" font-size="12.5" fill="#5e4835">bánh to dần, miếng của mình nhỏ dần</text>
+</svg>
+<figcaption>Gọi vốn là bán bớt miếng bánh. Phần trăm của người sáng lập nhỏ đi, nhưng nếu cả chiếc bánh to lên đủ nhiều thì miếng đó vẫn đáng giá hơn.</figcaption>
+</figure>
+<div class="doan"><b><svg class="ic" aria-hidden="true"><use href="#i-lightbulb"/></svg> Đoán trước đã</b><p>Bạn sở hữu 100 % một công ty định giá 10 tỷ. Bạn bán 20 % cổ phần mới cho một quỹ, công ty lúc đó được định giá 50 tỷ. Phần của bạn đáng giá bao nhiêu?</p><div class="lc"><button type="button" aria-pressed="false" data-dap="0">8 tỷ, vì mất 20 %</button><button type="button" aria-pressed="false" data-dap="1">40 tỷ</button><button type="button" aria-pressed="false" data-dap="0">50 tỷ</button></div><p class="kq" role="status" data-dung="Đúng. 80 % của 50 tỷ là 40 tỷ. Miếng nhỏ hơn nhưng bánh to hơn nhiều." data-sai="Là 40 tỷ: bạn còn 80 %, nhân với định giá mới 50 tỷ."></p></div>
+<h2>Ba khái niệm</h2>
+<div class="ba-cot">
+  <div class="the"><h3 style="margin-top:0"><svg class="ic" aria-hidden="true"><use href="#i-chart-pie"/></svg> Cổ phần</h3><p style="margin:0">Một phần quyền sở hữu công ty. Có cổ phần là được chia lời và được biểu quyết theo tỷ lệ.</p></div>
+  <div class="the"><h3 style="margin-top:0"><svg class="ic" aria-hidden="true"><use href="#i-layers-2"/></svg> Pha loãng</h3><p style="margin:0">Khi công ty phát hành cổ phần mới, phần trăm của người cũ nhỏ đi.</p></div>
+  <div class="the"><h3 style="margin-top:0"><svg class="ic" aria-hidden="true"><use href="#i-landmark"/></svg> Lên sàn</h3><p style="margin:0">Bán cổ phần ra công chúng lần đầu. Từ 28/12/2026, mọi cổ phiếu niêm yết ở Việt Nam giao dịch trên sàn HOSE ở TP.HCM; sàn HNX ở Hà Nội lo các thị trường khác.</p></div>
+</div>
+<h2>Các vòng gọi vốn</h2>
+<p>Một công ty khởi nghiệp thường gọi vốn nhiều vòng: vòng hạt giống từ người quen hoặc quỹ nhỏ, vòng A, B, C từ các quỹ lớn hơn, rồi lên sàn. Mỗi vòng, nhà sáng lập bán bớt một phần. Câu hỏi là sau tất cả các vòng, họ còn giữ bao nhiêu, và còn quyền quyết định không.</p>
+<div class="kp mp" id="mp-7"><h3>Chiếc bánh qua ba vòng</h3>
+<div class="canh"></div>
+<div class="hang">
+<div><label for="k7a">Bán ở vòng hạt giống <output data-ra="a"></output></label><input type="range" id="k7a" name="a" min="0" max="40" step="1" value="20"></div>
+<div><label for="k7b">Bán ở vòng A <output data-ra="b"></output></label><input type="range" id="k7b" name="b" min="0" max="40" step="1" value="25"></div>
+<div><label for="k7c">Bán khi lên sàn <output data-ra="c"></output></label><input type="range" id="k7c" name="c" min="0" max="40" step="1" value="20"></div>
+</div>
+<div class="so" aria-live="polite"><div><small>Nhà sáng lập còn giữ</small><b data-so="sl"></b></div><div><small>Đáng giá, nếu công ty định giá 2.000 tỷ</small><b data-so="tri"></b></div></div>
+<div class="thu-thach" role="status" data-dat="Đạt! Nếu mỗi cổ phần một phiếu như nhau, giữ từ 50 % trở lên thì nhà sáng lập vẫn có đa số phiếu biểu quyết."><b><svg class="ic" aria-hidden="true"><use href="#i-trophy"/></svg> Thử thách nhỏ.</b> Chỉnh ba vòng sao cho nhà sáng lập vẫn giữ ít nhất một nửa công ty.<b class="kq"></b></div>
+<p class="kp-loi">Số minh họa. Thực tế còn có cổ phần thưởng cho nhân viên và các điều khoản riêng của từng vòng.</p></div>
+<h2>Số thật: một lần lên sàn kỷ lục</h2>
+<div class="hop"><svg class="ic" aria-hidden="true"><use href="#i-receipt"/></svg><div><b>Anthropic, 19/11/2026</b><p>Công ty bán 956 triệu cổ phiếu mới với giá 83 USD, thu khoảng 81,3 tỷ USD, cao hơn khoảng giá dự kiến 70 đến 78 USD. Ngày đầu giá mở cửa 111,5 USD, đóng cửa 97,17 USD. Riêng Google, Microsoft và Nvidia mua thêm 26 tỷ USD cổ phần theo thỏa thuận riêng. Đây là ví dụ thật của bài 9; AI giúp soạn bài này là Claude, do chính Anthropic làm ra.</p></div></div>
+<div class="hop"><svg class="ic" aria-hidden="true"><use href="#i-hard-hat"/></svg><div><b>Ở công trường</b><p>Nhiều tập đoàn xây dựng, vật liệu ở Việt Nam đã lên sàn: bạn có thể tra mã cổ phiếu của họ để xem báo cáo tài chính công khai mỗi quý. Đọc báo cáo của một công ty mình biết là cách học kinh tế rất thật.</p></div></div>
+<div class="quiz"><p class="quiz-dau"><svg class="ic" aria-hidden="true"><use href="#i-circle-help"/></svg><b>Câu hỏi nhanh</b></p><p class="quiz-hoi">Nhà sáng lập có 60 %, công ty bán thêm cổ phần mới bằng 25 % sau vòng. Họ còn bao nhiêu?</p><div class="quiz-lc"><button type="button" data-dung="0"><span class="chu-cai">A</span><span>35 %</span></button><button type="button" data-dung="1"><span class="chu-cai">B</span><span>45 %</span></button><button type="button" data-dung="0"><span class="chu-cai">C</span><span>60 %</span></button></div><p class="quiz-giai" hidden>60 % × (1 − 25 %) = 45 %. Pha loãng nhân, không trừ.</p></div>
+<div class="quiz"><p class="quiz-dau"><svg class="ic" aria-hidden="true"><use href="#i-circle-help"/></svg><b>Câu hỏi nhanh</b></p><p class="quiz-hoi">Tiền nhà đầu tư trả khi công ty lên sàn đi vào đâu?</p><div class="quiz-lc"><button type="button" data-dung="1"><span class="chu-cai">A</span><span>Phần cổ phiếu mới thì vào công ty, phần người cũ bán ra thì vào túi người bán</span></button><button type="button" data-dung="0"><span class="chu-cai">B</span><span>Tất cả vào túi nhà sáng lập</span></button><button type="button" data-dung="0"><span class="chu-cai">C</span><span>Vào sàn chứng khoán</span></button></div><p class="quiz-giai" hidden>Cổ phiếu mới phát hành mang tiền về cho công ty. Cổ phiếu cũ do người cũ bán ra thì tiền về người bán.</p></div>
+<div class="tom-tat"><h2><svg class="ic" aria-hidden="true"><use href="#i-bookmark-check"/></svg> Nhớ ba ý</h2><ul><li>Gọi vốn là bán bớt quyền sở hữu, phần trăm của người cũ bị pha loãng.</li><li>Phần trăm nhỏ hơn mà công ty to hơn thì miếng bánh vẫn đáng giá hơn.</li><li>Quyền quyết định đi theo số phiếu biểu quyết. Nếu mỗi cổ phần một phiếu thì giữ trên 50 % là có đa số; có công ty phát hành loại cổ phần nhiều phiếu hơn cho nhà sáng lập.</li></ul></div>
+<h2>Nguồn đối chiếu</h2>
+<ul class="nguon"><li>NPR, 19/11/2026: Anthropic lên sàn Nasdaq, giá chào bán, số cổ phiếu, giá ngày đầu, phần bán riêng cho Google, Microsoft và Nvidia.</li><li>VietnamPlus, 30/09/2026: cổ phiếu niêm yết trên HNX giao dịch phiên cuối ngày 23/12/2026 và chuyển sang HOSE từ 28/12/2026.</li></ul>
+<div class="cuoi-bai"><button type="button" class="nut nhat xong-bai" data-bai="7"></button><a class="nut nhat" href="#bai-6"><svg class="ic" aria-hidden="true"><use href="#i-arrow-left"/></svg> Bài 6</a><a class="nut dam" href="#bai-8">Bài 8 <svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></div>
+</div></div></section>
+
+<!-- ===== BÀI 8 ===== -->
+<section class="bai" id="bai-8" data-ten="Cầu thu phí bao lâu thì hoàn vốn?">
+<div class="bai-dau band"><div class="hep"><span class="o-icon" style="--mau:#a9d6e8"><svg class="ic" aria-hidden="true"><use href="#i-milestone"/></svg></span><p class="chang-ten">Bài 8 · Doanh nghiệp vận hành</p><h1>Cầu thu phí bao lâu thì hoàn vốn?</h1>
+<ul class="meta"><li><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg>Khoảng 20 phút</li><li><svg class="ic" aria-hidden="true"><use href="#i-sliders-horizontal"/></svg>1 mô phỏng</li><li><svg class="ic" aria-hidden="true"><use href="#i-trophy"/></svg>1 thử thách</li></ul></div></div>
+<div class="band"><div class="than">
+<figure class="hinh-vui">
+<svg viewBox="0 0 360 210" role="img" aria-label="Tranh vui: cây cầu có trạm thu phí, đồng xu của những năm sau càng xa càng nhỏ lại">
+  <path d="M10 196H350" stroke="#c9a27c" stroke-width="3" stroke-linecap="round"/>
+  <path d="M10 196q170-20 340 0" fill="#a8d8ff" opacity=".6"/>
+  <g stroke="#3a2b20" stroke-width="2.4" stroke-linejoin="round" fill="none"><path d="M10 120H350"/><path d="M40 120q70-70 140 0q70-70 140 0"/><path d="M40 120v76M180 120v76M320 120v76"/></g>
+  <g stroke="#3a2b20" stroke-width="1.6"><path d="M70 120V94M100 120V74M130 120V70M150 120V84M210 120V94M240 120V74M270 120V70M290 120V84"/></g>
+  <g stroke="#3a2b20" stroke-width="2.2"><rect x="8" y="86" width="60" height="34" rx="4" fill="#ffd38a"/><path d="M4 86h68l-6-10H10z" fill="#ffb3a6"/></g>
+  <text x="38" y="108" text-anchor="middle" font-family="Inter,sans-serif" font-weight="700" font-size="10" fill="#3a2b20">THU PHÍ</text>
+  <g fill="#ffd38a" stroke="#b07d1f" stroke-width="2"><circle cx="96" cy="40" r="16"/><circle cx="160" cy="40" r="12"/><circle cx="214" cy="40" r="9"/><circle cx="256" cy="40" r="6.5"/><circle cx="288" cy="40" r="4.5"/></g>
+  <g font-family="Inter,sans-serif" font-size="11.5" font-weight="600" fill="#5e4835" text-anchor="middle"><text x="96" y="70">năm 1</text><text x="160" y="66">năm 5</text><text x="214" y="62">năm 10</text><text x="270" y="62">năm 20</text></g>
+</svg>
+<figcaption>Một đồng thu được sau 20 năm không đáng bằng một đồng hôm nay. Muốn biết dự án có đáng làm không, phải quy hết về giá trị hôm nay.</figcaption>
+</figure>
+<div class="doan"><b><svg class="ic" aria-hidden="true"><use href="#i-lightbulb"/></svg> Đoán trước đã</b><p>Chọn một trong hai: nhận 100 triệu hôm nay, hay 110 triệu sau đúng một năm, khi gửi ngân hàng được lãi 7 %?</p><div class="lc"><button type="button" aria-pressed="false" data-dap="0">100 triệu hôm nay</button><button type="button" aria-pressed="false" data-dap="1">110 triệu sau một năm</button><button type="button" aria-pressed="false" data-dap="0">Như nhau</button></div><p class="kq" role="status" data-dung="Đúng. 100 triệu gửi lãi 7 % thì sau một năm chỉ thành 107 triệu, ít hơn 110." data-sai="Chọn 110 triệu sau một năm có lợi hơn: 100 triệu gửi lãi 7 % chỉ thành 107 triệu."></p></div>
+<h2>Ba khái niệm</h2>
+<div class="ba-cot">
+  <div class="the"><h3 style="margin-top:0"><svg class="ic" aria-hidden="true"><use href="#i-hourglass"/></svg> Giá trị hiện tại</h3><p style="margin:0">Số tiền nhận sau này đáng giá bao nhiêu hôm nay. Bằng số tiền đó chia cho (1 + r) mũ số năm.</p></div>
+  <div class="the"><h3 style="margin-top:0"><svg class="ic" aria-hidden="true"><use href="#i-calculator"/></svg> NPV</h3><p style="margin:0">Giá trị hiện tại ròng: cộng giá trị hiện tại của mọi khoản thu, trừ vốn bỏ ra. Dương là đáng làm.</p></div>
+  <div class="the"><h3 style="margin-top:0"><svg class="ic" aria-hidden="true"><use href="#i-percent"/></svg> IRR</h3><p style="margin:0">Tỷ suất hoàn vốn nội bộ: mức lãi r làm NPV đúng bằng 0. Cao hơn lãi vay thì dự án có lời.</p></div>
+</div>
+<h2>Quy tiền tương lai về hôm nay</h2>
+<p>Dự án BOT được làm theo Luật Đầu tư theo phương thức đối tác công tư (Luật PPP) năm 2020: nhà đầu tư bỏ vốn xây, thu phí một số năm rồi giao lại cho nhà nước. Số năm thu phí được tính sao cho nhà đầu tư hoàn vốn và có lời hợp lý, và cách tính đó dùng chính giá trị hiện tại.</p>
+<div class="kp mp" id="mp-8"><h3>Cây cầu 20 năm thu phí</h3>
+<div class="hang">
+<div><label for="k8v">Vốn xây <output data-ra="v"></output></label><input type="range" id="k8v" name="v" min="500" max="4000" step="100" value="2000"></div>
+<div><label for="k8t">Tiền thu phí ròng mỗi năm <output data-ra="t"></output></label><input type="range" id="k8t" name="t" min="50" max="500" step="10" value="250"></div>
+<div><label for="k8r">Lãi suất chiết khấu <output data-ra="r"></output></label><input type="range" id="k8r" name="r" min="0" max="20" step="0.1" value="8"></div>
+</div>
+<div class="so" aria-live="polite"><div><small>Cộng thẳng 20 năm</small><b data-so="tong"></b></div><div><small>Quy về hôm nay</small><b data-so="pv"></b></div><div><small>NPV</small><b data-so="npv"></b></div></div>
+<div class="thu-thach" role="status" data-dat="Đạt! Khoảng 10,9 % là IRR của dự án: vay rẻ hơn mức này thì dự án có lời."><b><svg class="ic" aria-hidden="true"><use href="#i-trophy"/></svg> Thử thách nhỏ.</b> Giữ vốn 2.000 tỷ và thu 250 tỷ mỗi năm. Tìm lãi suất làm NPV gần bằng 0.<b class="kq"></b></div>
+<figure class="bd"><figcaption>Giá trị hôm nay của tiền thu mỗi năm<small>Nét đứt là tiền thu thật trong năm, nét liền là giá trị quy về hôm nay. Rê chuột hoặc chạm vào hình để đọc số.</small></figcaption><div class="ve"></div><details><summary>Xem bảng số liệu</summary><div class="bang scroll"></div></details></figure>
+<p class="kp-loi">Số minh họa. Coi như xây xong ngay và thu phí đều mỗi năm, không tính lưu lượng xe tăng và chi phí bảo trì.</p></div>
+<div class="hop"><svg class="ic" aria-hidden="true"><use href="#i-hard-hat"/></svg><div><b>Ở công trường</b><p>Khi lập dự án đầu tư, kỹ sư kinh tế xây dựng tính NPV và IRR cho từng phương án: cầu dây văng hay cầu dầm, làm một lần hay chia giai đoạn. Phương án rẻ lúc xây chưa chắc rẻ suốt đời công trình nếu bảo trì tốn kém.</p></div></div>
+<div class="hop"><svg class="ic" aria-hidden="true"><use href="#i-sparkles"/></svg><div><b>Có thể bạn chưa biết</b><p>Ở mức lãi 10 %, một đồng nhận sau 20 năm chỉ đáng khoảng 15 xu hôm nay. Vì vậy dự án dài hạn rất nhạy với lãi suất: lãi tăng vài phần trăm có thể làm dự án đang lời thành lỗ.</p></div></div>
+<div class="quiz"><p class="quiz-dau"><svg class="ic" aria-hidden="true"><use href="#i-circle-help"/></svg><b>Câu hỏi nhanh</b></p><p class="quiz-hoi">Lãi suất chiết khấu tăng thì NPV của cây cầu thế nào?</p><div class="quiz-lc"><button type="button" data-dung="1"><span class="chu-cai">A</span><span>Giảm</span></button><button type="button" data-dung="0"><span class="chu-cai">B</span><span>Tăng</span></button><button type="button" data-dung="0"><span class="chu-cai">C</span><span>Không đổi</span></button></div><p class="quiz-giai" hidden>Chia cho (1 + r) lớn hơn thì mỗi khoản thu sau này đáng ít hơn hôm nay.</p></div>
+<div class="quiz"><p class="quiz-dau"><svg class="ic" aria-hidden="true"><use href="#i-circle-help"/></svg><b>Câu hỏi nhanh</b></p><p class="quiz-hoi">IRR của dự án là 9 %, còn lãi vay ngân hàng là 12 %. Có nên vay để làm không?</p><div class="quiz-lc"><button type="button" data-dung="0"><span class="chu-cai">A</span><span>Nên, vì dự án vẫn có lời 9 %</span></button><button type="button" data-dung="1"><span class="chu-cai">B</span><span>Không nên, vì tiền lãi vay cao hơn tiền dự án mang lại</span></button></div><p class="quiz-giai" hidden>Dự án chỉ sinh lời 9 % mà phải trả 12 % cho tiền vay, phần chênh là lỗ.</p></div>
+<div class="tom-tat"><h2><svg class="ic" aria-hidden="true"><use href="#i-bookmark-check"/></svg> Nhớ ba ý</h2><ul><li>Tiền sau này đáng ít hơn tiền hôm nay, vì tiền hôm nay đem gửi là có lãi.</li><li>NPV dương thì dự án đáng làm ở mức lãi đó.</li><li>IRR là mức lãi làm NPV bằng 0, đem so với lãi vay.</li></ul></div>
+<h2>Nguồn đối chiếu</h2>
+<ul class="nguon"><li>Luật Đầu tư theo phương thức đối tác công tư số 64/2020/QH14 (Luật PPP), có hiệu lực từ 01/01/2021.</li></ul>
+<div class="cuoi-bai"><button type="button" class="nut nhat xong-bai" data-bai="8"></button><a class="nut nhat" href="#bai-7"><svg class="ic" aria-hidden="true"><use href="#i-arrow-left"/></svg> Bài 7</a><a class="nut dam" href="#bai-9">Bài 9 <svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></div>
+</div></div></section>
+
+<!-- ===== BÀI 9 ===== -->
+<section class="bai" id="bai-9" data-ten="Công ty AI lỗ mà vẫn được rót tiền?">
+<div class="bai-dau band"><div class="hep"><span class="o-icon" style="--mau:#c9b8ff"><svg class="ic" aria-hidden="true"><use href="#i-bot"/></svg></span><p class="chang-ten">Bài 9 · Công nghệ và thế giới</p><h1>Công ty AI lỗ mà vẫn được rót tiền?</h1>
+<ul class="meta"><li><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg>Khoảng 20 phút</li><li><svg class="ic" aria-hidden="true"><use href="#i-sliders-horizontal"/></svg>3 mô phỏng</li><li><svg class="ic" aria-hidden="true"><use href="#i-trophy"/></svg>2 thử thách</li></ul></div></div>
+<div class="band"><div class="than">
+
+<figure class="hinh-vui">
+<svg viewBox="0 0 360 236" role="img" aria-label="Tranh vui: ba nhà đầu tư ôm túi tiền đổ vào một cái lò AI, lò chỉ nhả ra vài đồng doanh thu">
+  <path d="M8 214H352" stroke="#c9a27c" stroke-width="3" stroke-linecap="round"/>
+  <!-- ba nhà đầu tư -->
+  <g stroke="#3a2b20" stroke-width="2.5" stroke-linejoin="round">
+    <ellipse cx="38" cy="182" rx="20" ry="26" fill="#ffd38a"/><ellipse cx="88" cy="184" rx="20" ry="24" fill="#a8d8ff"/><ellipse cx="136" cy="181" rx="20" ry="27" fill="#b9e6c9"/>
+    <path d="M28 208v6M48 208v6M78 208v6M98 208v6M126 208v6M146 208v6" stroke-linecap="round"/>
+    <path d="M52 178q14-6 14-20" fill="none"/><path d="M102 180q12-6 14-22" fill="none"/>
+    <path d="M58 160q-6-12 4-16h10q10 4 4 16z" fill="#f0c36d"/><path d="M106 160q-6-12 4-16h10q10 4 4 16z" fill="#f0c36d"/>
+    <path d="M150 176q16-2 22-14" fill="none"/><path d="M160 166q-6-12 4-16h10q10 4 4 16z" fill="#f0c36d"/>
+  </g>
+  <g font-family="Inter,sans-serif" font-weight="700" font-size="12" fill="#3a2b20" text-anchor="middle"><text x="66" y="160">$</text><text x="114" y="160">$</text><text x="168" y="166">$</text></g>
+  <g fill="#3a2b20"><circle cx="31" cy="176" r="2.6"/><circle cx="44" cy="176" r="2.6"/><circle cx="81" cy="178" r="2.6"/><circle cx="94" cy="178" r="2.6"/><circle cx="129" cy="175" r="2.6"/><circle cx="142" cy="175" r="2.6"/></g>
+  <g fill="none" stroke="#3a2b20" stroke-width="2" stroke-linecap="round"><path d="M32 186q6 6 12 0"/><path d="M82 188q6 6 12 0"/><path d="M130 186q6 6 12 0"/></g>
+  <!-- đồng xu bay vào miệng lò -->
+  <g fill="#ffd38a" stroke="#b07d1f" stroke-width="2"><circle cx="184" cy="132" r="7"/><circle cx="200" cy="118" r="6"/><circle cx="168" cy="146" r="6"/></g>
+  <!-- lò AI -->
+  <g stroke="#3a2b20" stroke-width="2.5" stroke-linejoin="round">
+    <rect x="270" y="26" width="18" height="30" rx="3" fill="#b8a693"/>
+    <rect x="212" y="52" width="122" height="148" rx="26" fill="#c9b8ff"/>
+    <rect x="226" y="66" width="94" height="62" rx="16" fill="#f8f1e7"/>
+    <ellipse cx="248" cy="112" rx="18" ry="11" fill="#3a2b20"/>
+    <path d="M228 200v14M318 200v14" stroke-linecap="round"/>
+  </g>
+  <g fill="none" stroke="#3a2b20" stroke-width="2.6" stroke-linecap="round"><path d="M244 88q6-7 12 0"/><path d="M286 88q6-7 12 0"/></g>
+  <ellipse cx="250" cy="116" rx="9" ry="4" fill="#ff8f7a"/>
+  <g fill="#f8f1e7" stroke="#b8a693" stroke-width="2"><circle cx="279" cy="16" r="9"/><circle cx="294" cy="10" r="7"/><circle cx="306" cy="16" r="6"/></g>
+  <text x="273" y="160" text-anchor="middle" font-family="Inter Tight,Inter,sans-serif" font-weight="700" font-size="20" fill="#3a2b20">Lò AI</text>
+  <text x="273" y="180" text-anchor="middle" font-family="Inter,sans-serif" font-size="11.5" fill="#3a2b20">chip, điện, kỹ sư</text>
+  <!-- nhả ra ít doanh thu -->
+  <g stroke="#3a2b20" stroke-width="2"><path d="M330 186h20v12h-20z" fill="#f8f1e7"/><circle cx="337" cy="182" r="4.5" fill="#ffd38a"/><circle cx="345" cy="183" r="3.5" fill="#ffd38a"/></g>
+  <!-- bong bóng lời thoại -->
+  <g font-family="Inter,sans-serif" font-size="12.5" font-weight="600" fill="#3a2b20">
+    <path d="M10 96h124a10 10 0 0 1 10 10v20a10 10 0 0 1-10 10H70l-12 12 2-12H10a10 10 0 0 1-10-10v-20a10 10 0 0 1 10-10z" fill="#fffaf3" stroke="#3a2b20" stroke-width="2"/>
+    <text x="72" y="121" text-anchor="middle">Mai mốt lời to!</text>
+    <path d="M206 6h56a10 10 0 0 1 10 10v16a10 10 0 0 1-10 10h-20l-8 10v-10h-28a10 10 0 0 1-10-10v-16a10 10 0 0 1 10-10z" fill="#fffaf3" stroke="#3a2b20" stroke-width="2"/>
+    <text x="233" y="29" text-anchor="middle">Thêm nữa!</text>
+  </g>
+  <text x="340" y="230" text-anchor="end" font-family="Inter,sans-serif" font-size="11.5" font-weight="600" fill="#6b5544">doanh thu</text>
+</svg>
+<figcaption>Hình dung vui: tiền đổ vào nhiều, doanh thu ra ít. Câu hỏi của bài là vì sao người ta vẫn đổ, và chuyện này còn kéo dài bao lâu.</figcaption>
+</figure>
+
+<div class="doan"><b><svg class="ic" aria-hidden="true"><use href="#i-lightbulb"/></svg> Đoán trước đã</b><p>Tháng 11/2026, một công ty AI bán cổ phiếu lần đầu ra công chúng. Bản cáo bạch ghi: 6 tháng đầu năm lỗ hơn 80 tỷ USD. Ngày đầu giao dịch, giá cổ phiếu thế nào?</p><div class="lc"><button type="button" aria-pressed="false" data-dap="0">Rớt mạnh, vì lỗ quá nặng</button><button type="button" aria-pressed="false" data-dap="1">Tăng, vì nhà đầu tư tranh nhau mua</button><button type="button" aria-pressed="false" data-dap="0">Không ai mua, phải hoãn</button></div><p class="kq" role="status" data-dung="Đúng rồi. Giá mở cửa cao hơn giá chào bán 34 %, cuối ngày còn tăng 17 %. Đọc tiếp để biết vì sao một con số lỗ khổng lồ lại không làm người ta sợ." data-sai="Thực tế ngược lại: giá mở cửa cao hơn giá chào bán 34 %, cuối ngày còn tăng 17 %. Đọc tiếp để biết vì sao."></p></div>
+
+<h2>Ba khái niệm</h2>
+<div class="ba-cot">
+  <div class="the"><h3 style="margin-top:0"><svg class="ic" aria-hidden="true"><use href="#i-receipt"/></svg> Lãi, lỗ</h3><p style="margin:0">Tiền bán được trừ đi mọi chi phí trong kỳ. Dương là lãi, âm là lỗ. Đây là con số trên sổ sách kế toán.</p></div>
+  <div class="the"><h3 style="margin-top:0"><svg class="ic" aria-hidden="true"><use href="#i-wallet"/></svg> Dòng tiền</h3><p style="margin:0">Tiền mặt thật sự vào và ra khỏi két. Lỗ trên sổ chưa chắc đã mất tiền mặt, và ngược lại.</p></div>
+  <div class="the"><h3 style="margin-top:0"><svg class="ic" aria-hidden="true"><use href="#i-hand-coins"/></svg> Đầu tư</h3><p style="margin:0">Bỏ tiền hôm nay để mong thu về nhiều hơn sau này. Trong lúc chờ, sổ sách thường báo lỗ.</p></div>
+</div>
+
+<h2>Lỗ vì đang xây, giống cây cầu BOT</h2>
+<p>Một cây cầu thu phí theo hình thức BOT (xây, khai thác, rồi chuyển giao) tốn vài nghìn tỷ đồng. Hai năm đầu chỉ có chi, chưa có trạm thu phí. Nhìn vào sổ những năm đó thì thấy lỗ. Nhưng chủ đầu tư không lo, vì họ tính được: xe qua đông dần, mỗi năm thu một ít, sau nhiều năm tiền thu sẽ bù lại tiền xây.</p>
+<p>Đường biểu diễn tiền cộng dồn của một dự án như vậy có hình chữ J: tụt xuống, chạm đáy, rồi đi lên. Công ty AI cũng đi theo hình đó, chỉ khác hai điều: đáy sâu hơn rất nhiều, và năm nào họ cũng phải xây thêm, vì mô hình mới cần máy lớn hơn.</p>
+
+<div class="kp mp" id="mp-9a"><h3>Đường chữ J: cầu BOT và công ty AI</h3>
+<div class="kp-chon" data-ten="mau" role="group" aria-label="Chọn kiểu dự án"><span>Mẫu có sẵn</span><button type="button" data-gt="cau" aria-pressed="true">Cầu BOT</button><button type="button" data-gt="ai" aria-pressed="false">Công ty AI</button></div>
+<div class="hang">
+<div><label for="k9v">Vốn xây ban đầu <output data-ra="v"></output></label><input type="range" id="k9v" name="v" min="500" max="5000" step="100" value="2000"></div>
+<div><label for="k9a">Xây thêm mỗi năm <output data-ra="a"></output></label><input type="range" id="k9a" name="a" min="0" max="1000" step="50" value="0"></div>
+<div><label for="k9r">Thu ròng năm đầu <output data-ra="r"></output></label><input type="range" id="k9r" name="r" min="50" max="800" step="10" value="150"></div>
+<div><label for="k9g">Thu tăng mỗi năm <output data-ra="g"></output></label><input type="range" id="k9g" name="g" min="0" max="60" step="1" value="5"></div>
+</div>
+<div class="so" aria-live="polite"><div><small>Đáy sâu nhất</small><b data-so="day"></b></div><div><small>Chạm đáy vào</small><b data-so="nam"></b></div><div><small>Hòa vốn vào</small><b data-so="hoa"></b></div></div>
+<div class="thu-thach" role="status" data-dat="Đạt! Thu phải tăng khoảng 55 % mỗi năm. Tiền thu lớn nhanh hơn tiền xây thêm thì đường J mới ngóc lên được."><b><svg class="ic" aria-hidden="true"><use href="#i-trophy"/></svg> Thử thách nhỏ.</b> Chọn mẫu Công ty AI. Giữ nguyên tiền xây thêm 600 mỗi năm, tìm mức tăng thu để hòa vốn trong vòng 8 năm.<b class="kq"></b></div>
+<figure class="bd"><figcaption>Tiền cộng dồn theo năm (tỷ đồng)<small>Dưới số 0 là còn đang âm vốn. Rê chuột hoặc chạm vào hình để đọc số.</small></figcaption><div class="ve"></div><details><summary>Xem bảng số liệu</summary><div class="bang scroll"></div></details></figure>
+<p class="kp-loi">Mô hình đơn giản để thấy hình dạng: vốn xây chia đều cho năm 1 và 2, từ năm 3 bắt đầu thu. Chưa tính lãi vay và giá trị của tiền theo thời gian (bài 8 sẽ tính).</p></div>
+
+<h2>Số thật: ai lỗ, ai lãi</h2>
+<p>Câu "công ty AI năm nào cũng lỗ" chỉ đúng một phần. Có ba nhóm rất khác nhau.</p>
+<div class="so-that">
+  <article class="the">
+    <p class="nhan-nhom"><svg class="ic" aria-hidden="true"><use href="#i-landmark"/></svg> Đã lên sàn, số liệu chính thức</p>
+    <h3>Anthropic</h3>
+    <p>Lên sàn Nasdaq ngày 19/11/2026. Số dưới đây lấy từ bản cáo bạch (hồ sơ S-1) nộp Ủy ban Chứng khoán Mỹ, đơn vị tỷ USD.</p>
+    <p class="luu-y">Bạn nên biết: AI giúp soạn bài này là Claude, do chính Anthropic làm ra. Mọi số liệu đều lấy từ hồ sơ công khai, nhưng bạn nên tự cân nhắc điều đó khi đọc.</p>
+    <div class="cot-so" role="img" aria-label="Doanh thu 0,39 tỷ năm 2024, 4,59 tỷ năm 2025, 16,29 tỷ trong 6 tháng đầu 2026. Lỗ hoạt động 2,98 tỷ, 8,06 tỷ và 0,69 tỷ.">
+      <div><span>2024</span><i class="thu" style="--w:2.4%"></i><b>0,39</b><i class="lo" style="--w:18.3%"></i><b>−2,98</b></div>
+      <div><span>2025</span><i class="thu" style="--w:28.2%"></i><b>4,59</b><i class="lo" style="--w:49.5%"></i><b>−8,06</b></div>
+      <div><span>6T/2026</span><i class="thu" style="--w:100%"></i><b>16,29</b><i class="lo" style="--w:4.3%"></i><b>−0,69</b></div>
+    </div>
+    <p class="cg-nho"><span><i class="thu"></i>Doanh thu</span><span><i class="lo"></i>Lỗ hoạt động</span></p>
+    <p>Doanh thu tăng rất nhanh, lỗ từ việc kinh doanh thu hẹp gần hết. Nhưng dòng lỗ ròng 6 tháng đầu 2026 lại là <b>80,75 tỷ</b>, trong đó <b>72,39 tỷ</b> là lỗ ghi sổ khi định giá lại giấy nợ chuyển đổi và vài loại giấy tờ góp vốn tương tự, chủ yếu là giấy nợ chuyển đổi. Phần mô phỏng ngay dưới giải thích khoản này.</p>
+  </article>
+  <article class="the">
+    <p class="nhan-nhom"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg> Chưa lên sàn, chỉ có tin báo chí</p>
+    <h3>OpenAI</h3>
+    <p>Công ty tư nhân không phải công bố sổ sách, nên các số này là tin báo chí, chưa kiểm chứng được.</p>
+    <ul><li>Quý 3/2026: doanh thu khoảng 10 tỷ USD, lỗ hoạt động khoảng 13,5 tỷ USD (Financial Times).</li><li>Cả năm 2026 dự kiến tiêu hết khoảng 45 tỷ USD tiền mặt, cao hơn kế hoạch cũ khoảng 80 % (The Information, 12/2026).</li><li>Đang xin thêm 20 tỷ USD từ nhà đầu tư, ở mức định giá 1,25 nghìn tỷ USD (Financial Times, 12/2026).</li></ul>
+  </article>
+  <article class="the">
+    <p class="nhan-nhom"><svg class="ic" aria-hidden="true"><use href="#i-building-2"/></svg> Có lãi lớn, tự bỏ tiền làm AI</p>
+    <h3>Bốn công ty công nghệ lớn</h3>
+    <p>Alphabet (Google), Amazon, Meta và Microsoft kiếm lãi lớn từ quảng cáo, điện toán đám mây và phần mềm, rồi lấy tiền đó xây trung tâm dữ liệu cho AI.</p>
+    <ul><li>Kế hoạch chi đầu tư năm 2026 cộng lại khoảng 720 đến 745 tỷ USD, theo số các công ty công bố sau quý 2/2026.</li><li>Năm 2025 con số này khoảng 350 tỷ USD, tức một năm gần gấp đôi.</li></ul>
+  </article>
+</div>
+<div class="hop"><svg class="ic" aria-hidden="true"><use href="#i-sparkles"/></svg><div><b>Có thể bạn chưa biết</b><p>Tiền bốn công ty này định chi cho máy móc chỉ trong năm 2026 lớn hơn toàn bộ giá trị sản xuất của Việt Nam trong năm 2025 (GDP khoảng 515 tỷ USD theo số liệu Ngân hàng Thế giới).</p></div></div>
+
+<h2>Lỗ trên giấy: công ty càng đắt, sổ càng lỗ</h2>
+<p>Vì sao một công ty đang có giá hàng nghìn tỷ USD lại ghi lỗ tám mươi tỷ? Thử với một tiệm bánh mì cho dễ thấy.</p>
+<p>Bạn cho tiệm bánh mì của bạn mình mượn 100 triệu. Hai bên ký giấy nợ chuyển đổi: sau này bạn không lấy lại tiền mà đổi thành 10 % cổ phần của tiệm. Kế toán phải ghi khoản nợ này theo giá hiện tại của 10 % cổ phần. Tiệm làm ăn càng tốt, giá tiệm càng cao, khoản phải trả cho bạn càng lớn, và sổ của tiệm ghi thêm lỗ. Trong khi đó két tiền không mất đồng nào.</p>
+
+<div class="kp mp" id="mp-9b"><h3>Tiệm bánh mì càng đắt, sổ càng lỗ</h3>
+<div class="canh"></div>
+<div><label for="k9d">Giá trị cả tiệm hôm nay <output data-ra="d"></output></label><input type="range" id="k9d" name="d" min="1" max="20" step="0.5" value="1"></div>
+<div class="so" aria-live="polite"><div><small>Tiền mặt trong két</small><b data-so="ket"></b></div><div><small>Giá trị giấy nợ phải ghi</small><b data-so="no"></b></div><div><small>Lỗ ghi sổ</small><b data-so="lo"></b></div></div>
+<div class="thu-thach" role="status" data-dat="Đạt! Tiệm có giá 10 tỷ thì 10 % là 1 tỷ, trừ 100 triệu đã nhận, sổ ghi lỗ 900 triệu. Két không mất đồng nào."><b><svg class="ic" aria-hidden="true"><use href="#i-trophy"/></svg> Thử thách nhỏ.</b> Tìm giá trị tiệm để sổ ghi lỗ đúng 900 triệu.<b class="kq"></b></div>
+<p class="kp-loi">Cách hiểu giản lược. Quy định kế toán thật phức tạp hơn, nhưng hướng đi giống vậy: bản cáo bạch ghi khoản lỗ lớn nhất là do giá trị của giấy nợ chuyển đổi và vài loại giấy tờ góp vốn tương tự tăng lên, chủ yếu là giấy nợ chuyển đổi.</p></div>
+
+<h2>Tiền từ đâu ra</h2>
+<p>Doanh thu chưa đủ trả chi phí, nên phần thiếu phải lấy từ những nguồn khác. Có năm nguồn chính.</p>
+<div class="dong-tien">
+  <div class="dt-nhom"><p class="dt-tieu"><svg class="ic" aria-hidden="true"><use href="#i-arrow-down-up"/></svg> Tiền vào</p>
+    <div class="dt-o"><span class="dt-ic" style="--mau:#ffd38a"><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg></span><b>Nhà đầu tư góp vốn</b><small>Quỹ đầu tư, tập đoàn mua cổ phần. Ví dụ OpenAI đang xin thêm 20 tỷ USD.</small></div>
+    <div class="dt-o"><span class="dt-ic" style="--mau:#a8d8ff"><svg class="ic" aria-hidden="true"><use href="#i-building-2"/></svg></span><b>Công ty lớn hợp tác</b><small>Góp vốn kèm máy chủ. Khi Anthropic lên sàn, Google, Microsoft và Nvidia mua riêng thêm 26 tỷ USD cổ phần, ngoài phần bán ra công chúng.</small></div>
+    <div class="dt-o"><span class="dt-ic" style="--mau:#ffb3a6"><svg class="ic" aria-hidden="true"><use href="#i-landmark"/></svg></span><b>Vay nợ</b><small>Vay để xây trung tâm dữ liệu. Ví dụ năm 2025 Meta cùng quỹ Blue Owl huy động khoảng 27 tỷ USD, phần lớn là trái phiếu, để xây khu Hyperion.</small></div>
+    <div class="dt-o"><span class="dt-ic" style="--mau:#c9b8ff"><svg class="ic" aria-hidden="true"><use href="#i-chart-pie"/></svg></span><b>Bán cổ phiếu ra công chúng</b><small>Anthropic bán 956 triệu cổ phiếu giá 83 USD, thu khoảng 81,3 tỷ USD, lần lên sàn lớn nhất từ trước tới nay.</small></div>
+    <div class="dt-o"><span class="dt-ic" style="--mau:#b9e6c9"><svg class="ic" aria-hidden="true"><use href="#i-wallet"/></svg></span><b>Khách hàng trả tiền</b><small>Gói trả phí hằng tháng, doanh nghiệp mua theo lượng dùng. Nguồn này tăng nhanh nhất.</small></div>
+  </div>
+  <div class="dt-giua"><span><svg class="ic" aria-hidden="true"><use href="#i-bot"/></svg></span><b>Công ty AI</b></div>
+  <div class="dt-nhom"><p class="dt-tieu"><svg class="ic" aria-hidden="true"><use href="#i-arrow-down-up"/></svg> Tiền ra</p>
+    <div class="dt-o"><span class="dt-ic" style="--mau:#ffd38a"><svg class="ic" aria-hidden="true"><use href="#i-cpu"/></svg></span><b>Chip và máy chủ</b><small>Phần lớn nhất. Huấn luyện mô hình mới và chạy cho hàng trăm triệu người dùng.</small></div>
+    <div class="dt-o"><span class="dt-ic" style="--mau:#a8d8ff"><svg class="ic" aria-hidden="true"><use href="#i-zap"/></svg></span><b>Điện và làm mát</b><small>Một trung tâm dữ liệu lớn dùng điện ngang một thành phố nhỏ.</small></div>
+    <div class="dt-o"><span class="dt-ic" style="--mau:#ffb3a6"><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg></span><b>Lương nhân sự</b><small>Kỹ sư AI giỏi được trả lương rất cao, nhiều người được trả thêm bằng cổ phần.</small></div>
+  </div>
+</div>
+
+<h2>Vì sao người ta vẫn rót tiền</h2>
+<div class="ba-cot">
+  <div class="the"><h3 style="margin-top:0"><svg class="ic" aria-hidden="true"><use href="#i-brick-wall"/></svg> Làm khuôn một lần, đúc mãi</h3><p style="margin:0">Huấn luyện một mô hình rất tốn, giống làm một bộ khuôn đắt tiền. Nhưng khi có khuôn rồi, phục vụ thêm một người dùng rẻ hơn nhiều. Càng đông khách, mỗi khách càng gánh ít phần chi phí khuôn.</p></div>
+  <div class="the"><h3 style="margin-top:0"><svg class="ic" aria-hidden="true"><use href="#i-trending-up"/></svg> Doanh thu tăng như tên lửa</h3><p style="margin:0">Doanh thu của Anthropic từ 0,39 tỷ USD cả năm 2024 lên 16,29 tỷ chỉ trong nửa đầu 2026. Nhà đầu tư trả tiền cho tốc độ tăng đó, không phải cho con số lỗ hôm nay.</p></div>
+  <div class="the"><h3 style="margin-top:0"><svg class="ic" aria-hidden="true"><use href="#i-crown"/></svg> Sợ đứng ngoài</h3><p style="margin:0">Nhiều người tin rằng chỉ vài công ty AI sẽ chiếm phần lớn thị trường, giống vài công ty đã chiếm tìm kiếm và mạng xã hội. Không rót tiền bây giờ thì sợ lỡ chuyến.</p></div>
+</div>
+<div class="hop"><svg class="ic" aria-hidden="true"><use href="#i-triangle-alert"/></svg><div><b>Mặt trái</b><p>Niềm tin này có thể sai. Năm 2000, rất nhiều công ty internet lỗ nhưng vẫn được rót tiền, rồi bong bóng vỡ: chỉ số Nasdaq mất khoảng 78 % từ đỉnh tháng 3/2000 tới đáy tháng 10/2002, nhiều công ty biến mất. Vài công ty sống sót sau đó lớn hơn bao giờ hết. Bài 11 sẽ nói kỹ chuyện bong bóng.</p></div></div>
+
+<h2>Sau này gói AI tăng giá hay giảm giá?</h2>
+<p>Chưa ai biết chắc. Có lực kéo giá xuống và lực đẩy giá lên, mạnh yếu thay đổi theo từng năm. Bật tắt từng lực để xem kim nghiêng về đâu.</p>
+<div class="kp mp" id="mp-9c"><h3>Cái cân giá AI</h3>
+<div class="canh"></div>
+<div class="can-chon">
+  <div><p class="can-tieu xuong"><svg class="ic" aria-hidden="true"><use href="#i-trending-down"/></svg> Kéo giá xuống</p>
+    <button type="button" aria-pressed="true" data-luc="-3" data-giai="Theo Epoch AI (03/2025), giá để có cùng một mức thông minh giảm từ 9 tới 900 lần mỗi năm, tùy bài kiểm tra.">Thuật toán gọn hơn, cùng mức giỏi mà tốn ít máy hơn</button>
+    <button type="button" aria-pressed="true" data-luc="-2" data-giai="Mỗi thế hệ chip mới tính được nhiều hơn trên cùng số điện.">Chip mới nhanh hơn, tiết kiệm điện hơn</button>
+    <button type="button" aria-pressed="true" data-luc="-3" data-giai="Tháng 4/2026 DeepSeek giảm giá đầu vào có bộ nhớ đệm còn một phần mười. Nhiều mô hình mở được tải về dùng miễn phí.">Cạnh tranh gắt, có mô hình mở miễn phí</button>
+    <button type="button" aria-pressed="true" data-luc="-1" data-giai="Từ 02/2026 OpenAI thử chèn quảng cáo cho người dùng miễn phí và gói Go, để có tiền mà không tăng giá.">Bán quảng cáo để bù tiền</button>
+  </div>
+  <div><p class="can-tieu len"><svg class="ic" aria-hidden="true"><use href="#i-trending-up"/></svg> Đẩy giá lên</p>
+    <button type="button" aria-pressed="true" data-luc="3" data-giai="Công ty đã lên sàn phải cho cổ đông thấy đường tới lợi nhuận. Lỗ mãi thì giá cổ phiếu giảm.">Nhà đầu tư đòi có lãi</button>
+    <button type="button" aria-pressed="true" data-luc="2" data-giai="Chip AI và điện cho trung tâm dữ liệu đang thiếu, nên giá thuê máy cao.">Chip và điện đang khan hiếm</button>
+    <button type="button" aria-pressed="true" data-luc="3" data-giai="Tháng 4/2026 một mô hình mới của OpenAI ra giá API gấp đôi bản trước. Tháng 10/2026 Google kết thúc giá khuyến mãi của một mô hình, giá tăng gấp đôi.">Mô hình mới mạnh hơn, tốn máy hơn</button>
+    <button type="button" aria-pressed="true" data-luc="1" data-giai="Khi người dùng tăng nhanh hơn số máy, công ty thường giới hạn lượt dùng thay vì tăng giá thẳng.">Người dùng tăng nhanh hơn số máy</button>
+  </div>
+</div>
+<p class="can-giai" aria-live="polite"></p>
+<p class="kp-loi">Đây là mô hình để suy nghĩ, trọng số do người soạn chọn, không phải dự báo.</p></div>
+
+<div class="vi-du"><p><b>Đã thấy gì tới cuối 2026.</b> Giá không đi một chiều mà tách làm hai:</p>
+<ul class="trong-do"><li>Cùng một mức thông minh thì rẻ đi rất nhanh. Gói rẻ cũng xuất hiện: tháng 10/2025 ChatGPT Go có ở Việt Nam với giá 4 USD mỗi tháng, so với gói Plus 20 USD.</li><li>Mô hình mạnh nhất vừa ra thường đắt hơn bản cũ, và các gói cao cấp có thêm tầng giá 100 đến 200 USD mỗi tháng.</li><li>Ngày càng nhiều nơi tính tiền theo lượng dùng hoặc giới hạn lượt dùng, thay vì tăng giá gói.</li></ul>
+<p><b>Dự đoán, không chắc chắn:</b> vài năm tới nhiều khả năng vẫn như vậy. Dùng ở mức thông thường sẽ rẻ dần hoặc miễn phí kèm quảng cáo, còn dùng mô hình mạnh nhất và dùng nhiều thì vẫn phải trả nhiều. Nếu nhà đầu tư mất kiên nhẫn, các công ty có thể phải tăng giá hoặc siết lượt dùng nhanh hơn.</p></div>
+
+<div class="hop"><svg class="ic" aria-hidden="true"><use href="#i-hard-hat"/></svg><div><b>Ở công trường</b><p>Nhà thầu nhận một gói thầu có lãi 8 %, nhưng phải ứng tiền mua thép, xi măng và trả lương trước, chờ nghiệm thu từng đợt mới được thanh toán. Trong lúc chờ, tiền mặt âm dù công trình có lãi. Nhiều công ty xây dựng phá sản không phải vì công trình lỗ, mà vì hết tiền mặt trước khi được trả. Công ty AI cũng vậy: điều quan trọng là còn đủ tiền tới lúc thu về được.</p></div></div>
+
+<div class="quiz"><p class="quiz-dau"><svg class="ic" aria-hidden="true"><use href="#i-circle-help"/></svg><b>Câu hỏi nhanh</b></p><p class="quiz-hoi">Một công ty báo lỗ ròng rất lớn nhưng lỗ từ hoạt động kinh doanh lại nhỏ. Phần lỗ lớn nhiều khả năng đến từ đâu?</p><div class="quiz-lc"><button type="button" data-dung="0"><span class="chu-cai">A</span><span>Bán hàng dưới giá vốn</span></button><button type="button" data-dung="1"><span class="chu-cai">B</span><span>Các khoản ghi sổ không mất tiền mặt, như định giá lại giấy nợ chuyển đổi</span></button><button type="button" data-dung="0"><span class="chu-cai">C</span><span>Trả lương quá cao</span></button></div><p class="quiz-giai" hidden>Lương và giá vốn đều nằm trong chi phí hoạt động. Khoản nằm ngoài hoạt động mà lớn thường là khoản ghi sổ, như trường hợp Anthropic.</p></div>
+<div class="quiz"><p class="quiz-dau"><svg class="ic" aria-hidden="true"><use href="#i-circle-help"/></svg><b>Câu hỏi nhanh</b></p><p class="quiz-hoi">Vì sao một cây cầu BOT lỗ mấy năm đầu vẫn được xây?</p><div class="quiz-lc"><button type="button" data-dung="0"><span class="chu-cai">A</span><span>Vì chủ đầu tư không biết là lỗ</span></button><button type="button" data-dung="1"><span class="chu-cai">B</span><span>Vì tiền thu phí nhiều năm sau sẽ bù lại tiền xây</span></button><button type="button" data-dung="0"><span class="chu-cai">C</span><span>Vì lỗ thì được miễn thuế</span></button></div><p class="quiz-giai" hidden>Đó là đường chữ J: chi trước, thu sau. Câu hỏi luôn là thu có đủ và có kịp không.</p></div>
+<div class="quiz"><p class="quiz-dau"><svg class="ic" aria-hidden="true"><use href="#i-circle-help"/></svg><b>Câu hỏi nhanh</b></p><p class="quiz-hoi">Giá để có cùng một mức thông minh của AI mấy năm qua thay đổi thế nào?</p><div class="quiz-lc"><button type="button" data-dung="0"><span class="chu-cai">A</span><span>Tăng gấp đôi mỗi năm</span></button><button type="button" data-dung="1"><span class="chu-cai">B</span><span>Giảm nhiều lần mỗi năm</span></button><button type="button" data-dung="0"><span class="chu-cai">C</span><span>Gần như đứng yên</span></button></div><p class="quiz-giai" hidden>Epoch AI đo được mức giảm từ 9 đến 900 lần mỗi năm, tùy bài kiểm tra. Còn mô hình mạnh nhất mới ra thì vẫn đắt.</p></div>
+
+<div class="tom-tat"><h2><svg class="ic" aria-hidden="true"><use href="#i-bookmark-check"/></svg> Nhớ ba ý</h2><ul><li>Không phải công ty AI nào cũng lỗ: các công ty công nghệ lớn có lãi và tự bỏ tiền, còn các công ty AI riêng thì lỗ vì đang xây.</li><li>Lỗ trên sổ khác tiêu hết tiền mặt. Một phần lỗ khổng lồ chỉ là ghi sổ.</li><li>Giá AI tách làm hai: mức thông thường rẻ dần, mức mạnh nhất vẫn đắt. Đó là dự đoán, không phải điều chắc chắn.</li></ul></div>
+
+<h2>Nguồn đối chiếu</h2>
+<ul class="nguon">
+<li>Anthropic, PBC, hồ sơ S-1 nộp Ủy ban Chứng khoán Mỹ (SEC), 10/2026: số liệu tài chính tóm tắt năm 2024, 2025 và 6 tháng đầu 2026.</li>
+<li>NPR, 19/11/2026: Anthropic bán 956 triệu cổ phiếu giá 83 USD khi lên sàn Nasdaq, cộng thêm 26 tỷ USD bán riêng cho Google, Microsoft và Nvidia; giá mở cửa, giá đóng cửa ngày đầu; lãi hoạt động điều chỉnh 1,6 tỷ USD trong 6 tháng đầu 2026.</li>
+<li>The Next Web dẫn The Information và Financial Times, 02/12/2026: OpenAI dự kiến tiêu khoảng 45 tỷ USD tiền mặt năm 2026, doanh thu và lỗ quý 3, vòng gọi vốn 20 tỷ USD.</li>
+<li>MLQ.ai, 02/08/2026: tổng hợp kế hoạch chi đầu tư 2026 và số chi năm 2025 từ báo cáo của Alphabet, Amazon, Meta, Microsoft.</li>
+<li>Reuters và Bloomberg, 16/10/2025: Meta và Blue Owl lập liên doanh khoảng 27 tỷ USD cho trung tâm dữ liệu Hyperion.</li>
+<li>Epoch AI, 12/03/2025: xu hướng giá suy luận của mô hình ngôn ngữ lớn.</li>
+<li>CloudZero, 2026: nhật ký các lần tăng, giảm giá dịch vụ AI trong năm 2026.</li>
+<li>NBC News và TechCrunch, 02/2026: OpenAI thử quảng cáo trong ChatGPT cho người dùng miễn phí và gói Go.</li>
+<li>VnExpress International, 10/10/2025: ChatGPT Go có ở Việt Nam, giá 4 USD mỗi tháng.</li>
+<li>Ngân hàng Thế giới, qua cơ sở dữ liệu FRED: GDP Việt Nam năm 2025.</li>
+</ul>
+<p class="luu-y">Số liệu cập nhật tới 27/12/2026. Bài này giải thích kinh tế, không khuyên mua hay bán cổ phiếu nào.</p>
+<div class="cuoi-bai"><button type="button" class="nut nhat xong-bai" data-bai="9"></button><a class="nut nhat" href="#bai-8"><svg class="ic" aria-hidden="true"><use href="#i-arrow-left"/></svg> Bài 8</a><a class="nut dam" href="#bai-10">Bài 10 <svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></div>
+</div></div></section>
+
+<!-- ===== BÀI 10 ===== -->
+<section class="bai" id="bai-10" data-ten="Ứng dụng miễn phí, công ty vẫn giàu?">
+<div class="bai-dau band"><div class="hep"><span class="o-icon" style="--mau:#b9e6c9"><svg class="ic" aria-hidden="true"><use href="#i-smartphone"/></svg></span><p class="chang-ten">Bài 10 · Công nghệ và thế giới</p><h1>Ứng dụng miễn phí, công ty vẫn giàu?</h1>
+<ul class="meta"><li><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg>Khoảng 15 phút</li><li><svg class="ic" aria-hidden="true"><use href="#i-sliders-horizontal"/></svg>1 mô phỏng</li><li><svg class="ic" aria-hidden="true"><use href="#i-trophy"/></svg>1 thử thách</li></ul></div></div>
+<div class="band"><div class="than">
+<figure class="hinh-vui">
+<svg viewBox="0 0 360 210" role="img" aria-label="Tranh vui: người dùng xem điện thoại miễn phí, phía sau các nhãn hàng xếp hàng trả tiền để được hiện trên màn hình">
+  <path d="M10 196H350" stroke="#c9a27c" stroke-width="3" stroke-linecap="round"/>
+  <g stroke="#3a2b20" stroke-width="2.4"><rect x="26" y="40" width="96" height="140" rx="14" fill="#3a2b20"/><rect x="34" y="54" width="80" height="104" rx="6" fill="#f8f1e7"/></g>
+  <g stroke="#3a2b20" stroke-width="1.6"><rect x="40" y="62" width="68" height="24" rx="4" fill="#ffd38a"/><rect x="40" y="92" width="68" height="24" rx="4" fill="#a8d8ff"/><rect x="40" y="122" width="68" height="28" rx="4" fill="#ffb3a6"/></g>
+  <text x="74" y="140" text-anchor="middle" font-family="Inter,sans-serif" font-weight="700" font-size="10" fill="#3a2b20">QUẢNG CÁO</text>
+  <g stroke="#3a2b20" stroke-width="2.2"><ellipse cx="160" cy="150" rx="20" ry="26" fill="#b9e6c9"/></g>
+  <g fill="#3a2b20"><circle cx="154" cy="144" r="2.4"/><circle cx="166" cy="144" r="2.4"/></g><path d="M154 156q6 5 12 0" fill="none" stroke="#3a2b20" stroke-width="2" stroke-linecap="round"/>
+  <text x="160" y="110" text-anchor="middle" font-family="Inter,sans-serif" font-weight="700" font-size="12.5" fill="#2f5d45">Miễn phí!</text>
+  <g stroke="#3a2b20" stroke-width="2.2"><rect x="214" y="120" width="34" height="56" rx="6" fill="#ffd38a"/><rect x="256" y="120" width="34" height="56" rx="6" fill="#c9b8ff"/><rect x="298" y="120" width="34" height="56" rx="6" fill="#ffb3a6"/></g>
+  <g fill="#3a2b20"><circle cx="226" cy="140" r="2"/><circle cx="236" cy="140" r="2"/><circle cx="268" cy="140" r="2"/><circle cx="278" cy="140" r="2"/><circle cx="310" cy="140" r="2"/><circle cx="320" cy="140" r="2"/></g>
+  <g fill="#ffd38a" stroke="#b07d1f" stroke-width="2"><circle cx="231" cy="104" r="8"/><circle cx="273" cy="104" r="8"/><circle cx="315" cy="104" r="8"/></g>
+  <text x="273" y="80" text-anchor="middle" font-family="Inter,sans-serif" font-weight="600" font-size="12" fill="#5e4835">nhãn hàng trả tiền</text>
+</svg>
+<figcaption>Khi bạn không trả tiền cho một sản phẩm, rất có thể sự chú ý của bạn đang được bán cho người khác.</figcaption>
+</figure>
+<div class="doan"><b><svg class="ic" aria-hidden="true"><use href="#i-lightbulb"/></svg> Đoán trước đã</b><p>Năm 2025, công ty sở hữu Facebook, Instagram và WhatsApp có doanh thu khoảng 201 tỷ USD. Bao nhiêu phần trăm đến từ quảng cáo?</p><div class="lc"><button type="button" aria-pressed="false" data-dap="0">Khoảng một nửa</button><button type="button" aria-pressed="false" data-dap="0">Khoảng 75 %</button><button type="button" aria-pressed="false" data-dap="1">Gần 98 %</button></div><p class="kq" role="status" data-dung="Đúng. 196,2 trên 201 tỷ USD là tiền quảng cáo, khoảng 97,6 %." data-sai="Gần 98 %: 196,2 trên 201 tỷ USD là tiền quảng cáo."></p></div>
+<h2>Ba khái niệm</h2>
+<div class="ba-cot">
+  <div class="the"><h3 style="margin-top:0"><svg class="ic" aria-hidden="true"><use href="#i-store"/></svg> Nền tảng hai phía</h3><p style="margin:0">Một bên là người dùng được phục vụ miễn phí, bên kia là người trả tiền để tiếp cận họ: nhà quảng cáo, người bán hàng.</p></div>
+  <div class="the"><h3 style="margin-top:0"><svg class="ic" aria-hidden="true"><use href="#i-waypoints"/></svg> Hiệu ứng mạng</h3><p style="margin:0">Càng nhiều người dùng, sản phẩm càng có giá trị với mỗi người, nên càng hút thêm người mới.</p></div>
+  <div class="the"><h3 style="margin-top:0"><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg> Chi phí chuyển đổi</h3><p style="margin:0">Cái giá khi bỏ đi: mất bạn bè, mất dữ liệu, phải học lại. Nó giữ người dùng ở lại.</p></div>
+</div>
+<h2>Thêm một người, thêm nhiều mối nối</h2>
+<p>Một ứng dụng nhắn tin chỉ có 2 người thì chỉ có 1 cặp nói chuyện được. Có 10 người thì có 45 cặp. Có 100 người thì có 4.950 cặp. Số mối nối tăng nhanh hơn số người rất nhiều, nên ứng dụng đông người gần như không thể bị đánh bại, và các công ty sẵn sàng cho dùng miễn phí để giành người dùng trước.</p>
+<div class="kp mp" id="mp-10"><h3>Mạng lưới bạn bè</h3>
+<div class="canh"></div>
+<div><label for="k10n">Số người dùng <output data-ra="n"></output></label><input type="range" id="k10n" name="n" min="2" max="60" step="1" value="8"></div>
+<div class="so" aria-live="polite"><div><small>Số cặp nhắn được cho nhau</small><b data-so="cap"></b></div><div><small>Thêm một người thì thêm</small><b data-so="moi"></b></div></div>
+<div class="thu-thach" role="status" data-dat="Đạt! Chỉ khoảng 46 người đã có hơn 1.000 cặp. Đó là lý do mạng lớn càng ngày càng lớn."><b><svg class="ic" aria-hidden="true"><use href="#i-trophy"/></svg> Thử thách nhỏ.</b> Tìm số người dùng ít nhất để có hơn 1.000 cặp nhắn được cho nhau.<b class="kq"></b></div>
+<p class="kp-loi">Mỗi cặp là một đường nối. Công thức n.(n − 1)/2, n là số người dùng.</p></div>
+<h2>Số thật: tiền đến từ đâu</h2>
+<div class="so-that">
+  <article class="the"><p class="nhan-nhom"><svg class="ic" aria-hidden="true"><use href="#i-receipt"/></svg> Báo cáo năm 2025</p><h3>Meta (Facebook, Instagram, WhatsApp)</h3><ul><li>Doanh thu 200,97 tỷ USD, trong đó quảng cáo 196,18 tỷ.</li><li>Lãi ròng 60,46 tỷ USD.</li><li>Khoảng 3,58 tỷ người dùng mỗi ngày (bình quân tháng 12/2025).</li></ul></article>
+  <article class="the"><p class="nhan-nhom"><svg class="ic" aria-hidden="true"><use href="#i-calculator"/></svg> Tự tính</p><h3>Mỗi người dùng mang về bao nhiêu?</h3><p>200,97 tỷ USD chia 3,58 tỷ người là khoảng 56 USD mỗi người mỗi năm. Con số này cao hơn nhiều ở Mỹ và thấp hơn ở các nước thu nhập thấp, vì giá quảng cáo khác nhau.</p></article>
+  <article class="the"><p class="nhan-nhom"><svg class="ic" aria-hidden="true"><use href="#i-bot"/></svg> Nối với bài 9</p><h3>AI cũng thử quảng cáo</h3><p>Từ tháng 2/2026, OpenAI thử chèn quảng cáo cho người dùng ChatGPT miễn phí và gói Go: cùng cách các mạng xã hội đã làm.</p></article>
+</div>
+<div class="hop"><svg class="ic" aria-hidden="true"><use href="#i-hard-hat"/></svg><div><b>Ở công trường</b><p>Các sàn mua bán vật liệu, cho thuê máy xây dựng cũng là nền tảng hai phía: người mua dùng miễn phí, nhà cung cấp trả phí để được hiện lên. Sàn nào có nhiều nhà cung cấp thì hút người mua, có nhiều người mua lại hút thêm nhà cung cấp.</p></div></div>
+<div class="quiz"><p class="quiz-dau"><svg class="ic" aria-hidden="true"><use href="#i-circle-help"/></svg><b>Câu hỏi nhanh</b></p><p class="quiz-hoi">Mạng từ 20 lên 40 người. Số cặp nhắn được tăng bao nhiêu lần?</p><div class="quiz-lc"><button type="button" data-dung="0"><span class="chu-cai">A</span><span>2 lần</span></button><button type="button" data-dung="1"><span class="chu-cai">B</span><span>Khoảng 4 lần</span></button><button type="button" data-dung="0"><span class="chu-cai">C</span><span>40 lần</span></button></div><p class="quiz-giai" hidden>20 người có 190 cặp, 40 người có 780 cặp, gấp khoảng 4,1 lần.</p></div>
+<div class="quiz"><p class="quiz-dau"><svg class="ic" aria-hidden="true"><use href="#i-circle-help"/></svg><b>Câu hỏi nhanh</b></p><p class="quiz-hoi">Ứng dụng nào khó bị một ứng dụng mới tốt hơn thay thế nhất?</p><div class="quiz-lc"><button type="button" data-dung="0"><span class="chu-cai">A</span><span>Ứng dụng máy tính bỏ túi</span></button><button type="button" data-dung="1"><span class="chu-cai">B</span><span>Ứng dụng nhắn tin mà cả nhà, cả lớp đều dùng</span></button><button type="button" data-dung="0"><span class="chu-cai">C</span><span>Ứng dụng đèn pin</span></button></div><p class="quiz-giai" hidden>Bỏ ứng dụng nhắn tin là mất liên lạc với mọi người, nên chi phí chuyển đổi rất cao.</p></div>
+<div class="tom-tat"><h2><svg class="ic" aria-hidden="true"><use href="#i-bookmark-check"/></svg> Nhớ ba ý</h2><ul><li>Miễn phí cho người dùng thường có nghĩa là có người khác trả tiền.</li><li>Hiệu ứng mạng làm mạng lớn càng lớn, mạng nhỏ khó vươn lên.</li><li>Vì vậy các công ty chịu lỗ lúc đầu để giành người dùng.</li></ul></div>
+<h2>Nguồn đối chiếu</h2>
+<ul class="nguon"><li>Meta Platforms, thông cáo kết quả quý 4 và cả năm 2025 (01/2026): doanh thu, doanh thu quảng cáo, lãi ròng, số người dùng mỗi ngày.</li><li>NBC News và TechCrunch, 02/2026: OpenAI thử quảng cáo trong ChatGPT.</li></ul>
+<div class="cuoi-bai"><button type="button" class="nut nhat xong-bai" data-bai="10"></button><a class="nut nhat" href="#bai-9"><svg class="ic" aria-hidden="true"><use href="#i-arrow-left"/></svg> Bài 9</a><a class="nut dam" href="#bai-11">Bài 11 <svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></div>
+</div></div></section>
+
+<!-- ===== BÀI 11 ===== -->
+<section class="bai" id="bai-11" data-ten="Bong bóng là gì, AI có phải bong bóng?">
+<div class="bai-dau band"><div class="hep"><span class="o-icon" style="--mau:#ffd38a"><svg class="ic" aria-hidden="true"><use href="#i-trending-down"/></svg></span><p class="chang-ten">Bài 11 · Công nghệ và thế giới</p><h1>Bong bóng là gì, AI có phải bong bóng?</h1>
+<ul class="meta"><li><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg>Khoảng 20 phút</li><li><svg class="ic" aria-hidden="true"><use href="#i-sliders-horizontal"/></svg>1 mô phỏng</li><li><svg class="ic" aria-hidden="true"><use href="#i-trophy"/></svg>1 thử thách</li></ul></div></div>
+<div class="band"><div class="than">
+<figure class="hinh-vui">
+<svg viewBox="0 0 360 210" role="img" aria-label="Tranh vui: một chậu cây cảnh bị thổi phồng giá thành quả bóng to, một cây kim đang tiến lại gần">
+  <path d="M10 196H350" stroke="#c9a27c" stroke-width="3" stroke-linecap="round"/>
+  <g stroke="#3a2b20" stroke-width="2.4"><circle cx="160" cy="84" r="70" fill="#ffb3a6"/><path d="M160 154l-8 12h16z" fill="#ffb3a6"/></g>
+  <path d="M120 54q14-22 40-24" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".7"/>
+  <text x="160" y="80" text-anchor="middle" font-family="Inter Tight,Inter,sans-serif" font-weight="700" font-size="17" fill="#3a2b20">Giá cây cảnh</text>
+  <text x="160" y="106" text-anchor="middle" font-family="Inter,sans-serif" font-weight="600" font-size="14" fill="#3a2b20">100 triệu!</text>
+  <path d="M160 166v20" stroke="#3a2b20" stroke-width="2"/>
+  <g stroke="#3a2b20" stroke-width="2.2"><rect x="146" y="180" width="28" height="16" rx="3" fill="#e0892b"/></g>
+  <path d="M168 180q-6-10 0-16M152 180q4-8 0-14" fill="none" stroke="#2f9e7a" stroke-width="2.4" stroke-linecap="round"/>
+  <g stroke="#3a2b20" stroke-width="2.2"><ellipse cx="300" cy="150" rx="18" ry="24" fill="#a8d8ff"/></g>
+  <g fill="#3a2b20"><circle cx="294" cy="146" r="2.2"/><circle cx="306" cy="146" r="2.2"/></g><path d="M294 156q6 4 12 0" fill="none" stroke="#3a2b20" stroke-width="1.8" stroke-linecap="round"/>
+  <path d="M286 130L238 96" stroke="#3a2b20" stroke-width="3" stroke-linecap="round"/><path d="M238 96l-6-5" stroke="#3a2b20" stroke-width="1.5"/>
+  <text x="300" y="190" text-anchor="middle" font-family="Inter,sans-serif" font-weight="600" font-size="11.5" fill="#5e4835">hết người mua</text>
+</svg>
+<figcaption>Bong bóng là khi giá bị thổi lên xa giá trị thật, chỉ vì ai cũng tin sẽ có người sau mua giá cao hơn.</figcaption>
+</figure>
+<div class="doan"><b><svg class="ic" aria-hidden="true"><use href="#i-lightbulb"/></svg> Đoán trước đã</b><p>Từ đỉnh tháng 3/2000 tới đáy tháng 10/2002, chỉ số Nasdaq của các công ty công nghệ Mỹ mất bao nhiêu?</p><div class="lc"><button type="button" aria-pressed="false" data-dap="0">Khoảng 20 %</button><button type="button" aria-pressed="false" data-dap="0">Khoảng 50 %</button><button type="button" aria-pressed="false" data-dap="1">Khoảng 78 %</button></div><p class="kq" role="status" data-dung="Đúng. Khoảng 78 %, tức 100 đồng chỉ còn 22 đồng. Phải 15 năm sau chỉ số mới vượt lại đỉnh cũ." data-sai="Khoảng 78 %, tức 100 đồng chỉ còn 22 đồng. Phải 15 năm sau chỉ số mới vượt lại đỉnh cũ."></p></div>
+<h2>Ba khái niệm</h2>
+<div class="ba-cot">
+  <div class="the"><h3 style="margin-top:0"><svg class="ic" aria-hidden="true"><use href="#i-gem"/></svg> Giá trị thật</h3><p style="margin:0">Thứ một tài sản thật sự mang lại: tiền thuê của căn nhà, lợi nhuận của công ty, trái của cây.</p></div>
+  <div class="the"><h3 style="margin-top:0"><svg class="ic" aria-hidden="true"><use href="#i-dices"/></svg> Đầu cơ</h3><p style="margin:0">Mua không phải để dùng, mà để bán lại cho người sau với giá cao hơn.</p></div>
+  <div class="the"><h3 style="margin-top:0"><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg> Tâm lý bầy đàn</h3><p style="margin:0">Thấy người khác kiếm được tiền thì nhảy vào theo, không cần biết giá đã cao tới đâu.</p></div>
+</div>
+<h2>Một cơn sốt trong làng</h2>
+<p>Một loại cây cảnh có giá trị thật khoảng 10 triệu. Có người đồn nó sẽ lên giá, vài người mua vào, giá nhích lên, người khác thấy vậy mua theo. Giá lên vì có thêm người mua mới, không phải vì cây đẹp hơn. Khi cả làng đã mua hết, không còn người mua mới, giá rơi về gần giá trị thật. Người mua sau cùng chịu lỗ nặng nhất.</p>
+<div class="kp mp" id="mp-11"><h3>Giá cây cảnh trong 24 tháng</h3>
+<div class="hang">
+<div><label for="k11l">Tốc độ lan tin <output data-ra="l"></output></label><input type="range" id="k11l" name="l" min="5" max="100" step="5" value="30"></div>
+<div><label for="k11d">Số người trong làng <output data-ra="d"></output></label><input type="range" id="k11d" name="d" min="50" max="2000" step="50" value="500"></div>
+</div>
+<div class="so" aria-live="polite"><div><small>Giá cao nhất</small><b data-so="dinh"></b></div><div><small>Lên đỉnh vào</small><b data-so="th"></b></div><div><small>Gấp giá trị thật</small><b data-so="gap"></b></div></div>
+<div class="thu-thach" role="status" data-dat="Đạt! Tin lan càng nhanh, cơn sốt càng cao và càng ngắn, rồi rơi cũng nhanh."><b><svg class="ic" aria-hidden="true"><use href="#i-trophy"/></svg> Thử thách nhỏ.</b> Làm cho giá lúc đỉnh cao gấp 3 lần giá trị thật.<b class="kq"></b></div>
+<figure class="bd"><figcaption>Giá một cây cảnh theo tháng<small>Rê chuột hoặc chạm vào hình để đọc số.</small></figcaption><div class="ve"></div><details><summary>Xem bảng số liệu</summary><div class="bang scroll"></div></details></figure>
+<p class="kp-loi">Mô hình đồ chơi để thấy hình dạng của một cơn sốt, không dự báo được giá thật.</p></div>
+<h2>Ba lần bóng vỡ nổi tiếng</h2>
+<div class="so-that">
+  <article class="the"><p class="nhan-nhom"><svg class="ic" aria-hidden="true"><use href="#i-flower"/></svg> Hà Lan, 1637</p><h3>Củ hoa tulip</h3><p>Giá vài củ tulip hiếm từng được đồn ngang một căn nhà. Tháng 2/1637 người mua bỗng biến mất và giá sụp chỉ trong vài ngày. Các nhà sử học ngày nay cho rằng chuyện đã bị kể quá lên, nhưng nó vẫn là ví dụ kinh điển.</p></article>
+  <article class="the"><p class="nhan-nhom"><svg class="ic" aria-hidden="true"><use href="#i-globe"/></svg> Mỹ, 2000</p><h3>Bong bóng dot-com</h3><p>Công ty nào có chữ internet trong tên cũng được rót tiền, dù chưa có lãi. Nasdaq mất khoảng 78 % từ đỉnh 3/2000 tới đáy 10/2002. Vài công ty sống sót sau đó lớn hơn bao giờ hết.</p></article>
+  <article class="the"><p class="nhan-nhom"><svg class="ic" aria-hidden="true"><use href="#i-building-2"/></svg> Mỹ, 2008</p><h3>Nhà đất và cho vay dễ dãi</h3><p>Ngân hàng cho vay mua nhà gần như không cần kiểm tra. Giá nhà toàn nước Mỹ giảm khoảng 27 % từ đỉnh 2006 tới đáy 2012 theo chỉ số Case-Shiller, kéo theo khủng hoảng tài chính thế giới.</p></article>
+</div>
+<h2>Vậy AI có phải bong bóng?</h2>
+<p>Chưa ai biết chắc, và nên nghe cả hai phía.</p>
+<ul class="trong-do"><li><b>Giống bong bóng:</b> tiền đổ vào rất nhanh, định giá rất cao so với lợi nhuận hôm nay, nhiều người mua vì sợ lỡ chuyến (bài 9).</li><li><b>Khác bong bóng:</b> doanh thu thật đang tăng rất nhanh, nhiều người và công ty trả tiền dùng hằng ngày, các công ty bỏ tiền nhiều nhất lại đang có lãi lớn từ việc khác.</li><li><b>Bài học từ năm 2000:</b> công nghệ có thể thật sự thay đổi thế giới mà giá vẫn có lúc bị thổi quá cao. Cả hai điều cùng đúng được.</li></ul>
+<div class="hop"><svg class="ic" aria-hidden="true"><use href="#i-hard-hat"/></svg><div><b>Ở công trường</b><p>Những đợt sốt đất làm giá lô đất tăng nhanh hơn nhiều so với tiền thuê hay lợi ích sử dụng thật. Khi sốt hạ, các dự án mua đất giá đỉnh bằng tiền vay dễ bị kẹt vốn, công trình dừng giữa chừng. Kỹ sư nên hỏi: tài sản này mang lại tiền thật bao nhiêu mỗi năm?</p></div></div>
+<div class="quiz"><p class="quiz-dau"><svg class="ic" aria-hidden="true"><use href="#i-circle-help"/></svg><b>Câu hỏi nhanh</b></p><p class="quiz-hoi">Trong một cơn sốt, giá tăng chủ yếu nhờ đâu?</p><div class="quiz-lc"><button type="button" data-dung="0"><span class="chu-cai">A</span><span>Tài sản tốt lên rất nhanh</span></button><button type="button" data-dung="1"><span class="chu-cai">B</span><span>Có thêm người mua mới tin rằng giá còn lên</span></button><button type="button" data-dung="0"><span class="chu-cai">C</span><span>Nhà nước quy định giá</span></button></div><p class="quiz-giai" hidden>Khi người mua mới cạn, giá không còn gì đỡ và rơi.</p></div>
+<div class="quiz"><p class="quiz-dau"><svg class="ic" aria-hidden="true"><use href="#i-circle-help"/></svg><b>Câu hỏi nhanh</b></p><p class="quiz-hoi">Câu hỏi nào giúp phân biệt đầu tư với đầu cơ?</p><div class="quiz-lc"><button type="button" data-dung="1"><span class="chu-cai">A</span><span>Nếu không ai mua lại, tài sản này có mang về tiền cho mình không?</span></button><button type="button" data-dung="0"><span class="chu-cai">B</span><span>Bạn bè có đang mua không?</span></button><button type="button" data-dung="0"><span class="chu-cai">C</span><span>Giá tuần trước tăng bao nhiêu?</span></button></div><p class="quiz-giai" hidden>Đầu tư dựa vào thứ tài sản tự mang lại. Đầu cơ dựa vào việc có người sau mua giá cao hơn.</p></div>
+<div class="tom-tat"><h2><svg class="ic" aria-hidden="true"><use href="#i-bookmark-check"/></svg> Nhớ ba ý</h2><ul><li>Bong bóng là giá bị đẩy xa giá trị thật nhờ người mua mới.</li><li>Hết người mua mới thì giá rơi, người vào sau cùng chịu lỗ nhất.</li><li>Một công nghệ thật có thể đi cùng giá bị thổi quá cao. Hãy nhìn tiền thật nó mang lại.</li></ul></div>
+<h2>Nguồn đối chiếu</h2>
+<ul class="nguon"><li>Nasdaq Composite: đỉnh tháng 3/2000, đáy tháng 10/2002, giảm khoảng 78 %; vượt lại đỉnh cũ năm 2015.</li><li>Chỉ số giá nhà S&amp;P CoreLogic Case-Shiller toàn nước Mỹ: giảm khoảng 27 % từ đỉnh 2006 tới đáy 2012.</li><li>Anne Goldgar, Tulipmania (2007): cơn sốt tulip ở Hà Lan năm 1637 và việc chuyện bị kể quá lên.</li></ul>
+<div class="cuoi-bai"><button type="button" class="nut nhat xong-bai" data-bai="11"></button><a class="nut nhat" href="#bai-10"><svg class="ic" aria-hidden="true"><use href="#i-arrow-left"/></svg> Bài 10</a><a class="nut dam" href="#bai-12">Bài 12 <svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></div>
+</div></div></section>
+
+<!-- ===== BÀI 12 ===== -->
+<section class="bai" id="bai-12" data-ten="Thuế và tỷ giá làm giá thép ở ta đổi thế nào?">
+<div class="bai-dau band"><div class="hep"><span class="o-icon" style="--mau:#ffb3a6"><svg class="ic" aria-hidden="true"><use href="#i-globe"/></svg></span><p class="chang-ten">Bài 12 · Công nghệ và thế giới</p><h1>Thuế và tỷ giá làm giá thép ở ta đổi thế nào?</h1>
+<ul class="meta"><li><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg>Khoảng 15 phút</li><li><svg class="ic" aria-hidden="true"><use href="#i-sliders-horizontal"/></svg>1 mô phỏng</li><li><svg class="ic" aria-hidden="true"><use href="#i-trophy"/></svg>1 thử thách</li></ul></div></div>
+<div class="band"><div class="than">
+<figure class="hinh-vui">
+<svg viewBox="0 0 360 210" role="img" aria-label="Tranh vui: một con tàu chở cuộn thép cập cảng, ở cổng có trạm thu thuế và bảng tỷ giá đô la">
+  <path d="M10 196H350" stroke="#c9a27c" stroke-width="3" stroke-linecap="round"/>
+  <path d="M10 170q30-8 60 0t60 0t60 0" fill="none" stroke="#2b86d9" stroke-width="3" stroke-linecap="round"/>
+  <g stroke="#3a2b20" stroke-width="2.4" stroke-linejoin="round"><path d="M20 140h150l-18 30H38z" fill="#a8d8ff"/><rect x="120" y="108" width="34" height="32" fill="#f8f1e7"/></g>
+  <g stroke="#3a2b20" stroke-width="2" fill="#b8a693"><circle cx="52" cy="126" r="13"/><circle cx="84" cy="126" r="13"/></g>
+  <g fill="#3a2b20"><circle cx="52" cy="126" r="4"/><circle cx="84" cy="126" r="4"/></g>
+  <text x="68" y="104" text-anchor="middle" font-family="Inter,sans-serif" font-weight="700" font-size="11.5" fill="#5e4835">thép cuộn</text>
+  <g stroke="#3a2b20" stroke-width="2.4"><rect x="214" y="96" width="64" height="100" rx="6" fill="#ffd38a"/><path d="M206 96h80l-10-18h-60z" fill="#ffb3a6"/><path d="M278 150h62" stroke-linecap="round"/></g>
+  <text x="246" y="128" text-anchor="middle" font-family="Inter,sans-serif" font-weight="700" font-size="12" fill="#3a2b20">THUẾ</text>
+  <text x="246" y="146" text-anchor="middle" font-family="Inter,sans-serif" font-weight="600" font-size="11" fill="#3a2b20">+23 %</text>
+  <g stroke="#3a2b20" stroke-width="2.2"><rect x="268" y="20" width="84" height="44" rx="8" fill="#fffaf3"/></g>
+  <text x="310" y="38" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" fill="#5e4835">1 USD =</text>
+  <text x="310" y="56" text-anchor="middle" font-family="Inter Tight,Inter,sans-serif" font-weight="700" font-size="14" fill="#3a2b20">26.230 đ</text>
+</svg>
+<figcaption>Thép nhập về phải qua hai cánh cổng: tỷ giá đổi đô la sang đồng, và thuế ở cửa khẩu.</figcaption>
+</figure>
+<div class="doan"><b><svg class="ic" aria-hidden="true"><use href="#i-lightbulb"/></svg> Đoán trước đã</b><p>Đồng đô la tăng giá so với tiền đồng. Thép nhập khẩu bán ở Việt Nam sẽ thế nào?</p><div class="lc"><button type="button" aria-pressed="false" data-dap="1">Đắt hơn</button><button type="button" aria-pressed="false" data-dap="0">Rẻ hơn</button><button type="button" aria-pressed="false" data-dap="0">Không đổi, vì giá thép thế giới không đổi</button></div><p class="kq" role="status" data-dung="Đúng. Cùng 500 USD một tấn, mỗi đô la đổi được nhiều đồng hơn thì người nhập phải trả nhiều đồng hơn." data-sai="Thép nhập sẽ đắt hơn: cùng 500 USD một tấn, mỗi đô la đắt hơn thì phải trả nhiều tiền đồng hơn."></p></div>
+<h2>Ba khái niệm</h2>
+<div class="ba-cot">
+  <div class="the"><h3 style="margin-top:0"><svg class="ic" aria-hidden="true"><use href="#i-arrow-down-up"/></svg> Tỷ giá</h3><p style="margin:0">Giá của một đồng tiền tính bằng đồng tiền khác. Ngày 24/12/2026, Vietcombank bán ra 26.230 đồng mỗi đô la.</p></div>
+  <div class="the"><h3 style="margin-top:0"><svg class="ic" aria-hidden="true"><use href="#i-shield-check"/></svg> Thuế chống bán phá giá</h3><p style="margin:0">Thuế thêm đánh vào hàng nhập bị bán rẻ hơn giá ở nước làm ra, để bảo vệ nhà sản xuất trong nước.</p></div>
+  <div class="the"><h3 style="margin-top:0"><svg class="ic" aria-hidden="true"><use href="#i-scale"/></svg> Bảo hộ</h3><p style="margin:0">Có lợi cho nhà máy trong nước, nhưng người dùng thép trong nước có thể phải mua đắt hơn.</p></div>
+</div>
+<h2>Giá về kho bằng ba phép nhân</h2>
+<p>Giá thép nhập về kho xấp xỉ bằng (giá thế giới cộng cước tàu) nhân tỷ giá, rồi nhân thêm thuế. Chỉ cần một trong ba thứ nhích lên là giá về kho nhích theo. Nếu thép nhập đắt hơn thép làm trong nước, người mua chuyển sang hàng trong nước, và nhà máy trong nước có thể nâng giá theo.</p>
+<div class="kp mp" id="mp-12"><h3>Một tấn thép cán nóng nhập về</h3>
+<div class="hang">
+<div><label for="k12g">Giá thế giới <output data-ra="g"></output></label><input type="range" id="k12g" name="g" min="350" max="700" step="10" value="480"></div>
+<div><label for="k12t">Tỷ giá <output data-ra="t"></output></label><input type="range" id="k12t" name="t" min="24000" max="28000" step="10" value="26230"></div>
+<div><label for="k12h">Thuế chống bán phá giá <output data-ra="h"></output></label><input type="range" id="k12h" name="h" min="0" max="40" step="0.1" value="0"></div>
+<div><label for="k12n">Giá thép trong nước <output data-ra="n"></output></label><input type="range" id="k12n" name="n" min="12000" max="20000" step="100" value="15500"></div>
+</div>
+<div class="so" aria-live="polite"><div><small>Thép nhập về kho</small><b data-so="nhap"></b></div><div><small>Thép trong nước</small><b data-so="noi"></b></div><div><small>Chênh</small><b data-so="chenh"></b></div></div>
+<div class="thu-thach" role="status" data-dat="Đạt! Từ khoảng 16 % trở lên, thép nhập trong ví dụ này đắt hơn thép trong nước. Mức thuế thật năm 2025 là 23,1 đến 27,83 %."><b><svg class="ic" aria-hidden="true"><use href="#i-trophy"/></svg> Thử thách nhỏ.</b> Giữ giá thế giới 480 USD, tỷ giá 26.230 và giá trong nước 15.500 đồng/kg. Tìm mức thuế thấp nhất để thép nhập đắt hơn thép trong nước.<b class="kq"></b></div>
+<figure class="bd"><figcaption>Giá thép nhập về kho theo mức thuế<small>Nét đứt là giá thép trong nước. Rê chuột hoặc chạm vào hình để đọc số.</small></figcaption><div class="ve"></div><details><summary>Xem bảng số liệu</summary><div class="bang scroll"></div></details></figure>
+<p class="kp-loi">Giá thế giới, cước tàu 30 USD/tấn và giá trong nước là số minh họa. Chưa tính thuế giá trị gia tăng và phí cảng. Tỷ giá mặc định là giá bán ra của Vietcombank sáng 24/12/2026.</p></div>
+<h2>Số thật: thuế thép cán nóng</h2>
+<div class="hop"><svg class="ic" aria-hidden="true"><use href="#i-receipt"/></svg><div><b>Thép cán nóng từ Trung Quốc</b><p>Theo Quyết định 1959/QĐ-BCT ngày 4/7/2025 của Bộ Công Thương, thép cán nóng có xuất xứ Trung Quốc chịu thuế chống bán phá giá chính thức từ 23,1 % đến 27,83 %, áp dụng từ 6/7/2025 trong 5 năm. Vụ việc bắt đầu từ hồ sơ của Hòa Phát và Gang thép Hưng Nghiệp Formosa Hà Tĩnh năm 2024. Cùng quyết định, Bộ chấm dứt điều tra với thép cán nóng từ Ấn Độ vì lượng nhập không đáng kể.</p></div></div>
+<div class="hop"><svg class="ic" aria-hidden="true"><use href="#i-hard-hat"/></svg><div><b>Ở công trường</b><p>Thép cán nóng là nguyên liệu làm thép hình, ống thép, tôn. Khi thuế nhập khẩu tăng, giá kết cấu thép nhà xưởng có thể tăng theo. Vì vậy dự toán công trình thép lớn thường xem cả tỷ giá và các vụ kiện thương mại đang diễn ra.</p></div></div>
+<div class="quiz"><p class="quiz-dau"><svg class="ic" aria-hidden="true"><use href="#i-circle-help"/></svg><b>Câu hỏi nhanh</b></p><p class="quiz-hoi">Ai được lợi trực tiếp nhất khi có thuế chống bán phá giá thép nhập?</p><div class="quiz-lc"><button type="button" data-dung="1"><span class="chu-cai">A</span><span>Nhà máy thép trong nước</span></button><button type="button" data-dung="0"><span class="chu-cai">B</span><span>Công ty mua thép làm nhà xưởng</span></button><button type="button" data-dung="0"><span class="chu-cai">C</span><span>Nhà xuất khẩu thép nước ngoài</span></button></div><p class="quiz-giai" hidden>Hàng nhập đắt lên nên hàng trong nước dễ bán hơn. Người mua thép thì có thể phải trả nhiều hơn.</p></div>
+<div class="quiz"><p class="quiz-dau"><svg class="ic" aria-hidden="true"><use href="#i-circle-help"/></svg><b>Câu hỏi nhanh</b></p><p class="quiz-hoi">Tiền đồng mạnh lên (cần ít đồng hơn để mua 1 đô la). Ai vui?</p><div class="quiz-lc"><button type="button" data-dung="0"><span class="chu-cai">A</span><span>Nhà xuất khẩu sầu riêng</span></button><button type="button" data-dung="1"><span class="chu-cai">B</span><span>Công ty nhập thép, máy móc</span></button></div><p class="quiz-giai" hidden>Nhập khẩu rẻ đi tính bằng tiền đồng, còn mỗi đô la xuất khẩu đổi về được ít đồng hơn.</p></div>
+<div class="tom-tat"><h2><svg class="ic" aria-hidden="true"><use href="#i-bookmark-check"/></svg> Nhớ ba ý</h2><ul><li>Giá hàng nhập phụ thuộc giá thế giới, tỷ giá và thuế.</li><li>Đô la tăng giá thì hàng nhập đắt lên, hàng xuất khẩu được lợi.</li><li>Thuế bảo hộ giúp nhà sản xuất trong nước nhưng người mua có thể trả nhiều hơn.</li></ul></div>
+<h2>Nguồn đối chiếu</h2>
+<ul class="nguon"><li>Bộ Công Thương, Quyết định 1959/QĐ-BCT ngày 4/7/2025, qua Tạp chí Công Thương: thuế chống bán phá giá thép cán nóng từ Trung Quốc.</li><li>Thời báo Tài chính Việt Nam, 24/12/2026: tỷ giá trung tâm 25.713 đồng, Vietcombank bán ra 26.230 đồng mỗi đô la.</li></ul>
+<div class="cuoi-bai"><button type="button" class="nut nhat xong-bai" data-bai="12"></button><a class="nut nhat" href="#bai-11"><svg class="ic" aria-hidden="true"><use href="#i-arrow-left"/></svg> Bài 11</a><a class="nut dam" href="#lo-trinh">Về lộ trình <svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></div>
+</div></div></section>
+
+<!-- ===== TỪ ĐIỂN ===== -->
+<section class="bai" id="tu-dien" data-ten="Từ điển kinh tế"><div class="bai-dau band"><div class="hep"><span class="o-icon" style="--mau:#ffd38a"><svg class="ic" aria-hidden="true"><use href="#i-book-open"/></svg></span><p class="chang-ten">Tra nhanh</p><h1>Từ điển kinh tế</h1></div></div><div class="band"><div class="than">
+<p>Từ nào gặp trong bài thì có ở đây, giải thích một hai câu, kèm số bài để đọc kỹ hơn.</p>
+<dl class="tu-dien">
+<dt>Cầu</dt><dd>Ở mỗi mức giá, người mua muốn mua bao nhiêu (bài 1).</dd><dt>Cung</dt><dd>Ở mỗi mức giá, người bán muốn bán bao nhiêu (bài 1).</dd><dt>Giá cân bằng</dt><dd>Mức giá mà lượng muốn mua bằng lượng muốn bán (bài 1).</dd><dt>Lạm phát</dt><dd>Mặt bằng giá cả tăng lên theo thời gian, đo bằng chỉ số giá tiêu dùng CPI (bài 2).</dd><dt>Lãi suất thực</dt><dd>Lãi suất trừ đi lạm phát. Cho biết sức mua thật sự tăng bao nhiêu (bài 2).</dd><dt>Lãi kép</dt><dd>Tiền lãi được tính lãi tiếp ở kỳ sau (bài 2).</dd><dt>Dự trữ bắt buộc</dt><dd>Phần tiền gửi ngân hàng phải giữ lại, không được cho vay (bài 3).</dd><dt>Số nhân tiền</dt><dd>Số lần tổng tiền gửi trong hệ thống lớn hơn khoản gửi ban đầu, tối đa bằng 1 chia tỷ lệ dự trữ (bài 3).</dd><dt>Chi phí cơ hội</dt><dd>Giá trị của lựa chọn tốt nhất bị bỏ qua (bài 4).</dd><dt>Chi phí chìm</dt><dd>Tiền đã bỏ ra không lấy lại được, không nên để nó quyết định việc tiếp theo (bài 4).</dd><dt>Khấu hao</dt><dd>Chia chi phí của tài sản dùng nhiều năm ra từng kỳ trên sổ (bài 5).</dd><dt>Chi phí cố định</dt><dd>Chi phí không đổi theo số lượng làm ra (bài 6).</dd><dt>Chi phí biến đổi</dt><dd>Chi phí tăng theo từng sản phẩm làm ra (bài 6).</dd><dt>Cổ phần</dt><dd>Một phần quyền sở hữu công ty (bài 7).</dd><dt>Pha loãng</dt><dd>Phần trăm sở hữu của người cũ nhỏ đi khi công ty phát hành cổ phần mới (bài 7).</dd><dt>Giá trị hiện tại</dt><dd>Số tiền nhận sau này đáng giá bao nhiêu hôm nay (bài 8).</dd><dt>NPV</dt><dd>Giá trị hiện tại ròng: giá trị hiện tại của các khoản thu trừ vốn bỏ ra (bài 8).</dd><dt>IRR</dt><dd>Tỷ suất hoàn vốn nội bộ: mức lãi làm NPV bằng 0 (bài 8).</dd><dt>Hiệu ứng mạng</dt><dd>Càng nhiều người dùng, sản phẩm càng có giá trị với mỗi người (bài 10).</dd><dt>Đầu cơ</dt><dd>Mua để bán lại giá cao hơn, không phải để dùng (bài 11).</dd><dt>Bong bóng</dt><dd>Giá bị đẩy xa giá trị thật nhờ dòng người mua mới, rồi rơi khi họ cạn (bài 11).</dd><dt>Tỷ giá</dt><dd>Giá của một đồng tiền tính bằng đồng tiền khác (bài 12).</dd><dt>Thuế chống bán phá giá</dt><dd>Thuế thêm đánh vào hàng nhập bán rẻ bất thường, để bảo vệ sản xuất trong nước (bài 12).</dd>
+<dt>Doanh thu</dt><dd>Tổng tiền bán hàng trong kỳ, chưa trừ chi phí.</dd>
+<dt>Lỗ hoạt động</dt><dd>Doanh thu trừ chi phí để làm ra sản phẩm và vận hành công ty. Cho biết bản thân việc kinh doanh có lời không.</dd>
+<dt>Lỗ ròng</dt><dd>Con số cuối cùng sau khi trừ thêm lãi vay, thuế và các khoản ghi sổ khác.</dd>
+<dt>Dòng tiền</dt><dd>Tiền mặt thật sự vào và ra. Có thể khác xa lãi lỗ trên sổ.</dd>
+<dt>Đốt tiền</dt><dd>Cách nói về lượng tiền mặt một công ty tiêu hết trong một kỳ khi chi nhiều hơn thu.</dd>
+<dt>Chi đầu tư</dt><dd>Tiền bỏ ra mua tài sản dùng lâu năm như nhà xưởng, máy chủ, trung tâm dữ liệu.</dd>
+<dt>Giấy nợ chuyển đổi</dt><dd>Khoản cho vay mà sau này có thể đổi thành cổ phần thay vì đòi tiền.</dd>
+<dt>Định giá</dt><dd>Giá của cả công ty, theo mức mà nhà đầu tư chịu trả cho cổ phần.</dd>
+<dt>Lên sàn (IPO)</dt><dd>Lần đầu bán cổ phiếu ra công chúng, sau đó cổ phiếu được mua bán trên sàn chứng khoán.</dd>
+<dt>Bản cáo bạch</dt><dd>Hồ sơ công ty phải công bố trước khi lên sàn: làm gì, lãi lỗ ra sao, rủi ro gì.</dd>
+<dt>BOT</dt><dd>Xây dựng, kinh doanh, chuyển giao: nhà đầu tư bỏ vốn xây, thu phí một số năm, rồi giao lại cho nhà nước.</dd>
+<dt>Hòa vốn</dt><dd>Lúc tiền thu cộng dồn vừa bằng tiền đã bỏ ra.</dd>
+<dt>Mô hình mở</dt><dd>Mô hình AI công bố trọng số để ai cũng tải về dùng được.</dd>
+</dl>
+</div></div></section>
+</main>
+<nav class="thanh-duoi" aria-label="Các trang chính"><a href="#lo-trinh" data-trang="lo-trinh"><svg class="ic" aria-hidden="true"><use href="#i-map"/></svg>Lộ trình</a><a href="#tu-dien" data-trang="tu-dien"><svg class="ic" aria-hidden="true"><use href="#i-book-open"/></svg>Từ điển</a><a href="vat-ly.html"><svg class="ic" aria-hidden="true"><use href="#i-orbit"/></svg>Vật lý</a><a href="index.html"><svg class="ic" aria-hidden="true"><use href="#i-code-xml"/></svg>Lập trình</a></nav>
+<script src="js/kinh-te.js?v=1"></script>
+</body>
+</html>
