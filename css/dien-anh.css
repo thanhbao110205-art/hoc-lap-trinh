@@ -40,3 +40,63 @@
 /* Phim nên xem */
 .phim-nen{padding-left:1.2em}
 .phim-nen li{margin:6px 0}
+
+/* Tranh truyện vui đầu mỗi bài: khung truyện tràn hết bề ngang */
+.hinh-vui:has(.tranh-ve){padding:0 0 10px;overflow:hidden;background:var(--mat)}
+.tranh-ve svg{display:block;width:100%;max-width:none;height:auto}
+.hinh-vui:has(.tranh-ve) figcaption{padding:0 14px;color:var(--chu-phu)}
+.hinh-vui svg text{font-family:Inter,system-ui,sans-serif}
+
+/* Khung vẽ của các mô phỏng */
+.ve-khung{margin:6px 0 12px;border-radius:12px;overflow:hidden;background:#1b1410;box-shadow:0 0 0 3px #1b1410}
+.ve-khung svg{display:block;width:100%;height:auto}
+.ve-truc{background:var(--mat-2);box-shadow:0 0 0 1px var(--vien);max-width:360px;margin-inline:auto}
+.ve-doc{max-width:520px;margin-inline:auto;transition:max-width .25s}
+.ve-doc[data-tl="916"]{max-width:230px}
+.ve-den{max-width:480px;margin-inline:auto}
+
+/* Bài 6: dải ba cảnh */
+.dai-phim{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:6px 0 10px;padding:8px 6px;border-radius:10px;background:#1b1410}
+.dai-o{display:grid;gap:4px;color:#f3e6d6;font:600 12.5px/1.2 Inter,sans-serif;text-align:center}
+.dai-o svg{display:block;width:100%;height:auto;border-radius:4px}
+
+/* Bài 8: các lớp âm thanh */
+.lop-am{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.lop-am label{display:flex;align-items:center;gap:8px;min-height:44px;padding:6px 14px;border-radius:99px;border:2px solid var(--vien);
+  background:var(--mat);font:600 15px/1.3 Inter,sans-serif;cursor:pointer}
+.lop-am label:has(input:checked){border-color:var(--xanh);background:var(--mat-2)}
+.lop-am input{width:20px;height:20px;accent-color:var(--xanh)}
+
+/* Bài 10: bảng phân cảnh */
+.pc-luoi{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:6px 0 12px}
+@media(min-width:620px){.pc-luoi{grid-template-columns:repeat(3,1fr)}}
+.pc-o{display:grid;gap:6px;padding:8px;border-radius:12px;border:1px solid var(--vien);background:var(--mat);font-size:14px}
+.pc-hinh{display:block;aspect-ratio:16/9;border-radius:6px;overflow:hidden;background:#1b1410}
+.pc-hinh svg{display:block;width:100%;height:100%}
+.pc-o label{display:grid;gap:2px;font-size:13px;color:var(--chu-phu)}
+.pc-o select{min-height:38px;font:500 14.5px Inter,sans-serif;color:var(--chu);background:var(--mat-2);border:1px solid var(--vien);border-radius:8px;padding:0 6px}
+.pc-thoi{--dl1:#e0835a;--dl2:#4f9bd9;--dl3:#3fae86;--dl4:#c58fd6;display:flex;gap:2px;height:30px;margin:4px 0 12px;border-radius:8px;overflow:hidden}
+.pc-thoi span{display:grid;place-items:center;min-width:0;background:var(--m);color:#fff;font:700 13px Inter,sans-serif;text-shadow:0 1px 2px #0006}
+
+/* Bài 2: chọn hướng nhìn và các nút xếp dọc trên màn hình hẹp */
+.ghep .kp-chon{flex-wrap:wrap}
+.kp-loi{margin:10px 0 0;font-size:14px;line-height:1.5;color:var(--chu-phu)}
+.luu-y{font-size:14px;color:var(--chu-phu)}
+
+/* Hình giảng giải trong bài: nền kem riêng, chú thích theo màu giao diện */
+.hinh-day{margin:18px 0 22px}
+.hinh-day .hv{border-radius:12px;overflow:hidden;box-shadow:0 0 0 1px var(--vien)}
+.hinh-day .hv svg{display:block;width:100%;height:auto}
+.hinh-day .hv svg text{font-family:Inter,system-ui,sans-serif}
+.hinh-day figcaption{margin-top:8px;font-size:15px;line-height:1.5;color:var(--chu-phu)}
+
+/* Tự làm với điện thoại: các bước đánh số */
+.tu-lam{margin:22px 0;padding:14px 16px 6px;border-radius:var(--r);background:var(--mat-2);border:1px solid var(--vien)}
+.tu-lam h2{margin:0 0 8px;font-size:19px}
+.tu-lam ol{margin:0;padding-left:1.4em}
+.tu-lam li{margin:0 0 10px;line-height:1.55}
+
+/* Hiểu sâu hơn: thẻ vì sao, dùng khi nào */
+.sau-ds{display:grid;gap:12px;margin:8px 0 20px}
+.the.sau h3{margin:0 0 6px}
+.the.sau p{margin:6px 0;line-height:1.6}
