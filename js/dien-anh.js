@@ -518,16 +518,16 @@
       const S = 60, X = (v) => 160 + v * S, Y = (v) => 150 - v * S;
       soDo.innerHTML = khungSvg('0 0 320 300', `<rect width="320" height="300" fill="#fdf3df"/><path d="M${X(0)} ${Y(0)}L${X(0)} ${Y(-2.4)}" stroke="#7a6a58" stroke-width="2" stroke-dasharray="3 4"/>
         <rect x="0" y="${Y(0)}" width="320" height="${300 - Y(0)}" fill="#b9e6c9" opacity=".35"/>
-        <path d="M0 ${Y(0)}H320" stroke="#d94f3d" stroke-width="3" stroke-dasharray="9 6"/><text x="8" y="${Y(0) - 8}" font-size="13" font-weight="700" fill="#b3402e">Trục</text>
-        <text x="312" y="290" text-anchor="end" font-size="13" font-weight="700" fill="#2f7a55">Phía được đặt máy</text>
+        <path d="M0 ${Y(0)}H320" stroke="#d94f3d" stroke-width="3" stroke-dasharray="9 6"/><text x="8" y="${Y(0) - 8}" style="fill:#b3402e;font-size:13px;font-weight:700;font-family:Inter,sans-serif">Trục</text>
+        <text x="312" y="290" text-anchor="end" style="fill:#2f7a55;font-size:13px;font-weight:700;font-family:Inter,sans-serif">Phía được đặt máy</text>
         <g stroke="#3a2b20" stroke-width="2.4"><circle cx="${X(-1)}" cy="${Y(0)}" r="18" fill="#ffd23f"/><circle cx="${X(1)}" cy="${Y(0)}" r="18" fill="#8fd3ff"/></g>
-        <text x="${X(-1)}" y="${Y(0) + 5}" text-anchor="middle" font-size="13" font-weight="800" fill="#3a2b20">Tôn</text><text x="${X(1)}" y="${Y(0) + 5}" text-anchor="middle" font-size="13" font-weight="800" fill="#3a2b20">Hai</text>
+        <text x="${X(-1)}" y="${Y(0) + 5}" text-anchor="middle" style="fill:#3a2b20;font-size:13px;font-weight:800;font-family:Inter,sans-serif">Tôn</text><text x="${X(1)}" y="${Y(0) + 5}" text-anchor="middle" style="fill:#3a2b20;font-size:13px;font-weight:800;font-family:Inter,sans-serif">Hai</text>
         <g transform="translate(${X(m[0])} ${Y(m[1])}) rotate(${-th + 180})"><rect x="-14" y="-10" width="24" height="20" rx="4" fill="#3a2b20"/><path d="M10 -6l10 -6v24l-10 -6z" fill="#3a2b20"/></g>
-        <g transform="translate(${X(0)} ${Y(-2.4)})" opacity=".45"><rect x="-12" y="-9" width="20" height="18" rx="4" fill="#3a2b20"/></g><text x="${X(0) + 16}" y="${Y(-2.4) + 4}" font-size="12" fill="#5e4835">máy cảnh 1</text>`, 'Sơ đồ nhìn từ trên xuống: trục nối hai người và vị trí máy');
+        <g transform="translate(${X(0)} ${Y(-2.4)})" opacity=".45"><rect x="-12" y="-9" width="20" height="18" rx="4" fill="#3a2b20"/></g><text x="${X(0) + 16}" y="${Y(-2.4) + 4}" style="fill:#5e4835;font-size:12px;font-family:Inter,sans-serif">máy cảnh 1</text>`, 'Sơ đồ nhìn từ trên xuống: trục nối hai người và vị trí máy');
       const sauTon = (m[0] + 1) / Math.hypot(m[0] + 1, m[1]) < -0.35, sauHai = (1 - m[0]) / Math.hypot(1 - m[0], m[1]) < -0.35;   // máy đứng sau lưng người nào thì thấy lưng người đó
       const ds = [['Tôn', a, { nhin: 1 }, sauTon], ['Hai', b, { nhin: -1, mu: '#8fd3ff', ao: '#7fd1a8' }, sauHai]].filter(([, q]) => q.sau > 0.2).sort((u, v) => v[1].sau - u[1].sau);
       canh.innerHTML = khungSvg('0 0 320 180', `<rect width="320" height="120" fill="#cfe6f2"/><rect y="120" width="320" height="60" fill="#dcc7a1"/>` +
-        ds.map(([t, q, o, lung]) => { const s = Math.min(1.6, 2.6 / q.sau) * .7; return (lung ? thoSau : tho)(160 + q.x * 200, 120 + 70 * s, s, { ...o, nhin: (q.x < 0 ? 1 : -1) }) + `<text x="${160 + q.x * 200}" y="${Math.max(16, 120 + 70 * s - 150 * s)}" text-anchor="middle" font-size="13" font-weight="800" fill="#1b1410">${t}</text>`; }).join(''), 'Cảnh 2 nhìn từ máy');
+        ds.map(([t, q, o, lung]) => { const s = Math.min(1.6, 2.6 / q.sau) * .7; return (lung ? thoSau : tho)(160 + q.x * 200, 120 + 70 * s, s, { ...o, nhin: (q.x < 0 ? 1 : -1) }) + `<text x="${160 + q.x * 200}" y="${Math.max(16, 120 + 70 * s - 150 * s)}" text-anchor="middle" style="fill:#1b1410;font-size:13px;font-weight:800;font-family:Inter,sans-serif">${t}</text>`; }).join(''), 'Cảnh 2 nhìn từ máy');
       const tonTrai = a.x < b.x;
       so(mp, { vt: tren ? 'Máy đứng ngay trên trục' : cung ? 'Cùng phía với cảnh 1' : 'Đã vượt sang phía bên kia', tt: tonTrai ? 'Tôn bên trái, Hai bên phải, như cảnh 1' : 'Tôn và Hai đổi chỗ trên màn hình: khán giả rối' });
       dat(th >= 185 && th <= 225);
@@ -552,7 +552,7 @@
         const y = 142 + i * 22, bat_ = ds.includes(k); let d = '';
         for (let u = 0; u <= 228; u += 2) { const a = bat_ ? f(u + t * 120) : 0.6; d += `M${84 + u} ${y - a}V${y + a}`; }
         ray += `<rect x="82" y="${y - 10}" width="232" height="20" rx="4" fill="${bat_ ? m : '#9a8b7c'}" opacity="${bat_ ? .16 : .12}"/><path d="${d}" stroke="${bat_ ? m : '#9a8b7c'}" stroke-width="1.6"/>
-          <text x="6" y="${y + 4.5}" font-size="13" font-weight="700" fill="${bat_ ? '#1b1410' : '#8a7a6a'}">${ten}</text>`;
+          <text x="6" y="${y + 4.5}" style="fill:${bat_ ? '#1b1410' : '#8a7a6a'};font-size:13px;font-weight:700;font-family:Inter,sans-serif">${ten}</text>`;
       });
       hinh.innerHTML = khungSvg('0 0 320 232', `<rect width="320" height="232" fill="#fffaf3"/><rect width="320" height="124" fill="${toi ? '#2b2420' : '#cfe6f2'}"/><rect y="94" width="320" height="30" fill="${toi ? '#3a2f29' : '#dcc7a1'}"/>
         ${toi ? '<path d="M0 0L110 40H210L320 0M0 124L110 94H210L320 124" stroke="#5e4835" stroke-width="2.4" fill="none"/>' : ''}${tho(x, 116, .52, { nhin: 1, mat: toi ? 'so' : 'vui' })}
@@ -595,10 +595,10 @@
       let vet = '';
       for (let k = 0; k < n; k += buoc) { const yk = 20 + 0.5 * 9.81 * (k / q) ** 2 / 1.8 * 140; vet += `<circle cx="160" cy="${yk.toFixed(1)}" r="4" fill="#2b86d9" opacity=".3"/>`; }
       hinh.innerHTML = khungSvg('0 0 320 180', `<rect width="320" height="180" fill="#cfe6f2"/><rect y="162" width="320" height="18" fill="#7a9ab8"/>
-        <path d="M44 20V160" stroke="#3a2b20" stroke-width="2"/>${[0, 0.9, 1.8].map(m => `<path d="M38 ${20 + m / 1.8 * 140}h12" stroke="#3a2b20" stroke-width="2"/><text x="56" y="${(m < 1.8 ? 24 : 152) + (m < 1.8 ? m / 1.8 * 140 : 0)}" font-size="12" font-weight="700" fill="#1b1410">${vn(m, 1)} m</text>`).join('')}
+        <path d="M44 20V160" stroke="#3a2b20" stroke-width="2"/>${[0, 0.9, 1.8].map(m => `<path d="M38 ${20 + m / 1.8 * 140}h12" stroke="#3a2b20" stroke-width="2"/><text x="56" y="${(m < 1.8 ? 24 : 152) + (m < 1.8 ? m / 1.8 * 140 : 0)}" style="fill:#1b1410;font-size:12px;font-weight:700;font-family:Inter,sans-serif">${vn(m, 1)} m</text>`).join('')}
         ${vet}<path d="M150 ${Math.min(162, Y) - dai_ + 8}q-12 ${dai_} 10 ${dai_} q22 0 10 ${-dai_}z" fill="#2b86d9" opacity=".9"/>
-        <rect x="196" y="10" width="116" height="44" rx="6" fill="#fffaf3" opacity=".92"/><text x="204" y="28" font-size="13" font-weight="700" fill="#1b1410">Hình số ${n + 1}</text>
-        <text x="204" y="46" font-size="12" font-weight="600" fill="#5e4835">sau ${vn(tThat, 2)} giây</text>`, 'Giọt nước rơi, các chấm mờ là chỗ giọt nước ở mỗi hình đã chụp');
+        <rect x="196" y="10" width="116" height="44" rx="6" fill="#fffaf3" opacity=".92"/><text x="204" y="28" style="fill:#1b1410;font-size:13px;font-weight:700;font-family:Inter,sans-serif">Hình số ${n + 1}</text>
+        <text x="204" y="46" style="fill:#5e4835;font-size:12px;font-weight:600;font-family:Inter,sans-serif">sau ${vn(tThat, 2)} giây</text>`, 'Giọt nước rơi, các chấm mờ là chỗ giọt nước ở mỗi hình đã chụp');
       ra(mp, {});
       so(mp, { cham: cham === 1 ? 'Tốc độ thật' : `Chậm ${vn(cham, cham % 1 ? 1 : 0)} lần`, man: `1/${2 * q} giây mỗi hình`,
         cam: q <= 12 ? 'Giật cục như phim hoạt hình rẻ tiền' : q === 24 ? 'Chất phim điện ảnh, có vệt mờ tự nhiên' : q <= 60 && cham === 1 ? 'Rất mượt, kiểu truyền hình, thể thao' : 'Quay chậm: thấy rõ từng chi tiết' });
@@ -651,7 +651,7 @@
       hinh.innerHTML = khungSvg(`0 0 ${W} ${H}`, `<rect width="${W}" height="${H}" fill="#cfe6f2"/><rect y="${H * .72}" width="${W}" height="${H * .28}" fill="#dcc7a1"/>${nguoi}
         ${ngang ? '' : `<rect y="${H * .78}" width="${W}" height="${H * .22}" fill="#d94f3d" opacity=".18"/><rect width="${W}" height="${H * .12}" fill="#d94f3d" opacity=".18"/>
           ${[0.46, 0.56, 0.66].map(f => `<circle cx="${W - 16}" cy="${H * f}" r="10" fill="#fffaf3" stroke="#3a2b20" stroke-width="2"/>`).join('')}<rect x="10" y="${H * .86}" width="${W * .55}" height="8" rx="4" fill="#fffaf3"/><rect x="10" y="${H * .91}" width="${W * .4}" height="8" rx="4" fill="#fffaf3"/>`}
-        <rect x="${W * .08}" y="${H * y / 100 - 11}" width="${W * (ngang ? .5 : .7)}" height="22" rx="5" fill="#ffd23f" stroke="#1b1410" stroke-width="2"/><text x="${W * (ngang ? .33 : .43)}" y="${H * y / 100 + 5}" text-anchor="middle" font-size="12" font-weight="800" fill="#1b1410">Dòng chữ</text>`, 'Khung hình và vị trí dòng chữ');
+        <rect x="${W * .08}" y="${H * y / 100 - 11}" width="${W * (ngang ? .5 : .7)}" height="22" rx="5" fill="#ffd23f" stroke="#1b1410" stroke-width="2"/><text x="${W * (ngang ? .33 : .43)}" y="${H * y / 100 + 5}" text-anchor="middle" style="fill:#1b1410;font-size:12px;font-weight:800;font-family:Inter,sans-serif">Dòng chữ</text>`, 'Khung hình và vị trí dòng chữ');
       hinh.dataset.tl = tl; ra(mp, { y: y + ' %' });
       so(mp, { kq: ui ? 'Chữ bị nút bấm hoặc tên tài khoản che' : che ? 'Chữ đè lên mặt nhân vật' : 'Chữ rõ, không che gì', ghi: ngang ? 'Khung ngang: hợp máy tính, tivi, phim dài' : 'Khung dọc: hợp video ngắn trên điện thoại' });
       dat(!ngang && !ui && !che);
