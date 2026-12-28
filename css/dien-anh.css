@@ -105,3 +105,8 @@
 .hero-nv{margin:18px 0 0;max-width:420px;justify-self:center;width:100%}.hero-nv svg{display:block;width:100%;height:auto;filter:drop-shadow(0 6px 18px #3a2b2026)}
 .hero-nv figcaption{margin-top:6px;text-align:center;font-size:14px;color:var(--chu-phu)}
 @media(min-width:880px){.hero-nv{margin:0;align-self:center}}
+
+/* Bài 13: bảng xếp hạng phim */
+.xep-hang{margin:.5rem 0 1rem;padding-left:1.6rem;display:grid;gap:.45rem}
+.xep-hang li{line-height:1.45}
+.xep-hang li::marker{font-weight:800;color:var(--nhan,#7c5cff)}

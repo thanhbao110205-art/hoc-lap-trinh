@@ -17,6 +17,7 @@
     'coins': '<path d="M13.744 17.736a6 6 0 1 1-7.48-7.48"/><path d="M15 6h1v4"/><path d="m6.134 14.768.866-.5 2 3.464"/><circle cx="16" cy="8" r="6"/>',
     'clapperboard': '<path d="m12.296 3.464 3.02 3.956"/><path d="M20.2 6 3 11l-.9-2.4c-.3-1.1.3-2.2 1.3-2.5l13.5-4c1.1-.3 2.2.3 2.5 1.3z"/><path d="M3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="m6.18 5.276 3.1 3.899"/>',
     'layout-grid': '<rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/>',
+    'telescope': '<path d="m10.065 12.493-6.18 1.318a.934.934 0 0 1-1.108-.702l-.537-2.15a1.07 1.07 0 0 1 .691-1.265l13.504-4.44" /><path d="m13.56 11.747 4.332-.924" /><path d="m16 21-3.105-6.21" /><path d="M16.485 5.94a2 2 0 0 1 1.455-2.425l1.09-.272a1 1 0 0 1 1.212.727l1.515 6.06a1 1 0 0 1-.727 1.213l-1.09.272a2 2 0 0 1-2.425-1.455z" /><path d="m6.158 8.633 1.114 4.456" /><path d="m8 21 3.105-6.21" /><circle cx="12" cy="13" r="2" />',
     'x': '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
     'arrow-right': '<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>',
     'arrow-left': '<path d="m12 19-7-7 7-7"/><path d="M19 12H5"/>',
@@ -31,7 +32,7 @@
     { ma: 'lap-trinh', ten: 'Lập trình', tep: 'index.html', ic: 'code-xml', nen: '#e6f5c8', chu: '#00463c', mo: 'Code, AI, tính kết cấu bằng code', khoa: 'hlt-da-hoc', tong: 33 },
     { ma: 'vat-ly', ten: 'Vật lý', tep: 'vat-ly.html', ic: 'orbit', nen: '#d6e8ff', chu: '#1d4b86', mo: 'Rơi, lực, dao động, ánh sáng', khoa: 'hlt-vl-xong', tong: 6 },
     { ma: 'kinh-te', ten: 'Kinh tế', tep: 'kinh-te.html', ic: 'coins', nen: '#ffe6b3', chu: '#6e4300', mo: 'Giá cả, ngân hàng, công ty AI', khoa: 'hlt-kt-xong', tong: 12 },
-    { ma: 'dien-anh', ten: 'Điện ảnh', tep: 'dien-anh.html', ic: 'clapperboard', nen: '#ffd7df', chu: '#7d1835', mo: 'Ngôn ngữ phim, tự quay video', khoa: 'hlt-dien-xong', tong: 12, moi: true },
+    { ma: 'dien-anh', ten: 'Điện ảnh', tep: 'dien-anh.html', ic: 'clapperboard', nen: '#ffd7df', chu: '#7d1835', mo: 'Ngôn ngữ phim, tự quay video', khoa: 'hlt-dien-xong', tong: 13, moi: true },
   ];
   const tep = decodeURIComponent(location.pathname.split('/').pop() || 'index.html');
   const dang = MON.find(m => m.tep === tep) || MON[0];

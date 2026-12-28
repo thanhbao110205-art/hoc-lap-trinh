@@ -395,6 +395,10 @@
       [{ chu: 'Mua vé', ve: (W, H) => TROI(W) + DAT(W, H) + tho(W * .5, 196, .66) + `<rect x="${W * .5 + 12}" y="138" width="30" height="18" rx="3" fill="#ffd23f" stroke="#1b1410" stroke-width="2" transform="rotate(-14 ${W * .5 + 27} 147)"/>` + bong(10, 24, ['Một vé', '100 nghìn!'], [60, 64]) },
        { chu: 'Rạp giữ', nen: '#fff6d6', ve: (W, H) => `<rect x="14" y="80" width="${W - 28}" height="40" rx="6" fill="#ffd38a" stroke="#1b1410" stroke-width="2"/><text x="${W / 2}" y="105" text-anchor="middle" font-size="13" font-weight="800" fill="#1b1410">Rạp ~55</text><rect x="14" y="128" width="${W - 28}" height="18" rx="4" fill="#ffb3a6" stroke="#1b1410" stroke-width="2"/><text x="${W / 2}" y="141" text-anchor="middle" font-size="12" font-weight="800" fill="#1b1410">Thuế, phí ~7</text>` + hu(W / 2, 46, 'CHIA!', 15) },
        { chu: 'Về túi đoàn phim', ve: (W, H) => TROI(W) + DAT(W, H) + coMi(W / 2, 200, .62, { mat: 'so' }) + bong(4, 18, ['Còn 38', 'nghìn thôi?'], [70, 70]) }]],
+    13: ['Truyện tranh ba khung: cô Mi xếp một vòng máy ảnh quanh anh Tôn đang nhảy, cả dàn chụp nối nhau, xem lại thấy anh Tôn như đứng khựng giữa không trung',
+      [{ chu: 'Giữ dáng!', ve: (W, H) => TROI(W) + DAT(W, H) + [0, 1, 2, 3, 4].map(i => { const g = Math.PI * (1 - i / 4), x = W / 2 + 46 * Math.cos(g), y = 150 - 70 * Math.sin(g); return `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)})"><rect x="-8" y="-5" width="13" height="10" rx="2" fill="#1b1410"/><path d="M5 -3l5 -2v10l-5 -2z" fill="#1b1410"/></g>`; }).join('') + tho(W / 2, 188, .5, { dang: 'chay' }) + bong(4, 18, ['Giữ dáng', 'nhé!'], [40, 56]) },
+       { chu: 'Chụp liền', nen: '#fff6d6', ve: (W, H) => coMi(W * .42, 200, .62, { cam: 'dt' }) + hu(W * .66, 54, 'TÁCH!', 15) + `<circle cx="${W * .22}" cy="40" r="10" fill="#fff3b0" stroke="#1b1410" stroke-width="1.6"/><circle cx="${W * .86}" cy="110" r="8" fill="#fff3b0" stroke="#1b1410" stroke-width="1.6"/>` },
+       { chu: 'Xem lại', ve: (W, H) => TROI(W) + DAT(W, H) + `<rect x="8" y="16" width="${W * .5}" height="62" rx="5" fill="#1b1410"/><rect x="12" y="20" width="${W * .5 - 8}" height="54" rx="3" fill="#bfe0f2"/>` + tho(8 + W * .25, 70, .3, { dang: 'chay' }) + tho(W * .72, 198, .5, { mat: 'so' }) + bong(W * .56, 14, ['Mình', 'bay à?'], [W * .7, 104]) }]],
   };
   for (const [k, [nhan, khung]] of Object.entries(TRANH)) { const o = $(`#bai-${k} .tranh-ve`); if (o) o.innerHTML = khungSvg('0 0 360 220', truyen(k, khung), nhan); }
 
@@ -711,6 +715,43 @@
       dat(K === 30 && Math.round(r * 100) === 55 && Math.abs(G - hv) <= 3);
     };
     dang(mp, 'bai-12', ve);
+  }
+
+  // ---------- Bài 13. Dàn máy né đạn ----------
+  /* Mỗi máy ảnh cho đúng một hình. Cảnh phát dài t giây ở f hình mỗi giây cần t × f hình.
+     Thiếu bao nhiêu thì máy tính phải nội suy (vẽ thêm hình xen giữa); thừa thì phát nhanh hơn hoặc bỏ bớt. */
+  {
+    const mp = $('#mp-13'), dat = thuThach(mp, 14), hinh = $('.ve-hinh', mp);
+    let hen = 0;
+    const ve = (tien = 1) => {
+      const n = gia(mp, 'n'), t = gia(mp, 't'), f = +chon(mp, 'f'), can = t * f, them = Math.max(0, can - n);
+      const cx = 160, cy = 150, R = 118, chup = Math.round(n * tien);
+      let s = `<rect width="320" height="200" fill="#fffaf3"/><path d="M${cx - R} ${cy}A${R} ${R} 0 0 1 ${cx + R} ${cy}" fill="none" stroke="#e2d3bf" stroke-width="8" stroke-linecap="round"/>`;
+      for (let i = 0; i < n; i++) {
+        const g = Math.PI * (1 - (n === 1 ? .5 : i / (n - 1))), x = cx + R * Math.cos(g), y = cy - R * Math.sin(g), da = i < chup;
+        s += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${n > 60 ? 2.4 : 4}" fill="${da ? '#ffb000' : '#5e4835'}"/>`;
+        if (da && i === chup - 1 && tien < 1) s += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="12" fill="#fff3b0" opacity=".8"/>`;
+      }
+      s += nv('ton-chay', cx, cy + 4, 92, { bong: false });
+      // dải phim: mỗi ô một hình; ô cam là ảnh thật, ô viền nét đứt là hình máy tính vẽ thêm
+      const o = Math.min(can, 60), w = 300 / o, m = Math.min(n, can);
+      const laThat = (j) => j === 0 || Math.floor(j * m / can) !== Math.floor((j - 1) * m / can);
+      let dai = '';
+      for (let k = 0; k < o; k++) {
+        const that = laThat(Math.floor(k * can / o));
+        dai += `<rect x="${(10 + k * w + .6).toFixed(1)}" y="172" width="${Math.max(1, w - 1.2).toFixed(1)}" height="20" rx="2" fill="${that ? '#e0835a' : '#fff'}" stroke="${that ? '#e0835a' : '#7c5cff'}" stroke-width="1.2"${that ? '' : ' stroke-dasharray="3 2"'}/>`;
+      }
+      hinh.innerHTML = khungSvg('0 0 320 200', s + dai + `<rect x="10" y="6" width="12" height="10" rx="2" fill="#e0835a"/><text x="26" y="15" style="fill:#1b1410;font-size:12px;font-weight:700;font-family:Inter,sans-serif">ảnh thật</text><rect x="92" y="6" width="12" height="10" rx="2" fill="#fff" stroke="#7c5cff" stroke-dasharray="3 2"/><text x="108" y="15" style="fill:#1b1410;font-size:12px;font-weight:700;font-family:Inter,sans-serif">máy tính vẽ thêm</text>`, `Dàn ${n} máy ảnh quanh anh Tôn. Dải phim ${can} hình, trong đó ${Math.min(n, can)} ảnh thật và ${them} hình máy tính vẽ thêm`);
+      ra(mp, { n: n + ' máy', t: t + ' giây' });
+      so(mp, { can: can + ' hình', that: Math.min(n, can) + ' ảnh' + (n > can ? ` (thừa ${n - can})` : ''), ve: them ? them + ' hình' : 'Không cần' });
+      dat(t === 3 && f === 24 && n === 72);
+    };
+    $('.nut-chay', mp).addEventListener('click', () => {
+      cancelAnimationFrame(hen); const bd = performance.now(), dai = 1200;
+      const b = (now) => { const k = Math.min(1, (now - bd) / dai); ve(k); if (k < 1) hen = requestAnimationFrame(b); };
+      hen = requestAnimationFrame(b);
+    });
+    dang(mp, 'bai-13', () => ve(1));
   }
 
 
@@ -1115,6 +1156,95 @@
       return hvSvg(206, s, 'Năm nguồn tiền của một bộ phim: tiền vé, chiếu trên mạng, truyền hình, tài trợ và quảng cáo, bán ra nước ngoài');
     },
   };
+  // ===== Bài 13: hình giảng về các phim nổi tiếng (tự vẽ, không lấy hình từ phim) =====
+  const mayNho = (x, y, g = 0, m = MUC, s = 1) => `<g transform="translate(${x} ${y}) rotate(${g}) scale(${s})"><rect x="-9" y="-6" width="14" height="12" rx="2" fill="${m}"/><path d="M5 -3l6 -3v12l-6 -3z" fill="${m}"/></g>`;
+  Object.assign(HV, {
+    'b13-mau': () => {
+      const ben = (x, mau, toi, a, b) => {
+        const id = 'b13m' + (++SO_ID);
+        return long(x, 10, 166, 93, `<svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><defs><filter id="${id}"><feColorMatrix type="matrix" values="${mau}"/></filter></defs><g filter="url(#${id})">${nen320({ nha: 'trai', cau: false })}${tho(190, 172, 1)}</g><rect width="320" height="180" fill="#000" opacity="${toi}"/></svg>`) + vien(x, 10, 166, 93) +
+          ch(x + 83, 128, a) + ch(x + 83, 146, b, { c: 13, w: 600, m: PHU });
+      };
+      // Ma trận màu: thế giới ảo kéo về xanh lá, thế giới thật kéo về xanh dương và tối
+      const xanhLa = '.55 .25 0 0 0  .2 .85 .15 0 .04  .1 .2 .45 0 0  0 0 0 1 0';
+      const xanhDuong = '.45 .1 .15 0 0  .1 .55 .25 0 0  .15 .25 .85 0 .05  0 0 0 1 0';
+      return hvSvg(160, ben(8, xanhLa, 0, 'Thế giới ảo', 'ám xanh lá, khó chịu') + ben(186, xanhDuong, .28, 'Thế giới thật', 'xanh dương, tối, lạnh'),
+        'Cùng một cảnh anh Tôn đứng trước công trình, bên trái phủ màu xanh lá, bên phải phủ màu xanh dương và tối hơn');
+    },
+    'b13-may': () => {
+      const cx = 180, cy = 150, R = 118, N = 11;
+      let s = `<path d="M${cx - R} ${cy}A${R} ${R} 0 0 1 ${cx + R} ${cy}" fill="none" stroke="#e2d3bf" stroke-width="10" stroke-linecap="round"/>`;
+      for (let i = 0; i < N; i++) {
+        const g = Math.PI * (1 - i / (N - 1)), x = cx + R * Math.cos(g), y = cy - R * Math.sin(g), quay = g * 180 / Math.PI + 180;
+        s += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="13" fill="${i < 4 ? '#ffd23f' : '#fff'}" stroke="#e2d3bf" stroke-width="1.5"/>` + mayNho(x, y, quay, MUC, .9);
+        if (i === 0 || i === N - 1 || i === 5) s += ch(i === 0 ? x + 18 : i === N - 1 ? x - 18 : x, i === 5 ? y - 20 : y + 5, 'Máy ' + (i + 1), { c: 13, w: 600, m: PHU, a: i === 0 ? 'start' : i === N - 1 ? 'end' : 'middle' });
+      }
+      const r2 = 96, P = (a) => [cx + r2 * Math.cos(a * Math.PI / 180), cy - r2 * Math.sin(a * Math.PI / 180)];
+      const [ax, ay] = P(165), [bx, by] = P(28), [qx, qy] = P(34);
+      s += `<path d="M${ax.toFixed(1)} ${ay.toFixed(1)}A${r2} ${r2} 0 0 1 ${bx.toFixed(1)} ${by.toFixed(1)}" fill="none" stroke="#c63d2f" stroke-width="2.6" stroke-dasharray="7 5"/>` + mui(qx, qy, bx, by, '#c63d2f');
+      s += nv('ton-chay', cx, cy + 6, 84, { bong: false });
+      s += ch(cx, 196, 'Máy vàng đã chụp, mũi tên chỉ thứ tự', { c: 13, w: 600, m: PHU });
+      return hvSvg(208, s, 'Dàn máy ảnh xếp theo nửa vòng tròn quanh anh Tôn đang chạy, chụp lần lượt từ máy 1 tới máy 11');
+    },
+    'b13-hoden': () => {
+      const cx = 180, cy = 104;
+      const s = `<rect x="10" y="10" width="340" height="190" rx="10" fill="#0d0f1c"/>` +
+        [[40, 30], [90, 170], [300, 40], [320, 160], [60, 110], [250, 185], [140, 26], [215, 175]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="1.6" fill="#fff" opacity=".8"/>`).join('') +
+        // vành bị bẻ cong phía trên và dưới (ánh sáng từ phần đĩa phía sau)
+        `<ellipse cx="${cx}" cy="${cy}" rx="58" ry="58" fill="none" stroke="#ffb347" stroke-width="7" opacity=".55"/>` +
+        `<ellipse cx="${cx}" cy="${cy}" rx="44" ry="44" fill="#000"/>` +
+        // đĩa khí phía trước, nằm ngang
+        `<ellipse cx="${cx}" cy="${cy + 4}" rx="138" ry="14" fill="none" stroke="#ffcf7a" stroke-width="9"/>` +
+        `<path d="M${cx - 44} ${cy + 4}a44 14 0 0 0 88 0" fill="none" stroke="#ffe2a8" stroke-width="9"/>` +
+        mui(266, 58, 230, 66, '#ffe2a8', 2.4) + ch(340, 30, 'Đĩa khí phía sau', { c: 13, m: '#ffe2a8', a: 'end' }) + ch(340, 46, 'hiện lên trên', { c: 13, w: 600, m: '#ffe2a8', a: 'end' }) +
+        mui(64, 150, 70, 122, '#ffe2a8', 2.4) + ch(24, 166, 'Đĩa khí phía trước', { c: 13, m: '#ffe2a8', a: 'start' }) +
+        ch(180, 190, 'Vùng tối giữa: ánh sáng không thoát ra được', { c: 13, w: 600, m: '#cfd6ff' });
+      return hvSvg(210, s, 'Hình vẽ đơn giản một hố đen: vùng tối ở giữa, đĩa khí sáng nằm ngang phía trước, và vành sáng vòng lên trên vì ánh sáng từ phần đĩa phía sau bị bẻ cong');
+    },
+    'b13-chieu': () => {
+      const sao = [[30, 40], [80, 22], [120, 60], [250, 30], [290, 70], [60, 90], [200, 50]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="2" fill="#fff"/>`).join('');
+      const a = long(8, 10, 166, 110, `<svg viewBox="0 0 320 212" preserveAspectRatio="xMidYMid slice"><rect width="320" height="212" fill="#2fb34f"/><rect y="176" width="320" height="36" fill="#7a6a58"/>${nv('ton-nghi', 160, 200, 170, { bong: false })}</svg>`) + vien(8, 10, 166, 110);
+      const b = long(186, 10, 166, 110, `<svg viewBox="0 0 320 212" preserveAspectRatio="xMidYMid slice"><rect width="320" height="212" fill="#0d1230"/>${sao}<circle cx="250" cy="60" r="34" fill="#6fa7ff" opacity=".8"/><rect y="176" width="320" height="36" fill="#3b3550"/>${nvSang('ton-nghi', 160, 200, 170, { huong: 'trai', toi: .5, vien: .5, bong: false })}<rect width="320" height="212" fill="#6fa7ff" opacity=".12"/></svg>`) + vien(186, 10, 166, 110);
+      return hvSvg(184, a + b + ch(91, 144, 'Phông xanh') + ch(91, 162, 'diễn viên phải tưởng tượng', { c: 13, w: 600, m: PHU }) + ch(269, 144, 'Màn chiếu sau lưng') + ch(269, 162, 'thấy cảnh thật, có ánh hắt', { c: 13, w: 600, m: PHU }),
+        'Hai cách quay cảnh trong tàu vũ trụ: anh Tôn trước phông xanh trống, và anh Tôn trước màn chiếu bầu trời sao có ánh xanh hắt lên người');
+    },
+    'b13-sau': () => {
+      const khung = (x, mo) => {
+        const id = 'b13s' + (++SO_ID);
+        return long(x, 10, 166, 110, `<svg viewBox="0 0 320 212" preserveAspectRatio="xMidYMid slice"><defs><filter id="${id}" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="${mo}"/></filter></defs><rect width="320" height="212" fill="#efe3cf"/><rect y="150" width="320" height="62" fill="#c9ae86"/><g filter="url(#${id})"><rect x="200" y="40" width="60" height="70" fill="#fff" stroke="#8a6f50" stroke-width="3"/>${nv('ton-chi', 228, 160, 96, { bong: false })}</g>${nv('mi-dung', 86, 226, 218, { bong: false })}</svg>`) + vien(x, 10, 166, 110);
+      };
+      return hvSvg(184, khung(8, 0) + khung(186, 5) + ch(91, 144, 'Nét sâu') + ch(91, 162, 'gần và xa đều rõ', { c: 13, w: 600, m: PHU }) + ch(269, 144, 'Nét nông') + ch(269, 162, 'chỉ người gần rõ', { c: 13, w: 600, m: PHU }),
+        'Cùng một khung: cô Mi đứng gần, anh Tôn đứng xa. Bên trái cả hai đều rõ, bên phải anh Tôn bị mờ');
+    },
+    'b13-khop': () => {
+      const a = canh(8, 10, 150, 100, tho(110, 176, 1, { tay: 'vay' }) + `<g transform="translate(220 56) rotate(-28)"><rect x="-46" y="-6" width="92" height="12" rx="2" fill="#f2c14e" stroke="#1b1410" stroke-width="2.4"/>${[-30, -14, 2, 18, 34].map(x => `<path d="M${x} -6v6" stroke="#1b1410" stroke-width="2"/>`).join('')}</g><path d="M174 92q-10 -14 6 -22" fill="none" stroke="#1b1410" stroke-width="2" stroke-dasharray="4 4"/>`, { cau: false });
+      const b = canh(202, 10, 150, 100, `<g transform="translate(220 56) rotate(-28)"><rect x="-120" y="-7" width="230" height="14" fill="#f2a33a" stroke="#1b1410" stroke-width="2.4"/>${[-100, -70, -40, -10, 20, 50, 80].map(x => `<path d="M${x} -7l15 14M${x + 15} -7l15 14" stroke="#1b1410" stroke-width="1.6"/>`).join('')}</g><rect x="196" y="60" width="16" height="120" fill="#f2a33a" stroke="#1b1410" stroke-width="2.4"/>`, { cau: false });
+      return hvSvg(160, a + b + mui(164, 60, 196, 60, '#7c5cff', 3) + ch(83, 132, 'Thước tung lên') + ch(277, 132, 'Cần cẩu cùng góc') + ch(180, 150, 'Cùng hình, cùng hướng: một lần cắt nối hai thời', { c: 13, w: 600, m: PHU }),
+        'Hai khung cắt khớp hình: anh Tôn tung chiếc thước nghiêng lên trời, khung sau là cần cẩu tháp nghiêng đúng góc ấy');
+    },
+    'b13-thang': () => {
+      const nhan = (x, y, t, m, a = 'middle') => { const w = t.length * 7 + 14, x0 = a === 'start' ? x - 7 : a === 'end' ? x - w + 7 : x - w / 2; return `<rect x="${x0}" y="${y - 14}" width="${w}" height="20" rx="10" fill="#fffaf3" opacity=".92"/>` + ch(x, y, t, { c: 13, m, a }); };
+      let s = `<rect x="10" y="10" width="340" height="200" rx="8" fill="#cfe6f5"/>` +
+        `<path d="M10 120L150 72H350V210H10Z" fill="#a98b66"/>` +
+        // nhà giàu trên dốc
+        `<rect x="190" y="22" width="140" height="56" fill="#fffaf3" stroke="#1b1410" stroke-width="2.4"/><rect x="200" y="30" width="56" height="40" fill="#bfe3ff" stroke="#1b1410" stroke-width="2"/><rect x="264" y="30" width="56" height="40" fill="#bfe3ff" stroke="#1b1410" stroke-width="2"/>` +
+        nv('mi-vay', 300, 76, 50, { bong: false }) +
+        // bậc thang đi xuống, nối liền thành một đường
+        `<path d="M182 80${Array.from({ length: 9 }, () => 'h-6v11').join('')}h-6" fill="none" stroke="#1b1410" stroke-width="2.6" stroke-linejoin="round"/>` +
+        // nhà bán hầm
+        `<rect x="22" y="164" width="96" height="40" fill="#6b5a48" stroke="#1b1410" stroke-width="2.4"/><rect x="30" y="152" width="34" height="12" fill="#ffe9a8" stroke="#1b1410" stroke-width="2"/>` +
+        nv('ton-buon', 88, 202, 40, { bong: false });
+      s += mui(338, 162, 338, 112, XANH, 3) + mui(338, 168, 338, 206, DO, 3) + nhan(328, 142, 'Lên', XANH, 'end') + nhan(328, 194, 'Xuống', DO, 'end');
+      return hvSvg(220, s + nhan(262, 100, 'Trên dốc: sáng, cửa kính', MUC) + nhan(20, 136, 'Bán hầm: ít nắng', MUC, 'start'),
+        'Mặt cắt một con dốc: nhà sáng cửa kính lớn ở trên với cô Mi, bậc thang dài đi xuống, nhà bán hầm tối ở dưới với anh Tôn');
+    },
+    'b13-khung': () => {
+      const a = long(8, 10, 166, 110, `<svg viewBox="0 0 320 212" preserveAspectRatio="xMidYMid slice"><rect width="320" height="212" fill="#e9d2b5"/><rect y="168" width="320" height="44" fill="#9a6b4f"/>${nv('mi-buon', 160, 200, 170, { bong: false })}</svg>`) + vien(8, 10, 166, 110);
+      const b = long(186, 10, 166, 110, `<svg viewBox="0 0 320 212" preserveAspectRatio="xMidYMid slice"><rect width="320" height="212" fill="#e9d2b5"/><rect y="168" width="320" height="44" fill="#9a6b4f"/>${nv('mi-buon', 168, 180, 110, { bong: false })}<path d="M0 0H118V212H0ZM218 0H320V212H218ZM118 0H218V34H118Z" fill="#3a1f1a"/><path d="M118 34V212M218 34V212M118 34H218" stroke="#7a3d2e" stroke-width="6"/></svg>`) + vien(186, 10, 166, 110);
+      return hvSvg(184, a + b + ch(91, 144, 'Nhìn thẳng') + ch(91, 162, 'bình thường', { c: 13, w: 600, m: PHU }) + ch(269, 144, 'Qua khe cửa') + ch(269, 162, 'kín đáo, cô đơn', { c: 13, w: 600, m: PHU }),
+        'Cùng cô Mi đứng buồn: bên trái nhìn thẳng, bên phải nhìn qua khe cửa tối, cô nhỏ lại giữa hai mép cửa');
+    },
+  });
   const veHv = (goc = document) => { for (const o of $$('.hv[data-h]', goc)) { const f = HV[o.dataset.h]; if (f && !o.firstChild) o.innerHTML = f(); } };
   veHv();
 
