@@ -156,7 +156,7 @@
     for (const x of [-400, -120, 160, 480, 760, 1040]) dat += `<path d="M320 ${ct}L${x} 440" stroke="#c9ab7c" stroke-width="2"/>`;
     // Anh Tôn: chân tại (320, chan), giãn dọc theo góc máy
     // Anh Tôn (ảnh nét manga cao 150): chân tại (320, chan), giãn dọc theo góc máy
-    const TW = 150 * 0.3530864197530864;
+    const TW = 150 * 0.3076062639821029;
     const nguoi = `<g transform="translate(320 ${G.chan}) scale(1 ${G.sy})"><ellipse cx="0" cy="0" rx="${g === 'cao' ? 40 : 30}" ry="${g === 'cao' ? 8 : 5}" fill="#1b1410" opacity=".2"/>` +
       `<image href="anh/nv/ton-dung.webp" x="${-TW / 2}" y="-150" width="${TW}" height="150" preserveAspectRatio="none"/></g>`;
     if (c === 4) return MAT_GAN;                                    // đặc tả: vẽ riêng đôi mắt cho nét, không phóng ảnh
@@ -234,8 +234,8 @@
   // ---------- Nhân vật nét manga (ảnh nền trong suốt trong anh/nv/): anh Tôn kỹ sư, cô Mi đạo diễn ----------
   /* nv(k, x, y, cao, o): chân giữa tại (x, y), cao = chiều cao người đứng thẳng.
      o.lat lật ngang; o.toi vẽ thành bóng tối (người quay lưng gần máy, hoặc đứng ngược sáng). */
-  const NV_K = {"ton-dung":[143,405],"ton-chi":[175,360],"ton-quay":[149,360],"ton-chay":[282,360],"ton-nghi":[135,360],"ton-hoang":[216,360],"ton-like":[116,360],"mi-dung":[128,360],"mi-loa":[171,360],"mi-bang":[123,360],"mi-dt":[165,360],"mi-reo":[131,360],"mi-quy":[212,360],"mi-vay":[116,360]};
-  const NV_HS = { 'mi-quy': .8, 'ton-chay': .93 };
+  const NV_K = {"ton-dung":[275,894],"ton-like":[309,898],"ton-nghi":[251,900],"ton-chi":[313,900],"ton-chay":[615,845],"ton-hoang":[305,894],"ton-quay":[330,900],"ton-buon":[273,894],"ton-sau":[285,893],"mi-dung":[237,895],"mi-loa":[314,900],"mi-bang":[241,900],"mi-vay":[291,896],"mi-dt":[299,900],"mi-reo":[317,905],"mi-quy":[376,677],"mi-la":[252,900],"mi-buon":[223,884],"mi-sau":[234,892]};
+  const NV_HS = { 'mi-quy': .752, 'ton-chay': .939 };
   let NV_ID = 0;
   const nv = (k, x, y, cao, o = {}) => {
     const [w, h] = NV_K[k], c = cao * (NV_HS[k] || 1), ww = w * c / h;
@@ -261,10 +261,10 @@
   // tho, thoSau, coMi giữ tên cũ để các truyện, hình và mô phỏng gọi như trước. s = 1 cao khoảng 136.
   const tho = (x, y, s = 1, o = {}) => {
     if (o.mu || o.ao) return coMi(x, y, s, o);                      // người thứ hai trong cảnh: cô Mi
-    const k = o.dang ? 'ton-' + o.dang : o.mat === 'so' ? 'ton-hoang' : o.mat === 'buon' || o.mat === 'binh' ? 'ton-nghi' : o.tay === 'vay' ? 'ton-like' : 'ton-dung';
+    const k = o.dang ? 'ton-' + o.dang : o.mat === 'so' ? 'ton-hoang' : o.mat === 'buon' ? 'ton-buon' : o.mat === 'binh' ? 'ton-nghi' : o.tay === 'vay' ? 'ton-like' : 'ton-dung';
     return nv(k, x, y, 150 * s, { lat: (o.nhin || 0) < 0, toi: o.toi });
   };
-  const thoSau = (x, y, s = 1, o = {}) => nv(o.mu || o.ao ? 'mi-dung' : 'ton-dung', x, y, 150 * s, { toi: true, bong: false });
+  const thoSau = (x, y, s = 1, o = {}) => nv(o.mu || o.ao ? 'mi-sau' : 'ton-sau', x, y, (o.mu || o.ao ? 142 : 150) * s, { bong: false });
   const thoSauCu = (x, y, s = 1, o = {}) => `<g transform="translate(${x} ${y}) scale(${s})" stroke="#3a2b20" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
       <ellipse cx="0" cy="3" rx="32" ry="5" fill="#0002" stroke="none"/><path d="M-12 -10V0M12 -10V0M-36 -70L-50 -36M36 -70L50 -36" fill="none"/>
       <ellipse cx="0" cy="-62" rx="36" ry="58" fill="${o.da || '#ffd38a'}"/>
@@ -277,7 +277,7 @@
      truyen(k, [khung…]) xếp 2 hoặc 3 khung truyện trong hình 360 × 220, nền chấm bi như truyện tranh in.
      Mỗi khung là chuỗi SVG vẽ trong tọa độ riêng của khung (0…W, 0…H). */
   const coMi = (x, y, s = 1, o = {}) => {
-    const k = o.dang ? 'mi-' + o.dang : o.cam === 'loa' ? 'mi-loa' : o.cam === 'bang' ? 'mi-bang' : o.cam === 'dt' ? 'mi-dt' : o.mat === 'la' ? 'mi-reo' : o.mat === 'vui' ? 'mi-vay' : 'mi-dung';
+    const k = o.dang ? 'mi-' + o.dang : o.cam === 'loa' ? 'mi-loa' : o.cam === 'bang' ? 'mi-bang' : o.cam === 'dt' ? 'mi-dt' : o.mat === 'la' ? 'mi-reo' : o.mat === 'so' ? 'mi-la' : o.mat === 'buon' ? 'mi-buon' : o.mat === 'vui' ? 'mi-vay' : 'mi-dung';
     return nv(k, x, y, 142 * s, { lat: (o.nhin || 0) < 0, toi: o.toi });
   };
   const coMiCu = (x, y, s = 1, o = {}) => {
