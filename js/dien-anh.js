@@ -519,11 +519,11 @@
       soDo.innerHTML = khungSvg('0 0 320 300', `<rect width="320" height="300" fill="#fdf3df"/><path d="M${X(0)} ${Y(0)}L${X(0)} ${Y(-2.4)}" stroke="#7a6a58" stroke-width="2" stroke-dasharray="3 4"/>
         <rect x="0" y="${Y(0)}" width="320" height="${300 - Y(0)}" fill="#b9e6c9" opacity=".35"/>
         <path d="M0 ${Y(0)}H320" stroke="#d94f3d" stroke-width="3" stroke-dasharray="9 6"/><text x="8" y="${Y(0) - 8}" style="fill:#b3402e;font-size:13px;font-weight:700;font-family:Inter,sans-serif">Trục</text>
-        <text x="312" y="290" text-anchor="end" style="fill:#2f7a55;font-size:13px;font-weight:700;font-family:Inter,sans-serif">Phía được đặt máy</text>
+        <text x="312" y="${Y(0) + 40}" text-anchor="end" style="fill:#2f7a55;font-size:13px;font-weight:700;font-family:Inter,sans-serif">Phía được đặt máy</text>
         <g stroke="#3a2b20" stroke-width="2.4"><circle cx="${X(-1)}" cy="${Y(0)}" r="18" fill="#ffd23f"/><circle cx="${X(1)}" cy="${Y(0)}" r="18" fill="#8fd3ff"/></g>
         <text x="${X(-1)}" y="${Y(0) + 5}" text-anchor="middle" style="fill:#3a2b20;font-size:13px;font-weight:800;font-family:Inter,sans-serif">Tôn</text><text x="${X(1)}" y="${Y(0) + 5}" text-anchor="middle" style="fill:#3a2b20;font-size:13px;font-weight:800;font-family:Inter,sans-serif">Hai</text>
         <g transform="translate(${X(m[0])} ${Y(m[1])}) rotate(${-th + 180})"><rect x="-14" y="-10" width="24" height="20" rx="4" fill="#3a2b20"/><path d="M10 -6l10 -6v24l-10 -6z" fill="#3a2b20"/></g>
-        <g transform="translate(${X(0)} ${Y(-2.4)})" opacity=".45"><rect x="-12" y="-9" width="20" height="18" rx="4" fill="#3a2b20"/></g><text x="${X(0) + 16}" y="${Y(-2.4) + 4}" style="fill:#5e4835;font-size:12px;font-family:Inter,sans-serif">máy cảnh 1</text>`, 'Sơ đồ nhìn từ trên xuống: trục nối hai người và vị trí máy');
+        <g transform="translate(${X(0)} ${Y(-2.4)})" opacity=".45"><rect x="-12" y="-9" width="20" height="18" rx="4" fill="#3a2b20"/></g><text x="${X(0) - 18}" y="${Y(-2.4) - 2}" text-anchor="end" style="fill:#5e4835;font-size:12px;font-family:Inter,sans-serif">máy cảnh 1</text>`, 'Sơ đồ nhìn từ trên xuống: trục nối hai người và vị trí máy');
       const sauTon = (m[0] + 1) / Math.hypot(m[0] + 1, m[1]) < -0.35, sauHai = (1 - m[0]) / Math.hypot(1 - m[0], m[1]) < -0.35;   // máy đứng sau lưng người nào thì thấy lưng người đó
       const ds = [['Tôn', a, { nhin: 1 }, sauTon], ['Hai', b, { nhin: -1, mu: '#8fd3ff', ao: '#7fd1a8' }, sauHai]].filter(([, q]) => q.sau > 0.2).sort((u, v) => v[1].sau - u[1].sau);
       canh.innerHTML = khungSvg('0 0 320 180', `<rect width="320" height="120" fill="#cfe6f2"/><rect y="120" width="320" height="60" fill="#dcc7a1"/>` +
