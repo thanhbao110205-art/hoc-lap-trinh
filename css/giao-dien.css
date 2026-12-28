@@ -1400,3 +1400,7 @@ details[open]>.chang-the .chang-dem .ic{transform:rotate(180deg)}
 .sang-vl b{display:block;font:700 20px/1.3 "Inter Tight",Inter,sans-serif}
 .sang-vl small{color:var(--xanh-chu);font-weight:700;font-size:13px}
 .sang-vl span>span{color:var(--chu-phu);font-size:15.5px;line-height:1.45;display:block}
+/* 28/12: chữ trong mô phỏng không nhỏ hơn khoảng 10 px khi xem trên điện thoại */
+@media(max-width:520px){#kp-cpu svg text.kp-nho,#kp-cpu svg text.kp-ma,#kp-cpu svg text.kp-chu{font-size:16px}#co-hinh text{font-size:15px}}
+.kp-tok small{font-size:12px}
+.tu-dien .the small a{display:inline-flex;align-items:center;min-height:36px;padding:0 2px}

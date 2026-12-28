@@ -106,18 +106,18 @@
 
   // ---------- Bài 1. Máy quay ảo: cỡ cảnh, góc máy, tỷ lệ khung ----------
   /* Cả cảnh vẽ trên một tấm lớn 640 × 400. Máy quay "cắt" một khung chữ nhật trên tấm đó bằng viewBox:
-     cỡ cảnh càng gần thì khung càng nhỏ, chỉ quanh mặt anh thợ.
+     cỡ cảnh càng gần thì khung càng nhỏ, chỉ quanh mặt anh Tôn.
      Góc máy đổi đường chân trời (chính là độ cao của máy) và dáng người:
      máy thấp thì chân trời hạ xuống, người vươn cao hơn; máy cao thì ngược lại. */
   const CO = [
-    { ten: 'Toàn cảnh', thay: 'Cả công trường, anh thợ chỉ là một chấm nhỏ', cam: 'Biết mình đang ở đâu. Nhân vật nhỏ giữa bối cảnh' },
-    { ten: 'Toàn', thay: 'Cả người anh thợ, từ mũ tới chân', cam: 'Thấy dáng đứng, cử chỉ và khoảng không quanh nhân vật' },
-    { ten: 'Trung cảnh', thay: 'Từ thắt lưng trở lên', cam: 'Gần như đang đứng nói chuyện với anh thợ' },
-    { ten: 'Cận cảnh', thay: 'Khuôn mặt anh thợ', cam: 'Đọc được cảm xúc, thấy gần gũi' },
+    { ten: 'Toàn cảnh', thay: 'Cả công trường, anh Tôn chỉ là một chấm nhỏ', cam: 'Biết mình đang ở đâu. Nhân vật nhỏ giữa bối cảnh' },
+    { ten: 'Toàn', thay: 'Cả người anh Tôn, từ mũ tới chân', cam: 'Thấy dáng đứng, cử chỉ và khoảng không quanh nhân vật' },
+    { ten: 'Trung cảnh', thay: 'Từ thắt lưng trở lên', cam: 'Gần như đang đứng nói chuyện với anh Tôn' },
+    { ten: 'Cận cảnh', thay: 'Khuôn mặt anh Tôn', cam: 'Đọc được cảm xúc, thấy gần gũi' },
     { ten: 'Đặc tả', thay: 'Chỉ còn đôi mắt', cam: 'Rất căng, rất mạnh. Dành cho khoảnh khắc quan trọng' },
   ];
-  // khung quanh anh thợ, tính theo tọa độ của người (chân ở 0, đỉnh mũ ở −136): [tâm dọc, chiều cao]
-  const KHUNG = [null, [-62, 154], [-95, 94], [-100, 52], [-94, 24]];
+  // khung quanh anh Tôn, tính theo tọa độ của người (chân ở 0, đỉnh mũ ở −150): [tâm dọc, chiều cao]
+  const KHUNG = [null, [-76, 172], [-112, 86], [-131, 46], [-131, 18]];
   const GOC = {
     cao: { ten: 'Góc cao', cam: 'Máy nhìn xuống làm anh trông nhỏ, yếu thế', ct: 140, chan: 330, sy: 0.84, nghieng: -1 },
     ngang: { ten: 'Ngang tầm mắt', cam: 'Bình thường, như đứng đối diện anh', ct: 262, chan: 360, sy: 1, nghieng: 0 },
@@ -125,13 +125,21 @@
   };
   const TL = { 169: 16 / 9, 916: 9 / 16, 239: 2.39 };
   let VE_ID = 0;
+  // Đặc tả đôi mắt anh Tôn, vẽ nét theo đúng nhân vật: tóc đen lởm chởm dưới vành mũ trắng, mắt nâu đậm có ánh sáng
+  const MAT1 = (x, lat) => `<g transform="translate(${x} 104)${lat ? ' scale(-1 1)' : ''}"><path d="M-34 -36q30 -12 62 2" stroke="#1b1410" stroke-width="7" fill="none" stroke-linecap="round"/>
+    <path d="M-36 4q34 -34 70 -4q-34 22 -70 4z" fill="#fff"/><circle cx="0" cy="0" r="17" fill="#5a3824"/><circle cx="0" cy="0" r="9" fill="#1b1410"/><circle cx="-6" cy="-7" r="5" fill="#fff"/><circle cx="6" cy="6" r="2.2" fill="#fff" opacity=".8"/>
+    <path d="M-38 4q36 -38 74 -6" stroke="#1b1410" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M-30 12q30 12 60 -4" stroke="#7a4a32" stroke-width="2" fill="none"/></g>`;
+  const MAT_GAN = `<svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><rect width="320" height="180" fill="#f6d3b4"/><rect y="150" width="320" height="30" fill="#efc39f"/>
+    <path d="M0 0H320V40Q290 70 262 46Q250 72 226 50Q214 76 192 52Q178 74 160 54Q142 76 128 52Q108 74 94 48Q74 72 58 46Q30 70 0 40Z" fill="#1d1a1f"/>
+    <path d="M0 0H320V20H0Z" fill="#f4f4f2"/><path d="M0 20H320" stroke="#1b1410" stroke-width="4"/>
+    ${MAT1(108)}${MAT1(212, true)}<path d="M160 122q-6 26 2 34" stroke="#c98d6c" stroke-width="3" fill="none" stroke-linecap="round"/></svg>`;
   const veCanh = (c, g, tl) => {
     const G = GOC[g], r = TL[tl], ct = G.ct, n = G.nghieng;
     // Khung cắt
     let cx = 320, cy = 200, h = 400;
     if (KHUNG[c]) { cy = G.chan + KHUNG[c][0] * G.sy; h = KHUNG[c][1] * G.sy; }
     let w = h * r; if (w > 640) { w = 640; h = 640 / r; }
-    if (!KHUNG[c]) cy = Math.max(h / 2, Math.min(400, G.chan + 24) - h / 2);   // toàn cảnh: giữ chân anh thợ trong khung
+    if (!KHUNG[c]) cy = Math.max(h / 2, Math.min(400, G.chan + 24) - h / 2);   // toàn cảnh: giữ chân anh Tôn trong khung
     // Nhà đang xây: máy thấp thì đỉnh nhà chụm lại, máy cao thì chân nhà chụm lại
     const day = ct + 16, cao = 230 * (g === 'thap' ? 1.15 : g === 'cao' ? 0.65 : 1), dinh = day - cao, co = 18 * n;
     let nha = `<path d="M${36 + co} ${dinh}H${204 - co}L${206} ${day}H${34}Z" fill="#ebe3d6" stroke="#3a2b20" stroke-width="2.4" stroke-linejoin="round"/>`;
@@ -146,19 +154,12 @@
     // Mặt đất và vạch kẻ chạy về điểm tụ trên đường chân trời
     let dat = `<rect x="0" y="${ct}" width="640" height="${400 - ct + 40}" fill="#dcc7a1"/>`;
     for (const x of [-400, -120, 160, 480, 760, 1040]) dat += `<path d="M320 ${ct}L${x} 440" stroke="#c9ab7c" stroke-width="2"/>`;
-    // Anh thợ: chân tại (320, chan), giãn dọc theo góc máy
-    const nguoi = `<g transform="translate(320 ${G.chan}) scale(1 ${G.sy})" stroke="#3a2b20" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-      <ellipse cx="0" cy="3" rx="${g === 'cao' ? 46 : 34}" ry="${g === 'cao' ? 9 : 5}" fill="#0002" stroke="none"/>
-      <path d="M-12 -10V0M12 -10V0" fill="none"/><path d="M-36 -70L-54 -40M36 -70L52 -98" fill="none"/>
-      <ellipse cx="0" cy="-62" rx="36" ry="58" fill="#ffd38a"/>
-      <path d="M-35 -44q35 18 70 0v22q-35 16-70 0z" fill="#ff9f43"/><path d="M-20 -38v20M20 -38v20" stroke="#fff6df" stroke-width="3"/>
-      <path d="M-31 -112q31-40 62 0z" fill="#ffd23f"/><path d="M-38 -112h76" stroke-width="3"/>
-      <ellipse cx="-12" cy="-94" rx="6" ry="7" fill="#fff"/><ellipse cx="12" cy="-94" rx="6" ry="7" fill="#fff"/>
-      <path d="M-19 -105q6-4 12 0M7 -105q6-4 12 0" fill="none" stroke-width="2"/>
-      <path d="M-8 -80q8 6 16 0" fill="none" stroke-width="2"/></g>
-      <g transform="translate(320 ${G.chan}) scale(1 ${G.sy})"><circle cx="-11" cy="-93" r="3.2" fill="#3a2b20"/><circle cx="13" cy="-93" r="3.2" fill="#3a2b20"/>
-      <circle cx="-10" cy="-94.5" r="1.1" fill="#fff"/><circle cx="14" cy="-94.5" r="1.1" fill="#fff"/>
-      <circle cx="-22" cy="-84" r="4" fill="#ffb3a6" opacity=".7"/><circle cx="22" cy="-84" r="4" fill="#ffb3a6" opacity=".7"/></g>`;
+    // Anh Tôn: chân tại (320, chan), giãn dọc theo góc máy
+    // Anh Tôn (ảnh nét manga cao 150): chân tại (320, chan), giãn dọc theo góc máy
+    const TW = 150 * 0.3530864197530864;
+    const nguoi = `<g transform="translate(320 ${G.chan}) scale(1 ${G.sy})"><ellipse cx="0" cy="0" rx="${g === 'cao' ? 40 : 30}" ry="${g === 'cao' ? 8 : 5}" fill="#1b1410" opacity=".2"/>` +
+      `<image href="anh/nv/ton-dung.webp" x="${-TW / 2}" y="-150" width="${TW}" height="150" preserveAspectRatio="none"/></g>`;
+    if (c === 4) return MAT_GAN;                                    // đặc tả: vẽ riêng đôi mắt cho nét, không phóng ảnh
     const id = 'vc' + (++VE_ID);
     const xa = [[150, 34], [186, 58], [226, 40], [262, 72], [300, 46], [338, 64], [380, 38], [612, 52]].map(([x, h]) => `<rect x="${x}" y="${ct - h}" width="34" height="${h}" fill="#b6cedd"/><path d="M${x + 8} ${ct - h + 10}h6M${x + 20} ${ct - h + 10}h6M${x + 8} ${ct - h + 22}h6" stroke="#a3bccd" stroke-width="4"/>`).join('');
     const coc = (x, y) => `<g transform="translate(${x} ${y})" stroke="#3a2b20" stroke-width="2" stroke-linejoin="round"><path d="M-12 0L0 -34L12 0Z" fill="#ff7a2f"/><path d="M-7 -14H7" stroke="#fff" stroke-width="4"/><path d="M-16 0H16" stroke-width="3"/></g>`;
@@ -184,10 +185,10 @@
   {
     const mp = $('#mp-1b'), dat = thuThach(mp, 2), xep = $('.xep', mp), kq = $('.xep-kq', mp);
     const THE = [
-      { c: 2, chu: 'Anh thợ đứng trước giàn giáo, thấy từ thắt lưng' },
+      { c: 2, chu: 'Anh Tôn đứng trước giàn giáo, thấy từ thắt lưng' },
       { c: 0, chu: 'Cả công trường lúc sáng sớm' },
-      { c: 3, chu: 'Gương mặt anh thợ ngước nhìn lên' },
-      { c: 1, chu: 'Anh thợ bước vào, thấy cả người' },
+      { c: 3, chu: 'Gương mặt anh Tôn ngước nhìn lên' },
+      { c: 1, chu: 'Anh Tôn bước vào, thấy cả người' },
     ];
     let thuTu = [];
     const veThe = () => {
@@ -208,7 +209,7 @@
   }
 
 
-  // ---------- Hình dùng chung: anh thợ (chân tại x, y; s = 1 thì cao khoảng 136) ----------
+  // ---------- Hình dùng chung: anh Tôn (chân tại x, y; s = 1 thì cao khoảng 136) ----------
   // o.nhin: −1 nhìn trái, 1 nhìn phải; o.mat: vui, binh, so, buon; o.mu, o.ao: màu mũ, màu áo; o.tay: xuoi, vay
   const MAT = {
     vui: '<path d="M-8 -80q8 6 16 0" fill="none" stroke-width="2"/>',
@@ -216,7 +217,7 @@
     so: '<ellipse cx="0" cy="-78" rx="4.5" ry="6" fill="#3a2b20"/>',
     buon: '<path d="M-8 -76q8 -6 16 0" fill="none" stroke-width="2"/>',
   };
-  const tho = (x, y, s = 1, o = {}) => {
+  const thoCu = (x, y, s = 1, o = {}) => {
     const n = o.nhin || 0, mat = o.mat || 'vui', tay = o.tay === 'vay' ? 'M-36 -70L-54 -40M36 -70L52 -98' : 'M-36 -70L-50 -36M36 -70L50 -36';
     const may = o.mat === 'so' ? 'M-19 -109q6-5 12 -1M7 -110q6-4 12 1' : 'M-19 -105q6-4 12 0M7 -105q6-4 12 0';
     return `<g transform="translate(${x} ${y}) scale(${s})" stroke="#3a2b20" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
@@ -229,8 +230,42 @@
       <circle cx="${-12 + n * 2.4}" cy="-93" r="3.2" fill="#3a2b20" stroke="none"/><circle cx="${12 + n * 2.4}" cy="-93" r="3.2" fill="#3a2b20" stroke="none"/>
       <path d="${may}" fill="none" stroke-width="2"/>${MAT[mat]}</g>`;
   };
-  // Anh thợ nhìn từ sau lưng
-  const thoSau = (x, y, s = 1, o = {}) => `<g transform="translate(${x} ${y}) scale(${s})" stroke="#3a2b20" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+  // Anh Tôn nhìn từ sau lưng
+  // ---------- Nhân vật nét manga (ảnh nền trong suốt trong anh/nv/): anh Tôn kỹ sư, cô Mi đạo diễn ----------
+  /* nv(k, x, y, cao, o): chân giữa tại (x, y), cao = chiều cao người đứng thẳng.
+     o.lat lật ngang; o.toi vẽ thành bóng tối (người quay lưng gần máy, hoặc đứng ngược sáng). */
+  const NV_K = {"ton-dung":[143,405],"ton-chi":[175,360],"ton-quay":[149,360],"ton-chay":[282,360],"ton-nghi":[135,360],"ton-hoang":[216,360],"ton-like":[116,360],"mi-dung":[128,360],"mi-loa":[171,360],"mi-bang":[123,360],"mi-dt":[165,360],"mi-reo":[131,360],"mi-quy":[212,360],"mi-vay":[116,360]};
+  const NV_HS = { 'mi-quy': .8, 'ton-chay': .93 };
+  let NV_ID = 0;
+  const nv = (k, x, y, cao, o = {}) => {
+    const [w, h] = NV_K[k], c = cao * (NV_HS[k] || 1), ww = w * c / h;
+    let loc = '', dl = '';
+    if (o.toi) { const id = 'nvt' + (++NV_ID); dl = `<filter id="${id}"><feColorMatrix type="matrix" values="0 0 0 0 .16 0 0 0 0 .13 0 0 0 0 .12 0 0 0 1 0"/></filter>`; loc = ` filter="url(#${id})"`; }
+    return `<g transform="translate(${x} ${y})${o.lat ? ' scale(-1 1)' : ''}">${dl}${o.bong === false ? '' : `<ellipse cx="0" cy="0" rx="${(ww * .42).toFixed(1)}" ry="${(c * .025 + 2).toFixed(1)}" fill="#1b1410" opacity=".18"/>`}` +
+      `<image href="anh/nv/${k}.webp" x="${(-ww / 2).toFixed(1)}" y="${(-c).toFixed(1)}" width="${ww.toFixed(1)}" height="${c.toFixed(1)}" preserveAspectRatio="none"${loc}/></g>`;
+  };
+  /* nvSang: nhân vật kèm bóng và viền sáng chỉ phủ lên người (mặt nạ lấy từ chính ảnh, nên bóng đi theo dáng).
+     o.huong: 'trai' (đèn bên trái, bóng phủ bên phải), 'tren', 'duoi'; o.toi: độ tối phía khuất 0…1; o.mo: tối đều cả người; o.vien: viền sáng 0…1. */
+  const nvSang = (k, x, y, cao, o = {}) => {
+    const [w, h] = NV_K[k], c = cao * (NV_HS[k] || 1), ww = w * c / h, id = 'ns' + (++NV_ID), x0 = x - ww / 2, y0 = y - c;
+    const anh = (loc) => `<image href="anh/nv/${k}.webp" x="${x0.toFixed(1)}" y="${y0.toFixed(1)}" width="${ww.toFixed(1)}" height="${c.toFixed(1)}" preserveAspectRatio="none"${loc}${o.lat ? ` transform="translate(${2 * x} 0) scale(-1 1)"` : ''}/>`;
+    const huong = o.huong === 'tren' ? 'x1="0" y1="0" x2="0" y2="1"' : o.huong === 'duoi' ? 'x1="0" y1="1" x2="0" y2="0"' : 'x1="0" y1="0" x2="1" y2="0"';
+    const vung = `x="${x0.toFixed(1)}" y="${y0.toFixed(1)}" width="${ww.toFixed(1)}" height="${c.toFixed(1)}"`;
+    return `<defs><filter id="${id}t"><feColorMatrix type="matrix" values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1 0"/></filter>
+      <mask id="${id}m" maskUnits="userSpaceOnUse" x="-2000" y="-2000" width="5000" height="5000">${anh(` filter="url(#${id}t)"`)}</mask>
+      <linearGradient id="${id}g" ${huong}><stop offset="${o.giua || .38}" stop-color="#000" stop-opacity="0"/><stop offset="${(o.giua || .38) + .24}" stop-color="#000" stop-opacity="${(o.toi || 0).toFixed(2)}"/></linearGradient>
+      <linearGradient id="${id}v" ${huong}><stop offset="0" stop-color="#fff6c8" stop-opacity="${(o.vien || 0).toFixed(2)}"/><stop offset=".12" stop-color="#fff6c8" stop-opacity="0"/></linearGradient></defs>
+      ${o.bong === false ? '' : `<ellipse cx="${x}" cy="${y}" rx="${(ww * .4).toFixed(1)}" ry="${(c * .022 + 2).toFixed(1)}" fill="#1b1410" opacity=".18"/>`}${anh('')}
+      <g mask="url(#${id}m)"><rect ${vung} fill="url(#${id}g)"/>${o.mo ? `<rect ${vung} fill="#000" opacity="${o.mo.toFixed(2)}"/>` : ''}${o.vien ? `<rect ${vung} fill="url(#${id}v)"/>` : ''}</g>`;
+  };
+  // tho, thoSau, coMi giữ tên cũ để các truyện, hình và mô phỏng gọi như trước. s = 1 cao khoảng 136.
+  const tho = (x, y, s = 1, o = {}) => {
+    if (o.mu || o.ao) return coMi(x, y, s, o);                      // người thứ hai trong cảnh: cô Mi
+    const k = o.dang ? 'ton-' + o.dang : o.mat === 'so' ? 'ton-hoang' : o.mat === 'buon' || o.mat === 'binh' ? 'ton-nghi' : o.tay === 'vay' ? 'ton-like' : 'ton-dung';
+    return nv(k, x, y, 150 * s, { lat: (o.nhin || 0) < 0, toi: o.toi });
+  };
+  const thoSau = (x, y, s = 1, o = {}) => nv(o.mu || o.ao ? 'mi-dung' : 'ton-dung', x, y, 150 * s, { toi: true, bong: false });
+  const thoSauCu = (x, y, s = 1, o = {}) => `<g transform="translate(${x} ${y}) scale(${s})" stroke="#3a2b20" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
       <ellipse cx="0" cy="3" rx="32" ry="5" fill="#0002" stroke="none"/><path d="M-12 -10V0M12 -10V0M-36 -70L-50 -36M36 -70L50 -36" fill="none"/>
       <ellipse cx="0" cy="-62" rx="36" ry="58" fill="${o.da || '#ffd38a'}"/>
       <path d="M-35 -44q35 18 70 0v22q-35 16-70 0z" fill="${o.ao || '#ff9f43'}"/><path d="M-35 -32q35 14 70 0" stroke="#fff6df" stroke-width="3" fill="none"/>
@@ -238,10 +273,14 @@
   const khungSvg = (vb, than, nhan) => `<svg viewBox="${vb}" role="img" aria-label="${nhan}" preserveAspectRatio="xMidYMid meet">${than}</svg>`;
 
   // ---------- Truyện tranh đầu mỗi bài ----------
-  /* Ba nhân vật tự vẽ của trang: anh Tôn (thợ xây, mũ vàng), cô Mi (đạo diễn, mũ nồi tím), mèo Pi (quay phim).
+  /* Ba nhân vật tự vẽ của trang: anh Tôn (kỹ sư, mũ bảo hộ trắng), cô Mi (đạo diễn, mũ nồi tím), vẽ nét manga trong anh/nv/, mèo Pi (quay phim).
      truyen(k, [khung…]) xếp 2 hoặc 3 khung truyện trong hình 360 × 220, nền chấm bi như truyện tranh in.
      Mỗi khung là chuỗi SVG vẽ trong tọa độ riêng của khung (0…W, 0…H). */
   const coMi = (x, y, s = 1, o = {}) => {
+    const k = o.dang ? 'mi-' + o.dang : o.cam === 'loa' ? 'mi-loa' : o.cam === 'bang' ? 'mi-bang' : o.cam === 'dt' ? 'mi-dt' : o.mat === 'la' ? 'mi-reo' : o.mat === 'vui' ? 'mi-vay' : 'mi-dung';
+    return nv(k, x, y, 142 * s, { lat: (o.nhin || 0) < 0, toi: o.toi });
+  };
+  const coMiCu = (x, y, s = 1, o = {}) => {
     const n = o.nhin || 0, cam = o.cam || '';
     const mieng = { vui: '<path d="M-7 -78q7 6 14 0" fill="none" stroke-width="2"/>', so: '<ellipse cx="0" cy="-77" rx="4" ry="5.5" fill="#3a2b20"/>', la: '<path d="M-8 -80q8 10 16 0z" fill="#b3402e"/>' }[o.mat || 'vui'];
     const do_ = {
@@ -308,21 +347,22 @@
     [[0, 34], [18, 52], [40, 28], [58, 60], [84, 40], [104, 48], [128, 30], [150, 56]].filter(([x]) => x < W).map(([x, h]) => `<rect x="${x}" y="${y - h}" width="20" height="${h}" fill="#b9cfdd"/>`).join('') +
     `<path d="M${W * .2} ${y * .3}q10 -8 20 0q8 -5 15 2H${W * .2}z" fill="#fff" opacity=".85"/>`;
   const TRANH = {
-    1: ['Truyện tranh ba khung: cô Mi quay anh Tôn ngang tầm mắt thấy bình thường, rồi nằm sát đất quay ngược lên, anh Tôn hiện ra cao lớn và oai',
-      [{ chu: 'Ngang tầm mắt', ve: (W, H) => TROI(W, 150) + DAT(W, H, 150) + tho(W * .62, 178, .62) + coMi(W * .25, 186, .5, { cam: 'bang' }) + bong(8, 26, ['Quay thường', 'thấy thường'], [40, 44]) },
-       { chu: 'Hạ máy xuống', ve: (W, H) => TROI(W, 150) + DAT(W, H, 150) + `<g transform="translate(${W / 2} 196) rotate(-90)">${coMi(0, 0, .5, { mat: 'la' })}</g>` + meo(W * .7, 196, .55, { mat: 'so' }) + bong(10, 30, ['Nằm sát đất', 'quay lên!'], [50, 120]) },
-       { chu: 'Góc thấp', nen: '#bfe0f2', ve: (W, H) => DAT(W, H, 196) + tho(W / 2, 222, 1.32, { tay: 'vay' }) + hu(W * .7, 30, 'OAI!', 20) }]],
+    1: ['Truyện tranh ba khung: cô Mi quay anh Tôn ngang tầm mắt thấy bình thường, rồi quỳ hạ máy xuống quay ngước lên, anh Tôn hiện ra cao lớn và oai',
+      [{ chu: 'Ngang tầm mắt', ve: (W, H) => TROI(W, 150) + DAT(W, H, 150) + coMi(W * .3, 194, .82, { cam: 'dt' }) + tho(W * .76, 196, .82) + bong(4, 24, ['Ngang mắt:', 'thấy thường'], [24, 58]) },
+       { chu: 'Hạ máy xuống', ve: (W, H) => TROI(W, 150) + DAT(W, H, 150) + coMi(W * .32, 200, .9, { dang: 'quy', nhin: -1 }) + tho(W * .8, 196, .82, { tay: 'vay' }) + bong(4, 24, ['Hạ máy,', 'quay ngước!'], [26, 66]) },
+       { chu: 'Góc thấp', nen: '#9fd0ef', ve: (W, H) => `<rect y="${H * .55}" width="${W}" height="${H * .45}" fill="#bfe2f5"/><path d="M-4 ${H}L10 70H36L50 ${H}Z" fill="#e8dcc9" stroke="#8a7a68" stroke-width="2"/>` +
+          tho(W * .6, H + 6, 1.3, { tay: 'vay' }) + hu(W * .22, 124, 'OAI!', 14) }]],
     2: ['Truyện tranh ba khung: anh Tôn đứng sát mép khung kêu chật, cô Mi chỉ khoảng thở, anh Tôn đứng ở đường chia ba nhìn ra khoảng trống',
       [{ chu: 'Sát mép', ve: (W, H) => TROI(W) + DAT(W, H) + tho(W - 10, 196, .72, { nhin: 1, mat: 'buon' }) + bong(6, 30, ['Chật quá,', 'đụng mép!'], [70, 70]) },
        { chu: 'Khoảng thở', ve: (W, H) => TROI(W) + DAT(W, H) + coMi(W * .4, 196, .58, { cam: 'loa', nhin: 1 }) + bong(8, 26, ['Chừa chỗ', 'trước mặt!'], [40, 62]) },
        { chu: 'Đường chia ba', ve: (W, H) => TROI(W) + DAT(W, H) + `<g stroke="#fff" stroke-width="1.8" stroke-dasharray="5 4"><path d="M${W / 3} 0V${H}M${W * 2 / 3} 0V${H}M0 ${H / 3}H${W}M0 ${H * 2 / 3}H${W}"/></g>` + tho(W / 3, 196, .72, { nhin: 1 }) + hu(W * .6, 44, 'THOÁNG!', 12) }]],
     3: ['Truyện tranh ba khung: mèo Pi đứng yên nên anh Tôn chạy ra khỏi hình, mèo ngồi xe ray chạy theo, cuối cùng giữ được anh Tôn giữa khung',
-      [{ chu: 'Máy đứng yên', ve: (W, H) => TROI(W) + DAT(W, H) + meo(W * .3, 196, .62) + tho(W + 14, 196, .7, { nhin: 1 }) + bong(8, 26, ['Ơ, mất', 'hình rồi!'], [36, 90]) },
-       { chu: 'Chạy theo', ve: (W, H) => TROI(W) + DAT(W, H) + `<path d="M0 190H${W}M0 182H${W}" stroke="#7a6a58" stroke-width="3"/><rect x="${W * .1}" y="160" width="52" height="18" rx="4" fill="#7a6a58" stroke="#1b1410" stroke-width="2"/>` + meo(W * .28, 162, .5) + tho(W * .78, 196, .62, { nhin: 1, tay: 'vay' }) + hu(W * .5, 40, 'VÙN!', 17) },
-       { chu: 'Giữ trong khung', ve: (W, H) => TROI(W) + DAT(W, H) + tho(W / 2, 200, .8, { nhin: 1 }) + bong(8, 22, ['Đi đâu', 'cũng theo!'], [60, 66]) }]],
+      [{ chu: 'Máy đứng yên', ve: (W, H) => TROI(W) + DAT(W, H) + meo(W * .3, 196, .62) + tho(W + 2, 196, .7, { dang: 'chay' }) + bong(8, 26, ['Ơ, mất', 'hình rồi!'], [36, 90]) },
+       { chu: 'Chạy theo', ve: (W, H) => TROI(W) + DAT(W, H) + `<path d="M0 190H${W}M0 182H${W}" stroke="#7a6a58" stroke-width="3"/><rect x="${W * .1}" y="160" width="52" height="18" rx="4" fill="#7a6a58" stroke="#1b1410" stroke-width="2"/>` + meo(W * .28, 162, .5) + tho(W * .74, 196, .62, { dang: 'chay' }) + hu(W * .5, 40, 'VÙN!', 17) },
+       { chu: 'Giữ trong khung', ve: (W, H) => TROI(W) + DAT(W, H) + tho(W / 2, 200, .8, { dang: 'chay' }) + bong(8, 22, ['Đi đâu', 'cũng theo!'], [60, 62]) }]],
     4: ['Truyện tranh ba khung: đèn từ trên làm anh Tôn tươi tỉnh, đèn rọi ngang làm nửa mặt tối bí ẩn, đèn rọi từ dưới cằm làm mèo Pi sợ dựng lông',
-      [{ chu: 'Sáng đều', nen: '#fff6d6', ve: (W, H) => tho(W / 2, 200, .8) + bong(10, 24, ['Tươi tỉnh', 'ghê chưa!'], [50, 62]) },
-       { chu: 'Rọi ngang', nen: '#3a2f29', ve: (W, H) => tho(W / 2, 200, .8, { mat: 'binh', nhin: -1 }) + `<path d="M${W / 2} 90a30 60 0 0 1 0 110z" fill="#000" opacity=".55"/><path d="M0 80L${W / 2 - 10} 120V170L0 140z" fill="#fff6c8" opacity=".25"/>` + bong(8, 22, ['Bí ẩn...'], [40, 50]) },
+      [{ chu: 'Sáng đều', nen: '#fff6d6', ve: (W, H) => tho(W / 2, 200, .8) + bong(10, 24, ['Tươi tỉnh', 'ghê chưa!'], [50, 46]) },
+       { chu: 'Rọi ngang', nen: '#3a2f29', ve: (W, H) => `<path d="M0 70L${W / 2 - 6} 100V190L0 150z" fill="#fff6c8" opacity=".2"/>` + nvSang('ton-nghi', W / 2, 200, 120, { huong: 'trai', toi: .8, vien: .5 }) + bong(8, 22, ['Bí ẩn...'], [40, 46]) },
        { chu: 'Rọi từ dưới', nen: '#241c18', ve: (W, H) => tho(W * .55, 200, .8, { mat: 'so' }) + `<path d="M${W * .55 - 26} 200L${W * .55} 110L${W * .55 + 26} 200z" fill="#fff6c8" opacity=".22"/>` + meo(W * .2, 204, .5, { mat: 'so', may: false }) + hu(W * .5, 34, 'ÁÁÁ!', 17, '#ff9c8c') }]],
     5: ['Truyện tranh ba khung: cùng một cảnh anh Tôn được tô màu xanh lạnh, vàng hoài niệm và cam rực rỡ, mèo Pi bình luận từng màu',
       [['Màu lạnh', '#9fc6e8', '#6f8fb3', 'buon', ['Lạnh run...']], ['Màu ký ức', '#f0d9a6', '#c9a26a', 'vui', ['Nhớ hồi', 'xưa quá!']], ['Màu rực', '#ffb38a', '#e07a4f', 'vui', ['Nóng quá', 'trời!']]].map(([chu, a, b, mat, loi]) => ({
@@ -331,9 +371,9 @@
       [{ chu: 'Cảnh 1', nen: '#cfe6f2', ve: (W, H) => tho(W / 2, 300, 1.55, { mat: 'binh' }) },
        { chu: 'Cảnh 2', nen: '#fff3e0', ve: (W, H) => `<g transform="translate(${W / 2} 120)" stroke="#1b1410" stroke-width="2.6"><ellipse rx="44" ry="14" fill="#fffaf3"/><path d="M-44 0q44 46 88 0" fill="#fffaf3"/><path d="M-26 -6h52" stroke="#e8c27a" stroke-width="5"/><path d="M-16 -22q-8 -12 0 -24M0 -24q-8 -12 0 -24M16 -22q-8 -12 0 -24" fill="none" stroke="#c9a27c" stroke-width="2.4"/></g>` + hu(W / 2, 186, 'THƠM!', 15) },
        { chu: 'Cảnh 3', nen: '#cfe6f2', ve: (W, H) => tho(W / 2, 300, 1.55, { mat: 'binh' }) + meo(W * .72, 96, .3, { mat: 'so', may: false }) + bong(4, 20, ['Mặt y chang', 'mà đói?'], [W * .72 - 14, 56]) }]],
-    7: ['Truyện tranh ba khung: anh Tôn bên trái nói chuyện với anh Hai bên phải, máy vượt sang phía bên kia làm hai người đổi chỗ trên màn hình, cô Mi kéo đường trục đỏ nhắc đừng vượt',
-      [{ chu: 'Cảnh 1', ve: (W, H) => TROI(W) + DAT(W, H) + tho(W * .28, 196, .52, { nhin: 1 }) + tho(W * .74, 196, .52, { nhin: -1, mu: '#8fd3ff', ao: '#7fd1a8' }) + bong(16, 24, ['Tôn trái,', 'Hai phải'], [W * .28 - 12, 108]) },
-       { chu: 'Vượt trục', ve: (W, H) => TROI(W) + DAT(W, H) + tho(W * .28, 196, .52, { nhin: 1, mu: '#8fd3ff', ao: '#7fd1a8' }) + tho(W * .74, 196, .52, { nhin: -1, mat: 'so' }) + meo(W * .5, 206, .34, { mat: 'so', may: false }) + bong(8, 24, ['Ủa, ai', 'đứng đâu?'], [W * .5 - 14, 144]) },
+    7: ['Truyện tranh ba khung: anh Tôn bên trái nói chuyện với cô Mi bên phải, máy vượt sang phía bên kia làm hai người đổi chỗ trên màn hình, cô Mi cầm loa nhắc đừng vượt trục đỏ',
+      [{ chu: 'Cảnh 1', ve: (W, H) => TROI(W) + DAT(W, H) + tho(W * .28, 196, .52, { nhin: 1 }) + tho(W * .74, 196, .52, { nhin: -1, mu: '#8fd3ff', ao: '#7fd1a8' }) + bong(16, 24, ['Tôn trái,', 'Mi phải'], [W * .28 - 12, 84]) },
+       { chu: 'Vượt trục', ve: (W, H) => TROI(W) + DAT(W, H) + tho(W * .28, 196, .52, { nhin: 1, mu: '#8fd3ff', ao: '#7fd1a8' }) + tho(W * .74, 196, .52, { nhin: -1, mat: 'so' }) + meo(W * .5, 206, .34, { mat: 'so', may: false }) + bong(8, 24, ['Ủa, ai', 'đứng đâu?'], [W * .5 - 14, 136]) },
        { chu: 'Trục 180 độ', ve: (W, H) => TROI(W) + DAT(W, H) + `<path d="M0 120H${W}" stroke="#d94f3d" stroke-width="3" stroke-dasharray="8 5"/>` + coMi(W / 2, 200, .56, { cam: 'loa', mat: 'la' }) + hu(W / 2, 40, 'ĐỨNG LẠI!', 12, '#ffb3a6', 0) }]],
     8: ['Truyện tranh ba khung: anh Tôn đi trong công trường với nhạc vui, rồi cùng cảnh ấy với tiếng tim đập trong bóng tối, mèo Pi bịt tai sợ hãi',
       [{ chu: 'Nhạc vui', ve: (W, H) => TROI(W) + DAT(W, H) + tho(W / 2, 196, .66, { tay: 'vay' }) + NOT(16, 150) + NOT(W - 26, 48) + NOT(W - 40, 96) + bong(10, 26, ['La la la'], [40, 52]) },
@@ -349,17 +389,17 @@
        { chu: 'Đủ cảnh', ve: (W, H) => TROI(W) + DAT(W, H) + tho(W / 2, 196, .72, { tay: 'vay' }) + hu(W * .5, 40, 'KHÔNG SÓT!', 12) }]],
     11: ['Truyện tranh ba khung: điện thoại quay ngang thấy anh Tôn nhỏ xíu, quay dọc thì nút thích che mất mặt, cuối cùng chữ đặt giữa vùng an toàn vừa khít',
       [{ chu: 'Quay ngang', ve: (W, H) => `<rect x="6" y="66" width="${W - 12}" height="66" rx="8" fill="#1b1410"/><rect x="12" y="72" width="${W - 24}" height="54" rx="4" fill="#bfe0f2"/>` + tho(W / 2, 122, .36) + meo(W * .8, 206, .34, { mat: 'so', may: false }) + bong(6, 150, ['Nhỏ xíu à'], [W * .8 - 12, 30]) },
-       { chu: 'Quay dọc', ve: (W, H) => `<rect x="${W / 2 - 46}" y="20" width="92" height="180" rx="10" fill="#1b1410"/><rect x="${W / 2 - 40}" y="26" width="80" height="168" rx="5" fill="#bfe0f2"/>` + tho(W / 2, 192, .9) + `<circle cx="${W / 2 + 28}" cy="104" r="11" fill="#ff6b8b" stroke="#1b1410" stroke-width="2"/><circle cx="${W / 2 + 28}" cy="132" r="11" fill="#fffaf3" stroke="#1b1410" stroke-width="2"/>` + hu(W / 2 - 22, 50, 'ỐI!', 14) },
-       { chu: 'Vùng an toàn', ve: (W, H) => `<rect x="${W / 2 - 40}" y="62" width="80" height="142" rx="10" fill="#1b1410"/><rect x="${W / 2 - 35}" y="67" width="70" height="132" rx="5" fill="#bfe0f2"/>` + tho(W / 2 - 4, 168, .5) + `<rect x="${W / 2 - 28}" y="172" width="48" height="16" rx="3" fill="#ffd23f" stroke="#1b1410" stroke-width="1.6"/><text x="${W / 2 - 4}" y="184" text-anchor="middle" font-size="10" font-weight="800" fill="#1b1410">CHỮ</text>` + bong(4, 24, ['Vừa khít!'], [50, 60]) }]],
+       { chu: 'Quay dọc', ve: (W, H) => `<rect x="${W / 2 - 46}" y="20" width="92" height="180" rx="10" fill="#1b1410"/><rect x="${W / 2 - 40}" y="26" width="80" height="168" rx="5" fill="#bfe0f2"/>` + tho(W / 2, 192, .9) + `<g stroke="#1b1410" stroke-width="2" stroke-linejoin="round"><path transform="translate(${W / 2 + 4} 80)" d="M0 12C-16 2 -17 -12 -8 -13C-4 -13 -1 -10 0 -7C1 -10 4 -13 8 -13C17 -12 16 2 0 12Z" fill="#ff4d6d"/><path transform="translate(${W / 2 + 4} 110)" d="M-12 -9H12V6H-2L-8 12V6H-12Z" fill="#fffaf3"/><path transform="translate(${W / 2 + 4} 110)" d="M-6 -1.5h12" stroke-width="1.6"/></g>` + hu(W / 2 - 22, 38, 'ỐI!', 14) },
+       { chu: 'Vùng an toàn', ve: (W, H) => `<rect x="${W / 2 - 40}" y="62" width="80" height="142" rx="10" fill="#1b1410"/><rect x="${W / 2 - 35}" y="67" width="70" height="132" rx="5" fill="#bfe0f2"/>` + tho(W / 2 - 4, 168, .5) + `<rect x="${W / 2 - 28}" y="172" width="48" height="16" rx="3" fill="#ffd23f" stroke="#1b1410" stroke-width="1.6"/><text x="${W / 2 - 4}" y="184" text-anchor="middle" font-size="12" font-weight="800" fill="#1b1410">CHỮ</text>` + bong(4, 24, ['Vừa khít!'], [50, 60]) }]],
     12: ['Truyện tranh ba khung: anh Tôn mua vé 100 nghìn, rạp giữ khoảng 55 nghìn, thuế và phát hành lấy thêm một phần, cô Mi chỉ còn khoảng 38 nghìn',
-      [{ chu: 'Mua vé', ve: (W, H) => TROI(W) + DAT(W, H) + tho(W * .5, 196, .66) + `<rect x="${W * .62}" y="96" width="34" height="20" rx="3" fill="#ffd23f" stroke="#1b1410" stroke-width="2" transform="rotate(-14 ${W * .62} 96)"/>` + bong(10, 24, ['Một vé', '100 nghìn!'], [60, 64]) },
-       { chu: 'Rạp giữ', nen: '#fff6d6', ve: (W, H) => `<rect x="14" y="80" width="${W - 28}" height="40" rx="6" fill="#ffd38a" stroke="#1b1410" stroke-width="2"/><text x="${W / 2}" y="105" text-anchor="middle" font-size="13" font-weight="800" fill="#1b1410">Rạp ~55</text><rect x="14" y="128" width="${W - 28}" height="18" rx="4" fill="#ffb3a6" stroke="#1b1410" stroke-width="2"/><text x="${W / 2}" y="141" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1b1410">Thuế, phí ~7</text>` + hu(W / 2, 46, 'CHIA!', 15) },
+      [{ chu: 'Mua vé', ve: (W, H) => TROI(W) + DAT(W, H) + tho(W * .5, 196, .66) + `<rect x="${W * .5 + 12}" y="138" width="30" height="18" rx="3" fill="#ffd23f" stroke="#1b1410" stroke-width="2" transform="rotate(-14 ${W * .5 + 27} 147)"/>` + bong(10, 24, ['Một vé', '100 nghìn!'], [60, 64]) },
+       { chu: 'Rạp giữ', nen: '#fff6d6', ve: (W, H) => `<rect x="14" y="80" width="${W - 28}" height="40" rx="6" fill="#ffd38a" stroke="#1b1410" stroke-width="2"/><text x="${W / 2}" y="105" text-anchor="middle" font-size="13" font-weight="800" fill="#1b1410">Rạp ~55</text><rect x="14" y="128" width="${W - 28}" height="18" rx="4" fill="#ffb3a6" stroke="#1b1410" stroke-width="2"/><text x="${W / 2}" y="141" text-anchor="middle" font-size="12" font-weight="800" fill="#1b1410">Thuế, phí ~7</text>` + hu(W / 2, 46, 'CHIA!', 15) },
        { chu: 'Về túi đoàn phim', ve: (W, H) => TROI(W) + DAT(W, H) + coMi(W / 2, 200, .62, { mat: 'so' }) + bong(4, 18, ['Còn 38', 'nghìn thôi?'], [70, 70]) }]],
   };
   for (const [k, [nhan, khung]] of Object.entries(TRANH)) { const o = $(`#bai-${k} .tranh-ve`); if (o) o.innerHTML = khungSvg('0 0 360 220', truyen(k, khung), nhan); }
 
   // ---------- Bài 2. Bố cục: lưới chia ba và khoảng thở ----------
-  /* Khung 640 × 360. x: chỗ đứng của anh thợ (phần trăm bề ngang), c: đường chân trời (phần trăm từ trên xuống).
+  /* Khung 640 × 360. x: chỗ đứng của anh Tôn (phần trăm bề ngang), c: đường chân trời (phần trăm từ trên xuống).
      Hai đường dọc của lưới ở 33,3 % và 66,7 %; hai đường ngang ở 33,3 % và 66,7 %.
      Khoảng thở: phía trước mặt nhân vật (theo hướng nhìn) nên rộng hơn phía sau lưng. */
   {
@@ -372,7 +412,7 @@
       hinh.innerHTML = khungSvg('0 0 640 360', `<rect width="640" height="${C}" fill="#cfe6f2"/><rect y="${C}" width="640" height="${360 - C}" fill="#dcc7a1"/>
         <circle cx="560" cy="${Math.max(30, C - 120)}" r="24" fill="#ffd38a"/>${tho(X, chan, 1.25, { nhin })}
         <g stroke="#fff" stroke-width="2.5" stroke-dasharray="8 6" opacity=".9"><path d="M213.3 0V360M426.7 0V360M0 120H640M0 240H640"/></g>
-        ${[213.3, 426.7].flatMap(a => [120, 240].map(b => `<circle cx="${a}" cy="${b}" r="7" fill="#fff" opacity=".9"/>`)).join('')}`, 'Khung hình có lưới chia ba và anh thợ');
+        ${[213.3, 426.7].flatMap(a => [120, 240].map(b => `<circle cx="${a}" cy="${b}" r="7" fill="#fff" opacity=".9"/>`)).join('')}`, 'Khung hình có lưới chia ba và anh Tôn');
       ra(mp, { x: x + ' %', c: c + ' %' });
       const vt = gan(x) <= 4 ? 'Đứng trên đường chia ba, mắt khán giả tìm tới ngay' : Math.abs(x - 50) <= 4 ? 'Đứng chính giữa: trang trọng, cân đối, hơi tĩnh' : 'Lệch khỏi các đường chia, khung hơi chông chênh';
       const tho_ = truoc >= sau + 15 ? 'Đủ khoảng thở trước mặt, cảm giác thoáng' : truoc + 15 <= sau ? 'Mặt sát mép khung, cảm giác bị dồn, bức bối' : 'Hai bên gần bằng nhau';
@@ -385,8 +425,8 @@
 
   // ---------- Bài 3. Máy quay chuyển động ----------
   /* Cả cảnh rộng 1600 × 400. Máy cắt một khung 16:9 và chạy trong 3,5 giây:
-     lia máy: khung trượt ngang qua công trường; đẩy máy: khung thu nhỏ dần về mặt anh thợ;
-     theo: anh thợ đi, khung đi cùng; cầm tay: như theo nhưng rung nhẹ. */
+     lia máy: khung trượt ngang qua công trường; đẩy máy: khung thu nhỏ dần về mặt anh Tôn;
+     theo: anh Tôn đi, khung đi cùng; cầm tay: như theo nhưng rung nhẹ. */
   {
     const mp = $('#mp-3'), dat = thuThach(mp, 4), hinh = $('.ve-may', mp);
     const NEN = (() => {
@@ -433,13 +473,9 @@
       const tl = (k + f) / Math.max(1, f), toi = Math.min(.88, Math.max(0, 1 - f / Math.max(1, k + f)) * .95), mo = Math.max(0, (60 - (k + f) / 2) / 100);
       const huong = vt === 'trai' ? 'x1="0" y1="0.5" x2="1" y2="0.5"' : vt === 'tren' ? 'x1="0.5" y1="0" x2="0.5" y2="1"' : 'x1="0.5" y1="1" x2="0.5" y2="0"';
       const nen = vt === 'duoi' ? '#1d1714' : `rgb(${40 + f * 1.2 | 0},${36 + f * 1.1 | 0},${34 + f | 0})`;
-      hinh.innerHTML = khungSvg('0 0 320 240', `<defs><linearGradient id="bong-4" ${huong}><stop offset="0.25" stop-color="#000" stop-opacity="0"/><stop offset="0.75" stop-color="#000" stop-opacity="${toi.toFixed(2)}"/></linearGradient>
-          <clipPath id="mat-4"><ellipse cx="160" cy="169" rx="55" ry="88"/></clipPath></defs>
-        <rect width="320" height="240" fill="${nen}"/>
-        <g transform="translate(160 262) scale(1.5)">${tho(0, 0, 1, { mat: vt === 'duoi' ? 'so' : 'binh' }).replace(/^<g transform="translate\(0 0\) scale\(1\)"/, '<g')}</g>
-        <g clip-path="url(#mat-4)"><rect width="320" height="240" fill="url(#bong-4)"/><rect width="320" height="240" fill="#000" opacity="${mo.toFixed(2)}"/></g>
-        <ellipse cx="160" cy="169" rx="57" ry="90" fill="none" stroke="#fff6c8" stroke-width="${(v / 100 * 7).toFixed(1)}" opacity="${(v / 100).toFixed(2)}"/>
-        ${vt === 'duoi' ? '<path d="M120 240L160 170L200 240z" fill="#fff6c8" opacity=".12"/>' : ''}`, 'Mặt anh thợ dưới ba đèn');
+      hinh.innerHTML = khungSvg('0 0 320 240', `<rect width="320" height="240" fill="${nen}"/>` +
+        nvSang(vt === 'duoi' ? 'ton-hoang' : 'ton-nghi', 168, 470, 440, { huong: vt, toi: Math.min(.9, toi * 1.15), mo, vien: v / 100 * .9, bong: false }) +
+        (vt === 'duoi' ? '<path d="M120 240L160 170L200 240z" fill="#fff6c8" opacity=".12"/>' : ''), 'Cận mặt anh Tôn dưới ba đèn');
       ra(mp, { k: k + ' %', f: f + ' %', v: v + ' %' });
       const cam = vt === 'duoi' ? 'Rợn, ma quái: mặt người hiếm khi được rọi từ dưới lên' : tl < 2 ? 'Sáng đều, vui tươi, kiểu phim hài và quảng cáo' : tl <= 4 ? 'Tự nhiên, có chiều sâu' : 'Tương phản mạnh, bí ẩn, kiểu phim trinh thám';
       so(mp, { tl: `${vn(tl, 1)} : 1`, cam: cam + (v >= 50 ? '. Viền sáng tách nhân vật khỏi nền' : '') });
@@ -475,11 +511,11 @@
 
 
   // ---------- Bài 6. Hiệu ứng Kuleshov ----------
-  /* Ba cảnh nối nhau: mặt anh thợ (không đổi), một cảnh xen giữa bạn chọn, rồi lại đúng gương mặt ấy.
+  /* Ba cảnh nối nhau: mặt anh Tôn (không đổi), một cảnh xen giữa bạn chọn, rồi lại đúng gương mặt ấy.
      Gương mặt không hề thay đổi, nhưng khán giả "đọc" ra cảm xúc khác nhau tùy cảnh xen giữa. */
   {
     const mp = $('#mp-6'), dat = thuThach(mp, 7), hinh = $('.ve-kule', mp), dai = $('.dai-phim', mp);
-    const MAT_ = khungSvg('0 0 320 180', `<rect width="320" height="180" fill="#cfe6f2"/>${tho(160, 330, 2.1, { mat: 'binh' })}`, 'Gương mặt anh thợ, không biểu cảm');
+    const MAT_ = khungSvg('0 0 320 180', `<rect width="320" height="180" fill="#cfe6f2"/>${tho(160, 330, 2.1, { mat: 'binh' })}`, 'Gương mặt anh Tôn, không biểu cảm');
     const XEN = {
       pho: ['Tô phở bốc khói', 'Đói bụng, thèm ăn', `<rect width="320" height="180" fill="#fff3e0"/><g transform="translate(160 104)" stroke="#3a2b20" stroke-width="3"><ellipse rx="80" ry="22" fill="#fffaf3"/><path d="M-80 0q80 80 160 0" fill="#fffaf3"/><path d="M-50 -10h100" stroke="#e8c27a" stroke-width="7"/><path d="M-30 -30q-10 -16 0 -32M0 -34q-10 -16 0 -32M30 -30q-10 -16 0 -32" fill="none" stroke="#c9a27c"/></g>`],
       be: ['Em bé cười', 'Trìu mến, dịu dàng', `<rect width="320" height="180" fill="#ffe9ef"/><g stroke="#3a2b20" stroke-width="3"><circle cx="160" cy="92" r="56" fill="#ffe0cc"/><path d="M130 70q-6 -30 30 -30" fill="none"/><circle cx="140" cy="88" r="5" fill="#3a2b20"/><circle cx="180" cy="88" r="5" fill="#3a2b20"/><path d="M138 110q22 22 44 0" fill="#d94f3d"/></g><circle cx="122" cy="104" r="7" fill="#ffb3a6"/><circle cx="198" cy="104" r="7" fill="#ffb3a6"/>`],
@@ -502,7 +538,7 @@
   }
 
   // ---------- Bài 7. Quy tắc 180 độ ----------
-  /* Nhìn từ trên xuống: anh Tôn ở (−1, 0), anh Hai ở (1, 0), trục nối hai người là trục hoành.
+  /* Nhìn từ trên xuống: anh Tôn ở (−1, 0), cô Mi ở (1, 0), trục nối hai người là trục hoành.
      Máy đặt trên vòng tròn bán kính 2,4 ở góc θ. Cảnh 1 đặt máy ở θ = 270° (phía dưới trục).
      Vị trí trên màn hình: chiếu theo hướng máy nhìn vào giữa, x = (P − máy)·phải / (P − máy)·hướng nhìn. */
   {
@@ -520,16 +556,16 @@
         <rect x="0" y="${Y(0)}" width="320" height="${300 - Y(0)}" fill="#b9e6c9" opacity=".35"/>
         <path d="M0 ${Y(0)}H320" stroke="#d94f3d" stroke-width="3" stroke-dasharray="9 6"/><text x="8" y="${Y(0) - 8}" style="fill:#b3402e;font-size:13px;font-weight:700;font-family:Inter,sans-serif">Trục</text>
         <text x="312" y="${Y(0) + 40}" text-anchor="end" style="fill:#2f7a55;font-size:13px;font-weight:700;font-family:Inter,sans-serif">Phía được đặt máy</text>
-        <g stroke="#3a2b20" stroke-width="2.4"><circle cx="${X(-1)}" cy="${Y(0)}" r="18" fill="#ffd23f"/><circle cx="${X(1)}" cy="${Y(0)}" r="18" fill="#8fd3ff"/></g>
-        <text x="${X(-1)}" y="${Y(0) + 5}" text-anchor="middle" style="fill:#3a2b20;font-size:13px;font-weight:800;font-family:Inter,sans-serif">Tôn</text><text x="${X(1)}" y="${Y(0) + 5}" text-anchor="middle" style="fill:#3a2b20;font-size:13px;font-weight:800;font-family:Inter,sans-serif">Hai</text>
+        <g stroke="#3a2b20" stroke-width="2.4"><circle cx="${X(-1)}" cy="${Y(0)}" r="18" fill="#ffd23f"/><circle cx="${X(1)}" cy="${Y(0)}" r="18" fill="#c9b8ff"/></g>
+        <text x="${X(-1)}" y="${Y(0) + 5}" text-anchor="middle" style="fill:#3a2b20;font-size:13px;font-weight:800;font-family:Inter,sans-serif">Tôn</text><text x="${X(1)}" y="${Y(0) + 5}" text-anchor="middle" style="fill:#3a2b20;font-size:13px;font-weight:800;font-family:Inter,sans-serif">Mi</text>
         <g transform="translate(${X(m[0])} ${Y(m[1])}) rotate(${-th + 180})"><rect x="-14" y="-10" width="24" height="20" rx="4" fill="#3a2b20"/><path d="M10 -6l10 -6v24l-10 -6z" fill="#3a2b20"/></g>
         <g transform="translate(${X(0)} ${Y(-2.4)})" opacity=".45"><rect x="-12" y="-9" width="20" height="18" rx="4" fill="#3a2b20"/></g><text x="${X(0) - 18}" y="${Y(-2.4) - 2}" text-anchor="end" style="fill:#5e4835;font-size:12px;font-family:Inter,sans-serif">máy cảnh 1</text>`, 'Sơ đồ nhìn từ trên xuống: trục nối hai người và vị trí máy');
       const sauTon = (m[0] + 1) / Math.hypot(m[0] + 1, m[1]) < -0.35, sauHai = (1 - m[0]) / Math.hypot(1 - m[0], m[1]) < -0.35;   // máy đứng sau lưng người nào thì thấy lưng người đó
-      const ds = [['Tôn', a, { nhin: 1 }, sauTon], ['Hai', b, { nhin: -1, mu: '#8fd3ff', ao: '#7fd1a8' }, sauHai]].filter(([, q]) => q.sau > 0.2).sort((u, v) => v[1].sau - u[1].sau);
+      const ds = [['Tôn', a, { nhin: 1 }, sauTon], ['Mi', b, { nhin: -1, mu: '#8fd3ff', ao: '#7fd1a8' }, sauHai]].filter(([, q]) => q.sau > 0.2).sort((u, v) => v[1].sau - u[1].sau);
       canh.innerHTML = khungSvg('0 0 320 180', `<rect width="320" height="120" fill="#cfe6f2"/><rect y="120" width="320" height="60" fill="#dcc7a1"/>` +
         ds.map(([t, q, o, lung]) => { const s = Math.min(1.6, 2.6 / q.sau) * .7; return (lung ? thoSau : tho)(160 + q.x * 200, 120 + 70 * s, s, { ...o, nhin: (q.x < 0 ? 1 : -1) }) + `<text x="${160 + q.x * 200}" y="${Math.max(16, 120 + 70 * s - 150 * s)}" text-anchor="middle" style="fill:#1b1410;font-size:13px;font-weight:800;font-family:Inter,sans-serif">${t}</text>`; }).join(''), 'Cảnh 2 nhìn từ máy');
       const tonTrai = a.x < b.x;
-      so(mp, { vt: tren ? 'Máy đứng ngay trên trục' : cung ? 'Cùng phía với cảnh 1' : 'Đã vượt sang phía bên kia', tt: tonTrai ? 'Tôn bên trái, Hai bên phải, như cảnh 1' : 'Tôn và Hai đổi chỗ trên màn hình: khán giả rối' });
+      so(mp, { vt: tren ? 'Máy đứng ngay trên trục' : cung ? 'Cùng phía với cảnh 1' : 'Đã vượt sang phía bên kia', tt: tonTrai ? 'Tôn bên trái, Mi bên phải, như cảnh 1' : 'Tôn và Mi đổi chỗ trên màn hình: khán giả rối' });
       dat(th >= 185 && th <= 225);
     };
     dang(mp, 'bai-7', ve);
@@ -556,7 +592,7 @@
       });
       hinh.innerHTML = khungSvg('0 0 320 232', `<rect width="320" height="232" fill="#fffaf3"/><rect width="320" height="124" fill="${toi ? '#2b2420' : '#cfe6f2'}"/><rect y="94" width="320" height="30" fill="${toi ? '#3a2f29' : '#dcc7a1'}"/>
         ${toi ? '<path d="M0 0L110 40H210L320 0M0 124L110 94H210L320 124" stroke="#5e4835" stroke-width="2.4" fill="none"/>' : ''}${tho(x, 116, .52, { nhin: 1, mat: toi ? 'so' : 'vui' })}
-        ${ray}<path d="M${84 + (t % 1) * 228} 128V230" stroke="#1b1410" stroke-width="2"/>`, 'Anh thợ đi trong công trình và bốn rãnh tiếng bên dưới');
+        ${ray}<path d="M${84 + (t % 1) * 228} 128V230" stroke="#1b1410" stroke-width="2"/>`, 'Anh Tôn đi trong công trình và bốn rãnh tiếng bên dưới');
       const cam = !ds.length ? 'Im lặng hoàn toàn: lạ lùng, như phim câm' : ds.includes('cang') && ds.includes('vui') ? 'Hai nhạc giành nhau: khán giả bối rối, không biết nên cảm thấy gì'
         : ds.includes('cang') || ds.includes('tim') ? (ds.includes('chan') ? 'Rợn người: tiếng bước chân giữa nhạc căng làm ta chờ có chuyện' : 'Căng thẳng, hồi hộp') : ds.includes('vui') ? 'Vui vẻ, nhẹ nhàng, như phim gia đình' : 'Như đang ở ngoài đời thật';
       so(mp, { cam });
@@ -640,12 +676,12 @@
 
   // ---------- Bài 11. Ngang hay dọc, chữ đặt ở đâu ----------
   /* Khung dọc 9:16 của các ứng dụng video ngắn có nút bấm ở cạnh phải và tên, chú thích ở dưới cùng.
-     Vùng an toàn (gần đúng): bỏ 12 % trên cùng, 22 % dưới cùng và cột 16 % bên phải. Cả dải chữ không được chạm mặt anh thợ. */
+     Vùng an toàn (gần đúng): bỏ 12 % trên cùng, 22 % dưới cùng và cột 16 % bên phải. Cả dải chữ không được chạm mặt anh Tôn. */
   {
     const mp = $('#mp-11'), dat = thuThach(mp, 12), hinh = $('.ve-doc', mp);
     const ve = () => {
       const tl = chon(mp, 'tl'), y = gia(mp, 'y'), ngang = tl === '169', W = ngang ? 320 : 180, H = ngang ? 180 : 320;
-      const mat0 = ngang ? 22 : 30, mat1 = ngang ? 56 : 53, nua = 11 / H * 100;   // vùng từ mũ tới cằm anh thợ và nửa bề cao dòng chữ, phần trăm chiều cao
+      const mat0 = ngang ? 22 : 30, mat1 = ngang ? 56 : 53, nua = 11 / H * 100;   // vùng từ mũ tới cằm anh Tôn và nửa bề cao dòng chữ, phần trăm chiều cao
       const che = y + nua >= mat0 && y - nua <= mat1, ui = !ngang && (y - nua < 12 || y + nua > 78);
       const nguoi = ngang ? tho(160, 178, 1.05) : tho(90, 250, 1.1);
       hinh.innerHTML = khungSvg(`0 0 ${W} ${H}`, `<rect width="${W}" height="${H}" fill="#cfe6f2"/><rect y="${H * .72}" width="${W}" height="${H * .28}" fill="#dcc7a1"/>${nguoi}
@@ -830,7 +866,7 @@
     },
     'b4-ba': () => hvSvg(262,
       den(70, 180, -45, 1, 1.4) + den(296, 186, -140, .8, .6) + den(250, 40, 130, .8, 1) +
-      `<ellipse cx="180" cy="118" rx="34" ry="24" fill="#ff9f43" stroke="${MUC}" stroke-width="2.4"/><circle cx="180" cy="116" r="24" fill="#ffd23f" stroke="${MUC}" stroke-width="2.4"/><circle cx="180" cy="116" r="14" fill="none" stroke="#e0b020" stroke-width="2"/><path d="M174 140l6 8l6 -8" fill="#ffd38a" stroke="${MUC}" stroke-width="2"/>` + ch(180, 82, 'Anh Tôn nhìn từ trên', { c: 13 }) + meo(142, 252, .3, { may: false }) +
+      `<ellipse cx="180" cy="118" rx="34" ry="24" fill="#ff9f43" stroke="${MUC}" stroke-width="2.4"/><circle cx="180" cy="116" r="24" fill="#f4f4f2" stroke="${MUC}" stroke-width="2.4"/><circle cx="180" cy="116" r="14" fill="none" stroke="#c9c9c4" stroke-width="2"/><path d="M174 140l6 8l6 -8" fill="#ffd38a" stroke="${MUC}" stroke-width="2"/>` + ch(180, 82, 'Anh Tôn nhìn từ trên', { c: 13 }) + meo(142, 252, .3, { may: false }) +
       mayQ(180, 236, -90, 1) + ch(206, 252, 'Máy quay', { a: 'start', c: 13 }) +
       chNhieu(8, 214, ['Đèn chính', 'sáng nhất'], { a: 'start', c: 13 }) + chNhieu(352, 214, ['Đèn phụ', 'làm dịu bóng'], { a: 'end', c: 13 }) +
       chNhieu(8, 24, ['Đèn sau', 'tạo viền sáng'], { a: 'start', c: 13 }),
@@ -847,11 +883,10 @@
     'b4-key': () => {
       const id = 'k' + (++SO_ID);
       const sang = `<defs><radialGradient id="${id}a" cx=".3" cy=".3" r=".9"><stop offset="0" stop-color="#fffaf0"/><stop offset="1" stop-color="#f1dfc2"/></radialGradient></defs><rect width="320" height="180" fill="url(#${id}a)"/>` +
-        `<rect x="20" y="14" width="70" height="90" rx="4" fill="#fff" opacity=".8"/><path d="M55 14V104M20 59H90" stroke="#e8d6b8" stroke-width="3"/>` + tho(170, 330, 2.4) + `<ellipse cx="200" cy="110" rx="110" ry="90" fill="#fff" opacity=".12"/>`;
+        `<rect x="20" y="14" width="70" height="90" rx="4" fill="#fff" opacity=".8"/><path d="M55 14V104M20 59H90" stroke="#e8d6b8" stroke-width="3"/>` + nvSang('ton-dung', 172, 660, 640, { bong: false });
       const toi = `<defs><radialGradient id="${id}b" cx=".15" cy=".4" r=".7"><stop offset="0" stop-color="#4a3a2c"/><stop offset="1" stop-color="#0e0a08"/></radialGradient>
         <linearGradient id="${id}c" x1="0" y1="0" x2="1" y2="0"><stop offset=".38" stop-color="#000" stop-opacity="0"/><stop offset=".62" stop-color="#000" stop-opacity=".82"/></linearGradient></defs>
-        <rect width="320" height="180" fill="url(#${id}b)"/><path d="M0 40L60 0H90L0 70Z" fill="#ffe7a8" opacity=".18"/>` + tho(160, 330, 2.4, { mat: 'binh' }) +
-        `<rect width="320" height="180" fill="url(#${id}c)"/><path d="M74 36q-10 70 12 144" stroke="#ffe7a8" stroke-width="4" fill="none" opacity=".9"/>`;
+        <rect width="320" height="180" fill="url(#${id}b)"/><path d="M0 40L60 0H90L0 70Z" fill="#ffe7a8" opacity=".18"/>` + nvSang('ton-nghi', 168, 660, 640, { huong: 'trai', toi: .86, giua: .36, vien: .55, bong: false });
       return hvSvg(160, long(8, 10, 166, 93, `<svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice">${sang}</svg>`) + vien(8, 10, 166, 93) +
         long(186, 10, 166, 93, `<svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice">${toi}</svg>`) + vien(186, 10, 166, 93) +
         ch(91, 124, 'Sáng đều, cửa sổ to') + ch(91, 142, 'phim hài, gia đình', { c: 13, w: 600, m: PHU }) +
@@ -926,7 +961,7 @@
     // ===== Bài 7 =====
     'b7-ban': () => hvSvg(250,
       `<path d="M30 110A150 150 0 0 0 330 110Z" fill="#b9e6c9" opacity=".55"/><path d="M0 110H360" stroke="${DO}" stroke-width="3" stroke-dasharray="9 6"/>` +
-      `<g stroke="${MUC}" stroke-width="2.4"><circle cx="120" cy="110" r="18" fill="#ffd23f"/><circle cx="240" cy="110" r="18" fill="#8fd3ff"/></g>` + ch(120, 115, 'Tôn', { c: 13 }) + ch(240, 115, 'Hai', { c: 13 }) +
+      `<g stroke="${MUC}" stroke-width="2.4"><circle cx="120" cy="110" r="18" fill="#ffd23f"/><circle cx="240" cy="110" r="18" fill="#c9b8ff"/></g>` + ch(120, 115, 'Tôn', { c: 13 }) + ch(240, 115, 'Mi', { c: 13 }) +
       mayQ(180, 226, -90, .9) + dau(206, 214, true) + mayQ(70, 196, -55, .9) + dau(42, 186, true) + mayQ(296, 196, -125, .9) + dau(324, 186, true) +
       mayQ(180, 36, 90, .9, '#8a7a6a') + dau(206, 28, false) + ch(10, 102, 'Trục', { a: 'start', m: DO }) +
       ch(180, 160, 'Nửa vòng được đặt máy', { m: XANH }) + ch(180, 78, 'Vượt trục: trái phải đảo', { c: 13, m: DO }),
@@ -935,12 +970,12 @@
       const a = thoSau(70, 230, 1.7) + tho(220, 160, .75, { nhin: -1, mu: '#8fd3ff', ao: '#7fd1a8' });
       const b = tho(100, 160, .75, { nhin: 1 }) + thoSau(250, 230, 1.7, { mu: '#8fd3ff', ao: '#7fd1a8' });
       return hvSvg(166, canh(8, 10, 166, 93, a) + canh(186, 10, 166, 93, b) +
-        ch(91, 124, 'Qua vai Tôn, nhìn Hai') + ch(91, 142, 'Tôn vẫn ở bên trái', { c: 13, w: 600, m: PHU }) +
-        ch(269, 124, 'Qua vai Hai, nhìn Tôn') + ch(269, 142, 'Hai vẫn ở bên phải', { c: 13, w: 600, m: PHU }),
-        'Hai cảnh qua vai giữ đúng quy tắc: Tôn luôn ở bên trái màn hình, Hai luôn ở bên phải');
+        ch(91, 124, 'Qua vai Tôn, nhìn Mi') + ch(91, 142, 'Tôn vẫn ở bên trái', { c: 13, w: 600, m: PHU }) +
+        ch(269, 124, 'Qua vai Mi, nhìn Tôn') + ch(269, 142, 'Mi vẫn ở bên phải', { c: 13, w: 600, m: PHU }),
+        'Hai cảnh qua vai giữ đúng quy tắc: Tôn luôn ở bên trái màn hình, Mi luôn ở bên phải');
     },
     'b7-chay': () => {
-      const o = (x, y, h) => canh(x, y, 96, 54, `<g stroke="#1b1410" stroke-width="4" stroke-linecap="round" opacity=".45">${[100, 120, 140].map(yy => `<path d="M${160 - h * 56} ${yy}h${-h * 40}"/>`).join('')}</g>` + `<g transform="rotate(${h * 8} 160 168)">${tho(160, 168, .95, { nhin: h, tay: 'vay' })}</g>` + mui(h > 0 ? 190 : 130, 24, h > 0 ? 296 : 24, 24, '#2b6cb0', 6), { vat: true });
+      const o = (x, y, h) => canh(x, y, 96, 54, `<g stroke="#1b1410" stroke-width="4" stroke-linecap="round" opacity=".45">${[100, 120, 140].map(yy => `<path d="M${160 - h * 56} ${yy}h${-h * 40}"/>`).join('')}</g>` + `<g transform="rotate(${h * 8} 160 168)">${tho(160, 168, .95, { nhin: h, dang: 'chay' })}</g>` + mui(h > 0 ? 190 : 130, 24, h > 0 ? 296 : 24, 24, '#2b6cb0', 6), { vat: true });
       return hvSvg(180, ch(10, 22, 'Đúng: cùng chạy sang phải', { a: 'start' }) + o(10, 30, 1) + o(116, 30, 1) + o(222, 30, 1) + dau(338, 56, true) +
         ch(10, 108, 'Sai: cảnh giữa bỗng chạy sang trái', { a: 'start' }) + o(10, 114, 1) + o(116, 114, -1) + o(222, 114, 1) + dau(338, 140, false),
         'Hai dãy ba cảnh anh Tôn chạy: dãy đúng cùng hướng sang phải, dãy sai có cảnh giữa đổi hướng');

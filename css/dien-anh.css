@@ -100,3 +100,8 @@
 .sau-ds{display:grid;gap:12px;margin:8px 0 20px}
 .the.sau h3{margin:0 0 6px}
 .the.sau p{margin:6px 0;line-height:1.6}
+
+/* Hình hai nhân vật đầu trang */
+.hero-nv{margin:18px 0 0;max-width:420px;justify-self:center;width:100%}.hero-nv svg{display:block;width:100%;height:auto;filter:drop-shadow(0 6px 18px #3a2b2026)}
+.hero-nv figcaption{margin-top:6px;text-align:center;font-size:14px;color:var(--chu-phu)}
+@media(min-width:880px){.hero-nv{margin:0;align-self:center}}
