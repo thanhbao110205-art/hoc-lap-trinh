@@ -32,7 +32,8 @@
     { ma: 'lap-trinh', ten: 'Lập trình', tep: 'index.html', ic: 'code-xml', nen: '#e6f5c8', chu: '#00463c', mo: 'Code, AI, tính kết cấu bằng code', khoa: 'hlt-da-hoc', tong: 33 },
     { ma: 'vat-ly', ten: 'Vật lý', tep: 'vat-ly.html', ic: 'orbit', nen: '#d6e8ff', chu: '#1d4b86', mo: 'Rơi, lực, dao động, ánh sáng', khoa: 'hlt-vl-xong', tong: 6 },
     { ma: 'kinh-te', ten: 'Kinh tế', tep: 'kinh-te.html', ic: 'coins', nen: '#ffe6b3', chu: '#6e4300', mo: 'Giá cả, ngân hàng, công ty AI', khoa: 'hlt-kt-xong', tong: 12 },
-    { ma: 'dien-anh', ten: 'Điện ảnh', tep: 'dien-anh.html', ic: 'clapperboard', nen: '#ffd7df', chu: '#7d1835', mo: 'Ngôn ngữ phim, tự quay video', khoa: 'hlt-dien-xong', tong: 13, moi: true },
+    { ma: 'dien-anh', ten: 'Điện ảnh', tep: 'dien-anh.html', ic: 'clapperboard', nen: '#ffd7df', chu: '#7d1835', mo: 'Ngôn ngữ phim, tự quay video', khoa: 'hlt-dien-xong', tong: 13 },
+    { ma: 'thien-van', ten: 'Thiên văn học', tep: 'thien-van.html', ic: 'telescope', nen: '#dcd6ff', chu: '#2e2470', mo: 'Mùa, Mặt Trăng, sao, vũ trụ', khoa: 'hlt-tv-xong', tong: 12, moi: true },
   ];
   const tep = decodeURIComponent(location.pathname.split('/').pop() || 'index.html');
   const dang = MON.find(m => m.tep === tep) || MON[0];
