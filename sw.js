@@ -1,7 +1,7 @@
 /* sw.js — "service worker": chạy ngầm, lưu trang vào máy để mất mạng vẫn mở được.
    Tệp của trang: lấy bản mới trên mạng trước, mất mạng thì dùng bản đã lưu.
    Phông chữ và bộ chạy Python: dùng bản đã lưu trước cho nhanh. */
-const KHO = 'hoc-lap-trinh-v31';
+const KHO = 'hoc-lap-trinh-v32';
 const TEP = ['./', 'index.html', 'css/giao-dien.css', 'js/chay-code.js', 'js/phim-video.js', 'js/phim.js', 'js/quan-ly.js', 'vat-ly.html', 'css/vat-ly.css', 'js/phim-vat-ly.js', 'js/vat-ly.js', 'kinh-te.html', 'css/kinh-te.css', 'js/kinh-te.js', 'dien-anh.html', 'thien-van.html', 'css/thien-van.css', 'js/thien-van.js', 'css/dien-anh.css', 'js/dien-anh.js', 'css/mon-hoc.css', 'js/mon-hoc.js', 'manifest.webmanifest', 'icon.svg', 'icon-192.png'];
 
 self.addEventListener('install', (e) => {

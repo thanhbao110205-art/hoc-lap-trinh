@@ -303,17 +303,76 @@
   };
   const MATTROI = (x, y, r) => `<circle cx="${x}" cy="${y}" r="${r * 1.6}" fill="#ffd23f" opacity=".22"/><circle cx="${x}" cy="${y}" r="${r}" fill="#ffc83d" stroke="#1b1410" stroke-width="2"/>`;
 
+  // ---------- Bài 3. Mặt Trăng: hình trăng vẽ trên ảnh chụp thật ----------
+  const THANG_AM = 29.53;
+  // Trăng nhìn từ Bắc bán cầu sau d ngày kể từ trăng mới: ảnh thật + phần tối phủ lên (để lộ chút ánh sáng Trái Đất)
+  const trangPha = (cx, cy, R, d, o = {}) => {
+    const e = 2 * Math.PI * (((d % THANG_AM) + THANG_AM) % THANG_AM) / THANG_AM, c = Math.cos(e), dau = e < Math.PI, s1 = dau ? 0 : 1, s2 = c > 0 ? s1 : 1 - s1, rx = Math.abs(R * c);
+    const t = `${cx} ${(cy - R).toFixed(1)}`, b = `${cx} ${(cy + R).toFixed(1)}`;
+    return `<image href="anh/tv/trang.webp" x="${(cx - R).toFixed(1)}" y="${(cy - R).toFixed(1)}" width="${2 * R}" height="${2 * R}"/>` +
+      `<path d="M${t}A${R} ${R} 0 0 ${s1} ${b}A${rx.toFixed(2)} ${R} 0 0 ${s2} ${t}Z" fill="#050914" opacity="${o.toi || .86}"/>` +
+      (o.vien === 0 ? '' : `<circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="#ffffff" stroke-opacity=".18" stroke-width="1"/>`);
+  };
+  const phanSang = (d) => (1 - Math.cos(2 * Math.PI * d / THANG_AM)) / 2;
+  const tenTrang = (d) => d < 1 || d >= 28.5 ? 'Trăng mới' : d < 6.4 ? 'Lưỡi liềm đầu tháng' : d < 8.4 ? 'Thượng huyền' : d < 13.8 ? 'Trăng gần tròn' : d < 15.8 ? 'Trăng tròn' : d < 21.1 ? 'Trăng khuyết sau rằm' : d < 23.1 ? 'Hạ huyền' : 'Lưỡi liềm cuối tháng';
+  const ngayAm = (d) => { const n = Math.min(30, Math.floor(d) + 1); return n === 15 ? 'Rằm, ngày 15' : n <= 10 ? 'Mùng ' + n : 'Ngày ' + n; };
+  // Mặt Trăng nhỏ nhìn từ trên xuống: nửa quay về Mặt Trời (bên trái) sáng
+  const trangTren = (x, y, r) => { x = +x; y = +y; return `<circle cx="${x}" cy="${y}" r="${r}" fill="#2a3150" stroke="#1b1410" stroke-width="1.4"/><path d="M${x} ${y - r}A${r} ${r} 0 0 0 ${x} ${y + r}Z" fill="#e9e6dc"/><circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="#1b1410" stroke-width="1.4"/>`; };
+  const datTren = (x, y, r) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#3d8fd6" stroke="#1b1410" stroke-width="1.8"/><path d="M${x - r * .45} ${y - r * .5}q${r * .3} ${-r * .2} ${r * .55} ${r * .05}q${r * .2} ${r * .3} ${-r * .1} ${r * .5}q${-r * .3} ${r * .1} ${-r * .45} ${-r * .55}z" fill="#5fbf73"/><path d="M${x} ${y - r}A${r} ${r} 0 0 1 ${x} ${y + r}Z" fill="#0b1630" opacity=".55"/><circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="#1b1410" stroke-width="1.8"/>`;
+  const NANG = (x0, H, n = 5) => Array.from({ length: n }, (_, i) => { const y = (i + .5) * H / n; return `<path d="M${x0} ${y.toFixed(1)}h22" stroke="#ffd23f" stroke-width="2.4" stroke-linecap="round" opacity=".8"/><path d="M${x0 + 22} ${(y - 4).toFixed(1)}l6 4l-6 4" fill="none" stroke="#ffd23f" stroke-width="2.4" stroke-linejoin="round" opacity=".8"/>`; }).join('');
+  const vienChu = 'stroke="#16203d" stroke-width="4" stroke-linejoin="round" paint-order="stroke"';
+
   // ---------- Truyện tranh đầu bài ----------
   const TRANH_TV = {
     2: ['Truyện tranh ba khung: anh Tôn chỉ lên trời nói hè nóng vì gần Mặt Trời, cô Mi cầm điện thoại bảo gần nhất là đầu tháng 1, khung cuối là Trái Đất nghiêng trục với chữ NGHIÊNG',
       [{ chu: 'Đoán bừa', ve: (W, H) => TROI(W, 150) + DAT(W, H, 150) + MATTROI(20, 106, 12) + tho(W * .62, 206, .62, { dang: 'chi' }) + bong(W - 100, 14, ['Hè nóng vì', 'gần Mặt Trời!'], [W * .72, 84]) },
        { chu: 'Sự thật', ve: (W, H) => TROI(W, 150) + DAT(W, H, 150) + coMi(W * .36, 198, .86, { cam: 'dt' }) + `<g transform="translate(${W - 34} 112)"><rect x="-22" y="-18" width="44" height="40" rx="5" fill="#fffaf3" stroke="#1b1410" stroke-width="2"/><rect x="-22" y="-18" width="44" height="11" rx="3" fill="#d94f3d" stroke="#1b1410" stroke-width="2"/><text y="16" text-anchor="middle" style="fill:#1b1410;font-size:15px;font-weight:800;font-family:Inter,sans-serif">3/1</text></g>` + bong(4, 24, ['Gần nhất là', 'đầu tháng 1!'], [26, 66]) },
        { chu: 'Thủ phạm', nen: '#16203d', ve: (W, H) => `<rect width="${W}" height="${H}" fill="#16203d"/>` + SAO(W, H, 26, 3) + traiDat(W / 2, 108, 32, 200, { bac: 1, truc: 3 }) + `<text x="${W / 2}" y="186" text-anchor="middle" style="fill:#ffd23f;font-size:13px;font-weight:800;font-family:Inter,sans-serif">Trục nghiêng</text><text x="${W / 2}" y="203" text-anchor="middle" style="fill:#ffd23f;font-size:13px;font-weight:800;font-family:Inter,sans-serif">23,4°</text>` + hu(W / 2, 46, 'NGHIÊNG!', 12) }]],
+    3: ['Truyện tranh ba khung: anh Tôn nói bóng Trái Đất che làm trăng khuyết, cô Mi rọi đèn pin vào quả bóng chỉ sáng một nửa, khung cuối là trăng lưỡi liềm trên trời đêm',
+      [{ chu: 'Đoán bừa', nen: '#1f2a4d', ve: (W, H) => `<rect width="${W}" height="${H}" fill="#1f2a4d"/>` + SAO(W, 120, 14, 9) + trangPha(W * .74, 46, 20, 4) + DAT(W, H, 150, '#3b3550') + tho(W * .62, 206, .62, { dang: 'chi' }) + bong(4, 72, ['Bóng Trái Đất', 'che đó!'], [W * .6, 50]) },
+       { chu: 'Thử xem', nen: '#2b2440', ve: (W, H) => `<rect width="${W}" height="${H}" fill="#2b2440"/><path d="M${W * .42} 128L${W - 6} 70V150Z" fill="#ffe98a" opacity=".35"/><circle cx="${W * .8}" cy="110" r="20" fill="#3a3550" stroke="#1b1410" stroke-width="2"/><path d="M${W * .8} 90A20 20 0 0 0 ${W * .8} 130Z" fill="#ffe7a3"/><circle cx="${W * .8}" cy="110" r="20" fill="none" stroke="#1b1410" stroke-width="2"/>` + coMi(W * .3, 198, .86, {}) + `<rect x="${W * .36}" y="122" width="16" height="9" rx="2" fill="#5a5a66" stroke="#1b1410" stroke-width="1.6"/>` + bong(4, 14, ['Chỉ sáng', 'một nửa!'], [W * .75, 80]) },
+       { chu: 'Hiểu rồi', nen: '#16203d', ve: (W, H) => `<rect width="${W}" height="${H}" fill="#16203d"/>` + SAO(W, H, 26, 5) + trangPha(W / 2, 104, 40, 5.5, { toi: .8 }) + `<text x="${W / 2}" y="174" text-anchor="middle" style="fill:#ffd23f;font-size:12px;font-weight:800;font-family:Inter,sans-serif">Nửa sáng luôn</text><text x="${W / 2}" y="190" text-anchor="middle" style="fill:#ffd23f;font-size:12px;font-weight:800;font-family:Inter,sans-serif">quay về Mặt Trời</text>` + hu(W / 2, 34, 'A HA!', 13) }]],
   };
   for (const [k, [nhan, khung]] of Object.entries(TRANH_TV)) { const o = $(`#bai-${k} .tranh-ve`); if (o) o.innerHTML = khungSvg('0 0 360 220', truyen('tv' + k, khung), nhan); }
 
   // ---------- Hình giảng giải ----------
   const HV_TV = {
+    'tv3-vong': () => {
+      // Nhìn từ trên cực Bắc: Mặt Trời ở xa bên trái. Vòng trong là Mặt Trăng thật sự (nửa trái sáng), vòng ngoài là trăng ta thấy.
+      const cx = 192, cy = 168, r = 70, R2 = 128;
+      let s = `<rect width="360" height="336" fill="#16203d"/>` + SAO(360, 336, 40, 13) + NANG(4, 336, 7) +
+        `<text x="8" y="16" style="fill:#ffd23f;font-size:12px;font-weight:800;font-family:Inter,sans-serif">Ánh nắng</text><circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#7d8db8" stroke-width="1.4" stroke-dasharray="4 4"/>` +
+        datTren(cx, cy, 18);
+      const NH = ['Mùng 1', 'Mùng 4', 'Mùng 8', 'Mùng 11', 'Rằm', 'Ngày 19', 'Ngày 23', 'Ngày 26'];
+      for (let i = 0; i < 8; i++) {
+        const e = i * Math.PI / 4, d = i * THANG_AM / 8, x = cx - r * Math.cos(e), y = cy + r * Math.sin(e), X = cx - R2 * Math.cos(e), Y = cy + R2 * Math.sin(e);
+        s += `<path d="M${(cx - (r + 12) * Math.cos(e)).toFixed(1)} ${(cy + (r + 12) * Math.sin(e)).toFixed(1)}L${(cx - (R2 - 21) * Math.cos(e)).toFixed(1)} ${(cy + (R2 - 21) * Math.sin(e)).toFixed(1)}" stroke="#4d5c86" stroke-width="1" stroke-dasharray="2 3"/>` + trangTren(x.toFixed(1), y.toFixed(1), 9) + trangPha(+X.toFixed(1), +Y.toFixed(1), 18, d);
+        const ly = (Y + (Math.sin(e) < -0.3 ? -25 : 30)).toFixed(1);
+        s += `<text x="${X.toFixed(1)}" y="${ly}" text-anchor="middle" ${vienChu} style="fill:#dfe6ff;font-size:11.5px;font-weight:700;font-family:Inter,sans-serif">${NH[i]}</text>`;
+      }
+      s += `<text x="${cx}" y="${cy + 34}" text-anchor="middle" ${vienChu} style="fill:#9fb0d8;font-size:11px;font-weight:700;font-family:Inter,sans-serif">Trái Đất</text>`;
+      return khungSvg('0 0 360 336', s, 'Mặt Trăng ở tám vị trí quanh Trái Đất, nửa quay về Mặt Trời luôn sáng; vòng ngoài là hình trăng ta thấy ở từng vị trí, từ mùng 1 không thấy trăng tới rằm trăng tròn');
+    },
+    'tv3-lich': () => {
+      const L = [[0, 'Trăng mới', 'mùng 1'], [3.7, 'Lưỡi liềm', 'mùng 4'], [7.4, 'Thượng huyền', 'mùng 8'], [11.1, 'Gần tròn', 'mùng 11'], [14.8, 'Trăng tròn', 'rằm 15'], [18.5, 'Khuyết dần', 'ngày 19'], [22.1, 'Hạ huyền', 'ngày 23'], [25.8, 'Lưỡi liềm', 'ngày 26']];
+      let s = `<rect width="360" height="236" rx="12" fill="#16203d"/>`;
+      L.forEach(([d, t, n], i) => {
+        const x = 45 + (i % 4) * 90, y = 50 + Math.floor(i / 4) * 116;
+        s += trangPha(x, y, 30, d, { toi: .84 }) + `<text x="${x}" y="${y + 50}" text-anchor="middle" style="fill:#fff;font-size:12px;font-weight:800;font-family:Inter,sans-serif">${t}</text><text x="${x}" y="${y + 65}" text-anchor="middle" style="fill:#ffd23f;font-size:11.5px;font-weight:600;font-family:Inter,sans-serif">${n}</text>`;
+      });
+      s += `<path d="M20 128H340" stroke="#4d5c86" stroke-width="1" stroke-dasharray="3 4"/>`;
+      return khungSvg('0 0 360 236', s, 'Tám hình trăng trong một tháng âm lịch: trăng mới mùng 1, lưỡi liềm mùng 4, thượng huyền mùng 8, gần tròn mùng 11, trăng tròn rằm, khuyết dần ngày 19, hạ huyền ngày 23, lưỡi liềm ngày 26');
+    },
+    'tv3-mot-mat': () => {
+      // Mặt Trăng đi quanh Trái Đất, chấm đỏ (một miệng hố) luôn quay về Trái Đất. Có chuyển động chậm, tắt nếu máy đặt giảm chuyển động.
+      const cx = 180, cy = 116, r = 78;
+      const trang = (x, y, op) => `<g opacity="${op}"><circle cx="${x}" cy="${y}" r="15" fill="#cfcac0" stroke="#1b1410" stroke-width="1.6"/><circle cx="${x + 5}" cy="${y - 5}" r="3.5" fill="#a9a395"/><circle cx="${x + 4}" cy="${y + 6}" r="2.5" fill="#a9a395"/><circle cx="${x - 10}" cy="${y}" r="4" fill="#e8483b" stroke="#1b1410" stroke-width="1.2"/></g>`;
+      let s = `<rect width="360" height="232" rx="12" fill="#16203d"/>` + SAO(360, 232, 30, 21) + `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#7d8db8" stroke-width="1.4" stroke-dasharray="4 4"/>` + datTren(cx, cy, 20).replace(/<path d="M[^"]*A[^"]*Z" fill="#0b1630" opacity=".55"\/>/, '');
+      for (let i = 1; i < 4; i++) s += `<g transform="rotate(${-i * 90} ${cx} ${cy})">${trang(cx + r, cy, .35)}</g>`;
+      s += `<g>${itDong ? '' : `<animateTransform attributeName="transform" type="rotate" from="0 ${cx} ${cy}" to="-360 ${cx} ${cy}" dur="14s" repeatCount="indefinite"/>`}${trang(cx + r, cy, 1)}<path d="M${cx + r - 22} ${cy}H${cx + 24}" stroke="#e8483b" stroke-width="1.4" stroke-dasharray="3 3"/></g>`;
+      s += `<text x="180" y="222" text-anchor="middle" style="fill:#dfe6ff;font-size:12px;font-weight:700;font-family:Inter,sans-serif">Chấm đỏ luôn nhìn về phía Trái Đất</text>`;
+      return khungSvg('0 0 360 232', s, 'Mặt Trăng đi một vòng quanh Trái Đất và tự quay đúng một vòng, nên một miệng hố đánh dấu đỏ luôn quay về phía Trái Đất');
+    },
     'tv2-quy-dao': () => {
       // Quỹ đạo nhìn chéo từ trên: Mặt Trời giữa, bốn vị trí Trái Đất, trục luôn chĩa cùng một hướng
       const cx = 180, cy = 150, rx = 128, ry = 66;
@@ -382,6 +441,34 @@
       dat(chon(mp, 'noi') === 'hcm' && goc >= 89.6);
     };
     dang(mp, 'bai-2', ve);
+  }
+
+  // ---------- Bài 3. Mô phỏng: tuần trăng ----------
+  {
+    const mp = $('#mp-3'), dat = thuThach(mp, 3), hinh = $('.ve-trang', mp), o = $('[name=d]', mp), nut = $('.nut-chay', mp);
+    const ve = () => {
+      const d = gia(mp, 'd'), e = 2 * Math.PI * d / THANG_AM, cx = 92, cy = 104, r = 62, mx = cx - r * Math.cos(e), my = cy + r * Math.sin(e), k = phanSang(d), moc = (6 + 24 * d / THANG_AM) % 24;
+      let s = `<rect width="360" height="210" rx="12" fill="#16203d"/>` + SAO(184, 210, 20, 4) + NANG(2, 210, 6) +
+        `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#7d8db8" stroke-width="1.4" stroke-dasharray="4 4"/>` + datTren(cx, cy, 14) +
+        `<path d="M${cx} ${cy}L${mx.toFixed(1)} ${my.toFixed(1)}" stroke="#ffd23f" stroke-width="1.6" stroke-dasharray="3 3"/>` + trangTren(mx.toFixed(1), my.toFixed(1), 12) +
+        `<text x="${cx}" y="200" text-anchor="middle" ${vienChu} style="fill:#dfe6ff;font-size:12px;font-weight:700;font-family:Inter,sans-serif">Nhìn từ trên xuống</text>`;
+      s += `<rect x="188" y="0" width="172" height="210" rx="12" fill="#0b1124"/>` + `<g transform="translate(188 0)">${SAO(172, 210, 22, 8)}</g>` + trangPha(274, 98, 62, d, { toi: .87 }) +
+        `<text x="274" y="22" text-anchor="middle" style="fill:#9fb0d8;font-size:12px;font-weight:700;font-family:Inter,sans-serif">Trăng ta thấy</text><text x="274" y="190" text-anchor="middle" style="fill:#ffd23f;font-size:14px;font-weight:800;font-family:Inter,sans-serif">${ngayAm(d)}</text>`;
+      hinh.innerHTML = khungSvg('0 0 360 210', s, `${vn(d, 1)} ngày sau trăng mới: ${tenTrang(d)}, sáng ${Math.round(k * 100)} phần trăm`);
+      ra(mp, { d: vn(d, 2).replace(/,?0+$/, '') + ' ngày' });
+      so(mp, { ten: tenTrang(d), sang: Math.round(k * 100) + ' %', am: ngayAm(d), moc: gioPhut(moc).replace(/ phút$/, '') });
+      dat(Math.abs(moc - 18) <= .35);
+    };
+    let chay = 0, t0 = 0, d0 = 0;
+    const dung = () => { chay = 0; nut.innerHTML = ic('play') + ' Chạy một tháng'; };
+    const buoc = (t) => {
+      if (!chay) return; if (!t0) t0 = t;
+      const d = d0 + (t - t0) / 1000 * 3.2; o.value = (d % 29.5).toFixed(2); ve();
+      if (d - d0 >= 29.5) { o.value = (d0 % 29.5).toFixed(2); ve(); dung(); } else requestAnimationFrame(buoc);
+    };
+    nut.addEventListener('click', () => { if (chay) return dung(); chay = 1; t0 = 0; d0 = +o.value; nut.innerHTML = ic('pause') + ' Dừng'; requestAnimationFrame(buoc); });
+    o.addEventListener('pointerdown', () => chay && dung());
+    dang(mp, 'bai-3', ve);
   }
 
   // ---------- 4. Đoán trước, câu hỏi nhanh ----------
