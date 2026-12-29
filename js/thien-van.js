@@ -298,7 +298,7 @@
     const t = (a + 180) * Math.PI / 180, p1 = [x + r * Math.cos(t + Math.PI / 2), y + r * Math.sin(t + Math.PI / 2)], p2 = [x + r * Math.cos(t - Math.PI / 2), y + r * Math.sin(t - Math.PI / 2)];
     const k = 23.4 * Math.PI / 180, dx = Math.sin(k) * r * 1.5, dy = Math.cos(k) * r * 1.5;
     return `<g stroke="#1b1410" stroke-width="${o.net || 1.8}"><circle cx="${x}" cy="${y}" r="${r}" fill="#3d8fd6"/><path d="M${x - r * .5} ${y - r * .55}q${r * .3} ${-r * .2} ${r * .55} ${r * .05}q${r * .2} ${r * .3} ${-r * .1} ${r * .5}q${-r * .3} ${r * .1} ${-r * .45} ${-r * .55}z" fill="#5fbf73" stroke="none"/>
-      <path d="M${p1[0].toFixed(1)} ${p1[1].toFixed(1)}A${r} ${r} 0 0 1 ${p2[0].toFixed(1)} ${p2[1].toFixed(1)}Z" fill="#0b1630" opacity=".55" stroke="none"/><circle cx="${x}" cy="${y}" r="${r}" fill="none"/>
+      <path d="M${p1[0].toFixed(1)} ${p1[1].toFixed(1)}A${r} ${r} 0 0 0 ${p2[0].toFixed(1)} ${p2[1].toFixed(1)}Z" fill="#0b1630" opacity=".55" stroke="none"/><circle cx="${x}" cy="${y}" r="${r}" fill="none"/>
       <path d="M${(x + dx).toFixed(1)} ${(y + dy).toFixed(1)}L${(x - dx).toFixed(1)} ${(y - dy).toFixed(1)}" stroke="#ff4d4d" stroke-width="${o.truc || 2.2}" stroke-linecap="round"/>${o.bac ? `<circle cx="${(x - dx).toFixed(1)}" cy="${(y - dy).toFixed(1)}" r="2.6" fill="#ff4d4d" stroke="none"/>` : ''}</g>`;
   };
   const MATTROI = (x, y, r) => `<circle cx="${x}" cy="${y}" r="${r * 1.6}" fill="#ffd23f" opacity=".22"/><circle cx="${x}" cy="${y}" r="${r}" fill="#ffc83d" stroke="#1b1410" stroke-width="2"/>`;
@@ -306,7 +306,7 @@
   // ---------- Truyện tranh đầu bài ----------
   const TRANH_TV = {
     2: ['Truyện tranh ba khung: anh Tôn chỉ lên trời nói hè nóng vì gần Mặt Trời, cô Mi cầm điện thoại bảo gần nhất là đầu tháng 1, khung cuối là Trái Đất nghiêng trục với chữ NGHIÊNG',
-      [{ chu: 'Đoán bừa', ve: (W, H) => TROI(W, 150) + DAT(W, H, 150) + MATTROI(20, 106, 12) + tho(W * .62, 206, .62, { dang: 'chi' }) + bong(W - 100, 14, ['Hè nóng vì', 'gần Mặt Trời!'], [W * .7, 110]) },
+      [{ chu: 'Đoán bừa', ve: (W, H) => TROI(W, 150) + DAT(W, H, 150) + MATTROI(20, 106, 12) + tho(W * .62, 206, .62, { dang: 'chi' }) + bong(W - 100, 14, ['Hè nóng vì', 'gần Mặt Trời!'], [W * .72, 84]) },
        { chu: 'Sự thật', ve: (W, H) => TROI(W, 150) + DAT(W, H, 150) + coMi(W * .36, 198, .86, { cam: 'dt' }) + `<g transform="translate(${W - 34} 112)"><rect x="-22" y="-18" width="44" height="40" rx="5" fill="#fffaf3" stroke="#1b1410" stroke-width="2"/><rect x="-22" y="-18" width="44" height="11" rx="3" fill="#d94f3d" stroke="#1b1410" stroke-width="2"/><text y="16" text-anchor="middle" style="fill:#1b1410;font-size:15px;font-weight:800;font-family:Inter,sans-serif">3/1</text></g>` + bong(4, 24, ['Gần nhất là', 'đầu tháng 1!'], [26, 66]) },
        { chu: 'Thủ phạm', nen: '#16203d', ve: (W, H) => `<rect width="${W}" height="${H}" fill="#16203d"/>` + SAO(W, H, 26, 3) + traiDat(W / 2, 108, 32, 200, { bac: 1, truc: 3 }) + `<text x="${W / 2}" y="186" text-anchor="middle" style="fill:#ffd23f;font-size:13px;font-weight:800;font-family:Inter,sans-serif">Trục nghiêng</text><text x="${W / 2}" y="203" text-anchor="middle" style="fill:#ffd23f;font-size:13px;font-weight:800;font-family:Inter,sans-serif">23,4°</text>` + hu(W / 2, 46, 'NGHIÊNG!', 12) }]],
   };
@@ -323,8 +323,8 @@
         const r = g * Math.PI / 180, x = cx + rx * Math.cos(r), y = cy - ry * Math.sin(r), huong = Math.atan2(cy - y, cx - x) * 180 / Math.PI;
         s += traiDat(x, y, 15, huong, { bac: 1 });
         const ben = g === 0 ? 'end' : g === 180 ? 'start' : 'middle', tx = g === 0 ? 350 : g === 180 ? 10 : x, ty = g === 90 ? y - 26 : y + 44;
-        s += `<text x="${tx}" y="${ty}" text-anchor="${ben}" style="fill:#ffd23f;font-size:13px;font-weight:800;font-family:Inter,sans-serif">${t}</text>`;
-        if (m) { const k = m.lastIndexOf(' ', 20); s += `<text x="${tx}" y="${ty + 16}" text-anchor="${ben}" style="fill:#dfe6ff;font-size:12px;font-weight:600;font-family:Inter,sans-serif">${m.slice(0, k)}</text><text x="${tx}" y="${ty + 31}" text-anchor="${ben}" style="fill:#dfe6ff;font-size:12px;font-weight:600;font-family:Inter,sans-serif">${m.slice(k + 1)}</text>`; }
+        s += `<text x="${tx}" y="${ty}" text-anchor="${ben}" stroke="#16203d" stroke-width="4" stroke-linejoin="round" paint-order="stroke" style="fill:#ffd23f;font-size:13px;font-weight:800;font-family:Inter,sans-serif">${t}</text>`;
+        if (m) { const k = m.lastIndexOf(' ', 20); s += `<text x="${tx}" y="${ty + 16}" text-anchor="${ben}" stroke="#16203d" stroke-width="4" stroke-linejoin="round" paint-order="stroke" style="fill:#dfe6ff;font-size:12px;font-weight:600;font-family:Inter,sans-serif">${m.slice(0, k)}</text><text x="${tx}" y="${ty + 31}" text-anchor="${ben}" stroke="#16203d" stroke-width="4" stroke-linejoin="round" paint-order="stroke" style="fill:#dfe6ff;font-size:12px;font-weight:600;font-family:Inter,sans-serif">${m.slice(k + 1)}</text>`; }
       }
       s += `<text x="12" y="22" style="fill:#9fd0ef;font-size:13px;font-weight:700;font-family:Inter,sans-serif">Gần Mặt Trời nhất 3/1: 147,1 triệu km</text><text x="12" y="40" style="fill:#ffb38a;font-size:13px;font-weight:700;font-family:Inter,sans-serif">Xa Mặt Trời nhất 5/7: 152,1 triệu km</text>`;
       return hvSvg(282, s, 'Trái Đất đi quanh Mặt Trời, trục luôn nghiêng cùng một hướng. Ngày 21/6 Bắc bán cầu nghiêng về phía Mặt Trời, ngày 22/12 nghiêng ra xa. Trái Đất gần Mặt Trời nhất vào 3/1 và xa nhất vào 5/7');
@@ -363,10 +363,10 @@
     const ve = () => {
       const n = gia(mp, 'n'), [ten, lat] = NOI[chon(mp, 'noi')], d = xichVi(n), r = cachXa(n), goc = 90 - Math.abs(lat - d), dai = doDaiNgay(lat, d);
       // Bên trái: quỹ đạo nhìn chéo. Góc 0 là hạ chí (ngày 171), đi ngược chiều kim đồng hồ.
-      const thY = (a) => (Math.abs(Math.cos(a)) * 2 >= 1 ? 130 : 100 - 56 * Math.sin(a) + 4).toFixed(1);
+      const thY = (a) => (Math.abs(Math.cos(a)) * 2 >= 1 ? 130 : 100 - 66 * Math.sin(a) + 4).toFixed(1);
       const cx = 96, cy = 100, rx = 64, ry = 44, g = (n - 171) / 365 * 2 * Math.PI, ex = cx + rx * Math.cos(g), ey = cy - ry * Math.sin(g);
       let s = `<rect width="360" height="210" rx="12" fill="#16203d"/>` + SAO(184, 210, 24, 5) + `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="none" stroke="#7d8db8" stroke-width="1.4" stroke-dasharray="4 4"/>` + MATTROI(cx, cy, 13) +
-        [[0, 'Th6'], [Math.PI / 2, 'Th9'], [Math.PI, 'Th12'], [Math.PI * 1.5, 'Th3']].map(([a, t]) => `<text x="${(cx + rx * Math.cos(a)).toFixed(1)}" y="${thY(a)}" text-anchor="middle" style="fill:#9fb0d8;font-size:12px;font-weight:700;font-family:Inter,sans-serif">${t}</text>`).join('') +
+        [[0, 'Th6'], [Math.PI / 2, 'Th9'], [Math.PI, 'Th12'], [Math.PI * 1.5, 'Th3']].map(([a, t]) => `<text x="${(cx + rx * Math.cos(a)).toFixed(1)}" y="${thY(a)}" text-anchor="middle" stroke="#16203d" stroke-width="4" stroke-linejoin="round" paint-order="stroke" style="fill:#9fb0d8;font-size:12px;font-weight:700;font-family:Inter,sans-serif">${t}</text>`).join('') +
         traiDat(ex, ey, 11, Math.atan2(cy - ey, cx - ex) * 180 / Math.PI, { bac: 1 }) + `<text x="${cx}" y="196" text-anchor="middle" style="fill:#dfe6ff;font-size:13px;font-weight:700;font-family:Inter,sans-serif">${ngayThang(n)}: ${(r).toFixed(1).replace('.', ',')} triệu km</text>`;
       // Bên phải: nắng trưa ở nơi đã chọn. Mặt Trời ở phía nam nếu tia nắng trưa chếch về nam (vĩ độ lớn hơn xích vĩ).
       const ox = 274, oy = 170, R = 84, a = goc * Math.PI / 180, nam = lat > d, sx = ox + (nam ? -1 : 1) * R * Math.cos(a), sy = oy - R * Math.sin(a), w = 18 / Math.max(.05, Math.sin(a));
