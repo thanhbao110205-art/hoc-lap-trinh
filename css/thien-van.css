@@ -8,6 +8,7 @@
 @media (min-width:640px){#mp-3 .so{grid-template-columns:repeat(4,minmax(0,1fr))}}
 #mp-4 .so{grid-template-columns:repeat(2,minmax(0,1fr))}#mp-4 .so>div:last-child{grid-column:1/-1}
 @media (min-width:640px){#mp-4 .so{grid-template-columns:repeat(3,minmax(0,1fr))}#mp-4 .so>div:last-child{grid-column:auto}}
+.mp [class^="ve-"] svg{display:block;width:100%;height:auto;border-radius:14px}
 .ve-quay svg,.ve-lo svg,.ve-tia svg{display:block;width:100%;height:auto;border-radius:14px}
 .gio-tp{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:10px 0 12px}
 .gio-tp>div{display:grid;grid-template-columns:1fr auto;gap:2px 8px;align-items:center;padding:8px 10px;border-radius:12px;background:var(--mat);border:1px solid var(--vien)}

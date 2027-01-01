@@ -335,7 +335,56 @@
   const ketQuaThuc = (tron, b) => { const a = Math.abs(b); return tron ? (a < .45 ? 'Nguyệt thực toàn phần' : a < 1 ? 'Nguyệt thực một phần' : a < 1.5 ? 'Nguyệt thực nửa tối, khó nhận ra' : 'Không có thực') : (a < .9 ? 'Nhật thực, có dải toàn phần' : a < 1.5 ? 'Nhật thực một phần' : 'Không có thực'); };
 
   // ---------- Truyện tranh đầu bài ----------
+  const muiTen = (id, mau) => `<defs><marker id="${id}" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="${mau}"/></marker></defs>`;
+  const ten = (x1, y1, x2, y2, id, mau, d = 2.6) => `<path d="M${(+x1).toFixed(1)} ${(+y1).toFixed(1)}L${(+x2).toFixed(1)} ${(+y2).toFixed(1)}" stroke="${mau}" stroke-width="${d}" stroke-linecap="round" marker-end="url(#${id})"/>`;
   const TRANH_TV = {
+    6: ['Truyện tranh ba khung: anh Tôn định vẽ hệ Mặt Trời lên tờ giấy, cô Mi cầm quả bưởi và hạt tiêu, khung cuối hạt tiêu nằm rất xa quả bưởi',
+      [{ chu: 'Vẽ thử', ve: (W, H) => `<rect width="${W}" height="${H}" fill="#f3e9da"/><rect x="10" y="36" width="92" height="66" fill="#fff" stroke="#1b1410" stroke-width="1.6"/><circle cx="26" cy="69" r="12" fill="#ffc83d"/>${[44, 58, 72, 88].map((x, i) => `<circle cx="${x}" cy="69" r="${[3, 4, 7, 5][i]}" fill="#6aa9e0"/>`).join('')}` +
+         tho(W * .5, 206, .5, { dang: 'nghi' }) + bong(4, 104, ['Vừa khít', 'tờ giấy?'], [56, 44]) },
+       { chu: 'Quả bưởi', nen: '#e6f4ea', ve: (W, H) => `<rect width="${W}" height="${H}" fill="#e6f4ea"/><circle cx="34" cy="62" r="24" fill="#c6d84a" stroke="#1b1410" stroke-width="2"/><circle cx="84" cy="62" r="1.6" fill="#1b1410"/>` +
+         coMi(W * .62, 206, .42, { mat: 'la' }) + bong(4, 96, ['Trái Đất là', 'hạt tiêu!'], [60, 50]) },
+       { chu: 'Xa lắm', nen: '#16203d', ve: (W, H) => `<rect width="${W}" height="${H}" fill="#16203d"/>${SAO(W, H, 24, 11)}<circle cx="10" cy="100" r="8" fill="#ffc83d"/><path d="M22 100H${W - 14}" stroke="#7ab8ff" stroke-width="1.5" stroke-dasharray="4 4"/><circle cx="${W - 10}" cy="100" r="1.8" fill="#7ab8ff"/>` +
+         `<text x="${W / 2}" y="130" text-anchor="middle" style="fill:#ffd23f;font-size:13px;font-weight:800;font-family:Inter,sans-serif">15 m</text>` }]],
+    7: ['Truyện tranh ba khung: buổi sáng bãi biển rộng khi nước ròng, buổi chiều nước lên gần chân kè, cô Mi chỉ lên Mặt Trăng',
+      [{ chu: 'Buổi sáng', ve: (W, H) => TROI(W, 110) + `<rect y="110" width="${W}" height="30" fill="#5f9fd0"/><rect y="140" width="${W}" height="${H - 140}" fill="#e8d6a8"/>` +
+         tho(W * .55, 206, .5, { dang: 'nghi' }) + bong(4, 24, ['Bãi cát', 'rộng ghê!'], [56, 48]) },
+       { chu: 'Buổi chiều', nen: '#ffe7c2', ve: (W, H) => `<rect width="${W}" height="110" fill="#ffcf9a"/><rect y="110" width="${W}" height="80" fill="#4a86bf"/><rect y="190" width="${W}" height="${H - 190}" fill="#9a8f84"/>` +
+         tho(W * .55, 206, .5, { mat: 'so' }) + hu(W * .4, 40, 'Nước lên!', 12) },
+       { chu: 'Thủ phạm', nen: '#16203d', ve: (W, H) => `<rect width="${W}" height="${H}" fill="#16203d"/>${SAO(W, H, 20, 3)}<circle cx="${W - 24}" cy="40" r="14" fill="#e9eef6"/>` +
+         coMi(W * .4, 206, .44, { mat: 'la' }) + bong(4, 70, ['Mặt Trăng', 'kéo đó!'], [40, 44]) }]],
+    8: ['Truyện tranh ba khung: anh Tôn thấy Tết mỗi năm một ngày, cô Mi chỉ Mặt Trăng và tờ lịch, khung cuối thêm một tháng nhuận vào lịch',
+      [{ chu: 'Lạ thật', nen: '#fff1dc', ve: (W, H) => `<rect width="${W}" height="${H}" fill="#fff1dc"/><rect x="10" y="30" width="44" height="50" fill="#fff" stroke="#1b1410" stroke-width="1.6"/><rect x="10" y="30" width="44" height="12" fill="#c63d2f"/><text x="32" y="70" text-anchor="middle" style="fill:#1b1410;font-size:16px;font-weight:800;font-family:Inter,sans-serif">29/1</text>` +
+         `<rect x="60" y="30" width="44" height="50" fill="#fff" stroke="#1b1410" stroke-width="1.6"/><rect x="60" y="30" width="44" height="12" fill="#c63d2f"/><text x="82" y="70" text-anchor="middle" style="fill:#1b1410;font-size:16px;font-weight:800;font-family:Inter,sans-serif">17/2</text>` +
+         tho(W * .5, 206, .5, { dang: 'nghi' }) + bong(4, 86, ['Tết chạy', 'lung tung?'], [56, 44]) },
+       { chu: 'Theo trăng', nen: '#16203d', ve: (W, H) => `<rect width="${W}" height="${H}" fill="#16203d"/>${SAO(W, H, 18, 5)}<path d="M${W - 30} 26a16 16 0 1 0 0 32a12 12 0 1 1 0-32z" fill="#e9eef6"/>` +
+         coMi(W * .45, 206, .44, { mat: 'la' }) + bong(4, 76, ['Đếm theo', 'Mặt Trăng'], [40, 50]) },
+       { chu: 'Nhuận', nen: '#e6f4ea', ve: (W, H) => { let s = `<rect width="${W}" height="${H}" fill="#e6f4ea"/>`; for (let i = 0; i < 13; i++) { const x = 8 + (i % 5) * 20, y = 34 + Math.floor(i / 5) * 30; s += `<rect x="${x}" y="${y}" width="16" height="22" rx="2" fill="${i === 12 ? '#ffd23f' : '#fff'}" stroke="#1b1410" stroke-width="1.2"/>`; }
+         return s + `<text x="${W / 2}" y="140" text-anchor="middle" style="fill:#1b1410;font-size:13px;font-weight:800;font-family:Inter,sans-serif">13 tháng</text>` + hu(W / 2, 176, 'Nhuận!', 14); } }]],
+    9: ['Truyện tranh ba khung: anh Tôn ngắm sao và hỏi ngôi sao bây giờ ra sao, cô Mi bảo ánh sáng đã rời nó từ lâu, khung cuối tia sáng đi qua nhiều năm',
+      [{ chu: 'Ngắm sao', nen: '#16203d', ve: (W, H) => `<rect width="${W}" height="${H}" fill="#16203d"/>${SAO(W, H, 26, 2)}<circle cx="${W - 24}" cy="30" r="3" fill="#fff6c8"/>` +
+         tho(W * .45, 206, .5, { dang: 'nghi' }) + bong(4, 60, ['Giờ nó', 'ra sao?'], [40, 46]) },
+       { chu: 'Đã lâu', nen: '#16203d', ve: (W, H) => `<rect width="${W}" height="${H}" fill="#16203d"/>${SAO(W, H, 20, 8)}` +
+         coMi(W * .55, 206, .44, { mat: 'la' }) + bong(4, 56, ['Ánh sáng', 'cũ lắm rồi'], [50, 46]) },
+       { chu: 'Đường xa', nen: '#0b1630', ve: (W, H) => `<rect width="${W}" height="${H}" fill="#0b1630"/><circle cx="14" cy="60" r="8" fill="#fff6c8"/><path d="M24 60L${W - 10} 150" stroke="#ffd23f" stroke-width="2" stroke-dasharray="5 5"/><circle cx="${W - 12}" cy="156" r="8" fill="#3d8fd6"/>` +
+         `<text x="${W / 2}" y="190" text-anchor="middle" style="fill:#ffd23f;font-size:12px;font-weight:800;font-family:Inter,sans-serif">đi hàng trăm năm</text>` }]],
+    10: ['Truyện tranh ba khung: anh Tôn nghĩ sao to cháy lâu như đống củi lớn, cô Mi lắc đầu, khung cuối ngôi sao nặng nổ tung',
+      [{ chu: 'Đống củi', nen: '#fff1dc', ve: (W, H) => `<rect width="${W}" height="${H}" fill="#fff1dc"/><path d="M${W / 2 - 24} 78L${W / 2} 30L${W / 2 + 24} 78Z" fill="#ffb020"/><path d="M${W / 2 - 32} 82H${W / 2 + 32}" stroke="#8a5a2b" stroke-width="8"/>` +
+         tho(W * .5, 206, .5, { dang: 'nghi' }) + bong(4, 88, ['To thì', 'cháy lâu!'], [56, 40]) },
+       { chu: 'Sai rồi', nen: '#16203d', ve: (W, H) => `<rect width="${W}" height="${H}" fill="#16203d"/>${SAO(W, H, 18, 12)}<circle cx="${W - 26}" cy="40" r="18" fill="#9fc3ff"/>` +
+         coMi(W * .45, 206, .44, { mat: 'la' }) + bong(4, 72, ['Nặng thì', 'đốt nhanh!'], [40, 48]) },
+       { chu: 'Bùm!', nen: '#0b1630', ve: (W, H) => `<rect width="${W}" height="${H}" fill="#0b1630"/>` + hu(W / 2, 96, 'BÙM!', 18, '#ff8a3d', -6) + `<text x="${W / 2}" y="170" text-anchor="middle" style="fill:#ffd23f;font-size:12px;font-weight:800;font-family:Inter,sans-serif">siêu tân tinh</text>` }]],
+    11: ['Truyện tranh ba khung: anh Tôn ủ bột bánh mì có nho khô, bột nở ra làm các hạt nho xa nhau, cô Mi nói vũ trụ cũng nở như vậy',
+      [{ chu: 'Ủ bột', nen: '#fff1dc', ve: (W, H) => `<rect width="${W}" height="${H}" fill="#fff1dc"/><ellipse cx="${W / 2}" cy="70" rx="30" ry="18" fill="#e8c48c" stroke="#1b1410" stroke-width="1.6"/>${[[-14, -4], [6, 4], [16, -6], [-4, 8]].map(([x, y]) => `<circle cx="${W / 2 + x}" cy="${70 + y}" r="2.6" fill="#5e2a4a"/>`).join('')}` +
+         tho(W * .5, 206, .5, { dang: 'nghi' }) + bong(4, 96, ['Nho khô', 'sát nhau'], [56, 40]) },
+       { chu: 'Nở ra', nen: '#fff1dc', ve: (W, H) => `<rect width="${W}" height="${H}" fill="#fff1dc"/><ellipse cx="${W / 2}" cy="70" rx="48" ry="30" fill="#e8c48c" stroke="#1b1410" stroke-width="1.6"/>${[[-28, -8], [12, 8], [32, -12], [-8, 16]].map(([x, y]) => `<circle cx="${W / 2 + x}" cy="${70 + y}" r="2.6" fill="#5e2a4a"/>`).join('')}` +
+         coMi(W * .5, 206, .42, { mat: 'la' }) + bong(4, 104, ['Xa nhau', 'hết rồi!'], [52, 40]) },
+       { chu: 'Vũ trụ', nen: '#0b1630', ve: (W, H) => `<rect width="${W}" height="${H}" fill="#0b1630"/>${[[20, 40], [80, 30], [50, 90], [96, 120], [24, 150], [70, 170]].map(([x, y]) => `<ellipse cx="${x}" cy="${y}" rx="8" ry="4" fill="#cfd8ff" transform="rotate(-20 ${x} ${y})"/>`).join('')}` + hu(W / 2, 100, 'Cũng nở!', 12) }]],
+    12: ['Truyện tranh ba khung: anh Tôn chụp sao giữa phố ảnh đen thui, cô Mi chỉ cách về nơi tối kê máy chắc, khung cuối bầu trời đầy sao',
+      [{ chu: 'Giữa phố', nen: '#2a2440', ve: (W, H) => `<rect width="${W}" height="${H}" fill="#2a2440"/><rect x="0" y="40" width="26" height="170" fill="#3a3358"/><rect x="${W - 30}" y="60" width="30" height="150" fill="#3a3358"/>${[[6, 60], [14, 90], [W - 22, 80], [W - 12, 120]].map(([x, y]) => `<rect x="${x}" y="${y}" width="6" height="8" fill="#ffd23f"/>`).join('')}` +
+         tho(W * .5, 206, .5, { mat: 'so' }) + bong(4, 60, ['Đen thui', 'à?'], [48, 48]) },
+       { chu: 'Cách làm', nen: '#16203d', ve: (W, H) => `<rect width="${W}" height="${H}" fill="#16203d"/>${SAO(W, H, 14, 21)}` +
+         coMi(W * .5, 206, .44, { mat: 'la' }) + bong(4, 60, ['Về chỗ tối,', 'kê máy!'], [48, 48]) },
+       { chu: 'Đầy sao', nen: '#0b1630', ve: (W, H) => `<rect width="${W}" height="${H}" fill="#0b1630"/>${SAO(W, H, 46, 33)}<path d="M4 190Q${W / 2} 80 ${W - 4} 20" stroke="#cfd8ff" stroke-width="22" opacity=".16" fill="none"/>` + hu(W / 2, 120, 'Đẹp quá!', 12) }]],
     1: ['Truyện tranh ba khung: anh Tôn chỉ Mặt Trời mọc và nói nó chạy quanh mình, cô Mi ngồi đu quay thấy hàng cây chạy ngược chiều, khung cuối là Trái Đất nhìn từ trên cực Bắc đang quay',
       [{ chu: 'Đoán bừa', ve: (W, H) => TROI(W, 150) + DAT(W, H, 150) + MATTROI(16, 136, 14) + `<path d="M4 150h${W - 8}" stroke="#1b1410" stroke-width="1.6"/>` + tho(W * .64, 206, .62, { dang: 'chi', nhin: -1 }) + bong(4, 14, ['Mặt Trời chạy', 'quanh mình đó!'], [W * .62, 86]) },
        { chu: 'Thử xem', nen: '#fdf3df', ve: (W, H) => TROI(W, 150) + DAT(W, H, 150, '#cfe3b5') +
@@ -353,7 +402,7 @@
          `<path d="M${W * .62 - 14} 152V96q0 -10 10 -10h20q10 0 10 10V152" fill="#cfe9f7" fill-opacity=".35" stroke="#dfe6ff" stroke-width="2"/><path d="M${W * .62 + 2} 106q4 -6 8 0" stroke="#9fb0d8" stroke-width="1.4" fill="none"/>` +
          coMi(W * .28, 206, .62, { mat: 'la' }) + bong(4, 14, ['Hết ô-xi', 'là tắt ngay!'], [W * .3, 58]) },
        { chu: 'Bí mật', nen: '#16203d', ve: (W, H) => `<rect width="${W}" height="${H}" fill="#16203d"/>` + SAO(W, H, 22, 29) + `<circle cx="${W / 2}" cy="92" r="52" fill="#ffc83d" opacity=".25"/>` +
-         [[-22, 46], [-8, 60], [-24, 76], [-6, 88]].map(([x, y]) => `<circle cx="${W / 2 + x - 10}" cy="${y}" r="7" fill="#ff6b5a" stroke="#1b1410" stroke-width="1.4"/><text x="${W / 2 + x - 10}" y="${y + 4}" text-anchor="middle" style="fill:#fff;font-size:9.5px;font-weight:800;font-family:Inter,sans-serif">H</text>`).join('') +
+         [[-22, 46], [-8, 60], [-24, 76], [-6, 88]].map(([x, y]) => `<circle cx="${W / 2 + x - 10}" cy="${y}" r="8" fill="#ff6b5a" stroke="#1b1410" stroke-width="1.4"/><text x="${W / 2 + x - 10}" y="${y + 4.5}" text-anchor="middle" style="fill:#fff;font-size:12px;font-weight:800;font-family:Inter,sans-serif">H</text>`).join('') +
          `<path d="M${W / 2 + 6} 68h12" stroke="#ffd23f" stroke-width="2.4"/><path d="M${W / 2 + 14} 63l6 5-6 5" fill="none" stroke="#ffd23f" stroke-width="2.4"/>` +
          `<g stroke="#1b1410" stroke-width="1.4"><circle cx="${W / 2 + 34}" cy="62" r="7" fill="#ff6b5a"/><circle cx="${W / 2 + 44}" cy="70" r="7" fill="#9fb0d8"/><circle cx="${W / 2 + 32}" cy="74" r="7" fill="#9fb0d8"/><circle cx="${W / 2 + 42}" cy="58" r="7" fill="#ff6b5a"/></g>` +
          `<text x="${W / 2 + 38}" y="94" text-anchor="middle" style="fill:#dfe6ff;font-size:11px;font-weight:800;font-family:Inter,sans-serif">He</text>` +
@@ -375,6 +424,77 @@
 
   // ---------- Hình giảng giải ----------
   const HV_TV = {
+    'tv6-co': () => {
+      let s = `<rect width="360" height="200" fill="#0b1630"/>` + SAO(360, 200, 40, 5);
+      s += `<circle cx="-360" cy="100" r="420" fill="#ffc83d" stroke="#1b1410" stroke-width="2"/>`;
+      const ds = [['Thủy', 4879], ['Kim', 12104], ['Trái Đất', 12756], ['Hỏa', 6792], ['Mộc', 142984], ['Thổ', 120536], ['Thiên Vương', 51118], ['Hải Vương', 49528]];
+      const k = 420 / 1391400; let x = 66;
+      const mau = ['#b7a99a', '#e8c48c', '#3d8fd6', '#d9602c', '#d9a466', '#e8d28c', '#8fd6e0', '#4a72d9'];
+      ds.forEach(([t, d], i) => { const r = Math.max(1.2, d / 2 * k); x += r + 8; s += `<circle cx="${x.toFixed(1)}" cy="100" r="${r.toFixed(1)}" fill="${mau[i]}"/>`; const y = i % 2 ? 160 : 44;
+        if (i >= 4) s += `<text x="${x.toFixed(1)}" y="${y}" text-anchor="middle" style="fill:#dfe6ff;font-size:13px;font-weight:700;font-family:Inter,sans-serif">${t}</text>`; x += r + 8; });
+      s += `<text x="66" y="150" text-anchor="start" style="fill:#dfe6ff;font-size:13px;font-weight:700;font-family:Inter,sans-serif">4 hành tinh đá</text><path d="M92 136V110" stroke="#dfe6ff" stroke-width="1"/>`;
+      return `<svg viewBox="0 0 360 200" role="img" aria-label="Các hành tinh vẽ đúng tỷ lệ kích thước bên cạnh một phần Mặt Trời: Sao Mộc lớn nhất, Trái Đất chỉ là một chấm nhỏ">${s}</svg>`;
+    },
+    'tv7-phong': () => {
+      let s = `<rect width="360" height="220" fill="#0b1630"/>` + SAO(360, 220, 30, 9);
+      s += `<ellipse cx="150" cy="110" rx="92" ry="66" fill="#4a86bf" opacity=".85"/><circle cx="150" cy="110" r="58" fill="#3d8fd6" stroke="#1b1410" stroke-width="2"/><path d="M118 92q20-14 40 0q14 20-6 34q-24 6-34-12z" fill="#5fae5f"/>`;
+      s += `<circle cx="326" cy="110" r="16" fill="#e9eef6" stroke="#1b1410" stroke-width="1.5"/>`;
+      s += `<text x="326" y="150" text-anchor="middle" style="fill:#dfe6ff;font-size:13px;font-weight:700;font-family:Inter,sans-serif">Mặt Trăng</text><text x="262" y="66" text-anchor="middle" style="fill:#9fd6f5;font-size:13px;font-weight:700;font-family:Inter,sans-serif">phồng</text><text x="38" y="66" text-anchor="middle" style="fill:#9fd6f5;font-size:13px;font-weight:700;font-family:Inter,sans-serif">phồng</text><text x="150" y="200" text-anchor="middle" style="fill:#dfe6ff;font-size:13px;font-weight:700;font-family:Inter,sans-serif">nước rút ở hai bên</text>`;
+      return `<svg viewBox="0 0 360 220" role="img" aria-label="Trái Đất với lớp nước biển bị kéo dài thành hình bầu dục: phồng về phía Mặt Trăng bên phải và phồng cả phía đối diện bên trái, nước rút ở trên và dưới">${s}</svg>`;
+    },
+    'tv8-troi': () => {
+      let s = '';
+      const X = (y) => 30 + y * 16, Y = (d) => 110 + d * 2.2;
+      s += `<rect x="30" y="${Y(-32)}" width="304" height="${Y(4) - Y(-32)}" fill="#e6f4ea"/><path d="M30 110H334" stroke="#9a8f84" stroke-width="1"/>`;
+      let p1 = '', p2 = '', lech = 0;
+      const nhuan = [3, 6, 8, 11, 14, 17, 19];
+      for (let y = 0; y <= 19; y++) { const d = -10.875 * y; p1 += `${y ? 'L' : 'M'}${X(y)} ${Math.max(34, Y(d)).toFixed(1)}`; if (nhuan.includes(y)) lech += 29.53; const d2 = -10.875 * y + lech; p2 += `${y ? 'L' : 'M'}${X(y)} ${Y(d2).toFixed(1)}`; }
+      s += `<path d="${p1}" fill="none" stroke="${DO}" stroke-width="2.6"/><path d="${p2}" fill="none" stroke="${XANH}" stroke-width="2.6"/>`;
+      s += ch(334, 24, 'không nhuận: trôi khỏi mùa', { c: 13, m: DO, w: 800, a: 'end' }) + ch(334, 190, 'có nhuận: quanh đầu xuân', { c: 13, m: XANH, w: 800, a: 'end' });
+      s += ch(30, 208, 'năm 0', { c: 12, m: PHU, a: 'start' }) + ch(334, 208, 'năm 19', { c: 12, m: PHU, a: 'end' });
+      return hvSvg(216, s, 'Đồ thị Tết lệch so với mùa qua 19 năm: đường đỏ không có tháng nhuận đi xuống mãi, đường xanh có tháng nhuận răng cưa quanh mức không.');
+    },
+    'tv9-xa': () => {
+      let s = `<rect width="360" height="210" fill="#0b1630"/>` + SAO(360, 210, 30, 6);
+      const moc = [['Mặt Trăng', '1,3 giây', 1.3], ['Mặt Trời', '8 phút 20 giây', 500], ['Proxima', '4,25 năm', 4.25 * 31557600], ['Sao Bắc Cực', 'vài trăm năm', 430 * 31557600], ['Andromeda', '2,5 triệu năm', 2.5e6 * 31557600]];
+      const X = (t) => 24 + Math.log10(t) / Math.log10(8e13) * 310;
+      s += `<path d="M24 110H340" stroke="#dfe6ff" stroke-width="1.5"/>`;
+      moc.forEach(([t, g, v], i) => { const x = X(v), y = i % 2 ? 160 : 56; s += `<circle cx="${x.toFixed(1)}" cy="110" r="5" fill="#ffd23f"/><path d="M${x.toFixed(1)} ${i % 2 ? 116 : 104}V${i % 2 ? 140 : 76}" stroke="#dfe6ff" stroke-width="1"/>` +
+        `<text x="${Math.max(50, Math.min(310, x)).toFixed(1)}" y="${y}" text-anchor="middle" style="fill:#fff;font-size:13px;font-weight:800;font-family:Inter,sans-serif">${t}</text><text x="${Math.max(50, Math.min(310, x)).toFixed(1)}" y="${y + 17}" text-anchor="middle" style="fill:#9fd6f5;font-size:13px;font-weight:700;font-family:Inter,sans-serif">${g}</text>`; });
+      return `<svg viewBox="0 0 360 210" role="img" aria-label="Thang thời gian ánh sáng đi tới Trái Đất: Mặt Trăng 1,3 giây, Mặt Trời 8 phút 20 giây, Proxima 4,25 năm, Sao Bắc Cực vài trăm năm, Andromeda 2,5 triệu năm">${s}</svg>`;
+    },
+    'tv10-doi': () => {
+      let s = `<rect width="360" height="230" fill="#0b1630"/>` + SAO(360, 230, 26, 10);
+      const o = (x, y, r, c, t, ty) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/><text x="${x}" y="${ty}" text-anchor="middle" style="fill:#fff;font-size:13px;font-weight:700;font-family:Inter,sans-serif">${t}</text>`;
+      s += `<ellipse cx="42" cy="115" rx="32" ry="40" fill="#7a5a8c" opacity=".7"/><text x="42" y="176" text-anchor="middle" style="fill:#fff;font-size:13px;font-weight:700;font-family:Inter,sans-serif">tinh vân</text>`;
+      s += `<path d="M76 115H104M150 100L184 62M150 130L184 168M226 62H292M226 168H292" stroke="#dfe6ff" stroke-width="1.5"/>`;
+      s += o(126, 115, 14, '#ffc83d', 'dãy chính', 150);
+      s += o(206, 56, 20, '#ff7a3d', 'khổng lồ đỏ', 98) + o(306, 56, 6, '#fff', 'sao lùn trắng', 84);
+      s += `<g transform="translate(206 170)"><polygon points="0,-22 6,-7 22,-7 9,3 14,20 0,10 -14,20 -9,3 -22,-7 -6,-7" fill="#ff8a3d"/></g><text x="200" y="212" text-anchor="middle" style="fill:#fff;font-size:13px;font-weight:700;font-family:Inter,sans-serif">siêu tân tinh</text>`;
+      s += `<circle cx="306" cy="170" r="8" fill="#000" stroke="#9fc3ff" stroke-width="2"/><text x="306" y="198" text-anchor="middle" style="fill:#fff;font-size:13px;font-weight:700;font-family:Inter,sans-serif">sao neutron</text><text x="306" y="214" text-anchor="middle" style="fill:#fff;font-size:13px;font-weight:700;font-family:Inter,sans-serif">hoặc lỗ đen</text>`;
+      s += `<text x="256" y="22" text-anchor="middle" style="fill:#9fd6f5;font-size:13px;font-weight:700;font-family:Inter,sans-serif">sao nhẹ, như Mặt Trời</text><text x="300" y="136" text-anchor="middle" style="fill:#9fd6f5;font-size:13px;font-weight:700;font-family:Inter,sans-serif">sao rất nặng</text>`;
+      return `<svg viewBox="0 0 360 230" role="img" aria-label="Sơ đồ vòng đời ngôi sao: tinh vân, rồi dãy chính, rồi sao nhẹ thành khổng lồ đỏ và sao lùn trắng, sao rất nặng nổ siêu tân tinh để lại sao neutron hoặc lỗ đen">${s}</svg>`;
+    },
+    'tv11-banh': () => {
+      let s = '';
+      const hang = (y, k, nhan) => { let t = `<rect x="20" y="${y - 16}" width="${(40 + 132 * k).toFixed(1)}" height="32" rx="14" fill="#e8c48c" stroke="#1b1410" stroke-width="1.5"/>`;
+        for (let i = 0; i < 4; i++) t += `<circle cx="${(36 + i * 44 * k).toFixed(1)}" cy="${y}" r="5" fill="#5e2a4a"/><text x="${(36 + i * 44 * k).toFixed(1)}" y="${y + 34}" text-anchor="middle" style="fill:${PHU};font-size:13px;font-weight:700;font-family:Inter,sans-serif">${vn(i * k, 0)} cm</text>`;
+        return ch(20, y - 26, nhan, { c: 13, w: 800, a: 'start' }) + t; };
+      s += hang(56, 1, 'lúc đầu') + hang(150, 2, 'nở gấp đôi');
+      return hvSvg(206, s, 'Ổ bánh với bốn hạt nho cách nhau 1 cm. Khi bánh nở gấp đôi, các hạt cách hạt đầu tiên 2, 4, 6 cm: hạt càng xa thì dịch ra càng nhiều.');
+    },
+    'tv12-bortle': () => {
+      let s = '';
+      for (let i = 1; i <= 9; i++) {
+        const x = 8 + (i - 1) * 38, l = 8 + (i - 1) * 7, n = Math.round(30 - i * 3);
+        s += `<rect x="${x}" y="20" width="36" height="130" rx="6" fill="hsl(230 45% ${l}%)"/>`;
+        for (let k = 0; k < n; k++) { const sx = x + 4 + ((k * 37 + i * 11) % 28), sy = 26 + ((k * 53 + i * 7) % 118); s += `<circle cx="${sx}" cy="${sy}" r="${k % 5 === 0 ? 1.6 : 1}" fill="#fff"/>`; }
+        if (i <= 6) s += `<rect x="${x + 14}" y="20" width="8" height="130" fill="#cfd8ff" opacity="${(0.32 - i * 0.045).toFixed(2)}"/>`;
+        s += ch(x + 18, 172, String(i), { c: 14, w: 800, m: MUC });
+      }
+      s += ch(8, 198, 'trời tối, vùng quê xa', { c: 13, w: 700, m: PHU, a: 'start' }) + ch(350, 198, 'giữa thành phố', { c: 13, w: 700, m: PHU, a: 'end' });
+      return hvSvg(210, s, 'Chín ô trời đêm theo thang Bortle, từ cấp 1 tối và đầy sao tới cấp 9 sáng và gần như không sao. Dải Ngân Hà mờ dần và mất sau cấp 6.');
+    },
     'tv1-tren-cuc': () => {
       // Nhìn từ trên cực Bắc: Mặt Trời ở bên trái, nửa phải là đêm. Góc của một điểm theo giờ Mặt Trời T: θ = 180° + (T − 12) × 15°, đo ngược chiều kim đồng hồ.
       const cx = 196, cy = 140, r = 74, R = Math.PI / 180;
@@ -758,6 +878,169 @@
     nut.addEventListener('click', () => { let t0 = 0; tia = 0; const b = (t) => { if (!t0) t0 = t; tia = Math.min(1, (t - t0) / 3000); ve(); if (tia < 1) requestAnimationFrame(b); }; requestAnimationFrame(b); });
     for (const b of $$('.kp-chon button', mp)) b.addEventListener('click', () => { tia = null; });
     dang(mp, 'bai-5', ve);
+  }
+
+  // ---------- Bài 6. Mô phỏng: mô hình hệ Mặt Trời đúng tỷ lệ ----------
+  /* Đường kính Mặt Trời 1.391.400 km. Đường kính, khoảng cách theo Bảng số liệu hành tinh NASA. Tỷ lệ k = d (cm) / 1.391.400 km. */
+  {
+    const mp = $('#mp-6'), dat = thuThach(mp, 6), hinh = $('.ve-he', mp);
+    const HT = [['Thủy', 57.9, '#b7a99a'], ['Kim', 108.2, '#e8c48c'], ['Trái Đất', 149.6, '#3d8fd6'], ['Hỏa', 228, '#d9602c'], ['Mộc', 778.5, '#d9a466'], ['Thổ', 1432, '#e8d28c'], ['Thiên Vương', 2867, '#8fd6e0'], ['Hải Vương', 4515, '#4a72d9']];
+    const dai = (m) => m >= 1000 ? vn(m / 1000, 2) + ' km' : m >= 1 ? vn(m, 1) + ' m' : vn(m * 100, 0) + ' cm';
+    const ve = () => {
+      const d = gia(mp, 'd'), k = d / 1391400; // cm mỗi km
+      const td = 12756 * k * 10, tk = 149.6e6 * k / 100, hv = 4515e6 * k / 100;
+      ra(mp, { d: vn(d, 1) + ' cm' });
+      so(mp, { td: vn(td, td < 1 ? 2 : 1) + ' mm', tk: dai(tk), hv: dai(hv) });
+      const X = (m) => 30 + Math.sqrt(m / 4515) * 310;
+      let s = `<rect width="360" height="230" rx="12" fill="#e6f4ea"/><path d="M30 120H344" stroke="#9a8f84" stroke-width="1.5"/>`;
+      const sanX = X(105 / hv * 4515), vua = hv <= 105;
+      s += `<rect x="30" y="100" width="${(Math.min(344, sanX) - 30).toFixed(1)}" height="40" fill="#7bb661" opacity=".35"/><text x="${Math.max(100, Math.min(340, sanX) - 4).toFixed(1)}" y="136" text-anchor="end" style="fill:#1f6b43;font-size:13px;font-weight:800;font-family:Inter,sans-serif">sân 105 m</text>`;
+      s += `<circle cx="22" cy="120" r="10" fill="#ffc83d" stroke="#1b1410" stroke-width="1.5"/>`;
+      HT.forEach(([t, m, c], i) => { const x = X(m), y = i === 7 ? 168 : 76; s += `<circle cx="${x.toFixed(1)}" cy="120" r="4" fill="${c}" stroke="#1b1410" stroke-width="1"/><path d="M${x.toFixed(1)} 124V${i === 7 ? 152 : 88}" stroke="#9a8f84" stroke-width="1"/>`; if (i === 2 || i === 4 || i === 7) s += `<text x="${Math.min(350, x).toFixed(1)}" y="${y}" text-anchor="${i === 7 ? 'end' : 'middle'}" style="fill:#1b1410;font-size:14px;font-weight:700;font-family:Inter,sans-serif">${t}</text>`; });
+      const nhan = vua ? 'Sao Hải Vương nằm trong sân' : 'Sao Hải Vương ra ngoài sân', mauN = vua ? '#2f8a5b' : '#c63d2f';
+      s += `<text x="180" y="30" text-anchor="middle" style="fill:${mauN};font-size:15px;font-weight:800;font-family:Inter,sans-serif">${nhan}</text><text x="180" y="212" text-anchor="middle" style="fill:#5e4835;font-size:13px;font-weight:700;font-family:Inter,sans-serif">trục ngang nén theo căn bậc hai cho vừa khung</text>`;
+      hinh.innerHTML = khungSvg('0 0 360 230', s, `Mặt Trời to ${vn(d, 1)} cm, Trái Đất to ${vn(td, 2)} mm cách ${dai(tk)}, Sao Hải Vương cách ${dai(hv)}`);
+      dat(vua && d === 3);
+    };
+    dang(mp, 'bai-6', ve);
+  }
+
+  // ---------- Bài 7. Mô phỏng: triều cường, triều kém ----------
+  /* Mặt Trời ở góc 0, Mặt Trăng ở góc θ nhìn từ Trái Đất. Lực tạo triều là "hai mũi tên xoay gấp đôi góc":
+     tổng = (cos2θ + 0,46, sin2θ), độ lớn A, hướng chỗ phồng = ½·atan2. */
+  {
+    const mp = $('#mp-7'), dat = thuThach(mp, 7), hinh = $('.ve-trieu', mp);
+    const ve = () => {
+      const g = gia(mp, 'g'), r = g * Math.PI / 180, cx = Math.cos(2 * r) + 0.46, cy = Math.sin(2 * r), A = Math.hypot(cx, cy), huong = Math.atan2(cy, cx) / 2;
+      const pha = g === 0 ? 'trăng mới, mùng 1' : g === 180 ? 'trăng tròn, rằm' : g === 90 ? 'trăng khuyết nửa' : g < 90 ? 'trăng đang lớn' : 'trăng gần tròn';
+      ra(mp, { g: vn(g, 0) + '°' });
+      so(mp, { p: pha, a: vn(A, 2) + ' lần' });
+      const X = 180, Y = 130;
+      let s = `<rect width="360" height="260" rx="12" fill="#0b1630"/>` + SAO(360, 260, 30, 4);
+      s += `<circle cx="-30" cy="${Y}" r="50" fill="#ffc83d" opacity=".9"/><text x="8" y="${Y + 70}" style="fill:#ffd23f;font-size:13px;font-weight:700;font-family:Inter,sans-serif">Mặt Trời</text>`;
+      const d = 52 + 20 * A, n = 52 - 8 * A, a = huong * 180 / Math.PI;
+      s += `<ellipse cx="${X}" cy="${Y}" rx="${d.toFixed(1)}" ry="${n.toFixed(1)}" fill="#4a86bf" transform="rotate(${(-a).toFixed(1)} ${X} ${Y})"/><circle cx="${X}" cy="${Y}" r="40" fill="#3d8fd6" stroke="#1b1410" stroke-width="1.6"/>`;
+      const mx = X + 120 * Math.cos(r), my = Y - 120 * Math.sin(r);
+      s += `<path d="M${X} ${Y}L${mx.toFixed(1)} ${my.toFixed(1)}" stroke="#dfe6ff" stroke-width="1" stroke-dasharray="4 4"/><circle cx="${mx.toFixed(1)}" cy="${my.toFixed(1)}" r="11" fill="#e9eef6" stroke="#1b1410" stroke-width="1.2"/>`;
+      const cuong = A >= 1.45, nhan = cuong ? 'triều cường' : A <= 0.55 ? 'triều kém' : 'triều trung bình', mauN = cuong ? '#ffd23f' : '#9fd6f5';
+      s += `<text x="348" y="30" text-anchor="end" style="fill:${mauN};font-size:15px;font-weight:800;font-family:Inter,sans-serif">${nhan}</text>`;
+      hinh.innerHTML = khungSvg('0 0 360 260', s, `Mặt Trăng lệch ${vn(g, 0)} độ so với Mặt Trời, ${pha}, thủy triều bằng ${vn(A, 2)} lần khi chỉ có Mặt Trăng, ${nhan}`);
+      dat(cuong);
+    };
+    dang(mp, 'bai-7', ve);
+  }
+
+  // ---------- Bài 8. Mô phỏng: tháng nhuận trong chu kỳ 19 năm ----------
+  /* Lệch sau y năm = y·365,2422 − (12y + số nhuận đã chèn)·29,5306. Nhuận rải đều: tháng thứ k chèn ở năm ⌈19k/n⌉. */
+  {
+    const mp = $('#mp-8'), dat = thuThach(mp, 8), hinh = $('.ve-lich', mp);
+    const ve = () => {
+      const n = gia(mp, 'n'), cuoi = 19 * 365.2422 - (228 + n) * 29.5306;
+      ra(mp, { n: vn(n, 0) + ' tháng' });
+      so(mp, { l: (cuoi >= 0 ? 'sớm ' : 'trễ ') + vn(Math.abs(cuoi), 1) + ' ngày', t: vn(228 + n, 0) + ' tháng' });
+      const moc = []; for (let k = 1; k <= n; k++) moc.push(Math.ceil(19 * k / n));
+      const X = (y) => 40 + y * 15.5, Y = (d) => 130 + d * 1.6;
+      let s = `<rect width="360" height="260" rx="12" fill="#f6efe4"/><rect x="40" y="${Y(-2)}" width="295" height="${Y(32) - Y(-2)}" fill="#e6f4ea"/><path d="M40 130H335" stroke="#9a8f84" stroke-width="1"/>`;
+      let p = `M${X(0)} ${Y(0)}`, chen = 0;
+      for (let y = 1; y <= 19; y++) { const truoc = y * 365.2422 - (12 * y + chen) * 29.5306; p += `L${X(y)} ${Math.max(14, Math.min(246, Y(truoc))).toFixed(1)}`; const them = moc.filter(m => m === y).length; if (them) { chen += them; const sau = y * 365.2422 - (12 * y + chen) * 29.5306; p += `L${X(y)} ${Math.max(14, Math.min(246, Y(sau))).toFixed(1)}`; } }
+      const khop = Math.abs(cuoi) < 1, mauN = khop ? '#2f8a5b' : '#c63d2f';
+      s += `<path d="${p}" fill="none" stroke="${mauN}" stroke-width="2.6"/>`;
+      s += `<text x="44" y="${Y(-2) - 6}" style="fill:#2f8a5b;font-size:13px;font-weight:700;font-family:Inter,sans-serif">lệch trong vòng một tháng</text><text x="40" y="252" style="fill:#5e4835;font-size:13px;font-weight:700;font-family:Inter,sans-serif">năm 0</text><text x="335" y="252" text-anchor="end" style="fill:#5e4835;font-size:13px;font-weight:700;font-family:Inter,sans-serif">năm 19</text>`;
+      const nhan = khop ? 'sau 19 năm gần như khớp' : 'sau 19 năm lệch ' + vn(Math.abs(cuoi), 0) + ' ngày';
+      s += `<text x="180" y="28" text-anchor="middle" style="fill:${mauN};font-size:15px;font-weight:800;font-family:Inter,sans-serif">${nhan}</text>`;
+      hinh.innerHTML = khungSvg('0 0 360 260', s, `${n} tháng nhuận trong 19 năm, ${nhan}`);
+      dat(khop);
+    };
+    dang(mp, 'bai-8', ve);
+  }
+
+  // ---------- Bài 9. Mô phỏng: ánh sáng rời ngôi sao năm nào ----------
+  /* Năm rời = 2027 − d (d năm ánh sáng). Quãng đường = d × 9,4607 nghìn tỉ km. */
+  {
+    const mp = $('#mp-9'), dat = thuThach(mp, 9), hinh = $('.ve-sao', mp);
+    const MOC = [[2026, 'năm ngoái'], [1945, 'Tuyên ngôn Độc lập'], [1802, 'nhà Nguyễn lập'], [1428, 'Lê Lợi thắng quân Minh'], [1010, 'dời đô về Thăng Long'], [938, 'trận Bạch Đằng của Ngô Quyền'], [40, 'Hai Bà Trưng khởi nghĩa']];
+    const ve = () => {
+      const d = gia(mp, 'd'), nam = 2027 - d, km = d * 9.4607;
+      ra(mp, { d: vn(d, 0) + ' năm ánh sáng' });
+      so(mp, { y: nam > 0 ? 'năm ' + nam : 'năm ' + (1 - nam) + ' TCN', k: km >= 1000 ? vn(km / 1000, 1) + ' triệu tỉ km' : vn(km, 0) + ' nghìn tỉ km' });
+      const X = (y) => 20 + (2027 - y) / 2000 * 320;
+      let s = `<rect width="360" height="240" rx="12" fill="#0b1630"/>` + SAO(360, 240, 24, 2) + `<path d="M20 150H340" stroke="#dfe6ff" stroke-width="1.5"/>`;
+      MOC.forEach(([y, t], i) => { const x = X(y); s += `<path d="M${x.toFixed(1)} 144V156" stroke="#dfe6ff" stroke-width="1.5"/>`; if ([1010, 1428, 40, 1945].includes(y)) s += `<text x="${Math.max(22, Math.min(338, x)).toFixed(1)}" y="${i % 2 ? 176 : 192}" text-anchor="middle" style="fill:#9fd6f5;font-size:14px;font-weight:700;font-family:Inter,sans-serif">${y}</text>`; });
+      const xs = X(nam);
+      s += `<path d="M${xs.toFixed(1)} 150L20 80" stroke="#ffd23f" stroke-width="2" stroke-dasharray="5 4"/><circle cx="${xs.toFixed(1)}" cy="150" r="7" fill="#ffd23f"/><circle cx="20" cy="80" r="8" fill="#3d8fd6"/>`;
+      let gan = MOC[0]; for (const m of MOC) if (Math.abs(m[0] - nam) < Math.abs(gan[0] - nam)) gan = m;
+      const trung = Math.abs(gan[0] - nam) <= 10, nhan = trung ? `khoảng năm ${gan[0]}: ${gan[1]}` : `rời sao năm ${nam > 0 ? nam : (1 - nam) + ' TCN'}`;
+      s += `<text x="180" y="34" text-anchor="middle" style="fill:#ffd23f;font-size:15px;font-weight:800;font-family:Inter,sans-serif">${nhan}</text><text x="28" y="72" style="fill:#dfe6ff;font-size:13px;font-weight:700;font-family:Inter,sans-serif">Trái Đất, đêm nay</text>`;
+      hinh.innerHTML = khungSvg('0 0 360 240', s, `Ngôi sao cách ${vn(d, 0)} năm ánh sáng, ánh sáng rời nó ${nhan}`);
+      dat(Math.abs(nam - 1010) <= 10);
+    };
+    dang(mp, 'bai-9', ve);
+  }
+
+  // ---------- Bài 10. Mô phỏng: khối lượng và tuổi thọ ngôi sao ----------
+  /* 0,5 ≤ M ≤ 10: T = 10 · M⁻³ (tỉ năm). M > 10: T = 10 · 10⁻³ · (M/10)⁻². Kết cục: M ≤ 8 sao lùn trắng, 8–10 ranh giới, > 10 siêu tân tinh. */
+  {
+    const mp = $('#mp-10'), dat = thuThach(mp, 10), hinh = $('.ve-doi', mp);
+    const ve = () => {
+      const M = Math.round(gia(mp, 'm') * 10) / 10, T = M <= 10 ? 10 / M ** 3 : 0.01 * (10 / M) ** 2;
+      const ket = M <= 8 ? 'sao lùn trắng' : M <= 10 ? 'ranh giới: sao lùn trắng hoặc nổ' : 'siêu tân tinh';
+      ra(mp, { m: vn(M, 1) + ' lần' });
+      so(mp, { t: T >= 1 ? vn(T, 1) + ' tỉ năm' : vn(T * 1000, 0) + ' triệu năm', k: ket });
+      const mau = M < 0.8 ? '#ff8a5a' : M < 1.5 ? '#ffd23f' : M < 3 ? '#fff6c8' : '#9fc3ff', r = 12 + 30 * Math.min(1, Math.log10(M * 2) / Math.log10(40));
+      let s = `<rect width="360" height="250" rx="12" fill="#0b1630"/>` + SAO(360, 250, 24, 7);
+      s += `<circle cx="70" cy="90" r="${(r * 1.5).toFixed(1)}" fill="${mau}" opacity=".2"/><circle cx="70" cy="90" r="${r.toFixed(1)}" fill="${mau}"/>`;
+      const X = (t) => 140 + Math.max(0, Math.log10(t / 0.001)) / Math.log10(1000 / 0.001) * 200;
+      s += `<path d="M140 200H340" stroke="#dfe6ff" stroke-width="1.5"/>`;
+      for (const [t, nh] of [[0.01, '10 tr'], [1, '1 tỉ'], [100, '100 tỉ']]) s += `<path d="M${X(t).toFixed(1)} 196V204" stroke="#dfe6ff" stroke-width="1.5"/><text x="${X(t).toFixed(1)}" y="222" text-anchor="middle" style="fill:#9fd6f5;font-size:13px;font-weight:700;font-family:Inter,sans-serif">${nh}</text>`;
+      s += `<rect x="140" y="176" width="${(X(Math.min(T, 900)) - 140).toFixed(1)}" height="16" rx="4" fill="${mau}"/>`;
+      s += `<path d="M${X(4.5).toFixed(1)} 150V196" stroke="#7ee0a8" stroke-width="2" stroke-dasharray="4 3"/><text x="${X(4.5).toFixed(1)}" y="144" text-anchor="middle" style="fill:#7ee0a8;font-size:13px;font-weight:700;font-family:Inter,sans-serif">tuổi Trái Đất</text>`;
+      const du = T >= 4.5, nhan = du ? 'sống đủ lâu như Mặt Trời' : 'tắt trước 4,5 tỉ năm', mauN = du ? '#7ee0a8' : '#ff8a7a';
+      s += `<text x="140" y="60" style="fill:${mauN};font-size:15px;font-weight:800;font-family:Inter,sans-serif">${nhan}</text><text x="140" y="84" style="fill:#dfe6ff;font-size:13px;font-weight:700;font-family:Inter,sans-serif">${ket}</text>`;
+      hinh.innerHTML = khungSvg('0 0 360 250', s, `Sao nặng ${vn(M, 1)} lần Mặt Trời sống khoảng ${vn(T, 2)} tỉ năm, kết cục ${ket}`);
+      dat(M === 1.3);
+    };
+    dang(mp, 'bai-10', ve);
+  }
+
+  // ---------- Bài 11. Mô phỏng: định luật Hubble ----------
+  /* v = H₀·d (km/s, d Mpc). Thời gian Hubble = 977,8 / H₀ (tỉ năm). */
+  {
+    const mp = $('#mp-11'), dat = thuThach(mp, 11), hinh = $('.ve-no', mp);
+    const ve = () => {
+      const h = gia(mp, 'h'), t = 977.8 / h;
+      ra(mp, { h: vn(h, 0) + ' km/s/Mpc' });
+      so(mp, { v: vn(h * 100, 0) + ' km/s', t: vn(t, 2) + ' tỉ năm' });
+      let s = muiTen('m21', '#ffd23f') + `<rect width="360" height="250" rx="12" fill="#0b1630"/>` + SAO(360, 250, 20, 13);
+      s += `<circle cx="30" cy="130" r="8" fill="#3d8fd6"/><text x="30" y="160" text-anchor="middle" style="fill:#dfe6ff;font-size:13px;font-weight:700;font-family:Inter,sans-serif">ta</text>`;
+      for (const [d, y] of [[100, 70], [200, 130], [300, 190]]) { const x = 30 + d * 0.8, L = h * d / 600; s += `<ellipse cx="${x}" cy="${y}" rx="12" ry="6" fill="#cfd8ff" transform="rotate(-20 ${x} ${y})"/>` + ten(x + 14, y, x + 14 + L, y, 'm21', '#ffd23f', 2.6) + `<text x="${x}" y="${y + 26}" text-anchor="middle" style="fill:#9fd6f5;font-size:13px;font-weight:700;font-family:Inter,sans-serif">${d} Mpc</text>`; }
+      const khop = Math.abs(t - 14.4) < 0.15, nhan = `thời gian Hubble ${vn(t, 1)} tỉ năm`, mauN = khop ? '#7ee0a8' : '#ffd23f';
+      s += `<text x="180" y="30" text-anchor="middle" style="fill:${mauN};font-size:15px;font-weight:800;font-family:Inter,sans-serif">${nhan}</text>`;
+      hinh.innerHTML = khungSvg('0 0 360 250', s, `Hằng số Hubble ${vn(h, 0)} km/s/Mpc, ${nhan}`);
+      dat(khop);
+    };
+    dang(mp, 'bai-11', ve);
+  }
+
+  // ---------- Bài 12. Mô phỏng: quy tắc 500 ----------
+  /* t_max = 500 / f (giây). Với phơi 30 s, độ dài vệt ∝ 30 / t_max. Sao tròn khi 30 ≤ t_max. */
+  {
+    const mp = $('#mp-12'), dat = thuThach(mp, 12), hinh = $('.ve-pho', mp);
+    const ve = () => {
+      const f = gia(mp, 'f'), tm = 500 / f, r = 30 / tm, tron = r <= 1;
+      ra(mp, { f: vn(f, 0) + ' mm' });
+      so(mp, { t: vn(tm, 1) + ' giây', k: tron ? 'còn tròn' : 'thành vệt' });
+      let s = `<rect width="360" height="250" rx="12" fill="#0b1630"/>`;
+      const L = Math.min(60, Math.max(0.1, (r - 0.9) * 40));
+      let h = 7; const rnd = () => (h = (h * 16807) % 2147483647) / 2147483647;
+      for (let k = 0; k < 34; k++) { const x = 16 + rnd() * 310, y = 56 + rnd() * 142, c = k % 6 === 0 ? 2.4 : 1.5;
+        s += `<path d="M${x.toFixed(1)} ${y.toFixed(1)}l${L.toFixed(1)} ${(-L * 0.35).toFixed(1)}" stroke="#fff" stroke-width="${c * 2}" stroke-linecap="round"/>`; }
+      s += `<rect x="0" y="206" width="360" height="44" fill="#121a2e"/><path d="M0 214Q90 200 180 212T360 206V250H0Z" fill="#1b2a1f"/>`;
+      const nhan = tron ? 'sao còn tròn với phơi 30 giây' : 'phơi 30 giây: sao thành vệt', mauN = tron ? '#7ee0a8' : '#ffd23f';
+      s += `<text x="180" y="30" text-anchor="middle" style="fill:${mauN};font-size:15px;font-weight:800;font-family:Inter,sans-serif">${nhan}</text>`;
+      hinh.innerHTML = khungSvg('0 0 360 250', s, `Tiêu cự ${vn(f, 0)} mm, phơi tối đa ${vn(tm, 1)} giây, ${nhan}`);
+      dat(f === 16);
+    };
+    dang(mp, 'bai-12', ve);
   }
 
   // ---------- 4. Đoán trước, câu hỏi nhanh ----------

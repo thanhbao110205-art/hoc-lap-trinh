@@ -368,7 +368,16 @@
       if (cuoi) { manh.append(chu.slice(cuoi)); n.replaceWith(manh); }
     }
   };
-  for (const v of document.querySelectorAll('.bai')) ghiNghia(v);   // mỗi từ chỉ ghi nghĩa lần đầu trong một bài
+  // Ghi nghĩa cho bài đang mở ngay, các bài khác làm dần lúc máy rảnh, để trang mở nhanh hơn trên điện thoại
+  const daNghia = new WeakSet();
+  const nghiaMot = (v) => { if (v && !daNghia.has(v)) { daNghia.add(v); ghiNghia(v); } };
+  const baiMo = () => document.getElementById((location.hash || '#lo-trinh').slice(1).split('/')[0]);
+  nghiaMot(baiMo()?.classList.contains('bai') ? baiMo() : null);
+  const conNghia = [...document.querySelectorAll('.bai')];
+  const choRanh = window.requestIdleCallback || ((f) => setTimeout(() => f({ timeRemaining: () => 8 }), 60));
+  const nghiaDan = (dl) => { do nghiaMot(conNghia.shift()); while (conNghia.length && dl.timeRemaining() > 4); if (conNghia.length) choRanh(nghiaDan); };
+  choRanh(nghiaDan);
+  addEventListener('hashchange', () => { const v = baiMo(); if (v?.classList.contains('bai')) nghiaMot(v); });
 
   // ---------- 4. Trang chủ: thẻ bài theo chặng, thẻ "Học tiếp", vòng tiến độ ----------
   const nhanBai = (b, da) => da ? 'Đã học'
@@ -1790,8 +1799,9 @@
     const so = /^bai-(\d+)$/.exec(trang.id);
     const viTri = so ? +so[1] * 100 + (khoi ? +khoi.dataset.so : 0) : 0;   // trang chủ là 0, bài 3 bước 2 là 302
     const huong = viTri >= viTriCu ? 'vao-tien' : 'vao-lui';
+    const dauTien = viTriCu === -1;   // lần mở trang đầu: hiện ngay, không ép vẽ lại
     viTriCu = viTri;
-    if (itDong()) return;
+    if (dauTien || itDong()) return;
     [...el.querySelectorAll('.duong > li')].forEach((li, i) => li.style.setProperty('--i', Math.min(i, 12)));
     void el.offsetWidth;                                  // ép trình duyệt vẽ lại để hiệu ứng chạy lại từ đầu
     el.classList.add(huong);

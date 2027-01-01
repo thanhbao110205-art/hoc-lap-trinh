@@ -240,4 +240,17 @@
     document.body.append(m); setTimeout(() => m.classList.add('di'), 2600); setTimeout(() => m.remove(), 3200);
   };
   addEventListener('hashchange', () => setTimeout(meo, 500)); setTimeout(meo, 800);
+
+  // ---------- 9. Cuối mỗi bài: một khuôn chung "Xong bài", bài trước, bài sau ----------
+  const baiViet = [...document.querySelectorAll('main > section.bai[id^="bai-"]')];
+  baiViet.forEach((s, i) => {
+    const cb = s.querySelector('.cuoi-bai'); if (!cb) return;
+    const xong = cb.querySelector('.xong-bai'), truoc = baiViet[i - 1], sau = baiViet[i + 1], so = (x) => x.id.slice(4);
+    cb.textContent = ''; cb.classList.add('mh-khuon'); if (xong) cb.append(xong);
+    if (truoc) { const a = document.createElement('a'); a.className = 'nut nhat'; a.href = '#' + truoc.id; a.setAttribute('aria-label', 'Bài trước: bài ' + so(truoc)); a.innerHTML = ic('arrow-left') + 'Bài ' + so(truoc); cb.append(a); }
+    const a = document.createElement('a'); a.className = 'nut dam mh-sau';
+    if (sau) { a.href = '#' + sau.id; a.innerHTML = `<span><small>Bài sau · bài ${so(sau)}</small><b></b></span>` + ic('arrow-right'); a.querySelector('b').textContent = sau.dataset.ten || 'Bài ' + so(sau); }
+    else { a.href = '#lo-trinh'; a.innerHTML = '<span><small>Đây là bài cuối</small><b>Về lộ trình</b></span>' + ic('arrow-right'); }
+    cb.append(a);
+  });
 })();

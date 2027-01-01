@@ -341,6 +341,99 @@
          s += muiTen('mui-ktr2', '#ff6b5a') + ten(2, 60, 20, 60, 'mui-ktr2', '#7ab8ff', 3) + ten(W / 2 + 14, 118, W / 2 - 14, 118, 'mui-ktr2', '#ff6b5a', 3);
          return s + `<text x="${W / 2}" y="160" text-anchor="middle" style="fill:#ffd23f;font-size:14px;font-weight:800;font-family:Inter,sans-serif">QUẢ LẮC</text><text x="${W / 2}" y="182" text-anchor="middle" style="fill:#dfe6ff;font-size:12px;font-weight:700;font-family:Inter,sans-serif">đu ngược chiều</text>`;
        } }]],
+    3: ['Truyện tranh ba khung: anh Tôn chỉ một cây cầu có dây gọi là cầu treo, cô Mi cầm hai mô hình cầu khác nhau, khung cuối so dây võng với dây căng xiên',
+      [{ chu: 'Đoán bừa', ve: (W, H) => TROI(W, 150) + `<rect y="150" width="${W}" height="${H - 150}" fill="#8fc6ea"/>` +
+         `<g stroke="#1b1410" stroke-width="1.6"><path d="M${W * .5} 150V60" stroke-width="3"/><path d="M${W * .5} 64L4 130M${W * .5} 64L${W * .2} 130M${W * .5} 64L${W * .8} 130M${W * .5} 64L${W - 4} 130" stroke-width="1"/><path d="M0 130H${W}" stroke-width="3"/></g>` +
+         tho(W * .3, 206, .58, { dang: 'chi' }) + bong(W * .3, 24, ['Có dây là', 'cầu treo!'], [W * .4, 74]) },
+       { chu: 'Khác nhau', nen: '#fdf3df', ve: (W, H) => `<rect y="150" width="${W}" height="${H - 150}" fill="#c99a5b"/>` +
+         `<g stroke="#1b1410" stroke-width="1.4" fill="none"><path d="M8 60V96M${W - 8} 60V96" stroke-width="2.4"/><path d="M0 62Q${W / 2} 92 ${W} 62" stroke="#d94f3d" stroke-width="2"/><path d="M0 96H${W}" stroke-width="2.4"/>${[.25, .38, .5, .62, .75].map(t => `<path d="M${W * t} ${(62 + 30 * 4 * t * (1 - t) * .25 * 4 / 1).toFixed(1)}V96" stroke-width=".9"/>`).join('')}</g>` +
+         `<g stroke="#1b1410" stroke-width="1.4"><path d="M${W / 2} 104V140" stroke-width="2.4"/><path d="M${W / 2} 106L10 138M${W / 2} 106L${W * .3} 138M${W / 2} 106L${W * .7} 138M${W / 2} 106L${W - 10} 138" stroke="#2f6fb3" stroke-width="1.2"/><path d="M0 140H${W}" stroke-width="2.4"/></g>` +
+         coMi(W * .72, 206, .44, { mat: 'la' }) + bong(4, 20, ['Hai kiểu', 'dây khác!'], [W * .5, 56]) },
+       { chu: 'Bí mật', nen: '#16203d', ve: (W, H) => `<rect width="${W}" height="${H}" fill="#16203d"/>` +
+         `<path d="M6 40Q${W / 2} 92 ${W - 6} 40" fill="none" stroke="#ffd23f" stroke-width="3"/><text x="${W / 2}" y="30" text-anchor="middle" style="fill:#ffd23f;font-size:12.5px;font-weight:800;font-family:Inter,sans-serif">CẦU TREO</text>` +
+         `<path d="M${W / 2} 112V176M${W / 2} 114L8 170M${W / 2} 114L${W - 8} 170M${W / 2} 114L${W * .28} 170M${W / 2} 114L${W * .72} 170" stroke="#7ab8ff" stroke-width="2"/><path d="M0 172H${W}" stroke="#dfe6ff" stroke-width="3"/>` +
+         `<text x="${W / 2}" y="200" text-anchor="middle" style="fill:#7ab8ff;font-size:12.5px;font-weight:800;font-family:Inter,sans-serif">DÂY VĂNG</text>` }]],
+    4: ['Truyện tranh ba khung: anh Tôn lo nhà gỗ không đinh sẽ đổ, cô Mi chỉ mối mộng, khung cuối so khung vuông bị méo và tam giác đứng vững',
+      [{ chu: 'Lo quá', ve: (W, H) => TROI(W, 150) + DAT(W, H, 150) +
+         `<g stroke="#1b1410" stroke-width="2"><path d="M14 150V76M${W - 14} 150V76" stroke="${GO}" stroke-width="7"/><path d="M4 80L${W / 2} 44L${W - 4} 80Z" fill="#b5483a"/></g>` +
+         tho(W * .5, 206, .56, { mat: 'so' }) + bong(4, 24, ['Không đinh', 'có đổ không?'], [W * .5, 80]) },
+       { chu: 'Mộng gỗ', nen: '#fdf3df', ve: (W, H) => `<rect y="150" width="${W}" height="${H - 150}" fill="#e8d6b8"/>` +
+         `<g stroke="#1b1410" stroke-width="2" fill="${GO}"><rect x="6" y="72" width="22" height="78"/><path d="M28 96H40V88L52 84V116L40 112V104H28" fill="#d9a466"/><rect x="52" y="82" width="26" height="36"/></g>` +
+         coMi(W * .8, 206, .42, { mat: 'la' }) + bong(4, 24, ['Cắm khít', 'rồi đóng nêm'], [46, 80]) },
+       { chu: 'Tam giác', nen: '#16203d', ve: (W, H) => `<rect width="${W}" height="${H}" fill="#16203d"/>` +
+         `<path d="M8 150L22 74H56L42 150Z" fill="none" stroke="#ff8a7a" stroke-width="3"/><text x="30" y="176" text-anchor="middle" style="fill:#ff8a7a;font-size:12px;font-weight:800;font-family:Inter,sans-serif">MÉO</text>` +
+         `<path d="M66 150V74H104V150ZM66 150L104 74" fill="none" stroke="#7ee0a8" stroke-width="3"/><text x="85" y="176" text-anchor="middle" style="fill:#7ee0a8;font-size:12px;font-weight:800;font-family:Inter,sans-serif">VỮNG</text>` + hu(W / 2, 40, 'Xô!', 16) }]],
+    5: ['Truyện tranh ba khung: anh Tôn ở trong căn nhà ống tối om giữa ban ngày, cô Mi mở giếng trời, khung cuối nắng và gió ùa vào giữa nhà',
+      [{ chu: 'Tối om', nen: '#3b3550', ve: (W, H) => `<rect width="${W}" height="${H}" fill="#3b3550"/><rect y="170" width="${W}" height="${H - 170}" fill="#2a2538"/>` +
+         `<circle cx="${W / 2}" cy="34" r="9" fill="#ffe38a"/><path d="M${W / 2} 20V25" stroke="#1b1410" stroke-width="2"/>` +
+         tho(W * .5, 206, .56, { mat: 'so' }) + bong(4, 52, ['Giữa trưa', 'mà bật đèn!'], [W * .5, 60]) },
+       { chu: 'Mở trời', nen: '#fdf3df', ve: (W, H) => `<rect width="${W}" height="${H}" fill="#e8d6b8"/><rect x="${W * .3}" width="${W * .4}" height="${H}" fill="#fff3b8"/>` +
+         `<path d="M${W * .3} 0L${W * .2} 170H${W * .8}L${W * .7} 0Z" fill="#ffe38a" opacity=".55"/><path d="M${W * .42} 170c0-30 10-40 0-60c14 12 18 34 6 60z" fill="${XANH}"/>` +
+         coMi(W * .76, 206, .42, { mat: 'la' }) + bong(4, 24, ['Mở một', 'giếng trời!'], [W * .4, 60]) },
+       { chu: 'Mát rượi', nen: '#d8efff', ve: (W, H) => `<rect width="${W}" height="${H}" fill="#d8efff"/>` +
+         `<path d="M${W * .36} 0H${W * .64}V170H${W * .36}Z" fill="#fff3b8"/><g stroke="#2f6fb3" stroke-width="2.4" fill="none" stroke-linecap="round"><path d="M6 150q20-6 34-2M${W - 6} 150q-20-6-34-2"/><path d="M${W / 2} 120V40M${W / 2 - 8} 50l8-12l8 12" stroke="#c63d2f"/></g>` +
+         tho(W * .3, 206, .5, { tay: 'vay' }) + hu(W * .72, 34, 'Mát!', 15) }]],
+    6: ['Truyện tranh ba khung: anh Tôn bị nắng chiều chiếu thẳng vào bàn, cô Mi lắp mái hiên và lam, khung cuối gió thổi xuyên phòng',
+      [{ chu: 'Nắng chiều', nen: '#ffe7c2', ve: (W, H) => `<rect width="${W}" height="${H}" fill="#ffe7c2"/><circle cx="${W - 10}" cy="40" r="16" fill="#ffb020"/>` +
+         `<g stroke="#ffb020" stroke-width="3" opacity=".8">${[60, 90, 120].map(y => `<path d="M${W - 22} ${y - 14}L10 ${y + 40}"/>`).join('')}</g>` +
+         tho(W * .4, 206, .56, { mat: 'so' }) + bong(4, 24, ['Nóng', 'quá trời!'], [W * .4, 70]) },
+       { chu: 'Mái hiên', nen: '#fdf3df', ve: (W, H) => `<rect x="${W - 28}" width="28" height="${H}" fill="#e8d6b8"/><path d="M${W - 28} 60H${W - 84}" stroke="#8a5a2b" stroke-width="8"/>` +
+         `<g fill="#8a5a2b">${[0, 1, 2, 3].map(i => `<rect x="${W - 80 + i * 14}" y="70" width="6" height="80"/>`).join('')}</g>` +
+         coMi(W * .3, 206, .42, { mat: 'la' }) + bong(4, 24, ['Lắp hiên', 'với lam!'], [W * .3, 66]) },
+       { chu: 'Gió xuyên', nen: '#d8efff', ve: (W, H) => `<rect width="${W}" height="${H}" fill="#d8efff"/><rect x="0" y="60" width="8" height="70" fill="#8fc6ea"/><rect x="${W - 8}" y="60" width="8" height="70" fill="#8fc6ea"/>` +
+         `<g stroke="#2f6fb3" stroke-width="3" fill="none" stroke-linecap="round"><path d="M10 80q40-10 90 4"/><path d="M10 104q44 8 92-4"/></g>` +
+         tho(W * .5, 206, .5, { tay: 'vay' }) + hu(W * .5, 34, 'Mát!', 15) }]],
+    7: ['Truyện tranh ba khung: anh Tôn vấp trên cầu thang bậc cao bậc thấp, cô Mi đưa công thức hai lần chiều cao cộng mặt bậc, khung cuối anh đi lên đều nhịp',
+      [{ chu: 'Vấp!', ve: (W, H) => `<rect width="${W}" height="${H}" fill="#f3e9da"/><path d="M0 200V176H26V150H40V128H80V104H${W}V200Z" fill="#c9a97a" stroke="#1b1410" stroke-width="2"/>` +
+         tho(W * .45, 150, .46, { dang: 'chay' }) + hu(W * .3, 40, 'Ối!', 15) },
+       { chu: 'Công thức', nen: '#fdf3df', ve: (W, H) => `<rect x="8" y="40" width="${W - 16}" height="52" rx="6" fill="#16203d"/><text x="${W / 2}" y="72" text-anchor="middle" style="fill:#ffd23f;font-size:15px;font-weight:800;font-family:Inter,sans-serif">2R + G ≈ 64</text>` +
+         coMi(W * .7, 206, .44, { mat: 'la' }) + bong(4, 98, ['Vừa một', 'bước chân!'], [W * .62, 44]) },
+       { chu: 'Đều nhịp', nen: '#e6f4ea', ve: (W, H) => { let s = `<rect width="${W}" height="${H}" fill="#e6f4ea"/>`; let d = 'M0 200'; for (let i = 0; i < 6; i++) d += `V${200 - 18 * (i + 1)}H${Math.min(W, (i + 1) * 20)}`; s += `<path d="${d}V200Z" fill="#c9a97a" stroke="#1b1410" stroke-width="2"/>`;
+         return s + tho(W * .7, 128, .4, { tay: 'vay' }) + bong(4, 24, ['Êm chân', 'hẳn!'], [W * .58, 40]); } }]],
+    8: ['Truyện tranh ba khung: anh Tôn rối với ba bản vẽ của cùng một căn nhà, cô Mi cắt ổ bánh mì để giải thích, khung cuối ba hình chiếu của ổ bánh mì',
+      [{ chu: 'Rối quá', ve: (W, H) => `<rect width="${W}" height="${H}" fill="#eef3fb"/><g fill="#fff" stroke="#2f6fb3" stroke-width="1.6"><rect x="6" y="30" width="40" height="28"/><rect x="60" y="28" width="42" height="28" transform="rotate(8 81 42)"/><rect x="30" y="62" width="40" height="26" transform="rotate(-6 50 75)"/></g>` +
+         tho(W * .55, 206, .5, { mat: 'so' }) + bong(4, 96, ['Ba hình?'], [58, 32]) },
+       { chu: 'Bánh mì', nen: '#fdf3df', ve: (W, H) => `<ellipse cx="${W / 2}" cy="52" rx="46" ry="18" fill="#e0a458" stroke="#1b1410" stroke-width="2"/><path d="M${W / 2} 28V76" stroke="#c63d2f" stroke-width="2.4" stroke-dasharray="5 4"/>` +
+         coMi(W * .5, 206, .42, { mat: 'la' }) + bong(4, 84, ['Cắt ra', 'mà xem!'], [52, 56]) },
+       { chu: 'Ba hướng', nen: '#16203d', ve: (W, H) => `<rect width="${W}" height="${H}" fill="#16203d"/>` +
+         `<ellipse cx="${W / 2}" cy="52" rx="40" ry="14" fill="none" stroke="#ffd23f" stroke-width="2.4"/><text x="${W / 2}" y="82" text-anchor="middle" style="fill:#ffd23f;font-size:11px;font-weight:800;font-family:Inter,sans-serif">TỪ TRÊN</text>` +
+         `<path d="M${W / 2 - 40} 124Q${W / 2} 96 ${W / 2 + 40} 124Z" fill="none" stroke="#7ab8ff" stroke-width="2.4"/><text x="${W / 2}" y="142" text-anchor="middle" style="fill:#7ab8ff;font-size:11px;font-weight:800;font-family:Inter,sans-serif">TỪ TRƯỚC</text>` +
+         `<path d="M${W / 2 - 40} 190Q${W / 2} 160 ${W / 2 + 40} 190Z" fill="#e0a458" stroke="#fff" stroke-width="2"/><text x="${W / 2}" y="204" text-anchor="middle" style="fill:#fff;font-size:11px;font-weight:800;font-family:Inter,sans-serif">CẮT ĐÔI</text>` }]],
+    9: ['Truyện tranh ba khung: anh Tôn so đấu trường La Mã còn đứng với ban công mới bị bong lòi thép, cô Mi chỉ hạt vôi tự vá, khung cuối vết nứt liền lại',
+      [{ chu: 'Lạ thật', ve: (W, H) => TROI(W, 160) + DAT(W, H, 160) +
+         `<g fill="${DA}" stroke="#1b1410" stroke-width="1.6"><path d="M4 160V70Q56 52 108 70V160Z"/>${[0, 1, 2].map(i => `<path d="M${16 + i * 30} 160V${136}a10 10 0 0 1 20 0V160" fill="#a9d6f0"/><path d="M${16 + i * 30} 110V${96}a10 10 0 0 1 20 0V110" fill="#a9d6f0"/>`).join('')}</g>` +
+         tho(W * .5, 206, .5, { dang: 'nghi' }) + bong(4, 24, ['2.000 năm', 'vẫn đứng?'], [60, 46]) },
+       { chu: 'Hạt vôi', nen: '#fdf3df', ve: (W, H) => `<rect x="8" y="26" width="${W - 16}" height="60" fill="#cfc6b8" stroke="#1b1410" stroke-width="2"/>` +
+         [[24, 42], [60, 56], [86, 38], [40, 74], [82, 72]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="5" fill="#fff" stroke="#1b1410" stroke-width="1"/>`).join('') +
+         coMi(W * .5, 206, .42, { mat: 'la' }) + bong(4, 92, ['Kho vôi', 'tự vá!'], [40, 48]) },
+       { chu: 'Tự liền', nen: '#16203d', ve: (W, H) => `<rect width="${W}" height="${H}" fill="#16203d"/><rect x="14" y="50" width="${W - 28}" height="100" fill="#cfc6b8"/>` +
+         `<path d="M${W / 2 - 6} 50L${W / 2 + 6} 80L${W / 2 - 4} 110L${W / 2 + 4} 150" fill="none" stroke="#fff" stroke-width="4"/><path d="M${W / 2 - 6} 50L${W / 2 + 6} 80L${W / 2 - 4} 110L${W / 2 + 4} 150" fill="none" stroke="#7ee0a8" stroke-width="2" stroke-dasharray="4 3"/>` +
+         `<text x="${W / 2}" y="184" text-anchor="middle" style="fill:#7ee0a8;font-size:12px;font-weight:800;font-family:Inter,sans-serif">2 TUẦN SAU</text>` }]],
+    10: ['Truyện tranh ba khung: anh Tôn thấy khe hở giữa hai nhịp cầu tưởng cầu hỏng, cô Mi giải thích thép nở ra khi nóng, khung cuối so khe rộng lúc lạnh và hẹp lúc nóng',
+      [{ chu: 'Hỏng à?', ve: (W, H) => TROI(W, 150) + `<rect y="150" width="${W}" height="${H - 150}" fill="#8fc6ea"/><path d="M0 120H${W / 2 - 4}M${W / 2 + 4} 120H${W}" stroke="#5e4835" stroke-width="8"/>` +
+         tho(W * .3, 206, .5, { mat: 'so' }) + bong(4, 24, ['Cầu nứt', 'rồi kìa!'], [60, 50]) },
+       { chu: 'Nở nhiệt', nen: '#fff1dc', ve: (W, H) => `<rect width="${W}" height="${H}" fill="#fff1dc"/><circle cx="${W - 20}" cy="40" r="14" fill="#ffb020"/>` +
+         coMi(W * .45, 206, .44, { mat: 'la' }) + bong(4, 70, ['Thép nóng', 'dài ra đó!'], [40, 50]) },
+       { chu: 'Khe thở', nen: '#16203d', ve: (W, H) => `<rect width="${W}" height="${H}" fill="#16203d"/>` +
+         `<text x="${W / 2}" y="44" text-anchor="middle" style="fill:#7ab8ff;font-size:11px;font-weight:800;font-family:Inter,sans-serif">SÁNG LẠNH</text><path d="M6 64H${W / 2 - 10}M${W / 2 + 10} 64H${W - 6}" stroke="#dfe6ff" stroke-width="8"/>` +
+         `<text x="${W / 2}" y="124" text-anchor="middle" style="fill:#ffb020;font-size:11px;font-weight:800;font-family:Inter,sans-serif">TRƯA NÓNG</text><path d="M6 144H${W / 2 - 2}M${W / 2 + 2} 144H${W - 6}" stroke="#ffb020" stroke-width="8"/>` }]],
+    11: ['Truyện tranh ba khung: anh Tôn không tin có máy in ra nhà, cô Mi chỉ cánh tay máy đùn vữa từng lớp, khung cuối tòa tháp gỗ cao',
+      [{ chu: 'Viễn tưởng?', ve: (W, H) => TROI(W, 160) + DAT(W, H, 160) +
+         tho(W * .5, 206, .5, { dang: 'nghi' }) + bong(4, 24, ['Máy in', 'ra nhà á?'], [56, 56]) },
+       { chu: 'Đùn vữa', nen: '#fdf3df', ve: (W, H) => { let s = `<rect y="160" width="${W}" height="${H - 160}" fill="#dcc7a1"/><path d="M8 30H${W - 8}M${W / 2} 30V96" stroke="#5e4835" stroke-width="5"/><path d="M${W / 2 - 6} 96H${W / 2 + 6}L${W / 2} 106Z" fill="#5e4835"/>`;
+         for (let i = 0; i < 6; i++) s += `<rect x="12" y="${152 - i * 8}" width="${W - 24}" height="7" rx="3.5" fill="#b9b0a2" stroke="#1b1410" stroke-width="1"/>`;
+         return s + coMi(W * .8, 206, .38, { mat: 'la' }); } },
+       { chu: 'Tháp gỗ', nen: '#16203d', ve: (W, H) => { let s = `<rect width="${W}" height="${H}" fill="#16203d"/><rect x="${W / 2 - 24}" y="70" width="48" height="130" fill="#d9a466" stroke="#fff" stroke-width="1.5"/>`;
+         for (let i = 0; i < 7; i++) s += `<path d="M${W / 2 - 24} ${86 + i * 16}H${W / 2 + 24}" stroke="#8a5a2b" stroke-width="1.4"/>`;
+         return s + `<path d="M${W / 2 - 24} 70L${W / 2} 52L${W / 2 + 24} 70" fill="none" stroke="#d9a466" stroke-width="3"/>` + hu(W * .66, 30, '85 m', 13); } }]],
+    12: ['Truyện tranh ba khung: anh Tôn đứng trong con hẻm ngập nước sau cơn mưa, cô Mi chỉ mái tôn và sân bê tông, khung cuối mái cỏ và bể chứa giữ nước',
+      [{ chu: 'Ngập rồi', nen: '#9fb4c8', ve: (W, H) => `<rect width="${W}" height="${H}" fill="#9fb4c8"/>` + `<g stroke="#e9f4fb" stroke-width="1.4">${[10, 30, 50, 70, 90, 104].map((x, i) => `<path d="M${x} ${10 + i * 7}l-4 12"/>`).join('')}</g>` +
+         tho(W * .5, 206, .5, { mat: 'so' }) + `<rect y="176" width="${W}" height="${H - 176}" fill="#5f8fb8" opacity=".85"/>` + bong(4, 40, ['Ngập tới', 'bánh xe!'], [56, 52]) },
+       { chu: 'Bê tông', nen: '#fdf3df', ve: (W, H) => `<rect y="120" width="${W}" height="${H - 120}" fill="#b9b0a2"/><path d="M6 120V70L40 54L74 70V120Z" fill="#c9c2b8" stroke="#1b1410" stroke-width="1.6"/>` +
+         `<g stroke="#2f6fb3" stroke-width="2.4" fill="none">${[20, 44, 68].map(x => `<path d="M${x} 80V${110}"/>`).join('')}</g>` +
+         coMi(W * .78, 206, .4, { mat: 'la' }) + bong(4, 130, ['Chảy hết', 'ra cống!'], [40, 46]) },
+       { chu: 'Bọt biển', nen: '#e6f4ea', ve: (W, H) => `<rect width="${W}" height="${H}" fill="#e6f4ea"/><path d="M6 110V72L40 54L74 72V110Z" fill="#f1e4cc" stroke="#1b1410" stroke-width="1.6"/><path d="M2 74L40 52L78 74" fill="none" stroke="${XANH}" stroke-width="7"/>` +
+         `<rect x="80" y="80" width="26" height="40" rx="4" fill="#8fc6ea" stroke="#1b1410" stroke-width="1.6"/><rect y="150" width="${W}" height="${H - 150}" fill="#7bb661"/>` + hu(W / 2, 178, 'Giữ nước!', 12) }]],
   };
   for (const [k, [nhan, khung]] of Object.entries(TRANH_KTR)) { const o = $(`#bai-${k} .tranh-ve`); if (o) o.innerHTML = khungSvg('0 0 360 220', truyen('ktr' + k, khung), nhan); }
 
@@ -415,6 +508,150 @@
       }
       s += ten(6, 56, 30, 56, 'm5', '#2f6fb3', 2.4) + ten(6, 70, 30, 70, 'm5', '#2f6fb3', 2.4) + ch(20, 22, 'gió', { c: 13, m: '#2f6fb3', w: 800 });
       return hvSvg(240, s, 'Ba tòa nhà cùng chiều cao bị gió đẩy: khung cột dầm lắc nhiều nhất, có lõi cứng ở giữa lắc vừa, lõi nối với cột ngoài bằng tầng giằng lắc ít nhất.');
+    },
+    'ktr3-hai-cau': () => {
+      let s = muiTen('m7', DO);
+      // Cầu treo: tháp x 90, 270; mặt cầu y 110; cáp chủ võng giữa 2 tháp, neo bờ x 14, 346
+      const yd = 112, yt = 36, tx = [92, 268];
+      s += ch(180, 20, 'Cầu treo', { c: 15, w: 800 });
+      s += `<rect x="0" y="${yd + 10}" width="360" height="14" fill="#8fc6ea"/><path d="M4 ${yd}H356" stroke="#1b1410" stroke-width="3.2"/>`;
+      s += `<path d="M14 ${yd + 4}L${tx[0]} ${yt}Q180 ${yd + 34} ${tx[1]} ${yt}L346 ${yd + 4}" fill="none" stroke="${DO}" stroke-width="2.6"/>`;
+      for (let x = 104; x < 258; x += 14) { const t = (x - tx[0]) / (tx[1] - tx[0]), yc = yt + 4 * t * (1 - t) * (yd + 34 - yt) / 2 * 1; s += `<path d="M${x} ${yc.toFixed(1)}V${yd}" stroke="#5e4835" stroke-width="1"/>`; }
+      for (const x of tx) s += `<path d="M${x} ${yt - 4}V${yd + 24}" stroke="#1b1410" stroke-width="4"/>`;
+      s += `<rect x="4" y="${yd}" width="20" height="16" fill="${DA_TOI}" stroke="#1b1410" stroke-width="1.6"/><rect x="336" y="${yd}" width="20" height="16" fill="${DA_TOI}" stroke="#1b1410" stroke-width="1.6"/>` + ch(40, yd + 40, 'khối neo', { c: 13, m: PHU, w: 800 }) + ch(320, yd + 40, 'khối neo', { c: 13, m: PHU, w: 800 });
+      // Cầu dây văng
+      const y2 = 252, yt2 = 166;
+      s += ch(180, 160 - 4, 'Cầu dây văng', { c: 15, w: 800 });
+      s += `<rect x="0" y="${y2 + 10}" width="360" height="14" fill="#8fc6ea"/><path d="M4 ${y2}H356" stroke="#1b1410" stroke-width="3.2"/>`;
+      for (const x of tx) { for (const dx of [-76, -56, -36, -18, 18, 36, 56, 76]) s += `<path d="M${x} ${yt2 + 8}L${x + dx} ${y2}" stroke="#2f6fb3" stroke-width="1.4"/>`; s += `<path d="M${x} ${yt2}V${y2 + 24}" stroke="#1b1410" stroke-width="4"/>`; }
+      s += ch(180, y2 + 40, 'không cần neo bờ', { c: 13, m: PHU, w: 800 });
+      return hvSvg(300, s, 'Trên: cầu treo có cáp chủ màu đỏ võng giữa hai tháp, neo vào hai khối neo trên bờ, các dây đứng treo mặt cầu. Dưới: cầu dây văng có các dây xiên màu xanh nối thẳng từ tháp xuống mặt cầu, không cần khối neo.');
+    },
+    'ktr4-tam-giac': () => {
+      let s = muiTen('m9', DO);
+      s += `<path d="M20 190H340" stroke="${PHU}" stroke-width="2"/>`;
+      // trái: hình bình hành méo
+      s += `<path d="M40 190V70H140V190" fill="none" stroke="#c9bfb0" stroke-width="4" stroke-dasharray="6 5"/><path d="M40 190L70 72H170L140 190" fill="none" stroke="${GO}" stroke-width="7" stroke-linejoin="round"/>`;
+      for (const [x, y] of [[40, 190], [140, 190], [70, 72], [170, 72]]) s += `<circle cx="${x}" cy="${y}" r="5" fill="#fff" stroke="#1b1410" stroke-width="2"/>`;
+      s += ten(18, 72, 52, 72, 'm9', DO, 3) + ch(95, 30, 'khung 4 cạnh: méo', { c: 14, m: DO, w: 800 });
+      // phải: có thanh chéo
+      s += `<path d="M210 190V72H310V190M210 190L310 72" fill="none" stroke="${GO}" stroke-width="7" stroke-linejoin="round"/>`;
+      for (const [x, y] of [[210, 190], [310, 190], [210, 72], [310, 72]]) s += `<circle cx="${x}" cy="${y}" r="5" fill="#fff" stroke="#1b1410" stroke-width="2"/>`;
+      s += ten(178, 72, 204, 72, 'm9', DO, 3) + ch(262, 30, 'có thanh chéo: vững', { c: 14, m: XANH, w: 800 });
+      s += ch(95, 214, 'xô nhẹ là nghiêng', { c: 13, m: PHU }) + ch(262, 214, 'thành hai tam giác', { c: 13, m: PHU });
+      return hvSvg(228, s, 'Bên trái, khung bốn thanh nối khớp bị đẩy ngang nên méo thành hình bình hành. Bên phải, khung có thêm thanh chéo chia thành hai tam giác, đẩy ngang không méo.');
+    },
+    'ktr5-mat-cat': () => {
+      let s = muiTen('m11', '#2f6fb3') + muiTen('m12', '#c63d2f');
+      const y0 = 60, y1 = 200;
+      s += `<rect x="0" y="0" width="360" height="${y0}" fill="#cde9f7"/><rect x="20" y="${y0}" width="320" height="${y1 - y0}" fill="#f1e4cc" stroke="#1b1410" stroke-width="3"/>`;
+      s += `<rect x="158" y="${y0 - 3}" width="44" height="${y1 - y0}" fill="#fff3b8"/><path d="M20 ${y0}H158M202 ${y0}H340M20 130H158M202 130H340" stroke="#1b1410" stroke-width="3"/>`;
+      s += `<path d="M150 0L158 ${y0}M210 0L202 ${y0}" stroke="#e0a400" stroke-width="2"/><path d="M180 196c0-24 8-32 0-50c12 10 16 30 4 50z" fill="${XANH}"/>`;
+      s += `<rect x="20" y="146" width="6" height="40" fill="#8fc6ea"/><rect x="334" y="146" width="6" height="40" fill="#8fc6ea"/>`;
+      s += ten(4, 178, 60, 178, 'm11', '#2f6fb3', 3) + ten(356, 178, 300, 178, 'm11', '#2f6fb3', 3) + ten(180, 120, 180, 24, 'm12', '#c63d2f', 3.4);
+      s += ch(32, 222, 'gió mát vào', { c: 13, m: '#2f6fb3', w: 800, a: 'start' }) + ch(328, 222, 'gió mát vào', { c: 13, m: '#2f6fb3', w: 800, a: 'end' }) + ch(228, 24, 'khí nóng ra', { c: 13, m: '#c63d2f', w: 800, a: 'start' });
+      s += ch(90, 100, 'phòng trước', { c: 13, m: PHU }) + ch(270, 100, 'phòng sau', { c: 13, m: PHU }) + ch(180, 246, 'giếng trời', { c: 14, w: 800 });
+      return hvSvg(258, s, 'Mặt cắt nhà ống hai tầng có giếng trời ở giữa. Nắng chiếu thẳng xuống giếng trời, khí nóng bốc lên thoát ra trên mái, gió mát vào từ cửa trước và cửa sau ở tầng trệt.');
+    },
+    'ktr6-nang': () => {
+      let s = '';
+      const tuong = (x0, a, nhan, mau, lam) => {
+        let t = `<rect x="${x0 + 120}" y="40" width="14" height="190" fill="#e8d6b8" stroke="#1b1410" stroke-width="2"/><rect x="${x0 + 121}" y="110" width="12" height="80" fill="#8fc6ea"/><path d="M${x0 + 120} 100H${x0 + 80}" stroke="#8a5a2b" stroke-width="8"/>`;
+        if (lam) for (let i = 0; i < 4; i++) t += `<rect x="${x0 + 92}" y="${112 + i * 20}" width="18" height="6" fill="#8a5a2b" transform="rotate(-30 ${x0 + 101} ${115 + i * 20})"/>`;
+        const r = a * Math.PI / 180, dx = Math.cos(r), dy = Math.sin(r), tg = Math.tan(r);
+        for (const k of [0, 1, 2]) {
+          const yw = 116 + k * 30, L = 170, xc = x0 + 120 - (yw - 100) / tg;
+          let xe = x0 + 120, ye = yw;
+          if (xc >= x0 + 80) { xe = xc; ye = 100; } else if (lam) { xe = x0 + 100; ye = yw - 20 * tg; }
+          t += `<path d="M${(xe - dx * L).toFixed(1)} ${(ye - dy * L).toFixed(1)}L${xe.toFixed(1)} ${ye.toFixed(1)}" stroke="${mau}" stroke-width="2.4" stroke-dasharray="6 4"/>`;
+        }
+        return t + ch(x0 + 64, 250, nhan, { c: 13, w: 800, m: mau });
+      };
+      s += `<clipPath id="c6a"><rect width="180" height="260"/></clipPath><clipPath id="c6b"><rect x="180" width="180" height="260"/></clipPath>`;
+      s += `<g clip-path="url(#c6a)">${tuong(20, 65, 'nắng trưa: hiên chặn', '#e0a400', false)}</g><g clip-path="url(#c6b)">${tuong(200, 15, 'nắng chiều: cần lam', '#d9481b', true)}</g>`;
+      s += `<path d="M180 20V250" stroke="#d6cbbd" stroke-width="1.5"/>`;
+      return hvSvg(262, s, 'Bên trái, nắng trưa chiếu dốc bị mái hiên chặn trước khi tới cửa sổ. Bên phải, nắng chiều chiếu gần ngang, đi dưới mái hiên, chỉ các tấm lam trước cửa mới chặn được.');
+    },
+    'ktr7-bac': () => {
+      let s = '';
+      const thang = (x0, R, G, nhan) => {
+        let d = `M${x0} 210`, x = x0, y = 210; const k = 1.1;
+        for (let i = 0; i < 4; i++) { y -= R * k; d += `V${y.toFixed(1)}`; x += G * k; d += `H${x.toFixed(1)}`; }
+        return `<path d="${d}V210Z" fill="${DA}" stroke="#1b1410" stroke-width="2"/>` + ch(x0 + 2 * G * k, 236, nhan, { c: 13, w: 800 });
+      };
+      s += thang(14, 15, 33, 'R 15, G 33') + thang(190, 19, 26, 'R 19, G 26');
+      s += ch(180, 28, 'cả hai: 2R + G ≈ 63 cm', { c: 15, w: 800, m: XANH });
+      return hvSvg(248, s, 'Hai cầu thang cùng thỏa công thức: bên trái bậc cao 15 cm, mặt bậc 33 cm, thoải; bên phải bậc cao 19 cm, mặt bậc 26 cm, dốc hơn.');
+    },
+    'ktr8-ba-hinh': () => {
+      let s = '';
+      // mặt bằng
+      s += ch(90, 22, 'mặt bằng', { c: 14, w: 800 });
+      s += `<rect x="20" y="34" width="140" height="70" fill="none" stroke="#1b1410" stroke-width="4"/><path d="M90 34V72M20 72H60" stroke="#1b1410" stroke-width="3"/><path d="M64 104H84" stroke="${NEN}" stroke-width="6"/><path d="M64 104A20 20 0 0 1 84 84" fill="none" stroke="${PHU}" stroke-width="1.2"/>`;
+      for (let i = 0; i < 6; i++) s += `<path d="M${112 + i * 7} 78V102" stroke="${PHU}" stroke-width="1"/>`;
+      // mặt đứng
+      s += ch(270, 22, 'mặt đứng', { c: 14, w: 800 });
+      s += `<path d="M200 110V50H340V110Z" fill="#f1e4cc" stroke="#1b1410" stroke-width="2"/><path d="M196 50L270 28L344 50Z" fill="#b5483a" stroke="#1b1410" stroke-width="2"/>`;
+      for (const x of [214, 254, 294]) s += `<rect x="${x}" y="60" width="22" height="16" fill="#8fc6ea" stroke="#1b1410" stroke-width="1.2"/>`;
+      s += `<rect x="228" y="86" width="18" height="24" fill="#8a5a2b"/><rect x="282" y="88" width="30" height="16" fill="#8fc6ea" stroke="#1b1410" stroke-width="1.2"/>`;
+      // mặt cắt
+      s += ch(20, 156, 'mặt cắt', { c: 14, w: 800, a: 'start' });
+      s += `<path d="M100 230V160M260 230V160" stroke="#1b1410" stroke-width="5"/><path d="M92 160L180 138L268 160" fill="none" stroke="#1b1410" stroke-width="4"/>`;
+      s += `<rect x="100" y="192" width="160" height="6" fill="#9a8f84" stroke="#1b1410" stroke-width="1.5"/><rect x="90" y="230" width="180" height="8" fill="#9a8f84" stroke="#1b1410" stroke-width="1.5"/>`;
+      let d = 'M200 230'; for (let i = 0; i < 6; i++) d += `V${230 - (i + 1) * 6.3}H${200 + (i + 1) * 8}`; s += `<path d="${d}" fill="none" stroke="${PHU}" stroke-width="1.6"/>`;
+      s += ch(272, 198, 'sàn tầng 2', { c: 12, m: PHU, a: 'start' }) + ch(278, 238, 'nền', { c: 12, m: PHU, a: 'start' });
+      return hvSvg(246, s, 'Ba hình chiếu của một căn nhà hai tầng: mặt bằng tầng trệt có tường, cửa và cầu thang; mặt đứng có mái, cửa sổ, cửa đi; mặt cắt thấy nền, sàn tầng hai, mái và cầu thang.');
+    },
+    'ktr9-cacbon': () => {
+      let s = muiTen('m13', '#5e4835');
+      s += `<rect x="40" y="30" width="280" height="180" fill="#cfc6b8" stroke="#1b1410" stroke-width="2"/>`;
+      s += `<rect x="40" y="30" width="280" height="52" fill="#e9e2d6"/><path d="M40 82H320" stroke="#c63d2f" stroke-width="2" stroke-dasharray="6 4"/>`;
+      for (const x of [90, 180, 270]) s += `<circle cx="${x}" cy="104" r="11" fill="#5e5a55" stroke="#1b1410" stroke-width="2"/>`;
+      for (const x of [50, 84, 276, 310]) s += ten(x, 8, x, 40, 'm13', '#5e4835', 2);
+      s += `<text x="180" y="22" text-anchor="middle" style="fill:#5e4835;font-size:13px;font-weight:800;font-family:Inter,sans-serif">CO₂ trong không khí</text>`;
+      s += `<path d="M330 30V104" stroke="#1b1410" stroke-width="1.4"/><path d="M326 30H334M326 104H334" stroke="#1b1410" stroke-width="1.4"/>`;
+      s += ch(324, 134, 'lớp bảo vệ', { c: 12, a: 'end' });
+      s += ch(180, 64, 'phần đã bị ngấm', { c: 13, m: '#c63d2f', w: 800 }) + ch(180, 146, 'cốt thép', { c: 13, w: 800 }) + ch(180, 196, 'bê tông còn tốt', { c: 13, m: PHU });
+      return hvSvg(226, s, 'Mặt cắt một tấm bê tông: khí CO₂ từ không khí ngấm từ mặt ngoài vào, tạo một lớp đã bị ngấm phía trên; bên dưới là các thanh cốt thép nằm trong lớp bê tông bảo vệ, khi mặt ngấm chạm thép thì thép bắt đầu gỉ.');
+    },
+    'ktr10-khe': () => {
+      let s = '';
+      s += `<rect y="150" width="360" height="40" fill="#8fc6ea"/>`;
+      for (const x of [20, 180, 340]) s += `<rect x="${x - 12}" y="96" width="24" height="94" fill="#9a8f84" stroke="#1b1410" stroke-width="1.6"/>`;
+      s += `<rect x="20" y="70" width="154" height="20" fill="#5e4835"/><rect x="186" y="70" width="154" height="20" fill="#5e4835"/>`;
+      s += `<path d="M14 96L20 88L26 96Z" fill="#1b1410"/><circle cx="168" cy="93" r="4" fill="#fff" stroke="#1b1410" stroke-width="1.5"/><circle cx="176" cy="93" r="4" fill="#fff" stroke="#1b1410" stroke-width="1.5"/>`;
+      s += `<path d="M174 60V56M186 60V56M174 58H186" stroke="${DO}" stroke-width="2"/>`;
+      s += ch(180, 44, 'khe co giãn', { c: 13, m: DO, w: 800 }) + ch(40, 122, 'gối cố định', { c: 12, a: 'start' }) + ch(160, 142, 'gối trượt', { c: 12, a: 'end' });
+      s += ch(180, 216, 'nóng thì dài ra về phía gối trượt', { c: 13, m: PHU });
+      return hvSvg(228, s, 'Hai nhịp cầu nằm trên ba trụ. Nhịp bên trái có gối cố định ở đầu trái và gối trượt bằng con lăn ở đầu phải, giữa hai nhịp có khe co giãn nhỏ.');
+    },
+    'ktr11-in': () => {
+      let s = '';
+      s += ch(90, 24, 'tường in 3D', { c: 14, w: 800 }) + ch(270, 24, 'gỗ ghép lớp chéo', { c: 14, w: 800 });
+      for (let i = 0; i < 9; i++) s += `<rect x="30" y="${190 - i * 14}" width="120" height="12" rx="6" fill="#b9b0a2" stroke="#1b1410" stroke-width="1.2"/>`;
+      s += `<path d="M90 44V${190 - 9 * 14 - 2}" stroke="#5e4835" stroke-width="6"/><path d="M82 ${190 - 9 * 14 - 2}H98L90 ${190 - 9 * 14 + 8}Z" fill="#5e4835"/>`;
+      s += `<path d="M156 66V190" stroke="${PHU}" stroke-width="1.2"/><path d="M152 176H160M152 190H160" stroke="${PHU}" stroke-width="1.2"/>` + ch(164, 178, 'mỗi lớp', { c: 12, m: PHU, a: 'start' }) + ch(164, 194, 'vài cm', { c: 12, m: PHU, a: 'start' });
+      const lop = (y, doc) => { let t = `<path d="M210 ${y}L310 ${y}L340 ${y - 22}L240 ${y - 22}Z" fill="${doc ? '#d9a466' : '#e8c48c'}" stroke="#1b1410" stroke-width="1.4"/>`;
+        for (let k = 1; k < 6; k++) t += doc ? `<path d="M${210 + k * 20} ${y}L${240 + k * 20} ${y - 22}" stroke="#8a5a2b" stroke-width="1"/>` : `<path d="M${210 + k * 6} ${y - k * 3.7}H${310 + k * 6}" stroke="#8a5a2b" stroke-width="1"/>`; return t; };
+      s += lop(180, true) + lop(150, false) + lop(120, true);
+      s += ch(275, 208, 'vân lớp giữa xoay 90°', { c: 12, m: PHU });
+      return hvSvg(222, s, 'Bên trái, tường in 3D gồm nhiều lớp vữa dày vài centimét chồng lên nhau, đầu in ở trên đang đùn lớp mới. Bên phải, ba lớp ván gỗ chồng lên nhau, vân lớp giữa xoay vuông góc với hai lớp ngoài.');
+    },
+    'ktr12-bot-bien': () => {
+      let s = muiTen('m14', '#2f6fb3');
+      const nha = (x0, xanh) => {
+        let t = `<path d="M${x0 + 10} 150V96L${x0 + 60} 70L${x0 + 110} 96V150Z" fill="#f1e4cc" stroke="#1b1410" stroke-width="1.6"/>`;
+        t += xanh ? `<path d="M${x0 + 4} 98L${x0 + 60} 66L${x0 + 116} 98" fill="none" stroke="${XANH}" stroke-width="9"/><rect x="${x0 + 124}" y="110" width="34" height="40" rx="4" fill="#8fc6ea" stroke="#1b1410" stroke-width="1.6"/>`
+          : `<path d="M${x0 + 4} 98L${x0 + 60} 66L${x0 + 116} 98" fill="none" stroke="#9a8f84" stroke-width="6"/>`;
+        t += `<rect x="${x0}" y="150" width="170" height="14" fill="${xanh ? '#7bb661' : '#b9b0a2'}"/>`;
+        return t;
+      };
+      s += nha(4, false) + nha(186, true);
+      s += ten(120, 166, 120, 200, 'm14', '#2f6fb3', 7) + ten(300, 166, 300, 182, 'm14', '#2f6fb3', 2.4);
+      for (const x of [214, 244, 274]) s += `<path d="M${x} 166V186" stroke="#2f6fb3" stroke-width="2" stroke-dasharray="3 3"/>`;
+      s += ch(90, 30, 'bê tông: ~90% ra cống', { c: 13, m: DO, w: 800 }) + ch(272, 30, 'xanh: phần lớn giữ lại', { c: 13, m: XANH, w: 800 });
+      s += ch(130, 214, 'cống', { c: 12, m: '#2f6fb3', a: 'start' }) + ch(230, 214, 'ngấm xuống đất', { c: 12, m: '#2f6fb3' });
+      return hvSvg(226, s, 'Bên trái, nhà mái tôn trên sân bê tông: một mũi tên nước lớn chảy ra cống. Bên phải, nhà mái cỏ có bể chứa và sân cỏ: chỉ mũi tên nhỏ ra cống, phần còn lại ngấm xuống đất.');
     },
   };
   for (const o of $$('.hv[data-h^="ktr"]')) { const f = HV_KTR[o.dataset.h]; if (f && !o.firstChild) o.innerHTML = f(); }
@@ -593,6 +830,253 @@
     };
     if (!it && 'IntersectionObserver' in window) new IntersectionObserver((e) => { const thay = e.some(x => x.isIntersecting); if (thay && !chay) { chay = true; tGan = 0; requestAnimationFrame(vong); } else if (!thay) chay = false; }).observe(mp);
     dang(mp, 'bai-2', ve);
+  }
+
+  // ---------- Bài 3. Mô phỏng: góc của một sợi dây văng ----------
+  /* Dây đỡ sức nặng V (kN) tại điểm neo trên mặt cầu, nghiêng góc θ so với mặt cầu: T = V / sin θ, H = V / tan θ. */
+  {
+    const mp = $('#mp-3'), dat = thuThach(mp, 3), hinh = $('.ve-vang', mp);
+    const ve = () => {
+      const g = gia(mp, 'g'), V = gia(mp, 'v'), r = g * Math.PI / 180, T = V / Math.sin(r), Hh = V / Math.tan(r);
+      ra(mp, { g: vn(g, 0) + '°', v: vn(V, 0) + ' kN' });
+      so(mp, { t: vn(T, 0) + ' kN', h: vn(Hh, 0) + ' kN', k: vn(T / V, 2) + ' lần' });
+      // Tháp ở x = 300, mặt cầu y = 180. Dây từ đỉnh tháp xuống điểm neo có góc g: dx = htháp / tan g (giới hạn trong hình)
+      const y0 = 170, xt = 300, ht = Math.min(130, Math.tan(r) * 270), xa = xt - ht / Math.tan(r), yt = y0 - ht;
+      let s = muiTen('m8d', '#c63d2f') + muiTen('m8m', '#1b1410') + `<rect width="360" height="260" rx="12" fill="#eef6fb"/><rect y="${y0 + 8}" width="360" height="82" fill="#8fc6ea"/>`;
+      s += `<path d="M0 ${y0}H360" stroke="#1b1410" stroke-width="5"/><path d="M${xt} ${(yt - 8).toFixed(1)}V${y0 + 18}" stroke="#1b1410" stroke-width="7"/>`;
+      s += `<path d="M${xa.toFixed(1)} ${y0}L${xt} ${yt.toFixed(1)}" stroke="#2f6fb3" stroke-width="${(1.5 + T / 2500).toFixed(1)}"/>`;
+      s += `<path d="M${(xa + 40).toFixed(1)} ${y0}A40 40 0 0 0 ${(xa + 40 * Math.cos(r)).toFixed(1)} ${(y0 - 40 * Math.sin(r)).toFixed(1)}" fill="none" stroke="#5e4835" stroke-width="1.6"/>`;
+      const nhanG = vn(g, 0) + "°", ax = Math.min(258, xa + 46 * Math.cos(r / 2)), ay = y0 - 46 * Math.sin(r / 2) + 5;
+      s += `<text x="${ax.toFixed(1)}" y="${ay.toFixed(1)}" ${vienTrang} style="fill:#5e4835;font-size:14px;font-weight:800;font-family:Inter,sans-serif">${nhanG}</text>`;
+      const dV = 24 + V / 3000 * 44;
+      s += ten(xa - 8, y0 - 10 - dV, xa - 8, y0 - 6, 'm8m', '#1b1410', 3) + `<text x="${Math.max(16, xa - 8).toFixed(1)}" y="${(y0 - 18 - dV).toFixed(1)}" text-anchor="middle" style="fill:#1b1410;font-size:13px;font-weight:800;font-family:Inter,sans-serif">tải</text>`;
+      const dH = Math.min(150, 16 + Hh / 11000 * 150);
+      s += ten(Math.min(xa + 4, 200), y0 + 28, Math.min(xa + 4, 200) + dH, y0 + 28, 'm8d', '#c63d2f', 3.4);
+      const nhanT = `dây kéo ${vn(T, 0)} kN`, nhanH = `ép mặt cầu ${vn(Hh, 0)} kN`;
+      s += `<text x="14" y="28" style="fill:#2f6fb3;font-size:15px;font-weight:800;font-family:Inter,sans-serif">${nhanT}</text><text x="${Math.min(xa + 4, 190).toFixed(1)}" y="${y0 + 56}" style="fill:#8a1f14;font-size:13px;font-weight:800;font-family:Inter,sans-serif">${nhanH}</text>`;
+      hinh.innerHTML = khungSvg('0 0 360 260', s, `Dây văng nghiêng ${vn(g, 0)} độ đỡ ${vn(V, 0)} kN, lực kéo trong dây ${vn(T, 0)} kN, lực ép dọc mặt cầu ${vn(Hh, 0)} kN`);
+      dat(g === 30);
+    };
+    dang(mp, 'bai-3', ve);
+  }
+
+  // ---------- Bài 4. Mô phỏng: khung gỗ trước gió ----------
+  /* Khung cao h = 3 m, chân cột tựa đá kê (coi như khớp), dầm cứng, hai mộng đầu cột như lò xo xoay độ cứng k (kN·m/rad).
+     Độ cứng ngang của khung: K = 2k/h² (kN/m). Thêm giằng: chống góc ước lượng 600 kN/m, chéo cả ô 10.000 kN/m. Lệch = P/K. */
+  {
+    const mp = $('#mp-4'), dat = thuThach(mp, 4), hinh = $('.ve-khung', mp);
+    const ve = () => {
+      const P = gia(mp, 'p'), k = gia(mp, 'k'), g = chon(mp, 'g'), h = 3;
+      const K = 2 * k / (h * h) + (g === 'goc' ? 600 : g === 'cheo' ? 10000 : 0), d = P / K * 100, gh = h * 100 / 300;
+      ra(mp, { p: vn(P, 0) + ' kN', k: vn(k, 0) + ' kN·m' });
+      so(mp, { d: d >= 100 ? vn(d / 100, 2) + ' m' : vn(d, d < 1 ? 2 : 1) + ' cm', gh: vn(gh, 0) + ' cm' });
+      const dv = Math.min(70, d * 4), x0 = 110, x1 = 250, yb = 210, yt = 80, qua = d > gh;
+      let s = muiTen('m10', '#2f6fb3') + `<rect width="360" height="250" rx="12" fill="#f6efe4"/><rect y="${yb}" width="360" height="40" fill="#dcc7a1"/>`;
+      s += `<path d="M${x0} ${yb}V${yt}H${x1}V${yb}" fill="none" stroke="#c9bfb0" stroke-width="3" stroke-dasharray="6 5"/>`;
+      const X0 = x0 + dv, X1 = x1 + dv, mau = qua ? '#c63d2f' : '#8a5a2b';
+      s += `<path d="M${x0} ${yb}L${X0.toFixed(1)} ${yt}H${X1.toFixed(1)}L${x1} ${yb}" fill="none" stroke="${mau}" stroke-width="9" stroke-linejoin="round"/>`;
+      if (g === 'goc') { const a = 36, t = (yb - yt); s += `<path d="M${(x0 + dv * (a / t)).toFixed(1)} ${yt + a}L${(X0 + a).toFixed(1)} ${yt}M${(x1 + dv * (a / t)).toFixed(1)} ${yt + a}L${(X1 - a).toFixed(1)} ${yt}" stroke="#8a5a2b" stroke-width="6"/>`; }
+      if (g === 'cheo') s += `<path d="M${x0} ${yb}L${X1.toFixed(1)} ${yt}" stroke="#8a5a2b" stroke-width="6"/>`;
+      for (const x of [x0, x1]) s += `<rect x="${x - 16}" y="${yb}" width="32" height="12" rx="3" fill="#9a8f84"/>`;
+      s += ten(30, yt, X0 - 12, yt, 'm10', '#2f6fb3', 2 + P / 2.5) + `<text x="24" y="${yt - 14}" style="fill:#2f6fb3;font-size:14px;font-weight:800;font-family:Inter,sans-serif">gió</text>`;
+      const nhan = qua ? 'lệch quá mức cho phép' : 'trong giới hạn';
+      s += `<text x="180" y="40" text-anchor="middle" style="fill:${qua ? '#c63d2f' : '#2f8a5b'};font-size:15px;font-weight:800;font-family:Inter,sans-serif">${nhan}</text><text x="180" y="240" text-anchor="middle" style="fill:#5e4835;font-size:13px;font-weight:700;font-family:Inter,sans-serif">độ lệch được vẽ phóng to</text>`;
+      hinh.innerHTML = khungSvg('0 0 360 250', s, `Khung gỗ bị gió đẩy ${vn(P, 0)} kN lệch ${vn(d, 1)} cm, ${nhan}`);
+      dat(P === 5 && g === 'goc' && d <= gh);
+    };
+    dang(mp, 'bai-4', ve);
+  }
+
+  // ---------- Bài 5. Mô phỏng: ánh sáng trong nhà ống ----------
+  /* Nhà sâu L m. Mỗi đầu nhà có cửa, mép trên cao h: chiếu sáng vào 2,5h. Mỗi giếng trời rộng 2 m, đặt cách đều,
+     chiếu sáng chính nó và 2,5h mỗi bên. Tỷ lệ đủ sáng = độ dài hợp các đoạn sáng / L. */
+  {
+    const mp = $('#mp-5'), dat = thuThach(mp, 5), hinh = $('.ve-ong', mp);
+    const ve = () => {
+      const L = gia(mp, 'l'), h = gia(mp, 'h'), n = +chon(mp, 'n'), r = 2.5 * h;
+      const doan = [[0, r], [L - r, L]], gieng = [];
+      for (let i = 1; i <= n; i++) { const c = L * i / (n + 1); gieng.push([c - 1, c + 1]); doan.push([c - 1 - r, c + 1 + r]); }
+      const ds = doan.map(([a, b]) => [Math.max(0, a), Math.min(L, b)]).sort((p, q) => p[0] - q[0]);
+      let sang = 0, cuoi = 0; for (const [a, b] of ds) { if (b > cuoi) { sang += b - Math.max(a, cuoi); cuoi = b; } }
+      const pt = sang / L * 100;
+      ra(mp, { l: vn(L, 0) + ' m', h: vn(h, 1) + ' m' });
+      so(mp, { c: vn(pt, 0) + '%', t: vn(L - sang, 1) + ' m' });
+      const X = (m) => 16 + m / L * 328, y0 = 70, y1 = 170;
+      let s = `<rect width="360" height="230" rx="12" fill="#f6efe4"/><rect x="16" y="${y0}" width="328" height="${y1 - y0}" fill="#4a4560"/>`;
+      for (const [a, b] of ds) s += `<rect x="${X(a).toFixed(1)}" y="${y0}" width="${(X(b) - X(a)).toFixed(1)}" height="${y1 - y0}" fill="#ffe9a8"/>`;
+      for (const [a, b] of gieng) s += `<rect x="${X(a).toFixed(1)}" y="${y0}" width="${(X(b) - X(a)).toFixed(1)}" height="${y1 - y0}" fill="#9fd6f5" stroke="#1b1410" stroke-width="1.5"/><circle cx="${X((a + b) / 2).toFixed(1)}" cy="${(y0 + y1) / 2}" r="6" fill="#ffd23f" stroke="#1b1410" stroke-width="1.2"/>`;
+      s += `<rect x="16" y="${y0}" width="328" height="${y1 - y0}" fill="none" stroke="#1b1410" stroke-width="3"/><path d="M16 ${y0 + 30}V${y1 - 30}M344 ${y0 + 30}V${y1 - 30}" stroke="#8fc6ea" stroke-width="6"/>`;
+      s += `<text x="16" y="${y0 - 12}" style="fill:#5e4835;font-size:14px;font-weight:800;font-family:Inter,sans-serif">mặt đường</text><text x="344" y="${y0 - 12}" text-anchor="end" style="fill:#5e4835;font-size:14px;font-weight:800;font-family:Inter,sans-serif">sân sau</text>`;
+      const nhanT = `sâu ${vn(L, 0)} m, sáng ${vn(pt, 0)}%`;
+      s += `<text x="180" y="204" text-anchor="middle" style="fill:#1b1410;font-size:15px;font-weight:800;font-family:Inter,sans-serif">${nhanT}</text><text x="180" y="26" text-anchor="middle" style="fill:#5e4835;font-size:13px;font-weight:700;font-family:Inter,sans-serif">nhìn từ trên xuống, vàng là đủ sáng</text>`;
+      hinh.innerHTML = khungSvg('0 0 360 230', s, `Nhà ống sâu ${vn(L, 0)} m, ${n} giếng trời, ${vn(pt, 0)} phần trăm chiều sâu đủ sáng`);
+      dat(L === 30 && pt >= 80);
+    };
+    dang(mp, 'bai-5', ve);
+  }
+
+  // ---------- Bài 6. Mô phỏng: mái hiên che nắng ----------
+  /* Cửa sổ cao h ngay dưới mái hiên chìa d, nắng độ cao a chiếu vuông góc với tường.
+     Bóng mái hiên phủ xuống một đoạn d·tan(a) tính từ mép trên cửa. Phần che = min(1, d·tan a / h). Chìa cần = h / tan a. */
+  {
+    const mp = $('#mp-6'), dat = thuThach(mp, 6), hinh = $('.ve-hien', mp);
+    const ve = () => {
+      const a = gia(mp, 'a'), h = gia(mp, 'h'), d = gia(mp, 'd'), r = a * Math.PI / 180;
+      const bong_ = a >= 90 ? h : d * Math.tan(r), che = Math.min(1, bong_ / h), can = a >= 90 ? 0 : h / Math.tan(r);
+      ra(mp, { a: vn(a, 0) + '°', h: vn(h, 1) + ' m', d: vn(d, 1) + ' m' });
+      so(mp, { c: vn(che * 100, 0) + '%', can: vn(can, 2) + ' m' });
+      const S = 60, xt = 250, yt = 60, yb = yt + h * S, xh = xt - d * S;
+      let s = `<rect width="360" height="250" rx="12" fill="#eef6fb"/><rect y="230" width="360" height="20" fill="#dcc7a1"/>`;
+      s += `<rect x="${xt}" y="30" width="26" height="200" fill="#e8d6b8" stroke="#1b1410" stroke-width="2"/><rect x="${xt + 2}" y="${yt}" width="22" height="${(h * S).toFixed(1)}" fill="#8fc6ea"/>`;
+      const yBong = yt + Math.min(h, bong_) * S;
+      s += `<rect x="${xt + 2}" y="${yt}" width="22" height="${(yBong - yt).toFixed(1)}" fill="#35506b" opacity=".75"/>`;
+      s += `<path d="M${xt} ${yt}H${xh.toFixed(1)}" stroke="#8a5a2b" stroke-width="8" stroke-linecap="round"/>`;
+      const dx = Math.cos(r), dy = Math.sin(r), L = 400;
+      s += `<path d="M${(xh - dx * L).toFixed(1)} ${(yt - dy * L).toFixed(1)}L${xt} ${yBong.toFixed(1)}" stroke="#e0a400" stroke-width="2.6" stroke-dasharray="7 5"/>`;
+      s += `<circle cx="${Math.max(18, xh - dx * 160).toFixed(1)}" cy="${Math.max(18, yt - dy * 160).toFixed(1)}" r="13" fill="#ffd23f" stroke="#1b1410" stroke-width="1.5"/>`;
+      const kin = che >= 1, mauN = kin ? '#2f8a5b' : '#c63d2f', nhan = kin ? 'cửa được che kín' : `nắng lọt vào ${vn((1 - che) * 100, 0)}% cửa`;
+      s += `<text x="20" y="214" style="fill:${mauN};font-size:15px;font-weight:800;font-family:Inter,sans-serif">${nhan}</text><text x="${(xh - 4).toFixed(1)}" y="${yt + 22}" text-anchor="end" style="fill:#8a5a2b;font-size:13px;font-weight:800;font-family:Inter,sans-serif">hiên ${vn(d, 1)} m</text>`;
+      hinh.innerHTML = khungSvg('0 0 360 250', s, `Nắng cao ${vn(a, 0)} độ, mái hiên chìa ${vn(d, 1)} m che ${vn(che * 100, 0)} phần trăm cửa sổ cao ${vn(h, 1)} m`);
+      dat(a === 60 && Math.abs(h - 1.5) < 1e-6 && che >= 1 && d <= 0.9 + 1e-6);
+    };
+    dang(mp, 'bai-6', ve);
+  }
+
+  // ---------- Bài 7. Mô phỏng: chia bậc cầu thang ----------
+  /* Tầng cao 330 cm. n = round(330 / R mong muốn), r = 330 / n. Chiều dài thang = (n − 1) × G. Thoải mái: 63 ≤ 2r + G ≤ 65. */
+  {
+    const mp = $('#mp-7'), dat = thuThach(mp, 7), hinh = $('.ve-thang', mp);
+    const ve = () => {
+      const R = gia(mp, 'r'), G = gia(mp, 'g'), n = Math.round(330 / R), r = 330 / n, B = 2 * r + G, L = (n - 1) * G;
+      const vua = B >= 63 && B <= 65, gon = L <= 500;
+      ra(mp, { r: vn(R, 1) + ' cm', g: vn(G, 0) + ' cm' });
+      so(mp, { n: `${n} bậc · ${vn(r, 1)} cm`, b: vn(B, 1) + ' cm', l: vn(L / 100, 2) + ' m' });
+      const k = Math.min(300 / L, 190 / 330), x0 = 30, y0 = 220;
+      let s = `<rect width="360" height="250" rx="12" fill="#f6efe4"/><path d="M0 ${y0}H360" stroke="#5e4835" stroke-width="2"/>`;
+      let d = `M${x0} ${y0}`, x = x0, y = y0;
+      for (let i = 0; i < n; i++) { y -= r * k; d += `V${y.toFixed(1)}`; if (i < n - 1) { x += G * k; d += `H${x.toFixed(1)}`; } }
+      s += `<path d="${d}H${(x + 30).toFixed(1)}V${y0}Z" fill="${vua ? '#e8c48c' : '#f0b3a8'}" stroke="#1b1410" stroke-width="1.6"/>`;
+      s += `<path d="M${x0 + 500 * k} ${y0 + 6}V${y0 - 8}" stroke="#c63d2f" stroke-width="3"/><text x="${Math.min(340, x0 + 500 * k)}" y="${y0 + 22}" text-anchor="end" style="fill:#c63d2f;font-size:13px;font-weight:800;font-family:Inter,sans-serif">giới hạn 5 m</text>`;
+      const mauB = vua ? '#2f8a5b' : '#c63d2f', nhanB = vua ? 'vừa bước chân' : B < 63 ? 'bước hơi ngắn' : 'bước quá dài';
+      s += `<text x="20" y="30" style="fill:${mauB};font-size:15px;font-weight:800;font-family:Inter,sans-serif">${nhanB}</text><text x="20" y="50" style="fill:#5e4835;font-size:13px;font-weight:700;font-family:Inter,sans-serif">${gon ? 'vừa chỗ' : 'thang quá dài'}</text>`;
+      hinh.innerHTML = khungSvg('0 0 360 250', s, `Cầu thang ${n} bậc, mỗi bậc cao ${vn(r, 1)} cm, mặt bậc ${vn(G, 0)} cm, dài ${vn(L / 100, 2)} m`);
+      dat(vua && gon);
+    };
+    dang(mp, 'bai-7', ve);
+  }
+
+  // ---------- Bài 8. Mô phỏng: tỷ lệ bản vẽ trên giấy A4 ----------
+  /* Nhà dài 12 m, rộng 5 m, cao 7 m. Giấy A4 ngang 297 × 210 mm, khung vẽ 250 × 170 mm. Trên giấy = thật (mm) / n. */
+  {
+    const mp = $('#mp-8'), dat = thuThach(mp, 8), hinh = $('.ve-giay', mp);
+    const ve = () => {
+      const v = chon(mp, 'v'), n = +chon(mp, 't'), Lg = 12000 / n, rong = (v === 'bang' ? 5000 : 7000) / n;
+      so(mp, { g: vn(Lg, 0) + ' mm', c: n >= 100 ? vn(n / 100, 0) + ' m' : vn(n, 0) + ' cm' });
+      const k = 1.15, px = 10, py = 14, kx = px + 23.5 * k, ky = py + 20 * k, W = 250 * k, Hk = 170 * k;
+      const vua = Lg <= 250 && rong <= 170;
+      let s = `<rect width="360" height="292" rx="12" fill="#d9d2c6"/><rect x="${px}" y="${py}" width="${297 * k}" height="${210 * k}" fill="#fff" stroke="#9a8f84"/>`;
+      s += `<rect x="${kx}" y="${ky}" width="${W}" height="${Hk}" fill="none" stroke="#2f6fb3" stroke-width="1.2" stroke-dasharray="5 4"/>`;
+      s += `<clipPath id="c8"><rect x="${px}" y="${py}" width="${297 * k}" height="${210 * k}"/></clipPath><g clip-path="url(#c8)">`;
+      const x0 = kx + Math.max(0, (W - Lg * k) / 2), y0 = ky + Math.max(0, (Hk - rong * k) / 2), Lp = Lg * k, Rp = rong * k, mau = vua ? '#1b1410' : '#c63d2f';
+      if (v === 'bang') s += `<rect x="${x0}" y="${y0}" width="${Lp}" height="${Rp}" fill="none" stroke="${mau}" stroke-width="3"/><path d="M${x0 + Lp * .55} ${y0}V${y0 + Rp * .6}M${x0} ${y0 + Rp * .55}H${x0 + Lp * .25}" stroke="${mau}" stroke-width="2"/>`;
+      if (v === 'dung') s += `<path d="M${x0} ${y0 + Rp}V${y0 + Rp * .3}H${x0 + Lp}V${y0 + Rp}Z" fill="#f1e4cc" stroke="${mau}" stroke-width="2"/><path d="M${x0 - 4} ${y0 + Rp * .3}L${x0 + Lp / 2} ${y0}L${x0 + Lp + 4} ${y0 + Rp * .3}Z" fill="#b5483a" stroke="${mau}" stroke-width="2"/>`;
+      if (v === 'cat') s += `<path d="M${x0} ${y0 + Rp}V${y0 + Rp * .3}M${x0 + Lp} ${y0 + Rp}V${y0 + Rp * .3}M${x0 - 4} ${y0 + Rp * .3}L${x0 + Lp / 2} ${y0}L${x0 + Lp + 4} ${y0 + Rp * .3}M${x0} ${y0 + Rp * .65}H${x0 + Lp}M${x0 - 4} ${y0 + Rp}H${x0 + Lp + 4}" fill="none" stroke="${mau}" stroke-width="3"/>`;
+      s += '</g>';
+      const nhan = vua ? 'vừa khung vẽ' : 'tràn ra ngoài khung';
+      s += `<text x="180" y="${py + 210 * k + 22}" text-anchor="middle" style="fill:${mau};font-size:15px;font-weight:800;font-family:Inter,sans-serif">${nhan}</text>`;
+      hinh.innerHTML = khungSvg('0 0 360 292', s, `Căn nhà dài 12 m vẽ ở tỷ lệ 1:${n} dài ${vn(Lg, 0)} mm trên tờ A4, ${nhan}`);
+      dat(n === 50);
+    };
+    dang(mp, 'bai-8', ve);
+  }
+
+  // ---------- Bài 9. Mô phỏng: lớp bê tông bảo vệ cốt thép ----------
+  /* Độ sâu cacbonat hóa x = k·√t (mm, t năm). Thép bắt đầu gỉ khi x = c: t = (c/k)². */
+  {
+    const mp = $('#mp-9'), dat = thuThach(mp, 9), hinh = $('.ve-bt', mp);
+    const ve = () => {
+      const c = gia(mp, 'c'), k = gia(mp, 'k'), t = (c / k) ** 2, x50 = k * Math.sqrt(50);
+      ra(mp, { c: vn(c, 0) + ' mm', k: vn(k, 0) });
+      so(mp, { t: vn(t, 0) + ' năm', x: vn(x50, 1) + ' mm' });
+      const S = 3, y0 = 40, yc = y0 + c * S, yx = y0 + Math.min(x50, 70) * S, an = x50 <= c;
+      let s = `<rect width="360" height="300" rx="12" fill="#f6efe4"/><rect x="20" y="${y0}" width="320" height="240" fill="#cfc6b8" stroke="#1b1410" stroke-width="2"/>`;
+      s += `<rect x="20" y="${y0}" width="320" height="${(yx - y0).toFixed(1)}" fill="#e9e2d6"/><path d="M20 ${yx.toFixed(1)}H340" stroke="#c63d2f" stroke-width="2.4" stroke-dasharray="6 4"/>`;
+      for (const x of [80, 180, 280]) s += `<circle cx="${x}" cy="${(yc + 14).toFixed(1)}" r="14" fill="${an ? '#5e5a55' : '#b5541c'}" stroke="#1b1410" stroke-width="2"/>`;
+      s += `<path d="M350 ${y0}V${yc.toFixed(1)}" stroke="#1b1410" stroke-width="1.5"/><path d="M345 ${y0}H355M345 ${yc.toFixed(1)}H355" stroke="#1b1410" stroke-width="1.5"/>`;
+      const nhanX = `sau 50 năm: ${vn(x50, 1)} mm`, nhanA = an ? 'thép vẫn an toàn' : 'thép đã bắt đầu gỉ', mauA = an ? '#2f8a5b' : '#c63d2f';
+      s += `<text x="30" y="${Math.max(y0 + 18, yx - 8).toFixed(1)}" style="fill:#c63d2f;font-size:14px;font-weight:800;font-family:Inter,sans-serif">${nhanX}</text><text x="180" y="26" text-anchor="middle" style="fill:${mauA};font-size:15px;font-weight:800;font-family:Inter,sans-serif">${nhanA}</text>`;
+      hinh.innerHTML = khungSvg('0 0 360 300', s, `Lớp bảo vệ ${vn(c, 0)} mm, sau 50 năm khí ngấm sâu ${vn(x50, 1)} mm, ${nhanA}`);
+      dat(k === 5 && an && c <= 36);
+    };
+    dang(mp, 'bai-9', ve);
+  }
+
+  // ---------- Bài 10. Mô phỏng: khe co giãn nhịp cầu ----------
+  /* ΔL = α·L·(Tmax − Tmin). α thép 11,7e-6 /°C, bê tông 10,8e-6 /°C. Khe đo lúc lạnh nhất: khe còn = g − ΔL. */
+  {
+    const mp = $('#mp-10'), dat = thuThach(mp, 10), hinh = $('.ve-khe', mp);
+    const ve = () => {
+      const vl = chon(mp, 'vl'), L = gia(mp, 'l'), a = gia(mp, 'a'), b = gia(mp, 'b'), g = gia(mp, 'g');
+      const al = vl === 'thep' ? 11.7e-6 : 10.8e-6, dL = al * L * 1000 * (b - a), con = g - dL, cham = con < 0;
+      ra(mp, { l: vn(L, 0) + ' m', a: vn(a, 0) + ' °C', b: vn(b, 0) + ' °C', g: vn(g, 0) + ' mm' });
+      so(mp, { d: vn(dL, 1) + ' mm', k: cham ? 'chạm nhau' : vn(con, 1) + ' mm' });
+      const S = 2.2, xg = 200, y = 100;
+      const xTrai = xg - g * S / 2 + Math.min(dL, g + 12) * S;
+      let s = `<rect width="360" height="220" rx="12" fill="#f6efe4"/><rect y="${y + 60}" width="360" height="60" fill="#8fc6ea"/>`;
+      s += `<rect x="${xg - g * S / 2 - 200}" y="${y}" width="200" height="26" fill="#c9bfb0"/><rect x="${(xTrai - 200).toFixed(1)}" y="${y}" width="200" height="26" fill="${cham ? '#c63d2f' : '#5e4835'}" opacity=".9"/>`;
+      s += `<rect x="${xg + g * S / 2}" y="${y}" width="${360 - xg - g * S / 2}" height="26" fill="#5e4835"/>`;
+      s += `<path d="M${xg + g * S / 2} ${y - 6}V${y + 32}" stroke="#1b1410" stroke-width="1.5"/>`;
+      const nhan = cham ? 'hai nhịp đẩy vào nhau' : `còn hở ${vn(con, 1)} mm lúc nóng nhất`, mauN = cham ? '#c63d2f' : '#2f8a5b';
+      s += `<text x="180" y="40" text-anchor="middle" style="fill:${mauN};font-size:15px;font-weight:800;font-family:Inter,sans-serif">${nhan}</text><text x="180" y="64" text-anchor="middle" style="fill:#5e4835;font-size:13px;font-weight:700;font-family:Inter,sans-serif">xám: lúc lạnh, nâu: lúc nóng</text>`;
+      hinh.innerHTML = khungSvg('0 0 360 220', s, `Nhịp ${vn(L, 0)} m dài thêm ${vn(dL, 1)} mm, khe ${vn(g, 0)} mm, ${nhan}`);
+      dat(vl === 'thep' && L === 80 && a === 10 && b === 45 && g === 35);
+    };
+    dang(mp, 'bai-10', ve);
+  }
+
+  // ---------- Bài 11. Mô phỏng: thời gian in tường ----------
+  /* Tường cao 300 cm. Số lớp n = 300 / h. Thời gian (giờ) = P·100 / v · n / 3600, P m, v cm/s, h cm. */
+  {
+    const mp = $('#mp-11'), dat = thuThach(mp, 11), hinh = $('.ve-in', mp);
+    const ve = () => {
+      const P = gia(mp, 'p'), v = gia(mp, 'v'), h = gia(mp, 'h'), n = Math.ceil(300 / h), t = P * 100 / v * n / 3600;
+      ra(mp, { p: vn(P, 0) + ' m', v: vn(v, 0) + ' cm/giây', h: vn(h, 1) + ' cm' });
+      so(mp, { n: vn(n, 0) + ' lớp', t: t >= 48 ? vn(t / 24, 1) + ' ngày' : vn(t, 1) + ' giờ' });
+      const xong = t <= 24;
+      let s = `<rect width="360" height="240" rx="12" fill="#f6efe4"/><rect y="200" width="360" height="40" fill="#dcc7a1"/>`;
+      const so_ = Math.min(n, 60), dy = 150 / so_;
+      for (let i = 0; i < so_; i++) s += `<rect x="60" y="${(200 - (i + 1) * dy).toFixed(1)}" width="240" height="${Math.max(1, dy - .6).toFixed(1)}" fill="${i % 2 ? '#b9b0a2' : '#c7bfb2'}"/>`;
+      s += `<rect x="60" y="50" width="240" height="150" fill="none" stroke="#1b1410" stroke-width="1.6"/>`;
+      const ve24 = Math.min(1, 24 / t), yv = 200 - 150 * ve24;
+      s += `<path d="M52 ${yv.toFixed(1)}H308" stroke="${xong ? '#2f8a5b' : '#c63d2f'}" stroke-width="2.6" stroke-dasharray="6 4"/>`;
+      const nhan = xong ? 'in xong trong một ngày' : 'sau 24 giờ mới in tới vạch này', mauN = xong ? '#2f8a5b' : '#c63d2f';
+      s += `<text x="180" y="30" text-anchor="middle" style="fill:${mauN};font-size:15px;font-weight:800;font-family:Inter,sans-serif">${nhan}</text><text x="180" y="226" text-anchor="middle" style="fill:#5e4835;font-size:13px;font-weight:700;font-family:Inter,sans-serif">tường cao 3 m, ${vn(n, 0)} lớp</text>`;
+      hinh.innerHTML = khungSvg('0 0 360 240', s, `In ${vn(P, 0)} m tường, ${vn(n, 0)} lớp, mất ${vn(t, 1)} giờ`);
+      dat(P === 60 && h <= 2 && xong);
+    };
+    dang(mp, 'bai-11', ve);
+  }
+
+  // ---------- Bài 12. Mô phỏng: nước mưa chảy tràn ở một khu nhà ----------
+  /* Khu 1.000 m². Phần vườn f (C = 0,15), phần còn lại mái, sân (C = 0,9). Nước chảy tràn V = C·i·A (i mm/h → m), ra cống = max(0, V − bể). */
+  {
+    const mp = $('#mp-12'), dat = thuThach(mp, 12), hinh = $('.ve-mua', mp);
+    const ve = () => {
+      const i = gia(mp, 'i'), f = gia(mp, 'f') / 100, b = gia(mp, 'b'), A = 1000;
+      const mua = i / 1000 * A, tran = (0.9 * (1 - f) + 0.15 * f) * mua, cong = Math.max(0, tran - b);
+      ra(mp, { i: vn(i, 0) + ' mm/giờ', f: vn(f * 100, 0) + '%', b: vn(b, 0) + ' m³' });
+      so(mp, { m: vn(mua, 0) + ' m³', c: vn(cong, 1) + ' m³' });
+      const W = 300, x0 = 30, hs = 150 / 150, y0 = 200;
+      const cot = (x, gt, mau, nhan) => `<rect x="${x}" y="${(y0 - gt * hs).toFixed(1)}" width="70" height="${(gt * hs).toFixed(1)}" fill="${mau}" rx="4"/><text x="${x + 35}" y="${y0 + 20}" text-anchor="middle" style="fill:#5e4835;font-size:13px;font-weight:700;font-family:Inter,sans-serif">${nhan}</text>`;
+      let s = `<rect width="360" height="250" rx="12" fill="#f6efe4"/><path d="M20 ${y0}H340" stroke="#5e4835" stroke-width="2"/>`;
+      s += cot(40, mua, '#9fc7e8', 'mưa xuống') + cot(145, tran, '#5f8fb8', 'chảy tràn') + cot(250, cong, cong <= 50 ? '#2f8a5b' : '#c63d2f', 'ra cống');
+      s += `<path d="M24 ${y0 - 50 * hs}H340" stroke="#c63d2f" stroke-width="2" stroke-dasharray="6 4"/><text x="340" y="${y0 - 50 * hs - 8}" text-anchor="end" style="fill:#c63d2f;font-size:13px;font-weight:800;font-family:Inter,sans-serif">cống nhận 50 m³</text>`;
+      const nhan = `${vn(cong, 1)} m³ ra cống`, mauN = cong <= 50 ? '#2f8a5b' : '#c63d2f';
+      s += `<text x="180" y="30" text-anchor="middle" style="fill:${mauN};font-size:15px;font-weight:800;font-family:Inter,sans-serif">${nhan}</text>`;
+      hinh.innerHTML = khungSvg('0 0 360 250', s, `Mưa ${vn(i, 0)} mm trong một giờ trên 1.000 m², ${vn(f * 100, 0)} phần trăm vườn, bể ${vn(b, 0)} m³, ${nhan}`);
+      dat(i === 100 && f <= 0.4 + 1e-9 && cong <= 50);
+    };
+    dang(mp, 'bai-12', ve);
   }
 
   // ---------- 4. Đoán trước, câu hỏi nhanh ----------
