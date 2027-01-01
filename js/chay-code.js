@@ -26,9 +26,10 @@
     { ten: 'Khám phá thêm', mo: 'Bên trong máy tính, dòng lệnh, bên trong AI', mau: '#c9f0ff' },
     { ten: 'Kết cấu sống động', mo: 'Dầm cột làm việc thế nào, vẽ bằng code', mau: '#ffd9b3' },
     { ten: 'Hiểu và dùng AI', mo: 'Bức tranh AI, mô hình, công ty, tác tử', mau: '#e9dcff' },
-    { ten: 'Quản lý AI', mo: 'Ra đề, duyệt, kiểm, gộp. Không cần viết code', mau: '#cfe3ff' }
+    { ten: 'Quản lý AI', mo: 'Ra đề, duyệt, kiểm, gộp. Không cần viết code', mau: '#cfe3ff' },
+    { ten: 'Lập trình cùng AI', mo: 'Nhờ AI viết, tự kiểm, thuật toán tính toán, quản lý code', mau: '#ffe0c2' }
   ];
-  const THU_TU_CHANG = [10, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
+  const THU_TU_CHANG = [10, 11, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
   const CHANG_CHINH = 10;   // chặng "Quản lý AI" là lộ trình chính, luôn hiện đầu tiên
   // Sáu bài Q1 đến Q6 đứng đầu danh sách vì học trước. Số 28 đến 33 giữ để không đụng tiến độ đã lưu của bài 1 đến 27.
   const BAI = [
@@ -64,11 +65,17 @@
     { so: 24, chang: 9, icon: ic('orbit'), ten: 'Bức tranh AI', mo: 'AI, học máy, học sâu, các mốc, lời đồn', gio: '1 buổi', viet: true, ai: true },
     { so: 25, chang: 9, icon: ic('factory'), ten: 'Một mô hình AI ra đời thế nào', mo: 'Huấn luyện, máy đoán chữ, embedding, RAG', gio: '1 đến 2 buổi', viet: true, ai: true },
     { so: 26, chang: 9, icon: ic('building-2'), ten: 'Các công ty AI và cách chọn công cụ', mo: 'Hãng, mô hình đóng và mở, chi phí', gio: '1 buổi', viet: true, ai: true },
-    { so: 27, chang: 9, icon: ic('waypoints'), ten: 'AI tác tử và tối ưu công việc', mo: 'Tác tử, kết nối, giao việc, lời nhắc mẫu', gio: '1 đến 2 buổi', viet: true, ai: true }
+    { so: 27, chang: 9, icon: ic('waypoints'), ten: 'AI tác tử và tối ưu công việc', mo: 'Tác tử, kết nối, giao việc, lời nhắc mẫu', gio: '1 đến 2 buổi', viet: true, ai: true },
+    { so: 34, chang: 11, icon: ic('bot-message-square'), ten: 'Nhờ AI viết code tính toán, rồi tự kiểm', mo: 'Lời nhắc có đơn vị, sửa 3 lỗi AI hay mắc', gio: '1 buổi', viet: true, ai: true },
+    { so: 35, chang: 11, icon: ic('spline'), ten: 'Giải phương trình bằng Newton', mo: 'Trục trung hòa bản nứt, so với chia đôi', gio: '1 buổi', viet: true },
+    { so: 36, chang: 11, icon: ic('chart-area'), ten: 'Tích phân số', mo: 'Hình thang, Simpson, diện tích biểu đồ', gio: '1 buổi', viet: true },
+    { so: 37, chang: 11, icon: ic('grid-3x3'), ten: 'Hệ phương trình: khử Gauss', mo: 'Moment gối dầm liên tục ba nhịp', gio: '1 buổi', viet: true },
+    { so: 38, chang: 11, icon: ic('scissors'), ten: 'Tối ưu cắt thép', mo: 'Tham lam dài trước, giới hạn dưới', gio: '1 buổi', viet: true },
+    { so: 39, chang: 11, icon: ic('folder-tree'), ten: 'Quản lý code cơ bản', mo: 'Hàm nhỏ, xếp tệp, bộ kiểm, commit', gio: '30 phút', viet: true }
   ];
 
   // Tên ngắn của bài: 28 đến 33 gọi là Q1 đến Q6
-  const maBai = (so) => (so > 27 ? 'Q' + (so - 27) : String(so));
+  const maBai = (so) => (so > 33 ? 'A' + (so - 33) : so > 27 ? 'Q' + (so - 27) : String(so));
   const tenBai = window.tenBai = (so) => 'Bài ' + maBai(so);
 
   // ---------- 2. Ghi nhớ trong trình duyệt (có thể bị chặn, nên bọc try/catch) ----------
@@ -133,7 +140,13 @@
     30: 'AI trình một kế hoạch bảy bước. Bạn không biết code, vậy duyệt bằng cách nào?',
     31: 'Tuần sau báo cáo. Bạn muốn AI thêm tính năng mà lỡ hỏng thì bản đang chạy vẫn còn nguyên.',
     32: 'AI báo “đã kiểm tra, tất cả đều đạt”. Bạn sẽ ký tên vào thuyết minh dựa trên con số đó.',
-    33: 'Còn năm việc, hai tài khoản AI, một buổi chiều. Giao thế nào để không phải ngồi gỡ rối?'
+    33: 'Còn năm việc, hai tài khoản AI, một buổi chiều. Giao thế nào để không phải ngồi gỡ rối?',
+    34: 'AI viết cho bạn hàm tính thép dầm trong mười giây. Chạy được, không báo lỗi. Nhưng số có đúng không?',
+    35: 'Tính độ võng cần chiều cao vùng nén của tiết diện đã nứt, mà phương trình không giải tay nhanh được.',
+    36: 'Cần diện tích biểu đồ moment, hợp lực áp lực nước, khối lượng đất đào. Tất cả đều là tích phân.',
+    37: 'Dầm liên tục ba nhịp có hai moment gối chưa biết. Phần mềm kết cấu giải chuyện này thế nào?',
+    38: 'Bảng thống kê có mấy chục đoạn thép. Cắt từ cây 11,7 m sao cho mua ít cây, thừa ít nhất?',
+    39: 'Tệp code tính sàn đã dài nghìn dòng, sửa chỗ này hỏng chỗ kia. Xếp lại thế nào cho gọn?'
   };
 
   // ---------- 3b. Chia mỗi bài thành các bước nhỏ, giống lộ trình trong app học ----------

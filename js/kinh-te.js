@@ -443,6 +443,268 @@
     dang(mp, 'bai-12', ve);
   }
 
+
+  // ---------- 3b. Truyện tranh bốn khung với anh Tôn (kỹ sư) và cô Mi ----------
+  /* Nhân vật nét manga trong anh/nv/ (dùng chung với trang Điện ảnh). Mỗi truyện là hình 360 × 418 gồm 4 khung 171 × 200,
+     xếp 2 × 2 để trên điện thoại chữ trong bong bóng hiện đúng cỡ 12,5 px. Khung vẽ trong tọa độ riêng (0…W, 0…H).
+     Nhân vật đứng "trung cảnh": chân nằm dưới mép khung, chỉ thấy từ thắt lưng trở lên. */
+  const NV_K = {"ton-dung":[275,894],"ton-like":[309,898],"ton-nghi":[251,900],"ton-chi":[313,900],"ton-chay":[615,845],"ton-hoang":[305,894],"ton-quay":[330,900],"ton-buon":[273,894],"ton-sau":[285,893],"mi-dung":[237,895],"mi-loa":[314,900],"mi-bang":[241,900],"mi-vay":[291,896],"mi-dt":[299,900],"mi-reo":[317,905],"mi-quy":[376,677],"mi-la":[252,900],"mi-buon":[223,884],"mi-sau":[234,892]};
+  const TW = 171, TH = 200, VIEN = '#1b1410';
+  // nv: chân giữa tại (x, y), cao = chiều cao cả người; lat = lật ngang cho quay mặt sang trái
+  const nv = (k, x, y, cao, lat) => {
+    const [w, h] = NV_K[k], ww = w * cao / h;
+    return `<g transform="translate(${x} ${y})${lat ? ' scale(-1 1)' : ''}"><image href="anh/nv/${k}.webp" x="${(-ww / 2).toFixed(1)}" y="${-cao}" width="${ww.toFixed(1)}" height="${cao}" preserveAspectRatio="none"/></g>`;
+  };
+  // ng: nhân vật trung cảnh, đầu bắt đầu ở độ cao dinh (mặc định 74)
+  const ng = (k, x, o = {}) => { const c = o.c || 250; return nv(k, x, (o.dinh ?? 74) + c, c, o.lat); };
+  const T = (x, y, chu, o = {}) => `<text x="${x}" y="${y}" text-anchor="${o.neo || 'middle'}" font-size="${o.co || 12.5}" font-weight="${o.dam ?? 700}" fill="${o.mau || VIEN}">${chu}</text>`;
+  // Bong bóng lời: góc trên trái (x, y), đuôi chỉ về điểm (tx, ty) trong khung. Chữ đậm 12,5.
+  const bong = (x, y, dong, tx, ty, o = {}) => {
+    const w = Math.max(...dong.map(d => d.length)) * 7.4 + 18, h = dong.length * 15 + 9;
+    x = Math.max(4, Math.min(x, TW - w - 4));
+    const goc = Math.max(12, Math.min(tx - x - 6, w - 24));
+    const duoi = ty > y + h ? `<path d="M${goc} ${h - 1}L${tx - x} ${ty - y}L${goc + 13} ${h - 1}" fill="#fff" stroke="${VIEN}" stroke-width="2" stroke-linejoin="round"/>` : '';
+    const nen = o.nghi ? `<rect width="${w}" height="${h}" rx="${h / 2}" fill="#fff" stroke="${VIEN}" stroke-width="2" stroke-dasharray="5 3"/>` : `<rect width="${w}" height="${h}" rx="10" fill="#fff" stroke="${VIEN}" stroke-width="2"/>`;
+    return `<g transform="translate(${x.toFixed(1)} ${y})">${duoi}${nen}${duoi ? `<path d="M${goc + 1.5} ${h - 1.2}H${goc + 11.5}" stroke="#fff" stroke-width="3"/>` : ''}` +
+      dong.map((d, i) => T(w / 2, 17 + i * 15, d)).join('') + '</g>';
+  };
+  // Chữ hiệu ứng trên hình sao nổ
+  const hu = (x, y, chu, co = 17, mau = '#ffd23f', q = -6) => {
+    const r1 = Math.min(chu.length * co * 0.36 + 14, 84), r2 = r1 * 0.72, n = 11; x = Math.max(r1 - 6, Math.min(x, TW - r1 + 6));
+    const sao = Array.from({ length: n * 2 }, (_, i) => { const a = i * Math.PI / n, r = i % 2 ? r2 : r1; return `${(Math.cos(a) * r).toFixed(1)},${(Math.sin(a) * r * 0.6).toFixed(1)}`; }).join(' ');
+    return `<g transform="translate(${x} ${y}) rotate(${q})"><polygon points="${sao}" fill="${mau}" stroke="${VIEN}" stroke-width="2" stroke-linejoin="round"/>` +
+      `<text y="${co * 0.36}" text-anchor="middle" font-size="${co}" font-weight="800" fill="#c2331f" stroke="#fff" stroke-width="3" paint-order="stroke">${chu}</text></g>`;
+  };
+  const nhan = (chu) => `<rect x="-1" y="-1" width="${chu.length * 7.4 + 14}" height="21" fill="#ffd23f" stroke="${VIEN}" stroke-width="2"/>${T(7, 14.5, chu, { neo: 'start', co: 12.5 })}`;
+  // ---- Đồ vật nhỏ ----
+  const net = `stroke="${VIEN}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"`;
+  const TIEN = (x, y, chu, q = 0, mau = '#b9e6c9') => { const w = Math.max(60, chu.length * 7.8 + 24);
+    return `<g transform="translate(${x} ${y}) rotate(${q})" ${net}><rect x="${-w / 2}" y="-15" width="${w}" height="30" rx="4" fill="${mau}"/><circle cx="${-w / 2 + 8}" cy="0" r="3.5" fill="none" stroke-width="1.4"/><circle cx="${w / 2 - 8}" cy="0" r="3.5" fill="none" stroke-width="1.4"/></g>` +
+    `<g transform="translate(${x} ${y}) rotate(${q})">${T(0, 4.5, chu, { co: 12.5 })}</g>`; };
+  const XU = (x, y, r = 9) => `<g ${net}><circle cx="${x}" cy="${y}" r="${r}" fill="#ffd23f"/></g>${T(x, y + r * 0.42, 'đ', { co: r * 1.2, mau: '#8a5a00' })}`;
+  const HEO = (x, y, s = 1, vo) => `<g transform="translate(${x} ${y}) scale(${s})" ${net}><path d="M-22 14v8M14 14v8" stroke-width="5"/>` +
+    `<ellipse cx="0" cy="0" rx="30" ry="21" fill="#ffb3c7"/><path d="M-14 -17l-4 -10 10 5z" fill="#ffb3c7"/><ellipse cx="29" cy="2" rx="7" ry="8" fill="#ff9ab4"/><circle cx="29" cy="0" r="1.3" fill="${VIEN}"/><circle cx="29" cy="5" r="1.3" fill="${VIEN}"/>` +
+    `<circle cx="16" cy="-6" r="2" fill="${VIEN}"/><path d="M-6 -19h12" stroke-width="3"/>${vo ? '<path d="M-10 -20l6 12 -8 8 7 10" fill="none" stroke-width="2.4"/>' : ''}</g>`;
+  const LY = (x, y, s = 1, sua) => `<g transform="translate(${x} ${y}) scale(${s})" ${net}>${sua ? '<path d="M4 -42l10 -16" stroke-width="3"/>' : '<path d="M-6 -44q-4 -8 2 -14M4 -44q-4 -8 2 -14" fill="none" stroke="#9b7b63"/>'}` +
+    `<path d="M-16 -40h32l-4 40h-24z" fill="${sua ? '#f3dcc0' : '#fffaf3'}"/><path d="M-18 -42h36" stroke-width="3"/>` +
+    (sua ? '<circle cx="-6" cy="-8" r="3" fill="#3a2b20"/><circle cx="3" cy="-6" r="3" fill="#3a2b20"/><circle cx="-1" cy="-13" r="3" fill="#3a2b20"/>' : '<path d="M-14 -24h28" stroke="#7a4a2a" stroke-width="6"/>') + '</g>';
+  const GIA = (x, y, chu, q = -8, mau = '#fff6c8') => {
+    const w = chu.length * 7.6 + 22; x = Math.max(2, Math.min(x, TW - w - 16));
+    return `<g transform="translate(${x} ${y}) rotate(${q})" ${net}><path d="M0 0l12 -13h${w}v26h-${w}z" fill="${mau}"/><circle cx="12" cy="0" r="3" fill="#fff"/></g>` +
+      `<g transform="translate(${x} ${y}) rotate(${q})">${T(12 + w / 2 + 2, 4.5, chu)}</g>`;
+  };
+  const DT = (x, y, dong, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})" ${net}><rect x="-44" y="-46" width="88" height="92" rx="9" fill="#3a3a44"/><rect x="-38" y="-38" width="76" height="74" rx="4" fill="#eef6ff" stroke-width="1.2"/></g>` +
+    `<g transform="translate(${x} ${y}) scale(${s})">${dong.map((d, i) => T(0, -16 + i * 19, d, { co: 12.5, dam: i ? 800 : 600, mau: i && d.startsWith('+') ? '#1f7a44' : VIEN })).join('')}</g>`;
+  const GIAY = (x, y, w, dong, o = {}) => {
+    const h = dong.length * 17 + 14;
+    return `<g transform="translate(${x} ${y}) rotate(${o.q || 0})"><path d="M0 0h${w}v${h}l-6 5 -6 -5 -6 5 -6 -5 -6 5 -6 -5 -6 5 -6 -5 -6 5 -6 -5H0z" fill="${o.nen || '#fffdf6'}" ${net}/>` +
+      dong.map((d, i) => { const [a, b] = d.split('|'); return b === undefined ? T(w / 2, 19 + i * 17, a, { co: 12.5 }) : T(7, 19 + i * 17, a, { neo: 'start', co: 12, dam: 600 }) + T(w - 7, 19 + i * 17, b, { neo: 'end', co: 12.5 }); }).join('') + '</g>';
+  };
+  const VI = (x, y, s = 1, day = true) => `<g transform="translate(${x} ${y}) scale(${s})" ${net}>${day ? '<rect x="-20" y="-30" width="40" height="22" rx="3" fill="#b9e6c9"/><rect x="-14" y="-34" width="40" height="22" rx="3" fill="#a3dbb9"/>' : ''}` +
+    `<rect x="-30" y="-16" width="60" height="38" rx="7" fill="#a8743f"/><path d="M8 -4h24v14H8z" fill="#8a5a2a"/><circle cx="15" cy="3" r="2.5" fill="#ffd23f"/></g>`;
+  const LICH = (x, y, chu, nho = '') => `<g transform="translate(${x} ${y})" ${net}><rect x="-26" y="-24" width="52" height="50" rx="5" fill="#fff"/><path d="M-26 -24h52v14h-52z" fill="#ff8f7a"/><path d="M-14 -30v10M14 -30v10" stroke-width="3"/></g>` +
+    `<g transform="translate(${x} ${y})">${T(0, -12.5, nho, { co: 11, mau: '#fff' })}${T(0, 17, chu, { co: 19 })}</g>`;
+  const THE = (x, y, q = -10, s = 1) => `<g transform="translate(${x} ${y}) rotate(${q}) scale(${s})" ${net}><rect x="-30" y="-19" width="60" height="38" rx="5" fill="#7c5cff"/><path d="M-30 -8h60" stroke="#1b1410" stroke-width="6"/><rect x="-22" y="2" width="12" height="9" rx="2" fill="#ffd23f" stroke-width="1.2"/></g>`;
+  const NGAN_HANG = (x, y, chu, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})" ${net}><path d="M-40 -34L0 -56L40 -34z" fill="#d9e6f2"/><rect x="-40" y="-34" width="80" height="8" fill="#c3d4e6"/>` +
+    `<path d="M-30 -26v40M-10 -26v40M10 -26v40M30 -26v40" stroke-width="6" stroke="#9fb6cc"/><path d="M-30 -26v40M-10 -26v40M10 -26v40M30 -26v40" stroke-width="1.2"/><rect x="-44" y="14" width="88" height="8" fill="#c3d4e6"/></g>` +
+    `<rect x="${Math.min(x, 99) - 46}" y="${y + 22 * s + 4}" width="92" height="20" rx="3" fill="#fffaf3" stroke="${VIEN}" stroke-width="1.5"/>${T(Math.min(x, 99), y + 22 * s + 19, chu, { co: 12 })}`;
+  const CHAU = (x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})" ${net}><path d="M0 -20C-4 -44 -20 -50 -26 -62M0 -20C2 -48 14 -56 22 -70M0 -20C6 -36 24 -38 30 -46" fill="none" stroke="#3f7a3a" stroke-width="3"/>` +
+    `<ellipse cx="-26" cy="-64" rx="9" ry="6" fill="#ff9ab4"/><ellipse cx="22" cy="-72" rx="9" ry="6" fill="#c9b8ff"/><ellipse cx="31" cy="-48" rx="8" ry="5" fill="#ff9ab4"/><path d="M-18 -20h36l-6 26h-24z" fill="#d9864a"/></g>`;
+  const TUI = (x, y, s = 1, mau = '#ff8f7a') => `<g transform="translate(${x} ${y}) scale(${s})" ${net}><path d="M-9 -24q9 -16 18 0" fill="none" stroke-width="2.4"/><path d="M-18 -24h36l4 34h-44z" fill="${mau}"/></g>`;
+  const HOP = (x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})" ${net}><path d="M-22 -14h44v30h-44z" fill="#e8b878"/><path d="M-22 -14l8 -10h44l-8 10M22 -14l8 -10v30l-8 10" fill="#d9a35f"/><path d="M-4 -14v10h8v-10" fill="#fff6c8" stroke-width="1.4"/></g>`;
+  const BANH_MI = (x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})" ${net}><path d="M-34 4q-4 -18 18 -20h32q22 2 18 20q-34 10 -68 0z" fill="#f0c36d"/><path d="M-16 -8l6 -6M0 -9l6 -6M16 -8l6 -6" stroke="#b07d1f"/></g>`;
+  const MUI = (x1, y1, x2, y2, mau = '#c2331f') => { const a = Math.atan2(y2 - y1, x2 - x1), c = Math.cos, s = Math.sin; return `<g stroke="${mau}" stroke-width="3.2" stroke-linecap="round" fill="none"><path d="M${x1} ${y1}L${x2} ${y2}M${x2} ${y2}L${(x2 - 10 * c(a - .5)).toFixed(1)} ${(y2 - 10 * s(a - .5)).toFixed(1)}M${x2} ${y2}L${(x2 - 10 * c(a + .5)).toFixed(1)} ${(y2 - 10 * s(a + .5)).toFixed(1)}"/></g>`; };
+  const SACH = (x, y) => `<g ${net}><rect x="${x - 24}" y="${y - 10}" width="48" height="10" fill="#a8d8ff"/><rect x="${x - 20}" y="${y - 20}" width="44" height="10" fill="#ffb3a6"/><rect x="${x - 26}" y="${y - 30}" width="46" height="10" fill="#b9e6c9"/></g>`;
+  // Nền khung: phòng có cửa sổ, hoặc đường phố có cây cầu
+  const PHONG = (nen = '#fdf3df') => `<rect width="${TW}" height="${TH}" fill="${nen}"/>`;
+  const PHO = () => `<rect width="${TW}" height="${TH}" fill="#d6ecf7"/><path d="M0 150h${TW}v50H0z" fill="#b9b3a8"/><path d="M0 172h${TW}" stroke="#fff" stroke-width="3" stroke-dasharray="14 10"/>` +
+    `<g ${net}><path d="M-4 128q90 -56 180 0" fill="none" stroke="#e0892b" stroke-width="4"/><path d="M-4 130H176" stroke-width="4" stroke="#7a6a58"/><path d="M40 106v24M86 98v32M132 106v24" stroke="#e0892b" stroke-width="2.4"/></g>`;
+  const SO_CHAM = (id) => `<pattern id="${id}" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="3.5" cy="3.5" r="1.1" fill="#1b141014"/></pattern>`;
+  // truyen(id, [4 khung]): khung = { nen: chuỗi nền, ve: chuỗi SVG, nhan: 'chữ góc trái' }
+  const truyen = (id, khung) => {
+    let s = `<defs>${SO_CHAM('ch-' + id)}${khung.map((_, i) => `<clipPath id="kc-${id}-${i}"><rect width="${TW}" height="${TH}"/></clipPath>`).join('')}</defs>`;
+    s += `<rect width="360" height="418" fill="#fffaf3"/>`;
+    s += khung.map((k, i) => { const x = 6 + (i % 2) * (TW + 6), y = 6 + Math.floor(i / 2) * (TH + 6);
+      return `<g transform="translate(${x} ${y})"><g clip-path="url(#kc-${id}-${i})">${k.nen || PHONG()}<rect width="${TW}" height="${TH}" fill="url(#ch-${id})"/>${k.ve}</g>` +
+        `${k.nhan ? nhan(k.nhan) : ''}<rect width="${TW}" height="${TH}" rx="3" fill="none" stroke="${VIEN}" stroke-width="3"/>` +
+        `<circle cx="${TW - 13}" cy="${TH - 13}" r="9" fill="${VIEN}"/>${T(TW - 13, TH - 8.5, i + 1, { co: 12.5, mau: '#fff' })}</g>`; }).join('');
+    return s;
+  };
+
+  const TRUYEN = {
+    // Bài 2. Lạm phát
+    b2: ['Truyện tranh: tờ 100 nghìn cất trong heo đất mười năm. Năm 2025 đập heo ra, tờ tiền y nguyên mà chỉ còn mua được khoảng 74 nghìn hàng hóa. Cô Mi giải thích: tiền không co, giá thì lên, đó là lạm phát.', [
+      { nhan: 'Năm 2015', ve: ng('ton-like', 50) + HEO(124, 150, 1) + TIEN(122, 104, '100.000', -14) + bong(8, 26, ['Cất 100 nghìn', 'vào heo đất!'], 40, 78) },
+      { nhan: 'Năm 2025', nen: PHONG('#fdeee0'), ve: ng('ton-nghi', 118, { lat: 1 }) + HEO(50, 156, 1, true) + TIEN(50, 112, '100.000', 8) + bong(8, 26, ['Đập heo, đi', 'chợ thôi!'], 110, 80) },
+      { ve: ng('ton-hoang', 42) + BANH_MI(118, 118, .9) + GIA(84, 162, 'mua ít hơn', -6, '#ffd5cc') + bong(18, 24, ['Tờ tiền y nguyên', 'mà mua ít đi?'], 48, 76) },
+      { nen: PHONG('#efe6ff'), ve: ng('mi-loa', 110, { lat: 1 }) + hu(52, 158, '≈ 74 nghìn', 14) + bong(6, 24, ['Tiền không co,', 'giá thì lên.', 'Đó là lạm phát!'], 102, 82) },
+    ]],
+    // Bài 3. Ngân hàng tạo ra tiền gửi (dự trữ 3 %)
+    b3: ['Truyện tranh: cô Mi gửi 100 triệu. Ngân hàng giữ lại 3 triệu, cho anh Tôn vay 97 triệu mua thép. Cửa hàng thép đem 97 triệu gửi ngân hàng khác. Cộng lại, tiền gửi trong hệ thống đã là 197 triệu từ 100 triệu ban đầu.', [
+      { nhan: 'Gửi tiền', ve: ng('mi-dung', 44) + NGAN_HANG(124, 140, 'Ngân hàng A', .9) + TIEN(120, 86, '100 tr', 8) + bong(6, 26, ['Em gửi', '100 triệu nha!'], 40, 78) },
+      { nhan: 'Cho vay', ve: NGAN_HANG(46, 140, 'Ngân hàng A', .8) + ng('ton-like', 128, { lat: 1 }) + GIA(4, 112, 'giữ 3', -4, '#fff') + MUI(74, 100, 98, 100) + TIEN(50, 82, '97 tr', -6) + bong(70, 24, ['Vay 97 triệu', 'mua thép!'], 128, 76) },
+      { nhan: 'Tiệm thép', nen: PHONG('#e6f2ea'), ve: ng('ton-chi', 44) + NGAN_HANG(126, 146, 'Ngân hàng B', .8) + TIEN(120, 96, '97 tr', 10) + bong(6, 26, ['Tiệm thép gửi 97', 'vào ngân hàng B'], 44, 78) },
+      { nen: PHONG('#efe6ff'), ve: ng('mi-la', 120, { lat: 1 }) + hu(56, 116, '197 triệu!', 14) + bong(8, 26, ['Ơ, tiền gửi', 'tự nhiều thêm?'], 112, 80) + T(50, 164, 'tiền gửi', { co: 12.5 }) + T(50, 180, 'cả hệ thống', { co: 12.5 }) },
+    ]],
+    // Bài 4. Chi phí cơ hội
+    b4: ['Truyện tranh: anh Tôn tốt nghiệp, phân vân đi làm ngay với lương 12 triệu mỗi tháng hay học tiếp 2 năm với học phí 40 triệu mỗi năm. Cô Mi nhắc: giá thật của việc học tiếp gồm cả học phí và tiền lương bỏ lỡ.', [
+      { nhan: 'Tốt nghiệp', nen: PHO(), ve: ng('ton-nghi', 118, { lat: 1 }) + `<g ${net}><path d="M44 196V96" stroke-width="4"/><path d="M8 96h62l8 10 -8 10H8z" fill="#fff6c8"/><path d="M80 126H18l-8 10 8 10h62z" fill="#cfe6f2"/></g>` + T(40, 111, 'Đi làm', { co: 12 }) + T(48, 141, 'Học tiếp', { co: 12 }) + bong(22, 24, ['Đi làm ngay', 'hay học tiếp?'], 112, 78, { nghi: 1 }) },
+      { nhan: 'Đi làm ngay', nen: PHONG('#e6f2ea'), ve: ng('ton-like', 50) + VI(126, 150, 1) + GIA(92, 104, '12 tr/tháng', -6) + bong(10, 26, ['Có lương', 'từ năm đầu!'], 50, 78) },
+      { nhan: 'Học tiếp 2 năm', nen: PHONG('#e6eefb'), ve: ng('ton-buon', 46) + SACH(124, 160) + T(124, 116, 'học phí', { co: 12 }) + GIA(84, 136, '40 tr/năm', -4) + bong(8, 26, ['Hai năm không', 'có đồng lương...'], 46, 78) },
+      { nen: PHONG('#efe6ff'), ve: ng('mi-loa', 116, { lat: 1 }) + bong(4, 24, ['Giá thật = học phí', '+ lương bỏ lỡ.', 'Gọi là chi phí', 'cơ hội!'], 108, 96) },
+    ]],
+    // Bài 11. Bong bóng
+    b11: ['Truyện tranh: chậu cây cảnh đáng khoảng 10 triệu. Tin đồn lan ra, giá lên 80 triệu, ai cũng mua để bán lại. Rồi hết người mua mới, giá vỡ. Người mua sau cùng ôm chậu cây chỉ còn bán được khoảng 12 triệu.', [
+      { nhan: 'Tháng 1', ve: ng('ton-nghi', 46) + CHAU(128, 192, .85) + GIA(80, 104, '10 triệu', -6) + bong(8, 26, ['Cây đẹp, đáng', 'chừng 10 triệu.'], 46, 78) },
+      { nhan: 'Tháng 8', nen: PHONG('#fff1d6'), ve: ng('mi-reo', 118, { lat: 1 }) + CHAU(40, 194, .8) + GIA(2, 112, '80 triệu', -10, '#ffd5cc') + bong(32, 24, ['Mua ngay,', 'mai bán 100!'], 110, 76) },
+      { nhan: 'Tháng 12', nen: PHONG('#ffe4dc'), ve: CHAU(86, 184, 1.1) + hu(86, 82, 'BỤP!', 28, '#ffd23f', -10) + bong(8, 150, ['Hết người mua mới'], 60, 150) },
+      { ve: ng('ton-buon', 50) + CHAU(130, 194, .8) + GIA(88, 108, '12 triệu', -6) + bong(8, 26, ['Mua đỉnh rồi,', 'ôm cây về...'], 48, 78) },
+    ]],
+    // Bài 13. Lương gộp, lương về tay
+    b13: ['Truyện tranh: hợp đồng của anh Tôn ghi lương 20 triệu, nhưng tài khoản chỉ nhận 17,78 triệu. Cô Mi chỉ ra hai khoản bị trừ trước: 2,1 triệu bảo hiểm và 120 nghìn thuế thu nhập cá nhân, rồi giải thích mỗi khoản dùng vào việc gì.', [
+      { nhan: 'Ký hợp đồng', ve: ng('ton-like', 48) + GIAY(94, 98, 70, ['HỢP ĐỒNG', 'Lương', '20 triệu'], { q: 6 }) + bong(8, 26, ['Lương 20 triệu', 'mỗi tháng!'], 48, 78) },
+      { nhan: 'Ngày nhận lương', nen: PHONG('#ffe9e2'), ve: ng('ton-hoang', 48) + DT(126, 130, ['Tài khoản', '+17,78 tr']) + bong(8, 26, ['Ơ, sao chỉ', 'có 17,78 triệu?'], 48, 78) },
+      { ve: ng('mi-dung', 40) + GIAY(54, 88, 114, ['Lương|20 tr', 'Bảo hiểm|−2,1 tr', 'Thuế|−0,12 tr', 'Về tay|17,78 tr']) + bong(4, 24, ['Bị trừ hai', 'khoản trước!'], 38, 76) },
+      { nen: PHONG('#efe6ff'), ve: ng('mi-reo', 118, { lat: 1 }) + XU(34, 160, 12) + XU(56, 176, 10) + bong(4, 24, ['Bảo hiểm lo lúc', 'ốm, lúc về già.', 'Thuế làm đường,', 'trường học!'], 110, 100) },
+    ]],
+    // Bài 14. Thuế trong giá hàng
+    b14: ['Truyện tranh: cô Mi mua ly cà phê 33 nghìn. Hóa đơn ghi giá 30 nghìn cộng 3 nghìn thuế giá trị gia tăng 10 %. Anh Tôn giải thích quán chỉ nộp hộ, người uống mới là người chịu thuế, và tiền thuế góp lại thành đường sá, cầu cống.', [
+      { nhan: 'Quán cà phê', ve: ng('mi-dt', 48) + LY(128, 180, 1.2) + GIA(94, 104, '33.000 đ', -6) + bong(8, 26, ['Cho em một', 'ly cà phê sữa!'], 48, 78) },
+      { nhan: 'Hóa đơn', nen: PHONG('#fff6e0'), ve: ng('mi-la', 36, { c: 230, dinh: 96 }) + GIAY(38, 44, 128, ['Giá|30.000', 'Thuế 10 %|3.000', 'Tổng|33.000'], { q: 3 }) + hu(96, 158, '3.000 đ thuế!', 12.5) },
+      { nen: PHONG('#e6eefb'), ve: ng('ton-chi', 118, { lat: 1 }) + LY(40, 180, 1) + bong(4, 24, ['Quán nộp hộ, người', 'uống mới là người', 'chịu thuế đó.'], 110, 88) },
+      { nen: PHO(), ve: ng('ton-like', 40, { c: 200, dinh: 96 }) + ng('mi-reo', 130, { c: 190, dinh: 100, lat: 1 }) + bong(20, 24, ['Góp lại thành', 'đường, thành cầu!'], 84, 64) },
+    ]],
+    // Bài 15. Quản lý chi tiêu
+    b15: ['Truyện tranh: ngày lương về anh Tôn có 12 triệu và tiêu thoải mái: trà sữa, quần áo, đồ ăn giao tận nơi. Tới ngày 25 chỉ còn 300 nghìn. Cô Mi khuyên cất phần để dành ngay khi lương về, rồi mới tiêu phần còn lại.', [
+      { nhan: 'Ngày 5', ve: ng('ton-like', 48) + VI(126, 150, 1.1) + GIA(92, 102, '12 triệu', -6) + bong(8, 26, ['Lương về rồi,', 'tiêu thôi!'], 48, 78) },
+      { nhan: 'Ngày 6 tới 20', nen: PHONG('#fff1d6'), ve: LY(38, 100, .9, true) + TUI(128, 118, 1.1) + HOP(44, 172, 1) + GIA(2, 130, '−45k', -8, '#ffd5cc') + GIA(78, 66, '−600k', 6, '#ffd5cc') + GIA(76, 166, '−120k', -4, '#ffd5cc') },
+      { nhan: 'Ngày 25', nen: PHONG('#ffe4dc'), ve: ng('ton-buon', 48) + VI(126, 160, 1.1, false) + bong(8, 26, ['Còn có', '300 nghìn...'], 48, 78) },
+      { nen: PHONG('#efe6ff'), ve: ng('mi-dt', 118, { lat: 1 }) + HEO(44, 168, .9) + TIEN(44, 128, '2,4 tr', -8) + bong(4, 24, ['Lương về thì cất', 'phần để dành', 'trước, rồi mới tiêu!'], 110, 92) },
+    ]],
+    // Bài 16. Trả tối thiểu thẻ tín dụng
+    b16: ['Truyện tranh: anh Tôn quẹt thẻ tín dụng mua điện thoại 20 triệu, mỗi tháng chỉ trả tối thiểu 5 %. Bảy năm sau vẫn còn nợ, và tổng tiền đã trả lên gần 37 triệu. Cô Mi giải thích lãi tính trên cả số còn nợ, chỉ trả đủ mới thoát.', [
+      { nhan: 'Mua điện thoại', ve: ng('ton-like', 48) + THE(130, 92, -12) + DT(128, 160, ['', ''], .5) + GIA(70, 130, '20 triệu', -4) + bong(8, 26, ['Mỗi tháng trả', '5 % thôi mà!'], 48, 78) },
+      { nhan: 'Nhiều năm sau', nen: PHONG('#e6eefb'), ve: ng('ton-nghi', 118, { lat: 1 }) + LICH(36, 108, '2030', 'NĂM') + LICH(48, 166, '2033', 'NĂM') + bong(8, 24, ['Trả đều mà sao', 'còn nợ hoài?'], 112, 78, { nghi: 1 }) },
+      { nen: PHONG('#ffe4dc'), ve: ng('ton-hoang', 48) + hu(120, 116, 'gần 37 tr', 13) + bong(6, 24, ['Máy 20 triệu', 'mà trả tới 37?'], 48, 78) },
+      { nen: PHONG('#efe6ff'), ve: ng('mi-loa', 116, { lat: 1 }) + THE(42, 160, 8) + bong(4, 24, ['Lãi tính trên cả', 'số còn nợ. Trả', 'đủ mới thoát!'], 108, 90) },
+    ]],
+  };
+  const veTruyen = (goc) => {
+    for (const o of $$('.tranh-ve[data-tv]', goc)) {
+      if (o.dataset.xong) continue;
+      const [nhanTruyen, khung] = TRUYEN[o.dataset.tv];
+      o.innerHTML = `<svg viewBox="0 0 360 418" role="img" aria-label="${nhanTruyen}">${truyen(o.dataset.tv, khung)}</svg>`;
+      o.dataset.xong = 1;
+    }
+  };
+  for (const s of $$('main > section.bai')) if ($('.tranh-ve[data-tv]', s)) (HINH[s.id] ||= []).push(() => veTruyen(s));
+
+  // ---------- Bài 13. Phiếu lương: bảo hiểm, giảm trừ, thuế lũy tiến ----------
+  /* Bảo hiểm người lao động: 8 % BHXH + 1,5 % BHYT tính trên lương, trần 50,6 triệu (20 × lương cơ sở 2,53 triệu);
+     1 % BHTN, trần 106,2 triệu (20 × lương tối thiểu vùng I 5,31 triệu).
+     Thu nhập tính thuế = lương − bảo hiểm − giảm trừ (15,5 + 6,2 × người phụ thuộc; cách cũ 11 + 4,4).
+     Thuế lũy tiến từng phần: mỗi bậc chỉ đánh trên phần nằm trong bậc. */
+  {
+    const mp = $('#mp-13'), dat = thuThach(mp, 13), hop = $('.bac-thue', mp);
+    const BAC = { moi: [[10, 5], [30, 10], [60, 20], [100, 30], [Infinity, 35]], cu: [[5, 5], [10, 10], [18, 15], [32, 20], [52, 25], [80, 30], [Infinity, 35]] };
+    const GT = { moi: [15.5, 6.2], cu: [11, 4.4] };
+    const tr = (x) => (Math.round(x * 100) / 100).toLocaleString('vi-VN', { maximumFractionDigits: 2 }) + ' tr';
+    const ve = () => {
+      const g = gia(mp, 'g'), n = gia(mp, 'n'), l = chon(mp, 'luat');
+      const bh = 0.095 * Math.min(g, 50.6) + 0.01 * Math.min(g, 106.2), [a, b] = GT[l], tt = Math.max(0, g - bh - a - b * n);
+      let thue = 0, d = 0; const dong = [];
+      for (const [c, r] of BAC[l]) { const phan = Math.max(0, Math.min(tt, c) - d); thue += phan * r / 100; dong.push({ d, c, r, phan, tien: phan * r / 100 }); d = c; }
+      const net = g - bh - thue;
+      ra(mp, { g: vn(g, g % 1 ? 1 : 0) + ' triệu', n: n + ' người' });
+      so(mp, { bh: tr(bh), tt: tr(tt), thue: thue >= 1 ? vn(thue, 2) + ' triệu' : thue ? vn(thue * 1000, 0) + ' nghìn' : '0 đồng', net: vn(net, 2) + ' triệu' });
+      mp.style.setProperty('--ve', net / g * 100 + '%'); mp.style.setProperty('--bh', bh / g * 100 + '%'); mp.style.setProperty('--th', thue / g * 100 + '%');
+      const bq = thue / g * 100;
+      hop.innerHTML = `<p>Bậc thuế cao nhất chạm tới: <b>${tt ? dong.filter(x => x.phan > 0).pop().r + ' %' : 'chưa tới bậc nào'}</b>. Thuế chỉ bằng <b>${vn(bq, 2)} %</b> lương gộp.</p>` +
+        dong.map(x => `<div class="bac${x.phan ? ' co' : ''}"><span>${x.c === Infinity ? 'trên ' + x.d : x.d + '–' + x.c} tr · ${x.r} %</span><i style="--w:${x.c === Infinity ? (x.phan ? 100 : 0) : x.phan / (x.c - x.d) * 100}%"></i><b>${x.tien ? vn(x.tien * 1000, 0) + ' nghìn' : '–'}</b></div>`).join('');
+      dat(l === 'moi' && n === 1 && g === 24 && thue === 0);
+    };
+    dang(mp, 'bai-13', ve);
+  }
+
+  // ---------- Bài 14. Thuế giá trị gia tăng trong ly cà phê ----------
+  /* Giá bán = giá trước thuế × (1 + t). Thuế mỗi ly = giá trước thuế × t. Một năm = thuế mỗi ly × số ly mỗi tháng × 12. */
+  {
+    const mp = $('#mp-14'), dat = thuThach(mp, 14), hien = $('.canh', mp);
+    const ve = () => {
+      const g = gia(mp, 'g'), l = gia(mp, 'l'), t = +chon(mp, 'ts') / 100, ban = g * (1 + t), thue = g * t;
+      ra(mp, { g: g + ' nghìn', l: l + ' ly' });
+      so(mp, { ban: vn(ban, ban % 1 ? 1 : 0) + ' nghìn', thue: vn(thue * 1000, 0) + ' đồng', nam: vn(thue * l * 12 / 1000, 2) + ' triệu' });
+      const hT = 150 * thue / ban;          // chiều cao phần thuế trong ly cao 150
+      hien.innerHTML = `<svg viewBox="0 0 320 210" role="img" aria-label="Ly cà phê giá ${vn(ban, 1)} nghìn, phần trên cùng là thuế ${vn(thue, 1)} nghìn">
+        <defs><clipPath id="ly14"><path d="M90 40h110l-12 160h-86z"/></clipPath></defs>
+        <g clip-path="url(#ly14)"><rect x="80" y="40" width="130" height="170" fill="#c99a6b"/><rect x="80" y="${(40 + 10).toFixed(1)}" width="130" height="${hT.toFixed(1)}" fill="#ff8f7a"/></g>
+        <path d="M90 40h110l-12 160h-86z" fill="none" stroke="#3a2b20" stroke-width="3" stroke-linejoin="round"/><path d="M84 40h122" stroke="#3a2b20" stroke-width="5" stroke-linecap="round"/>
+        <path d="M206 ${(50 + hT / 2).toFixed(1)}h30" stroke="#b3402e" stroke-width="2"/><path d="M206 130h30" stroke="#7a4a2a" stroke-width="2"/>
+        <text x="240" y="${(54 + hT / 2).toFixed(1)}" font-size="13" font-weight="700" fill="#b3402e">Thuế ${vn(thue, 1)}k</text>
+        <text x="240" y="134" font-size="13" font-weight="700" fill="#5e4835">Quán ${g}k</text>
+        <text x="145" y="24" text-anchor="middle" font-size="15" font-weight="800" fill="#3a2b20">${vn(ban, ban % 1 ? 1 : 0)} nghìn</text></svg>`;
+      dat(t === 0.1 && Math.abs(ban - 33) < 1e-9);
+    };
+    dang(mp, 'bai-14', ve);
+  }
+
+  // ---------- Bài 15a. Chia lương 50/30/20 ----------
+  /* Để dành = lương về tay − thiết yếu − mong muốn. Quỹ khẩn cấp mục tiêu = 3 × chi thiết yếu; số tháng = quỹ ÷ để dành. */
+  {
+    const mp = $('#mp-15'), dat = thuThach(mp, 15);
+    const ve = () => {
+      const t = gia(mp, 't'), ty = gia(mp, 'a') + gia(mp, 'b') + gia(mp, 'c'), mm = gia(mp, 'd') + gia(mp, 'e'), dd = t - ty - mm;
+      ra(mp, { t: vn(t, t % 1 ? 1 : 0) + ' triệu', ...Object.fromEntries(['a', 'b', 'c', 'd', 'e'].map(k => [k, vn(gia(mp, k), 1) + ' tr'])) });
+      const pt = (x) => vn(x / t * 100, 0) + ' %';
+      so(mp, { ty: `${vn(ty, 1)} tr · ${pt(ty)}`, mm: `${vn(mm, 1)} tr · ${pt(mm)}`, dd: dd >= 0 ? `${vn(dd, 1)} tr · ${pt(dd)}` : `Thiếu ${vn(-dd, 1)} tr`, quy: dd > 0.05 ? Math.ceil(3 * ty / dd) + ' tháng' : 'Chưa để dành được' });
+      const tong = Math.max(t, ty + mm);
+      mp.style.setProperty('--ty', ty / tong * 100 + '%'); mp.style.setProperty('--mm', mm / tong * 100 + '%'); mp.style.setProperty('--dd', Math.max(0, dd) / tong * 100 + '%');
+      $('.phieu.chia', mp).classList.toggle('am', dd < 0);
+      dat(t === 12 && ty <= 6 + 1e-9 && dd >= 2.4 - 1e-9);
+    };
+    dang(mp, 'bai-15', ve);
+  }
+
+  // ---------- Bài 15b. Bài toán ly trà sữa ----------
+  /* Mỗi tháng c = giá × số ly mỗi tuần × 52 ÷ 12. Gửi đều cuối mỗi tháng, lãi tháng j = lãi năm ÷ 12:
+     sau 120 tháng có c × ((1 + j)^120 − 1) ÷ j (j = 0 thì c × 120). */
+  {
+    const mp = $('#mp-15b');
+    const ve = () => {
+      const g = gia(mp, 'g'), s = gia(mp, 's'), l = gia(mp, 'l'), c = g * s * 52 / 12 / 1000, j = l / 1200;
+      const muoi = j ? c * ((1 + j) ** 120 - 1) / j : c * 120;
+      ra(mp, { g: g + ' nghìn', s: s + ' ly', l: vn(l, 1) + ' %' });
+      so(mp, { thang: vn(c * 1000, 0) + ' nghìn', nam: vn(c * 12, 1) + ' triệu', muoi: vn(muoi, 0) + ' triệu' });
+    };
+    dang(mp, 'bai-15', ve);
+  }
+
+  // ---------- Bài 16. Trả nợ thẻ tín dụng ----------
+  /* Mỗi tháng: nợ ← nợ × (1 + j), j = lãi năm ÷ 12; rồi trả p. Trả tối thiểu: p = max(phần trăm × nợ, 0,2 triệu), không quá số nợ.
+     Trả cố định: p = số cố định. Nếu p không lớn hơn lãi tháng đầu thì nợ không bao giờ giảm. */
+  {
+    const mp = $('#mp-16'), dat = thuThach(mp, 16);
+    const chay_ = (N, j, cach, pt, t) => {
+      let B = N, tong = 0; const d = [N];
+      for (let m = 0; m < 600 && B > 1e-6; m++) { B *= 1 + j; const p = Math.min(B, cach === 'tt' ? Math.max(B * pt / 100, 0.2) : t); B -= p; tong += p; d.push(B); }
+      return { d, tong, het: B <= 1e-6 };
+    };
+    const ve = () => {
+      const N = gia(mp, 'n'), l = gia(mp, 'l'), pt = gia(mp, 'p'), t = gia(mp, 't'), cach = chon(mp, 'cach'), j = l / 1200;
+      ra(mp, { n: N + ' triệu', l: l + ' %', p: pt + ' %', t: vn(t, 1) + ' triệu' });
+      const khong = cach === 'cd' && t <= N * j;
+      const k = chay_(N, j, cach, pt, t), m = k.d.length - 1;
+      if (khong || !k.het) so(mp, { thang: 'Không bao giờ', tong: '–', lai: 'Tiền trả không đủ đắp lãi' });
+      else so(mp, { thang: m >= 24 ? `${vn(m / 12, 1)} năm` : m + ' tháng', tong: vn(k.tong, 1) + ' triệu', lai: vn(k.tong - N, 1) + ' triệu' });
+      const M = Math.min(khong || !k.het ? 120 : m, 600), f = (x) => { const i = Math.floor(x), r = x - i; return i >= k.d.length - 1 ? k.d[Math.min(i, k.d.length - 1)] ?? 0 : k.d[i] + (k.d[i + 1] - k.d[i]) * r; };
+      const buoc = M > 60 ? 12 : M > 24 ? 6 : M > 12 ? 3 : 1;
+      veBieuDo($('.bd', mp), { ten: 'Số còn nợ theo tháng', x: [0, M, buoc, 'Tháng'], y: [0, nice(Math.max(...k.d.slice(0, M + 1)) * 1.05), nice(N / 4), 'Triệu đồng'], tx: 0, ty: 1, trai: 44, dv: ' triệu',
+        day: [{ ten: 'Số còn nợ', mau: 2, f }], bang: Array.from({ length: 9 }, (_, i) => Math.round(i * M / 8)) });
+      dat(cach === 'cd' && N === 20 && l === 30 && k.het && m <= 12 && t <= 2 + 1e-9);
+    };
+    dang(mp, 'bai-16', ve);
+  }
+
   // ---------- 4. Đoán trước, câu hỏi nhanh ----------
   document.addEventListener('click', (e) => {
     const d = e.target.closest('.doan button');
