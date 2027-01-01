@@ -1,0 +1,9 @@
+/* Kiến trúc và công trình: phần riêng (dùng chung kiểu của Điện ảnh) */
+.ve-vom svg,.ve-xay svg{display:block;width:100%;height:auto;border-radius:14px}
+.mp .nut-hang{display:flex;gap:.5rem;flex-wrap:wrap;margin:.4rem 0 .6rem}
+.mp .nut-hang .nut{min-height:44px}
+.mp .nut-hang .nut:disabled{opacity:.45;cursor:not-allowed}
+.xay-kq{margin:.2rem 0 .6rem;font-weight:700;min-height:1.5em}
+#mp-1 .so{grid-template-columns:repeat(2,minmax(0,1fr))}
+#mp-1 .so>div:last-child{grid-column:1/-1}
+@media (min-width:640px){#mp-1 .so{grid-template-columns:repeat(3,minmax(0,1fr))}#mp-1 .so>div:last-child{grid-column:auto}}

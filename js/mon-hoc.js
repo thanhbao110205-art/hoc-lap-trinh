@@ -12,6 +12,7 @@
 (() => {
   // ---------- 0. Icon riêng của phần này (bộ Lucide, giấy phép ISC) ----------
   const ICON = {
+'landmark': '<path d="M10 18v-7" /> <path d="M11.119 2.205a2 2 0 0 1 1.762 0l7.84 3.846A.5.5 0 0 1 20.5 7h-17a.5.5 0 0 1-.22-.949z" /> <path d="M14 18v-7" /> <path d="M18 18v-7" /> <path d="M3 22h18" /> <path d="M6 18v-7" />',
     'code-xml': '<path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/><path d="m14.5 4-5 16"/>',
     'orbit': '<path d="M20.341 6.484A10 10 0 0 1 10.266 21.85"/><path d="M3.659 17.516A10 10 0 0 1 13.74 2.152"/><circle cx="12" cy="12" r="3"/><circle cx="19" cy="5" r="2"/><circle cx="5" cy="19" r="2"/>',
     'coins': '<path d="M13.744 17.736a6 6 0 1 1-7.48-7.48"/><path d="M15 6h1v4"/><path d="m6.134 14.768.866-.5 2 3.464"/><circle cx="16" cy="8" r="6"/>',
@@ -34,6 +35,7 @@
     { ma: 'kinh-te', ten: 'Kinh tế', tep: 'kinh-te.html', ic: 'coins', nen: '#ffe6b3', chu: '#6e4300', mo: 'Giá cả, ngân hàng, công ty AI', khoa: 'hlt-kt-xong', tong: 16 },
     { ma: 'dien-anh', ten: 'Điện ảnh', tep: 'dien-anh.html', ic: 'clapperboard', nen: '#ffd7df', chu: '#7d1835', mo: 'Ngôn ngữ phim, tự quay video', khoa: 'hlt-dien-xong', tong: 13 },
     { ma: 'thien-van', ten: 'Thiên văn học', tep: 'thien-van.html', ic: 'telescope', nen: '#dcd6ff', chu: '#2e2470', mo: 'Mùa, Mặt Trăng, sao, vũ trụ', khoa: 'hlt-tv-xong', tong: 12, moi: true },
+    { ma: 'kien-truc', ten: 'Kiến trúc', tep: 'kien-truc.html', ic: 'landmark', nen: '#ffd9c2', chu: '#7a3410', mo: 'Vòm, nhà cao tầng, nhà ở, cầu', khoa: 'hlt-ktr-xong', tong: 12, moi: true },
   ];
   const tep = decodeURIComponent(location.pathname.split('/').pop() || 'index.html');
   const dang = MON.find(m => m.tep === tep) || MON[0];
